@@ -3832,6 +3832,12 @@
          "18 mpg → 13,07 L/100 km"
         ]
        ]
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Nivel medio: comprobar las unidades",
+       "x": "Después de convertir, el código usa assert: una comprobación que detiene el programa si los datos no tienen sentido (un coche de menos de 500 o más de 3.000 kg, o de menos de 3 o más de 40 L/100 km). Si te equivocas al convertir, el error salta aquí y no tres pasos más tarde con un resultado absurdo."
       }
      ]
     },
@@ -3844,7 +3850,7 @@
       {
        "t": "code",
        "titulo": "Código Python",
-       "x": "auto = fetch_ucirepo(id=9)                 # descargar el conjunto de datos nº 9 (Auto MPG)\n\nentradas = auto.data.features              # columnas de entrada (peso, cilindrada, potencia...)\nsalida = auto.data.targets                 # columna de salida (mpg: millas por galón)\n\n# Convertimos a unidades europeas\npeso_kg = entradas[\"weight\"] * 0.45359237      # libras -> kilos\nconsumo = 235.215 / salida[\"mpg\"]              # millas por galón -> litros cada 100 km\n\ndf = pd.DataFrame({\n    \"Peso\": peso_kg,                           # kg\n    \"Consumo\": consumo,                        # L/100 km\n})\n\ndf = df.dropna()                               # quitar filas incompletas, si las hubiera\n\nprint(\"Filas y columnas:\", df.shape)"
+       "x": "auto = fetch_ucirepo(id=9)                 # descargar el conjunto de datos nº 9 (Auto MPG)\n\nentradas = auto.data.features              # columnas de entrada (peso, cilindrada, potencia...)\nsalida = auto.data.targets                 # columna de salida (mpg: millas por galón)\n\n# Convertimos a unidades europeas\npeso_kg = entradas[\"weight\"] * 0.45359237      # libras -> kilos\nconsumo = 235.215 / salida[\"mpg\"]              # millas por galón -> litros cada 100 km\n\ndf = pd.DataFrame({\n    \"Peso\": peso_kg,                           # kg\n    \"Consumo\": consumo,                        # L/100 km\n})\n\ndf = df.dropna()                               # quitar filas incompletas, si las hubiera\n\n# Comprobación de unidades: si algo está mal, el programa se detiene aquí\nassert df[\"Peso\"].between(500, 3000).all(), \"Pesos fuera de lo razonable: revisa las unidades\"\nassert df[\"Consumo\"].between(3, 40).all(), \"Consumos fuera de lo razonable: revisa las unidades\"\n\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Comprobación de unidades superada\")"
       },
       {
        "t": "lineas",
@@ -3876,6 +3882,14 @@
         [
          "df = df.dropna()",
          "Quita las filas incompletas, si las hubiera."
+        ],
+        [
+         "assert df['Peso'].between(500, 3000).all()",
+         "Comprobación de unidades: si algún peso no es razonable, el programa se detiene con un mensaje."
+        ],
+        [
+         "assert df['Consumo'].between(3, 40).all()",
+         "Lo mismo para el consumo (entre 3 y 40 L/100 km)."
         ]
        ]
       }
@@ -3906,7 +3920,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Filas y columnas: (398, 2)"
+       "x": "Filas y columnas: (398, 2)\nComprobación de unidades superada"
       },
       {
        "t": "etq",
@@ -3968,6 +3982,10 @@
         [
          "Columnas",
          "2"
+        ],
+        [
+         "Comprobación de unidades",
+         "superada"
         ]
        ]
       }
@@ -4089,6 +4107,16 @@
       "exp": "dropna elimina las filas incompletas."
      },
      {
+      "q": "¿Para qué sirve la comprobación con assert tras convertir las unidades?",
+      "ok": "Para detener el programa si los datos no tienen sentido (por ejemplo, pesos imposibles)",
+      "mal": [
+       "Para acelerar el programa",
+       "Para dibujar el gráfico",
+       "Para borrar filas"
+      ],
+      "exp": "Un assert que falla avisa en el acto de un error de unidades."
+     },
+     {
       "q": "Tras dropna() siguen siendo 398 filas. ¿Qué significa?",
       "ok": "Que no se eliminó ninguna fila: ni el peso ni el consumo tenían huecos",
       "mal": [
@@ -4141,6 +4169,12 @@
       },
       {
        "t": "etq",
+       "k": "nota",
+       "titulo": "Nivel medio: buscar atípicos",
+       "x": "Un atípico es un dato muy alejado del resto. La regla habitual es el rango intercuartílico: se marca como atípico todo valor a más de 1,5 IQR por fuera de la caja de los cuartiles. No es un error seguro, es una señal para mirar ese dato con lupa (¿se midió mal, o es un coche realmente especial?)."
+      },
+      {
+       "t": "etq",
        "k": "sencilla",
        "titulo": "Un dato que falta, pero no nos afecta",
        "x": "En la tabla original faltan 6 valores de potencia (horsepower). No la usamos, así que no nos afecta. Pero es un buen recordatorio: en datos reales siempre hay que mirar si faltan valores."
@@ -4156,7 +4190,7 @@
       {
        "t": "code",
        "titulo": "Código Python",
-       "x": "print(df.head())                            # las 5 primeras filas\nprint()\nprint(df.describe().round(2))              # resumen: media, mínimo, máximo...\nprint()\nprint(\"Valores que faltan en nuestras dos columnas:\")\nprint(df.isna().sum())\nprint()\nprint(\"Valores que faltan en la tabla original (potencia):\", int(entradas[\"horsepower\"].isna().sum()), \"(no la usamos)\")"
+       "x": "print(df.head())                            # las 5 primeras filas\nprint()\nprint(df.describe().round(2))              # resumen: media, mínimo, máximo...\nprint()\nprint(\"Valores que faltan en nuestras dos columnas:\")\nprint(df.isna().sum())\nprint()\nprint(\"Valores que faltan en la tabla original (potencia):\", int(entradas[\"horsepower\"].isna().sum()), \"(no la usamos)\")\n\n# Atípicos: puntos fuera de 1,5 veces el rango intercuartílico (IQR)\nprint()\nfor col in [\"Peso\", \"Consumo\"]:\n    q1, q3 = df[col].quantile([0.25, 0.75])\n    iqr = q3 - q1\n    fuera = df[(df[col] < q1 - 1.5 * iqr) | (df[col] > q3 + 1.5 * iqr)]\n    print(f\"{col}: IQR = {iqr:.1f} | atípicos: {len(fuera)} de {len(df)} ({100*len(fuera)/len(df):.1f} %)\")"
       },
       {
        "t": "lineas",
@@ -4180,6 +4214,18 @@
         [
          "entradas['horsepower'].isna().sum()",
          "Cuenta los huecos de la columna de potencia de la tabla original."
+        ],
+        [
+         "q1, q3 = df[col].quantile([0.25, 0.75])",
+         "Primer y tercer cuartil: entre ellos está la mitad central de los datos."
+        ],
+        [
+         "iqr = q3 - q1",
+         "Rango intercuartílico (IQR): la anchura de esa mitad central."
+        ],
+        [
+         "df[col] < q1 - 1.5 * iqr ...",
+         "Atípico: cualquier valor a más de 1,5 IQR por debajo de q1 o por encima de q3."
         ]
        ]
       }
@@ -4210,7 +4256,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "          Peso    Consumo\n0  1589.387664  13.067500\n1  1675.116622  15.681000\n2  1558.543383  13.067500\n3  1557.182606  14.700938\n4  1564.440084  13.836176\n\n          Peso  Consumo\ncount   398.00   398.00\nmean   1347.36    11.21\nstd     384.12     3.90\nmin     731.64     5.05\n25%    1008.68     8.11\n50%    1271.65    10.23\n75%    1636.56    13.44\nmax    2331.46    26.14\n\nValores que faltan en nuestras dos columnas:\nPeso       0\nConsumo    0\ndtype: int64\n\nValores que faltan en la tabla original (potencia): 6 (no la usamos)"
+       "x": "          Peso    Consumo\n0  1589.387664  13.067500\n1  1675.116622  15.681000\n2  1558.543383  13.067500\n3  1557.182606  14.700938\n4  1564.440084  13.836176\n\n          Peso  Consumo\ncount   398.00   398.00\nmean   1347.36    11.21\nstd     384.12     3.90\nmin     731.64     5.05\n25%    1008.68     8.11\n50%    1271.65    10.23\n75%    1636.56    13.44\nmax    2331.46    26.14\n\nValores que faltan en nuestras dos columnas:\nPeso       0\nConsumo    0\ndtype: int64\n\nValores que faltan en la tabla original (potencia): 6 (no la usamos)\n\nPeso: IQR = 627.9 | atípicos: 0 de 398 (0.0 %)\nConsumo: IQR = 5.3 | atípicos: 3 de 398 (0.8 %)"
       },
       {
        "t": "tabla",
@@ -4239,8 +4285,24 @@
          "Máximo",
          "2.331 kg",
          "26,14 L/100 km"
+        ],
+        [
+         "IQR (rango intercuartílico)",
+         "628 kg",
+         "5,3 L/100 km"
+        ],
+        [
+         "Atípicos (1,5 × IQR)",
+         "0 de 398",
+         "3 de 398 (0,8 %)"
         ]
        ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo se lee",
+       "x": "Ningún peso es atípico y solo 3 consumos (el 0,8 %) lo son: son los coches que más gastan. No los quitamos: son coches reales, y quitarlos sin motivo sería «arreglar» los datos a conveniencia. Lo anotamos y seguimos."
       },
       {
        "t": "h",
@@ -4304,6 +4366,10 @@
         [
          "Huecos en potencia (original)",
          "6"
+        ],
+        [
+         "Atípicos de peso / consumo",
+         "0 / 3"
         ]
        ]
       }
@@ -4423,6 +4489,26 @@
        "En ninguna parte"
       ],
       "exp": "Menos datos, menos fiabilidad."
+     },
+     {
+      "q": "¿Qué es un atípico según la regla del rango intercuartílico (IQR)?",
+      "ok": "Un valor a más de 1,5 IQR por fuera de los cuartiles q1 y q3",
+      "mal": [
+       "Cualquier valor mayor que la media",
+       "El valor máximo siempre",
+       "Un valor que falta"
+      ],
+      "exp": "Se calcula IQR = q3 − q1 y se marca lo que cae fuera de [q1 − 1,5·IQR, q3 + 1,5·IQR]."
+     },
+     {
+      "q": "En el proyecto hay 3 consumos atípicos (0,8 %). ¿Qué haces con ellos?",
+      "ok": "Los miras con lupa, y si son coches reales los conservas y lo anotas",
+      "mal": [
+       "Los borras sin más",
+       "Los cambias por la media",
+       "Reinicias el proyecto"
+      ],
+      "exp": "Quitar datos reales solo porque molestan es manipular el resultado."
      },
      {
       "q": "¿Para qué sirve mirar los datos antes de calcular?",
@@ -4804,7 +4890,7 @@
       {
        "t": "code",
        "titulo": "Código Python",
-       "x": "X = df[[\"Peso\"]]                           # entrada (tabla de una columna)\ny = df[\"Consumo\"]                          # salida\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y,\n    test_size=0.20,                        # 20 % para prueba\n    random_state=42,                       # repartir siempre igual\n)\n\nprint(\"Coches de entrenamiento:\", len(X_train))\nprint(\"Coches de prueba:\", len(X_test))"
+       "x": "X = df[[\"Peso\"]]                           # entrada (tabla de una columna)\ny = df[\"Consumo\"]                          # salida\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y,\n    test_size=0.20,                        # 20 % para prueba\n    random_state=42,                       # repartir siempre igual\n)\n\nprint(\"Coches de entrenamiento:\", len(X_train))\nprint(\"Coches de prueba:\", len(X_test))\n\n# Modelo base: predecir SIEMPRE la media de entrenamiento (sin usar el peso)\nrmse_base = np.sqrt(mean_squared_error(y_test, np.full(len(y_test), y_train.mean())))\nprint(f\"\\nModelo base (siempre la media): RMSE = {rmse_base:.3f} L/100 km  <- hay que ganarle\")\n\n# ¿Cuánto cambian las métricas según cómo se reparta? Probamos 5 semillas distintas\nprint(\"\\nSemilla |   R²   |  MAE\")\nfor semilla in [0, 1, 2, 3, 4]:\n    Xa, Xb, ya, yb = train_test_split(X, y, test_size=0.20, random_state=semilla)\n    pb = LinearRegression().fit(Xa, ya).predict(Xb)\n    print(f\"   {semilla}    | {r2_score(yb, pb):.3f}  | {mean_absolute_error(yb, pb):.3f}\")"
       },
       {
        "t": "lineas",
@@ -4828,6 +4914,18 @@
         [
          "random_state=42",
          "Semilla: reparte siempre igual y los resultados se pueden repetir."
+        ],
+        [
+         "np.full(len(y_test), y_train.mean())",
+         "Modelo base: una predicción que es siempre la media de entrenamiento."
+        ],
+        [
+         "for semilla in [0, 1, 2, 3, 4]:",
+         "Repite el reparto con 5 semillas distintas."
+        ],
+        [
+         "LinearRegression().fit(Xa, ya).predict(Xb)",
+         "Entrena y predice con cada reparto, para comparar las métricas."
         ]
        ]
       }
@@ -4858,7 +4956,58 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Coches de entrenamiento: 318\nCoches de prueba: 80"
+       "x": "Coches de entrenamiento: 318\nCoches de prueba: 80\n\nModelo base (siempre la media): RMSE = 3.919 L/100 km  <- hay que ganarle\n\nSemilla |   R²   |  MAE\n   0    | 0.804  | 1.270\n   1    | 0.863  | 1.148\n   2    | 0.781  | 1.413\n   3    | 0.740  | 1.435\n   4    | 0.730  | 1.541"
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "El modelo base: la vara de medir",
+       "x": "El modelo base predice siempre el consumo medio sin mirar el peso. Su error típico (RMSE) es de 3,92 L/100 km. Es el listón: un modelo solo sirve si lo mejora con claridad. Lo veremos en el paso 7."
+      },
+      {
+       "t": "h",
+       "x": "¿Cuánto depende el resultado de cómo se reparta?"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Semilla",
+        "R² (prueba)",
+        "MAE (L/100 km)"
+       ],
+       "filas": [
+        [
+         "0",
+         "0,804",
+         "1,270"
+        ],
+        [
+         "1",
+         "0,863",
+         "1,148"
+        ],
+        [
+         "2",
+         "0,781",
+         "1,413"
+        ],
+        [
+         "3",
+         "0,740",
+         "1,435"
+        ],
+        [
+         "4",
+         "0,730",
+         "1,541"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Lectura de nivel medio",
+       "x": "Con los mismos 398 coches, el R² de prueba va de 0,73 a 0,86 según qué 80 coches caigan en la prueba, y el MAE de 1,15 a 1,54. Una sola partición puede engañar: la nuestra (semilla 42, R² = 0,805) es una más. Para no depender de la suerte, en el paso 7 haremos una validación cruzada."
       },
       {
        "t": "graf",
@@ -4895,6 +5044,14 @@
         [
          "Coches de prueba",
          "80"
+        ],
+        [
+         "RMSE del modelo base",
+         "3.919 L/100 km"
+        ],
+        [
+         "R² con 5 semillas",
+         "entre 0.730 y 0.863"
         ]
        ]
       }
@@ -5004,6 +5161,36 @@
        "Por orden alfabético"
       ],
       "exp": "El azar evita sesgos."
+     },
+     {
+      "q": "¿Qué es el «modelo base» en este proyecto?",
+      "ok": "Un modelo que predice siempre el consumo medio, sin usar el peso",
+      "mal": [
+       "La recta de regresión",
+       "Un modelo con más variables",
+       "El conjunto de prueba"
+      ],
+      "exp": "Es el listón que cualquier modelo útil debe superar."
+     },
+     {
+      "q": "El modelo base tiene un RMSE de 3,92 L/100 km. ¿Qué debe cumplir la recta?",
+      "ok": "Tener un RMSE claramente menor",
+      "mal": [
+       "Tener un RMSE mayor",
+       "Tener el mismo RMSE",
+       "El RMSE no importa"
+      ],
+      "exp": "Si no mejora al modelo base, usar el peso no aporta nada."
+     },
+     {
+      "q": "Con 5 semillas distintas, el R² de prueba va de 0,73 a 0,86. ¿Qué indica?",
+      "ok": "Que el resultado de una sola partición depende en parte de la suerte del reparto",
+      "mal": [
+       "Que el modelo está mal programado",
+       "Que la semilla 42 es la mejor",
+       "Que R² no sirve"
+      ],
+      "exp": "Con pocos datos de prueba, las métricas varían entre particiones."
      },
      {
       "q": "¿Qué inconveniente tiene que haya solo 80 coches de prueba?",
@@ -5376,7 +5563,7 @@
       {
        "t": "code",
        "titulo": "Código Python",
-       "x": "y_pred = modelo.predict(X_test)            # lo que predice la recta para los coches de prueba\n\ncomparacion = pd.DataFrame({\n    \"Peso (kg)\": X_test[\"Peso\"].values.round(0),\n    \"Consumo real\": y_test.values.round(2),\n    \"Consumo predicho\": y_pred.round(2),\n})\nprint(comparacion.head(8))\nprint()\n\nr2 = r2_score(y_test, y_pred)\nrmse = np.sqrt(mean_squared_error(y_test, y_pred))\nmae = mean_absolute_error(y_test, y_pred)\n\nprint(\"RESULTADOS DEL MODELO (coches de prueba)\")\nprint(f\"R²:    {r2:.4f}\")\nprint(f\"RMSE:  {rmse:.3f} L/100 km\")\nprint(f\"MAE:   {mae:.3f} L/100 km\")"
+       "x": "y_pred = modelo.predict(X_test)            # lo que predice la recta para los coches de prueba\n\ncomparacion = pd.DataFrame({\n    \"Peso (kg)\": X_test[\"Peso\"].values.round(0),\n    \"Consumo real\": y_test.values.round(2),\n    \"Consumo predicho\": y_pred.round(2),\n})\nprint(comparacion.head(8))\nprint()\n\nr2 = r2_score(y_test, y_pred)\nrmse = np.sqrt(mean_squared_error(y_test, y_pred))\nmae = mean_absolute_error(y_test, y_pred)\n\nprint(\"RESULTADOS DEL MODELO (coches de prueba)\")\nprint(f\"R²:    {r2:.4f}\")\nprint(f\"RMSE:  {rmse:.3f} L/100 km\")\nprint(f\"MAE:   {mae:.3f} L/100 km\")\n\nprint(f\"\\nModelo base (siempre la media): RMSE = {rmse_base:.3f}  ->  la recta lo reduce un {100*(1 - rmse/rmse_base):.0f} %\")\n\n# Validación cruzada de 5 particiones con TODOS los coches\nkf = KFold(n_splits=5, shuffle=True, random_state=42)\nr2_cv = cross_val_score(LinearRegression(), X, y, cv=kf, scoring=\"r2\")\nmae_cv = -cross_val_score(LinearRegression(), X, y, cv=kf, scoring=\"neg_mean_absolute_error\")\nprint(\"\\nVALIDACIÓN CRUZADA (5 particiones)\")\nprint(\"R² por partición:\", r2_cv.round(3))\nprint(f\"R² medio: {r2_cv.mean():.3f} ± {r2_cv.std():.3f}\")\nprint(f\"MAE medio: {mae_cv.mean():.3f} ± {mae_cv.std():.3f} L/100 km\")"
       },
       {
        "t": "lineas",
@@ -5400,6 +5587,18 @@
         [
          "mean_absolute_error(...)",
          "MAE: error medio en L/100 km."
+        ],
+        [
+         "100*(1 - rmse/rmse_base)",
+         "Cuánto reduce el error la recta respecto al modelo base."
+        ],
+        [
+         "KFold(n_splits=5, shuffle=True, random_state=42)",
+         "Reparte los coches en 5 grupos al azar."
+        ],
+        [
+         "cross_val_score(LinearRegression(), X, y, cv=kf, scoring='r2')",
+         "Entrena y prueba 5 veces, cada una dejando un grupo distinto para la prueba, y devuelve el R² de cada una."
         ]
        ]
       }
@@ -5430,7 +5629,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "   Peso (kg)  Consumo real  Consumo predicho\n0      814.0          7.13              6.38\n1     1191.0          8.40              9.78\n2     1195.0         12.38              9.82\n3     1787.0         18.09             15.16\n4     1922.0         16.80             16.37\n5      953.0          8.71              7.63\n6     1300.0          9.80             10.76\n7     2148.0         18.09             18.41\n\nRESULTADOS DEL MODELO (coches de prueba)\nR²:    0.8050\nRMSE:  1.729 L/100 km\nMAE:   1.249 L/100 km"
+       "x": "   Peso (kg)  Consumo real  Consumo predicho\n0      814.0          7.13              6.38\n1     1191.0          8.40              9.78\n2     1195.0         12.38              9.82\n3     1787.0         18.09             15.16\n4     1922.0         16.80             16.37\n5      953.0          8.71              7.63\n6     1300.0          9.80             10.76\n7     2148.0         18.09             18.41\n\nRESULTADOS DEL MODELO (coches de prueba)\nR²:    0.8050\nRMSE:  1.729 L/100 km\nMAE:   1.249 L/100 km\n\nModelo base (siempre la media): RMSE = 3.919  ->  la recta lo reduce un 56 %\n\nVALIDACIÓN CRUZADA (5 particiones)\nR² por partición: [0.805 0.82  0.756 0.774 0.75 ]\nR² medio: 0.781 ± 0.028\nMAE medio: 1.364 ± 0.120 L/100 km"
       },
       {
        "t": "kpis",
@@ -5489,6 +5688,78 @@
        "etq": "R² en coches de prueba · explica el 80 % de la variación"
       },
       {
+       "t": "h",
+       "x": "Comparación con el modelo base"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "RMSE (L/100 km)",
+        "Qué hace"
+       ],
+       "filas": [
+        [
+         "Base",
+         "3,92",
+         "Predice siempre la media"
+        ],
+        [
+         "Recta del peso",
+         "1,73",
+         "Usa el peso del coche"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo se lee",
+       "x": "La recta reduce el error típico un 56 % respecto al modelo base: usar el peso aporta mucho."
+      },
+      {
+       "t": "h",
+       "x": "Validación cruzada de 5 particiones"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Partición",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "Media ± desviación"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,805",
+         "0,820",
+         "0,756",
+         "0,774",
+         "0,750",
+         "0,781 ± 0,028"
+        ],
+        [
+         "MAE",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "1,364 ± 0,120 L/100 km"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Lectura de nivel medio",
+       "x": "La validación cruzada entrena y prueba el modelo 5 veces, cada vez con un quinto distinto de los coches como prueba, y promedia. Da R² = 0,78 y MAE = 1,36 L/100 km: algo peor que los 0,805 y 1,25 de nuestra partición única, que fue algo favorable. Si tienes que dar una sola cifra, es más honesta la de la validación cruzada (R² ≈ 0,78 ± 0,03)."
+      },
+      {
        "t": "graf",
        "modo": "realpred",
        "x": "Cada punto es un coche de prueba: consumo predicho (horizontal) frente a real (vertical). Sobre la diagonal, acierto perfecto."
@@ -5522,6 +5793,18 @@
         [
          "MAE",
          "1.249 L/100 km"
+        ],
+        [
+         "Reducción frente al modelo base",
+         "56 %"
+        ],
+        [
+         "R² medio (validación cruzada)",
+         "0.781 ± 0.028"
+        ],
+        [
+         "MAE medio (validación cruzada)",
+         "1.364 ± 0.120"
         ]
        ]
       }
@@ -5643,6 +5926,46 @@
       "exp": "El peso no lo explica todo."
      },
      {
+      "q": "¿Qué es la validación cruzada de 5 particiones?",
+      "ok": "Entrenar y probar el modelo 5 veces con repartos distintos y promediar",
+      "mal": [
+       "Entrenar 5 modelos con distintos datos y quedarse con el mejor",
+       "Probar con 5 coches",
+       "Repetir el mismo reparto 5 veces"
+      ],
+      "exp": "Cada coche se usa una vez en la prueba."
+     },
+     {
+      "q": "¿Por qué es más fiable la validación cruzada que una sola partición?",
+      "ok": "Porque no depende de la suerte de qué coches caen en la prueba",
+      "mal": [
+       "Porque usa más variables",
+       "Porque entrena más rápido",
+       "Porque elimina los atípicos"
+      ],
+      "exp": "Promedia varias particiones."
+     },
+     {
+      "q": "La recta tiene RMSE 1,73 y el modelo base 3,92. ¿Cuánto reduce el error la recta?",
+      "ok": "Alrededor del 56 %",
+      "mal": [
+       "Alrededor del 5,6 %",
+       "Alrededor del 200 %",
+       "No lo reduce"
+      ],
+      "exp": "1 − 1,73/3,92 = 0,56."
+     },
+     {
+      "q": "La validación cruzada da R² = 0,78 y la partición única 0,805. ¿Qué cifra es más honesta?",
+      "ok": "La de la validación cruzada: promedia varias particiones",
+      "mal": [
+       "La partición única, porque es más alta",
+       "Ninguna",
+       "Siempre la mayor"
+      ],
+      "exp": "La partición única fue algo favorable."
+     },
+     {
       "q": "¿Qué puede explicar el 19 % de variación que no explica el peso?",
       "ok": "Otras variables: motor, aerodinámica, año…",
       "mal": [
@@ -5710,7 +6033,7 @@
       {
        "t": "code",
        "titulo": "Código Python",
-       "x": "# 1) La recta sobre los coches de prueba\nx_linea = pd.DataFrame({\"Peso\": np.linspace(X[\"Peso\"].min(), X[\"Peso\"].max(), 100)})\ny_linea = modelo.predict(x_linea)\n\nplt.figure(figsize=(9, 5.5))\nplt.scatter(X_test[\"Peso\"], y_test, alpha=0.6, label=\"Datos reales\")\nplt.plot(x_linea[\"Peso\"], y_linea, color=\"red\", linewidth=2, label=\"Recta de regresión\")\nplt.xlabel(\"Peso del coche (kg)\")\nplt.ylabel(\"Consumo (L/100 km)\")\nplt.title(\"Modelo de regresión lineal simple\")\nplt.legend()\nplt.grid(True)\nplt.show()\n\n# 2) Los residuos: lo que se le escapa a la recta\nresiduos = y_test - y_pred\nplt.figure(figsize=(9, 4.5))\nplt.scatter(y_pred, residuos, alpha=0.6)\nplt.axhline(0, color=\"red\", linestyle=\"--\")       # línea de error cero\nplt.xlabel(\"Consumo predicho (L/100 km)\")\nplt.ylabel(\"Residuo (L/100 km)\")\nplt.title(\"Análisis de residuos\")\nplt.grid(True)\nplt.show()"
+       "x": "# 1) La recta sobre los coches de prueba\nx_linea = pd.DataFrame({\"Peso\": np.linspace(X[\"Peso\"].min(), X[\"Peso\"].max(), 100)})\ny_linea = modelo.predict(x_linea)\n\nplt.figure(figsize=(9, 5.5))\nplt.scatter(X_test[\"Peso\"], y_test, alpha=0.6, label=\"Datos reales\")\nplt.plot(x_linea[\"Peso\"], y_linea, color=\"red\", linewidth=2, label=\"Recta de regresión\")\nplt.xlabel(\"Peso del coche (kg)\")\nplt.ylabel(\"Consumo (L/100 km)\")\nplt.title(\"Modelo de regresión lineal simple\")\nplt.legend()\nplt.grid(True)\nplt.show()\n\n# 2) Los residuos: lo que se le escapa a la recta\nresiduos = y_test - y_pred\nplt.figure(figsize=(9, 4.5))\nplt.scatter(y_pred, residuos, alpha=0.6)\nplt.axhline(0, color=\"red\", linestyle=\"--\")       # línea de error cero\nplt.xlabel(\"Consumo predicho (L/100 km)\")\nplt.ylabel(\"Residuo (L/100 km)\")\nplt.title(\"Análisis de residuos\")\nplt.grid(True)\nplt.show()\n\n# 3) Gráfico Q-Q: ¿los residuos siguen una campana (normal)? Si es así, caen sobre la diagonal\nplt.figure(figsize=(5.5, 5.5))\nstats.probplot(residuos, dist=\"norm\", plot=plt)\nplt.title(\"Gráfico Q-Q de los residuos\")\nplt.grid(True)\nplt.show()\n\n# 4) Firma numérica: media del residuo por tramos de peso (4 grupos de igual tamaño),\n#    con consumo en L/100 km y con millas por galón (mpg)\ntramo = pd.qcut(df[\"Peso\"], 4, labels=[\"más ligeros\", \"ligeros-medios\", \"medios-pesados\", \"más pesados\"])\nfor nombre, yy in [(\"L/100 km\", df[\"Consumo\"]), (\"mpg\", salida[\"mpg\"].loc[df.index])]:\n    m_, b_ = np.polyfit(df[\"Peso\"], yy, 1)\n    res = yy - (m_ * df[\"Peso\"] + b_)\n    print(f\"Residuo medio por tramo de peso, en {nombre} (R² = {np.corrcoef(df['Peso'], yy)[0, 1]**2:.3f}):\")\n    print(res.groupby(tramo, observed=True).mean().round(2).to_string())\n    print()"
       },
       {
        "t": "lineas",
@@ -5730,6 +6053,18 @@
         [
          "plt.axhline(0, ...)",
          "Línea de error cero."
+        ],
+        [
+         "stats.probplot(residuos, dist='norm', plot=plt)",
+         "Gráfico Q-Q: compara los residuos con los de una campana perfecta."
+        ],
+        [
+         "pd.qcut(df['Peso'], 4, ...)",
+         "Divide los coches en 4 grupos de igual tamaño según su peso."
+        ],
+        [
+         "res.groupby(tramo).mean()",
+         "Residuo medio de cada tramo: la «firma numérica»."
         ]
        ]
       }
@@ -5802,9 +6137,65 @@
       {
        "t": "leer",
        "ver": "Barras que cuentan cuántos errores caen en cada tramo.",
-       "leer": "Una campana centrada en cero y bastante simétrica indica que el modelo no se equivoca siempre en el mismo sentido.",
-       "dice": "La mayoría de los errores es pequeña, con una cola de pocos errores grandes (hasta 7 L/100 km).",
+       "leer": "Una campana centrada en cero indica que el modelo no se equivoca siempre en el mismo sentido.",
+       "dice": "La mayoría de los errores es pequeña, con una cola de pocos errores grandes hacia la derecha (hasta +7 L/100 km): coches que gastan mucho más de lo que su peso sugiere.",
        "ojo": "Con solo 80 coches de prueba la forma es irregular: no hay que sacar conclusiones demasiado finas."
+      },
+      {
+       "t": "h",
+       "x": "Gráfico Q-Q: ¿los errores siguen una campana?"
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo se lee",
+       "x": "El gráfico Q-Q compara los residuos con los que tendrías si fueran una campana perfecta (distribución normal). Si caen sobre la diagonal, la campana es buena. Si los extremos se despegan, hay valores más extremos de lo esperado. En nuestro caso la parte central sigue la diagonal, pero la cola derecha se despega hacia arriba: unos pocos coches consumen mucho más de lo que predice la recta (hasta +5,6 y +7,4 L/100 km)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué significa para el intervalo del paso 9",
+       "x": "Los intervalos del 95 % suponen errores en forma de campana. Con una cola pesada a la derecha, el intervalo se queda corto para los coches que más gastan. Lo comprobaremos midiendo su cobertura."
+      },
+      {
+       "t": "h",
+       "x": "Firma numérica: media del residuo por tramo de peso"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Tramo de peso",
+        "L/100 km (R² = 0,784)",
+        "mpg (R² = 0,692)"
+       ],
+       "filas": [
+        [
+         "Más ligeros",
+         "+0,12",
+         "+1,56"
+        ],
+        [
+         "Ligeros-medios",
+         "−0,08",
+         "−0,85"
+        ],
+        [
+         "Medios-pesados",
+         "−0,23",
+         "−1,30"
+        ],
+        [
+         "Más pesados",
+         "+0,19",
+         "+0,58"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Lectura de nivel medio",
+       "x": "Con millas por galón, los residuos medios son grandes y forman una U (positivos en los extremos, negativos en el centro): la recta no es la forma correcta. Con litros cada 100 km, todos los tramos quedan cerca de cero (entre −0,23 y +0,19): al cambiar de unidad, la relación se ha hecho casi lineal. Esa es la firma numérica de un buen modelo: residuos sin forma. Los números de la columna mpg se parecen a los del libro de nivel medio (1,60; −0,90; −1,33; 0,62), que usa 392 coches y no los 398."
       },
       {
        "t": "h",
@@ -5843,8 +6234,16 @@
          "7,35 L/100 km"
         ],
         [
-         "Forma",
-         "centrada en 0, con ligero abanico hacia los coches pesados"
+         "Firma por tramos (L/100 km)",
+         "+0.12, −0.08, −0.23, +0.19"
+        ],
+        [
+         "Firma por tramos (mpg)",
+         "+1.56, −0.85, −1.30, +0.58"
+        ],
+        [
+         "Q-Q",
+         "cola derecha pesada"
         ]
        ]
       }
@@ -5934,6 +6333,56 @@
        "Porque no se puede calcular"
       ],
       "exp": "Hay que mirar también los residuos."
+     },
+     {
+      "q": "¿Qué muestra un gráfico Q-Q de los residuos?",
+      "ok": "Si los errores se reparten como una campana (normal): caen sobre la diagonal",
+      "mal": [
+       "La pendiente de la recta",
+       "La correlación",
+       "El número de datos"
+      ],
+      "exp": "Compara los cuantiles de los residuos con los de una normal."
+     },
+     {
+      "q": "En el Q-Q de este proyecto, ¿qué indica la cola derecha que se despega?",
+      "ok": "Que unos pocos coches consumen mucho más de lo que predice la recta",
+      "mal": [
+       "Que faltan datos",
+       "Que el modelo es perfecto",
+       "Que hay un error de unidades"
+      ],
+      "exp": "Valores más extremos de lo que esperaría una campana."
+     },
+     {
+      "q": "¿Qué es la «firma numérica» de los residuos?",
+      "ok": "La media del residuo por tramos del peso: si hay forma, la recta no basta",
+      "mal": [
+       "El R² del modelo",
+       "La pendiente",
+       "El número de coches"
+      ],
+      "exp": "Residuos sin forma = firma cercana a cero en todos los tramos."
+     },
+     {
+      "q": "Con mpg la firma por tramos sale +1,56, −0,85, −1,30 y +0,58. ¿Qué forma tiene?",
+      "ok": "Una U: positiva en los extremos y negativa en el centro",
+      "mal": [
+       "Un abanico",
+       "Una recta",
+       "Ninguna"
+      ],
+      "exp": "La recta se queda corta en los extremos."
+     },
+     {
+      "q": "Al pasar de mpg a L/100 km, la firma queda entre −0,23 y +0,19. ¿Qué significa?",
+      "ok": "Que la relación con el peso se ha hecho casi lineal",
+      "mal": [
+       "Que se han eliminado coches",
+       "Que el modelo es peor",
+       "Que cambia el peso"
+      ],
+      "exp": "La transformación lineariza la relación."
      },
      {
       "q": "¿Qué error máximo tuvo el modelo en los coches de prueba?",
@@ -6033,7 +6482,7 @@
       {
        "t": "code",
        "titulo": "Código Python",
-       "x": "X_stats = sm.add_constant(X_train)               # statsmodels necesita la columna del intercepto («const»)\nmodelo_stats = sm.OLS(y_train, X_stats).fit()\n\nnueva = pd.DataFrame({\"const\": [1.0], \"Peso\": [1500.0]})            # queremos predecir para 1.500 kg\npred = modelo_stats.get_prediction(nueva).summary_frame(alpha=0.05)  # 95 % de confianza\n\nprint(\"Peso: 1500 kg\")\nprint(f\"Consumo estimado: {pred['mean'].iloc[0]:.1f} L/100 km\")\nprint(f\"Rango del 95 %:   de {pred['obs_ci_lower'].iloc[0]:.1f} a {pred['obs_ci_upper'].iloc[0]:.1f} L/100 km\")\nprint()\nprint(modelo_stats.summary().tables[1])\nprint()\nprint(f\"Rango de pesos con datos: {df['Peso'].min():.0f} a {df['Peso'].max():.0f} kg\")\nprint(\"¿1.500 kg está dentro del rango?\", df['Peso'].min() <= 1500 <= df['Peso'].max())"
+       "x": "X_stats = sm.add_constant(X_train)               # statsmodels necesita la columna del intercepto («const»)\nmodelo_stats = sm.OLS(y_train, X_stats).fit()\n\nnueva = pd.DataFrame({\"const\": [1.0], \"Peso\": [1500.0]})            # queremos predecir para 1.500 kg\npred = modelo_stats.get_prediction(nueva).summary_frame(alpha=0.05)  # 95 % de confianza\n\nprint(\"Peso: 1500 kg\")\nprint(f\"Consumo estimado: {pred['mean'].iloc[0]:.1f} L/100 km\")\nprint(f\"Rango del 95 %:   de {pred['obs_ci_lower'].iloc[0]:.1f} a {pred['obs_ci_upper'].iloc[0]:.1f} L/100 km\")\nprint(f\"Intervalo de confianza de la recta (95 %): de {pred['mean_ci_lower'].iloc[0]:.1f} a {pred['mean_ci_upper'].iloc[0]:.1f} L/100 km  <- el consumo MEDIO de los coches de 1.500 kg\")\nprint(f\"Intervalo de predicción (95 %):            de {pred['obs_ci_lower'].iloc[0]:.1f} a {pred['obs_ci_upper'].iloc[0]:.1f} L/100 km  <- el consumo de UN coche concreto\")\n\n# ¿Cumple lo que promete? Cobertura: qué parte de los coches de prueba cae dentro de su intervalo\nbandas = modelo_stats.get_prediction(sm.add_constant(X_test)).summary_frame(alpha=0.05)\ndentro = ((y_test.values >= bandas[\"obs_ci_lower\"].values) & (y_test.values <= bandas[\"obs_ci_upper\"].values)).mean()\nprint(f\"\\nCobertura medida en los coches de prueba: {100*dentro:.1f} % (debería rondar el 95 %)\")\nprint()\nprint(modelo_stats.summary().tables[1])\nprint()\nprint(f\"Rango de pesos con datos: {df['Peso'].min():.0f} a {df['Peso'].max():.0f} kg\")\nprint(\"¿1.500 kg está dentro del rango?\", df['Peso'].min() <= 1500 <= df['Peso'].max())"
       },
       {
        "t": "lineas",
@@ -6056,7 +6505,15 @@
         ],
         [
          "obs_ci_lower / obs_ci_upper",
-         "Límites inferior y superior de un coche individual."
+         "Límites inferior y superior de un coche individual (intervalo de predicción)."
+        ],
+        [
+         "mean_ci_lower / mean_ci_upper",
+         "Límites del intervalo de confianza de la recta: el consumo medio de todos los coches de ese peso."
+        ],
+        [
+         "get_prediction(sm.add_constant(X_test))",
+         "Calcula la banda para todos los coches de prueba, para medir su cobertura."
         ]
        ]
       }
@@ -6087,7 +6544,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Peso: 1500 kg\nConsumo estimado: 12.6 L/100 km\nRango del 95 %:   de 8.9 a 16.2 L/100 km\n\n==============================================================================\n                 coef    std err          t      P>|t|      [0.025      0.975]\n------------------------------------------------------------------------------\nconst         -0.9581      0.379     -2.527      0.012      -1.704      -0.212\nPeso           0.0090      0.000     33.284      0.000       0.008       0.010\n==============================================================================\n\nRango de pesos con datos: 732 a 2331 kg\n¿1.500 kg está dentro del rango? True"
+       "x": "Peso: 1500 kg\nConsumo estimado: 12.6 L/100 km\nRango del 95 %:   de 8.9 a 16.2 L/100 km\nIntervalo de confianza de la recta (95 %): de 12.3 a 12.8 L/100 km  <- el consumo MEDIO de los coches de 1.500 kg\nIntervalo de predicción (95 %):            de 8.9 a 16.2 L/100 km  <- el consumo de UN coche concreto\n\nCobertura medida en los coches de prueba: 96.2 % (debería rondar el 95 %)\n\n==============================================================================\n                 coef    std err          t      P>|t|      [0.025      0.975]\n------------------------------------------------------------------------------\nconst         -0.9581      0.379     -2.527      0.012      -1.704      -0.212\nPeso           0.0090      0.000     33.284      0.000       0.008       0.010\n==============================================================================\n\nRango de pesos con datos: 732 a 2331 kg\n¿1.500 kg está dentro del rango? True"
       },
       {
        "t": "kpis",
@@ -6146,6 +6603,61 @@
        "x": "El rango es amplio (±3,6 L/100 km): un coche de 1.500 kg puede consumir desde 9 hasta 16 litros. El peso orienta, pero no decide."
       },
       {
+       "t": "h",
+       "x": "Dos intervalos distintos"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Intervalo (95 %)",
+        "Para 1.500 kg",
+        "Responde a…"
+       ],
+       "filas": [
+        [
+         "De confianza de la recta",
+         "12,3 a 12,8 L/100 km",
+         "¿Cuál es el consumo MEDIO de los coches de 1.500 kg?"
+        ],
+        [
+         "De predicción",
+         "8,9 a 16,2 L/100 km",
+         "¿Cuánto consumirá UN coche de 1.500 kg?"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Lectura de nivel medio",
+       "x": "El intervalo de confianza es muy estrecho (medio litro) porque con 318 coches sabemos muy bien dónde está la recta. El de predicción es siete veces más ancho porque incluye lo que varía cada coche (motor, aerodinámica…). No hay que confundirlos: dar el estrecho como si fuera el de un coche concreto sería prometer una precisión que no tienes."
+      },
+      {
+       "t": "h",
+       "x": "¿Cumple lo que promete? Cobertura medida"
+      },
+      {
+       "t": "kpis",
+       "items": [
+        {
+         "v": "96,2 %",
+         "x": "de los coches de prueba cae dentro de su banda del 95 %",
+         "c": "#4ade80"
+        },
+        {
+         "v": "≈ 95 %",
+         "x": "lo que debería ser",
+         "c": "#38bdf8"
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo se lee",
+       "x": "Se comprueba con coches que el modelo no ha visto: 77 de 80 caen dentro de su banda. Es coherente con el 95 % prometido (con solo 80 coches, ±2 coches son normales). Si hubiera caído el 80 %, el intervalo sería demasiado optimista."
+      },
+      {
        "t": "graf",
        "modo": "banda",
        "x": "Mueve el peso: la predicción es el punto blanco y su rango del 95 %, la barra amarilla. Prueba con 2.400 kg."
@@ -6173,8 +6685,16 @@
          "12.6 L/100 km"
         ],
         [
-         "Rango del 95 %",
-         "8.9 a 16.2 L/100 km"
+         "Intervalo de confianza (media)",
+         "12.3 a 12.8"
+        ],
+        [
+         "Intervalo de predicción",
+         "8.9 a 16.2"
+        ],
+        [
+         "Cobertura en prueba",
+         "96.2 %"
         ],
         [
          "¿Dentro del rango?",
@@ -6288,6 +6808,56 @@
        "Ocultar el rango"
       ],
       "exp": "Una predicción sin margen parece más segura de lo que es."
+     },
+     {
+      "q": "¿En qué se diferencia el intervalo de confianza del de predicción?",
+      "ok": "El de confianza acota el consumo MEDIO de los coches de ese peso; el de predicción, el de UN coche concreto",
+      "mal": [
+       "Son lo mismo",
+       "El de confianza es más ancho",
+       "El de predicción usa menos datos"
+      ],
+      "exp": "El de predicción incluye además la variación individual de cada coche."
+     },
+     {
+      "q": "¿Por qué el intervalo de predicción es mucho más ancho que el de confianza?",
+      "ok": "Porque añade la variación de cada coche respecto a la recta",
+      "mal": [
+       "Porque hay errores de cálculo",
+       "Porque usa más datos",
+       "Porque es del 99 %"
+      ],
+      "exp": "Cada coche tiene su motor y su aerodinámica."
+     },
+     {
+      "q": "¿Qué es la cobertura de un intervalo del 95 %?",
+      "ok": "La parte de datos de prueba que cae realmente dentro del intervalo",
+      "mal": [
+       "El número de datos",
+       "El ancho de la banda",
+       "El R²"
+      ],
+      "exp": "Se mide para comprobar que el intervalo cumple lo que promete."
+     },
+     {
+      "q": "En los coches de prueba la cobertura es del 96,2 %. ¿Qué indica?",
+      "ok": "Que el intervalo cumple lo prometido (cerca del 95 %)",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que hay que quitar datos",
+       "Que el intervalo es erróneo"
+      ],
+      "exp": "96 % es coherente con 95 % con solo 80 coches."
+     },
+     {
+      "q": "Si la cobertura medida fuera del 70 % con un intervalo del 95 %, ¿qué concluirías?",
+      "ok": "Que el intervalo es demasiado optimista y no se puede fiar",
+      "mal": [
+       "Que es perfecto",
+       "Que hay más datos",
+       "Que R² es 0,7"
+      ],
+      "exp": "El intervalo promete más de lo que cumple."
      },
      {
       "q": "¿Qué significa alpha=0.05?",

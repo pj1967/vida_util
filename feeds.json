@@ -788,13 +788,13 @@
       "area": "ingeniería",
       "tipo": "Regresión",
       "tecnica": "Regresión lineal simple",
-      "descripcion": "Predecir cuántos litros cada 100 km consume un coche a partir de una sola variable: su peso.",
+      "descripcion": "Predecir cuántos litros cada 100 km consume un coche a partir de su peso, con datos reales, modelo base, validación cruzada y diagnóstico de errores.",
       "dataset": {
         "nombre": "Auto MPG (UCI)",
         "url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
         "verificado": true
       },
-      "objetivo": "Repetir la regresión lineal simple con otro conjunto de datos, aprender a convertir unidades y descubrir por qué el consumo se mide mejor en litros cada 100 km que en millas por galón.",
+      "objetivo": "Repetir la regresión lineal simple con datos reales de otro ámbito y dar un paso más: comparar con un modelo base, validar con varias particiones, diagnosticar los errores y descubrir por qué el consumo se mide mejor en litros cada 100 km que en millas por galón.",
       "datos": "398 modelos de coche reales de 1970 a 1982 (EE. UU., Europa y Japón): peso, consumo, cilindrada, potencia, año y procedencia. Aquí usamos solo el peso (entrada, convertido a kg) y el consumo (salida, convertido a litros cada 100 km). Licencia CC BY 4.0.",
       "herramientas": [
         "Python",
@@ -802,10 +802,10 @@
         "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "R² (cuánta variación explica la recta), RMSE y MAE (error medio en litros cada 100 km).",
+      "metrica": "R², RMSE y MAE (en litros cada 100 km), comparados con un modelo base y con validación cruzada de 5 particiones; cobertura del intervalo de predicción.",
       "esquema": null,
-      "resultados": "La recta ajustada es consumo = 0,00902 × peso − 0,958. Por cada 100 kg más, el coche consume unos 0,90 L/100 km más. Con coches de prueba (que el modelo no vio): R² = 0,81 (la recta explica el 81 % de la variación), RMSE = 1,73 L/100 km y MAE = 1,25 L/100 km. Para un coche de 1.500 kg estima 12,6 L/100 km, con un rango del 95 % de 8,9 a 16,2.",
-      "limitaciones": "Son coches de 1970–1982: no representan los actuales (motores, aerodinámica, eléctricos). Usa solo el peso, así que no distingue entre dos coches del mismo peso con motores distintos (el rango de la predicción es amplio, ±3,6 L/100 km). Solo es fiable entre 732 y 2.331 kg, y los errores son algo mayores en los coches más pesados. Son pocos datos (398; 80 de prueba), por lo que las métricas varían un poco si cambia el reparto.",
+      "resultados": "La recta ajustada es consumo = 0,00902 × peso − 0,958: por cada 100 kg más, el coche consume unos 0,90 L/100 km más. Con coches de prueba (que el modelo no vio): R² = 0,81, RMSE = 1,73 y MAE = 1,25 L/100 km, un 56 % menos de error que predecir siempre la media (RMSE 3,92). La validación cruzada de 5 particiones da R² = 0,78 ± 0,03 y MAE = 1,36 ± 0,12 L/100 km: más honesto que una sola partición (con 5 semillas distintas, el R² va de 0,73 a 0,86). Para 1.500 kg estima 12,6 L/100 km; el intervalo de predicción del 95 % es de 8,9 a 16,2 y cubre al 96 % de los coches de prueba.",
+      "limitaciones": "Son coches de 1970–1982: no representan los actuales (motores, aerodinámica, eléctricos). Usa solo el peso, así que el intervalo de predicción es amplio (±3,6 L/100 km). Solo es fiable entre 732 y 2.331 kg. Los errores tienen una cola hacia los coches que gastan mucho más de lo que su peso sugiere (el gráfico Q-Q se despega a la derecha) y son algo mayores en los pesados. Con solo 80 coches de prueba, las métricas de una sola partición varían bastante.",
       "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/consumo-coche-peso.ipynb",
       "entrega": {
         "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/consumo-coche-peso.ipynb"
@@ -816,7 +816,7 @@
         "fuel efficiency"
       ],
       "bloque": "regresion",
-      "tiempo": "45 min",
+      "tiempo": "1 h 15 min",
       "dificultad": 2,
       "flujo": {
         "entrada": [
@@ -836,7 +836,7 @@
         ]
       },
       "registros": "398 registros reales · UCI",
-      "conclusion": "El peso por sí solo explica cerca del 81 % de la variación del consumo, con un error típico de 1,25 L/100 km. Para afinar más hay que sumar variables como la potencia o la cilindrada (regresión múltiple).",
+      "conclusion": "El peso por sí solo explica cerca del 78–81 % de la variación del consumo, con un error típico de 1,3 L/100 km, y mejora un 56 % al modelo base. Cambiar de millas por galón a litros cada 100 km elimina la curva en U de los residuos. Para afinar más hay que sumar variables como la potencia o la cilindrada (regresión múltiple).",
       "graficos_texto": [
         [
           "1 · Nube de puntos",
@@ -882,7 +882,7 @@
         {
           "titulo": "Descargar y abrir los datos",
           "que": "Traer la tabla de coches y quedarnos con peso y consumo.",
-          "como": "Con ucimlrepo se descarga el conjunto nº 9 de UCI. El peso viene en libras y el consumo en millas por galón: los pasamos a kilos y litros cada 100 km.",
+          "como": "Con ucimlrepo se descarga el conjunto nº 9 de UCI. El peso viene en libras y el consumo en millas por galón: los pasamos a kilos y litros cada 100 km. Comprobamos con assert que las unidades tienen sentido.",
           "porque": "Antes de analizar nada hay que saber con qué se trabaja, y en qué unidades.",
           "para": "Tener la tabla en Python, lista para usar.",
           "ayuda": [
@@ -909,7 +909,7 @@
         {
           "titulo": "Revisar la tabla",
           "que": "Mirar nombres, rangos y huecos.",
-          "como": "head() enseña las primeras filas, describe() resume los números e isna() cuenta los huecos. Anota el peso mínimo y máximo.",
+          "como": "head() enseña las primeras filas, describe() resume los números e isna() cuenta los huecos. Anota el peso mínimo y máximo. Buscamos atípicos con el rango intercuartílico.",
           "porque": "Un modelo solo es fiable dentro del rango de datos con el que aprendió.",
           "para": "Conocer el rango de pesos (732 a 2.331 kg) y comprobar que no faltan datos.",
           "ayuda": [
@@ -945,7 +945,7 @@
         {
           "titulo": "Separar entrenamiento y prueba",
           "que": "Reservar coches para examinar al modelo.",
-          "como": "train_test_split deja el 80 % para entrenar y el 20 % para probar, al azar y siempre igual (random_state=42).",
+          "como": "train_test_split deja el 80 % para entrenar y el 20 % para probar, al azar y siempre igual (random_state=42). Calculamos un modelo base (siempre la media) y probamos 5 repartos distintos.",
           "porque": "Evaluar con los mismos coches con los que aprendió daría un resultado demasiado optimista.",
           "para": "Medir con honestidad cuánto se equivoca ante coches que no ha visto.",
           "ayuda": [
@@ -975,7 +975,7 @@
         {
           "titulo": "Evaluar con datos nuevos",
           "que": "Medir el error con los coches de prueba.",
-          "como": "predict() da las predicciones y R², RMSE y MAE miden cuánto se equivoca.",
+          "como": "predict() da las predicciones y R², RMSE y MAE miden cuánto se equivoca. Comparamos con el modelo base y hacemos una validación cruzada de 5 particiones.",
           "porque": "Un modelo sin evaluar no sirve para decidir nada.",
           "para": "Saber si el modelo es fiable y cuánto se equivoca.",
           "ayuda": [
@@ -996,7 +996,7 @@
         {
           "titulo": "Mirar los errores y poner límites",
           "que": "Estudiar los residuos y las limitaciones.",
-          "como": "Dibujamos la recta sobre los datos y los residuos (real − predicho) frente a la predicción.",
+          "como": "Dibujamos la recta sobre los datos y los residuos (real − predicho) frente a la predicción. Añadimos el gráfico Q-Q y la firma numérica por tramos de peso (en L/100 km y en mpg).",
           "porque": "Un buen R² no basta: si los errores forman un patrón, la recta se deja algo sin explicar.",
           "para": "Conocer en qué casos no conviene fiarse del modelo.",
           "ayuda": [
@@ -1023,7 +1023,7 @@
         {
           "titulo": "Poner un rango a la predicción",
           "que": "Dar una predicción honesta, con su margen.",
-          "como": "Con statsmodels se calcula el intervalo del 95 % para un coche de 1.500 kg.",
+          "como": "Con statsmodels se calcula el intervalo del 95 % para un coche de 1.500 kg. Distinguimos el intervalo de confianza del de predicción y medimos su cobertura.",
           "porque": "Una predicción sin margen parece más segura de lo que es.",
           "para": "Responder «entre tanto y tanto», dentro del rango de pesos con datos.",
           "ayuda": [
