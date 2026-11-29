@@ -3539,7 +3539,7 @@
       "id": "modulo-1-avanzado",
       "titulo": "Módulo 1 · Nivel avanzado · Regresión lineal simple",
       "autor": "Book Profesional IA · Edición 2025-2026",
-      "archivo": "Regresion_Lineal_nivel_avanzado.pdf",
+      "archivo": "Regresion Lineal nivel avanzado.pdf",
       "descripcion": "Apuntes de nivel avanzado: inferencia, bootstrap, validación, diagnóstico formal (Cook, leverage, errores robustos), atípicos, fuga de datos y casos de estudio completos. Ayuda para los proyectos de regresión de nivel avanzado y para ir más allá en los demás.",
       "submodulos": [
         {
@@ -4293,8 +4293,7 @@
         "Regresion_Lineal_nivel_avanzado.pdf",
         "Regresion Lineal nivel avanzado.pdf",
         "Regresion_Lineal__nivel_avanzado.pdf",
-        "Modulo 1 nivel avanzado all.pdf",
-        "Modulo_1_nivel_avanzado_all.pdf"
+        "Modulo 1 nivel avanzado all.pdf"
       ],
       "palabra": "avanzado",
       "ayuda_nivel": "regresion-avanzado",

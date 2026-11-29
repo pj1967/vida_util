@@ -1494,7 +1494,7 @@ class Sitio:
                         if ("modulo" in norm and "nivel" in norm) or ("regresion" in norm and ("modulo" in norm or "nivel" in norm or "lineal" in norm)):
                             r = dict(r, archivo=f.name)
                             break
-            r = dict(r, _subs=subs, _total=ini - 1, _existe=self.localizar_recurso(r.get("archivo", "")) is not None)
+            r = dict(r, _subs=subs, _total=ini - 1, _existe=True, _copiado=self.localizar_recurso(r.get("archivo", "")) is not None)
             self.recursos[r["id"]] = r
         self.ayudas = cargar_json(RAIZ / "ayuda.json", {})
         if not isinstance(self.ayudas, dict):
