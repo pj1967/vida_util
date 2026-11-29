@@ -7189,5 +7189,3793 @@
     ]
    }
   }
+ },
+ "hormigon-cemento": {
+  "1": {
+   "titulo": "Datos, correlación y un aviso: qué vamos a mirar",
+   "fuente": "Libro de consulta · Nivel básico · Submódulo 1.1 · págs. 6–8 y 18 (secciones 3, 4 y 11)",
+   "intro": "Esta página es el punto de partida del proyecto, tomada del nivel básico del libro: qué es una tabla de datos, cómo se lee una nube de puntos y por qué hay que dibujar siempre antes de fiarse de un número. Léela despacio y haz el test.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "3. Qué es un dataset: la tabla de datos",
+     "pag": "pág. 6"
+    },
+    {
+     "t": "p",
+     "x": "Un dataset (conjunto de datos) es una tabla. Cada fila es un caso observado y cada columna, una característica medida. A la columna que queremos predecir la llamamos variable objetivo (Y); a la que usamos para predecir, variable predictora (X). Aquí cada fila será un ensayo de laboratorio de una mezcla de hormigón."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Palabra",
+      "Significado",
+      "En este proyecto"
+     ],
+     "filas": [
+      [
+       "Observación",
+       "Una fila: un caso medido",
+       "Un ensayo de una mezcla de hormigón"
+      ],
+      [
+       "Variable",
+       "Una columna: una característica",
+       "Cemento, resistencia, edad, agua…"
+      ],
+      [
+       "Objetivo (Y)",
+       "Lo que quieres predecir",
+       "La resistencia a compresión (MPa)"
+      ],
+      [
+       "Predictora (X)",
+       "La pista que usas para predecir",
+       "El cemento (kg por m³ de mezcla)"
+      ],
+      [
+       "DataFrame",
+       "La tabla una vez cargada en pandas",
+       "La variable df del cuaderno"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "3.1 Los cinco comandos que usarás siempre",
+     "pag": "pág. 6"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Comando",
+      "Qué hace"
+     ],
+     "filas": [
+      [
+       "pd.read_csv(ruta_o_url)",
+       "Lee un CSV y lo convierte en tabla (nosotros descargaremos de UCI con fetch_ucirepo)"
+      ],
+      [
+       "df.head()",
+       "Muestra las 5 primeras filas (para ver qué hay)"
+      ],
+      [
+       "df.shape",
+       "Dice (filas, columnas)"
+      ],
+      [
+       "df.describe()",
+       "Resume cada columna: media, mínimo, máximo, cuartiles"
+      ],
+      [
+       "df.isnull().sum()",
+       "Cuenta los valores que faltan en cada columna"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "4. Mirar antes de calcular: el gráfico de dispersión",
+     "pag": "pág. 8"
+    },
+    {
+     "t": "p",
+     "x": "Antes de cualquier cálculo se dibuja. En un gráfico de dispersión cada punto es una fila: su posición horizontal es X y la vertical es Y. Con él ves en cinco segundos si hay relación y de qué tipo."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "La correlación (r): un número para la forma de la nube",
+     "x": "El coeficiente de correlación r va de −1 a +1. Cerca de +1: la nube sube formando casi una línea. Cerca de −1: baja. Cerca de 0: es una nube sin dirección. Su cuadrado, r², será el R² de la recta simple."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "|r|",
+      "Lectura habitual"
+     ],
+     "filas": [
+      [
+       "0,0 a 0,3",
+       "Relación débil o inexistente"
+      ],
+      [
+       "0,3 a 0,7",
+       "Relación moderada"
+      ],
+      [
+       "0,7 a 1,0",
+       "Relación fuerte"
+      ]
+     ],
+     "pie": null,
+     "nota": "Son reglas orientativas: lo que se considera «fuerte» depende del campo (en física se exige más que en ciencias sociales)."
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Correlación no es causalidad",
+     "x": "Que dos cosas suban a la vez no prueba que una cause la otra. Los helados y las insolaciones suben juntos en verano: los dos dependen del calor. En nuestro hormigón, más cemento suele ir con más resistencia, pero también influyen la edad de la mezcla, el agua y los aditivos."
+    },
+    {
+     "t": "sec",
+     "x": "11. Un aviso importante: el cuarteto de Anscombe",
+     "pag": "pág. 18"
+    },
+    {
+     "t": "p",
+     "x": "En 1973 el estadístico Francis Anscombe construyó cuatro conjuntos de datos distintos con exactamente los mismos números resumen: la misma recta (y = 0,5·x + 3,0) y el mismo R² (0,67). Si solo miras la recta y R², los cuatro parecen iguales."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Conjunto",
+      "Qué pasa realmente",
+      "Qué haría falta"
+     ],
+     "filas": [
+      [
+       "I",
+       "Nube lineal con ruido: la recta es adecuada",
+       "Nada"
+      ],
+      [
+       "II",
+       "Los puntos dibujan una curva",
+       "Un modelo curvo"
+      ],
+      [
+       "III",
+       "Casi una línea perfecta con un punto raro",
+       "Investigar el punto atípico"
+      ],
+      [
+       "IV",
+       "Todos los puntos con el mismo x salvo uno que decide toda la recta",
+       "Más datos; no fiarse"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Regla de oro",
+     "x": "Dibuja siempre los datos. Los números resumen pueden ser idénticos y las historias, completamente distintas."
+    },
+    {
+     "t": "sec",
+     "x": "Qué vamos a hacer en este proyecto"
+    },
+    {
+     "t": "p",
+     "x": "Predeciremos la resistencia del hormigón a partir del cemento. Lo especial de este proyecto es que la relación existe pero es moderada: el R² saldrá bajo (alrededor de 0,25). Aprenderemos a no asustarnos de un R² bajo, a medirlo contra un modelo base, a comprobar con otras variables que una sola no basta y a dar un rango de predicción honesto."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Explicación sencilla",
+     "x": "Piensa en la receta de un pastel: la harina influye en el resultado, pero también el horno, el tiempo y los huevos. Si solo miras la harina, aciertas algo, pero no mucho. Con el hormigón pasa lo mismo: el cemento ayuda a predecir la resistencia, pero la edad del hormigón y el agua también cuentan."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es una fila de un dataset?",
+      "ok": "Un caso observado (aquí, un ensayo de hormigón)",
+      "mal": [
+       "Una característica medida",
+       "Un gráfico",
+       "Un error del programa"
+      ],
+      "exp": "Fila = caso; columna = característica."
+     },
+     {
+      "q": "En este proyecto, ¿cuál es la variable objetivo (Y)?",
+      "ok": "La resistencia a compresión",
+      "mal": [
+       "El cemento",
+       "La edad",
+       "El agua"
+      ],
+      "exp": "Es lo que queremos predecir."
+     },
+     {
+      "q": "¿Y la variable predictora (X)?",
+      "ok": "El cemento (kg por m³)",
+      "mal": [
+       "La resistencia",
+       "El número de ensayo",
+       "La correlación"
+      ],
+      "exp": "Es la pista que usamos."
+     },
+     {
+      "q": "¿Qué hace df.describe()?",
+      "ok": "Resume cada columna: media, mínimo, máximo y cuartiles",
+      "mal": [
+       "Dibuja un gráfico",
+       "Entrena el modelo",
+       "Borra las filas repetidas"
+      ],
+      "exp": "Es el resumen estadístico."
+     },
+     {
+      "q": "¿Qué hace df.isnull().sum()?",
+      "ok": "Cuenta los valores que faltan en cada columna",
+      "mal": [
+       "Suma todos los valores",
+       "Calcula la media",
+       "Ordena la tabla"
+      ],
+      "exp": "Sirve para detectar huecos."
+     },
+     {
+      "q": "En un gráfico de dispersión, cada punto es…",
+      "ok": "Una fila de la tabla",
+      "mal": [
+       "Una columna",
+       "Una media",
+       "Un error"
+      ],
+      "exp": "Un punto por observación."
+     },
+     {
+      "q": "Una correlación de 0,5 se considera…",
+      "ok": "Moderada",
+      "mal": [
+       "Perfecta",
+       "Inexistente",
+       "Negativa"
+      ],
+      "exp": "Entre 0,3 y 0,7 es moderada."
+     },
+     {
+      "q": "Una correlación cercana a 0 significa…",
+      "ok": "Que no hay relación lineal: la nube no tiene dirección",
+      "mal": [
+       "Que la recta es perfecta",
+       "Que faltan datos",
+       "Que hay mucha relación"
+      ],
+      "exp": "Cerca de 0, nube sin dirección."
+     },
+     {
+      "q": "¿Entre qué valores va la correlación r?",
+      "ok": "Entre −1 y +1",
+      "mal": [
+       "Entre 0 y 100",
+       "Entre 0 y 10",
+       "No tiene límites"
+      ],
+      "exp": "−1 y +1 son los extremos."
+     },
+     {
+      "q": "¿Qué demuestra una correlación alta?",
+      "ok": "Que dos variables van juntas, no que una sea la única causa de la otra",
+      "mal": [
+       "Que una causa a la otra",
+       "Que el modelo es perfecto",
+       "Que no hay errores"
+      ],
+      "exp": "Correlación no es causalidad."
+     },
+     {
+      "q": "¿Qué enseña el cuarteto de Anscombe?",
+      "ok": "Que cuatro conjuntos con la misma recta y R² pueden ser historias distintas: hay que dibujar los datos",
+      "mal": [
+       "Que R² siempre es 0,67",
+       "Que no hace falta dibujar",
+       "Que las rectas no sirven"
+      ],
+      "exp": "Dibuja siempre antes de fiarte de un número."
+     },
+     {
+      "q": "En el conjunto IV de Anscombe, todos los puntos tienen el mismo x salvo uno. ¿Qué pasa con la recta?",
+      "ok": "Un solo punto decide toda la recta",
+      "mal": [
+       "Es una recta perfecta",
+       "No se puede calcular",
+       "Es igual que el conjunto I"
+      ],
+      "exp": "Hay que desconfiar y buscar más datos."
+     },
+     {
+      "q": "Si el R² de un proyecto sale bajo, ¿qué conviene pensar?",
+      "ok": "Que esa variable sola explica poco y quizá falten otras",
+      "mal": [
+       "Que el ordenador se ha equivocado",
+       "Que hay que borrar los datos",
+       "Que la correlación no existe"
+      ],
+      "exp": "Un R² bajo es información, no un fallo."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, el resumen que prepares del libro, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Descargar y abrir los datos",
+   "fuente": "Cuaderno de Colab · Resistencia del hormigón según el cemento (UCI nº 165, Concrete Compressive Strength)",
+   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Descargar la tabla de ensayos de hormigón y quedarnos con dos columnas: cemento y resistencia."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "fetch_ucirepo(id=165) pide el conjunto nº 165 de UCI. Una pequeña función busca las columnas por su nombre y comprobamos las unidades con assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una regresión simple necesita una entrada (x = cemento) y una salida (y = resistencia). Antes de seguir hay que saber con qué trabajamos y en qué unidades."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener la tabla df en Python, lista para dibujar y calcular."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Una tabla de datos tiene filas (cada ensayo de laboratorio) y columnas (cada medida). Nosotros guardamos solo dos columnas: cuántos kilos de cemento lleva cada metro cúbico de mezcla y cuánto aguantó la probeta antes de romperse."
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Columna original (UCI)",
+        "Significado",
+        "¿La usamos?"
+       ],
+       "filas": [
+        [
+         "Cement",
+         "Cemento (kg por m³ de mezcla)",
+         "Sí: entrada x"
+        ],
+        [
+         "Concrete compressive strength",
+         "Resistencia a compresión (MPa)",
+         "Sí: salida y"
+        ],
+        [
+         "Age",
+         "Edad del hormigón en el ensayo (días)",
+         "No ahora; la comparamos en el paso 8"
+        ],
+        [
+         "Water, Blast Furnace Slag, Fly Ash, Superplasticizer, Coarse/Fine Aggregate",
+         "Agua, escoria, ceniza volante, aditivo y áridos (kg/m³)",
+         "No (regresión múltiple); algunas se comparan en el paso 8"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "¿Qué es un MPa?",
+       "x": "Un megapascal es una unidad de presión: 1 MPa equivale a unos 10 kilos de fuerza por centímetro cuadrado. Un hormigón de 35 MPa aguanta del orden de 350 kg por cm² antes de romperse en el ensayo."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Por qué comprobamos las unidades",
+       "x": "El programa se detiene si el cemento no está entre 50 y 600 kg/m³ o la resistencia entre 1 y 100 MPa. Si alguien cambiara las unidades sin avisar, el error saltaría aquí y no al final."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "hormigon = fetch_ucirepo(id=165)           # descargar el conjunto de datos nº 165 (Concrete Compressive Strength)\n\nentradas = hormigon.data.features          # columnas de entrada (cemento, agua, edad...)\nsalida = hormigon.data.targets             # columna de salida (resistencia a compresión)\n\ndef columna(tabla, clave):                 # busca la columna cuyo nombre contiene «clave»\n    return tabla[[c for c in tabla.columns if clave in c.lower()][0]]\n\ndf = pd.DataFrame({\n    \"Cemento\": columna(entradas, \"cement\"),        # kg de cemento por m³ de hormigón\n    \"Resistencia\": columna(salida, \"strength\"),    # MPa (megapascales) a compresión\n})\n\ndf = df.dropna()                           # quitar filas incompletas, si las hubiera\n\n# Comprobación de unidades: si algo está mal, el programa se detiene aquí\nassert df[\"Cemento\"].between(50, 600).all(), \"Cemento fuera de lo razonable: revisa las unidades\"\nassert df[\"Resistencia\"].between(1, 100).all(), \"Resistencia fuera de lo razonable: revisa las unidades\"\n\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Comprobación de unidades superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "fetch_ucirepo(id=165)",
+         "Descarga el conjunto de datos nº 165 de UCI."
+        ],
+        [
+         "hormigon.data.features / targets",
+         "Las columnas de entrada y la de salida."
+        ],
+        [
+         "def columna(tabla, clave)",
+         "Busca la columna cuyo nombre contiene una palabra (así no dependemos de mayúsculas ni espacios)."
+        ],
+        [
+         "pd.DataFrame({...})",
+         "Crea la tabla df con nuestras dos columnas, con nombres en castellano."
+        ],
+        [
+         "df.dropna()",
+         "Quita las filas incompletas, si las hubiera."
+        ],
+        [
+         "assert ... .between(a, b).all()",
+         "Detiene el programa si algún valor está fuera de lo razonable."
+        ],
+        [
+         "df.shape",
+         "Dice cuántas filas y columnas tiene la tabla."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Filas y columnas: (1030, 2)\nComprobación de unidades superada"
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo se lee",
+       "x": "(1030, 2) significa 1.030 filas (ensayos) y 2 columnas (cemento y resistencia). Que el programa llegue a «Comprobación de unidades superada» quiere decir que los valores tienen sentido físico."
+      },
+      {
+       "t": "h",
+       "x": "Qué contiene la tabla df"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Columna",
+        "Qué es",
+        "Unidad"
+       ],
+       "filas": [
+        [
+         "Cemento",
+         "Cemento por metro cúbico de mezcla",
+         "kg/m³"
+        ],
+        [
+         "Resistencia",
+         "Resistencia a compresión de la probeta",
+         "MPa"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Origen y licencia",
+       "x": "Datos reales de ensayos de laboratorio de I-Cheng Yeh (1998) publicados en UCI Machine Learning Repository con licencia CC BY 4.0, que permite usarlos citando la autoría."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas",
+         "1030"
+        ],
+        [
+         "Columnas",
+         "2"
+        ],
+        [
+         "Comprobación de unidades",
+         "superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué conjunto de datos descargamos de UCI?",
+      "ok": "El nº 165, Concrete Compressive Strength",
+      "mal": [
+       "El nº 9, Auto MPG",
+       "El nº 294, Combined Cycle Power Plant",
+       "Uno inventado"
+      ],
+      "exp": "Es el de ensayos de hormigón."
+     },
+     {
+      "q": "¿Cuántos ensayos tiene la tabla?",
+      "ok": "1.030",
+      "mal": [
+       "398",
+       "9.568",
+       "103"
+      ],
+      "exp": "Son 1.030 filas."
+     },
+     {
+      "q": "¿Qué columna usamos como entrada x?",
+      "ok": "El cemento",
+      "mal": [
+       "La resistencia",
+       "La edad",
+       "El agua"
+      ],
+      "exp": "x = cemento."
+     },
+     {
+      "q": "¿Y como salida y?",
+      "ok": "La resistencia a compresión",
+      "mal": [
+       "El cemento",
+       "Los días",
+       "La densidad"
+      ],
+      "exp": "y = resistencia."
+     },
+     {
+      "q": "¿En qué unidades viene el cemento?",
+      "ok": "Kilos por metro cúbico de mezcla (kg/m³)",
+      "mal": [
+       "Gramos",
+       "Toneladas",
+       "Litros"
+      ],
+      "exp": "kg/m³."
+     },
+     {
+      "q": "¿En qué unidad se mide la resistencia a compresión?",
+      "ok": "Megapascales (MPa)",
+      "mal": [
+       "Metros",
+       "Kilos",
+       "Grados"
+      ],
+      "exp": "Es una presión."
+     },
+     {
+      "q": "¿Para qué sirve assert en el código?",
+      "ok": "Para detener el programa si los datos no cumplen una condición razonable",
+      "mal": [
+       "Para dibujar un gráfico",
+       "Para entrenar el modelo",
+       "Para guardar el archivo"
+      ],
+      "exp": "Atrapa errores de unidades pronto."
+     },
+     {
+      "q": "¿Qué hace df.dropna()?",
+      "ok": "Quita las filas con datos que faltan",
+      "mal": [
+       "Quita las columnas",
+       "Calcula la media",
+       "Ordena la tabla"
+      ],
+      "exp": "Nulos fuera."
+     },
+     {
+      "q": "¿Qué devuelve df.shape?",
+      "ok": "El número de filas y de columnas",
+      "mal": [
+       "La media",
+       "Los nombres",
+       "Un gráfico"
+      ],
+      "exp": "(1030, 2)."
+     },
+     {
+      "q": "¿Por qué usamos la función columna() para elegir columnas?",
+      "ok": "Para encontrarlas por su nombre aunque cambien mayúsculas o espacios",
+      "mal": [
+       "Para borrar datos",
+       "Para ahorrar memoria",
+       "Porque es obligatorio"
+      ],
+      "exp": "Hace el código más robusto."
+     },
+     {
+      "q": "¿Qué licencia tienen estos datos?",
+      "ok": "CC BY 4.0: se pueden usar citando a los autores",
+      "mal": [
+       "Prohibido su uso",
+       "Pago por uso",
+       "Ninguna, son secretos"
+      ],
+      "exp": "Hay que citar la fuente."
+     },
+     {
+      "q": "¿Quién publicó estos datos?",
+      "ok": "I-Cheng Yeh, a partir de ensayos de laboratorio",
+      "mal": [
+       "La NASA",
+       "Un coche de 1970",
+       "Un periódico"
+      ],
+      "exp": "Es la fuente real citada."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Revisar la tabla",
+   "fuente": "Cuaderno de Colab · Resistencia del hormigón según el cemento (UCI nº 165, Concrete Compressive Strength)",
+   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar las primeras filas y un resumen de números, contar los datos que faltan y buscar filas repetidas y atípicos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "df.head(), df.describe(), df.isna().sum() y duplicated(); los atípicos se miden con el rango intercuartílico (IQR)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Antes de calcular hay que conocer los datos: sus rangos, si hay huecos y si hay filas que se repiten (pueden hacer el modelo parecer mejor de lo que es)."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber entre qué cantidades de cemento es válido el modelo. Lo usaremos en el paso 9."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "describe() es una radiografía rápida: cuántos datos hay (count), la media, la desviación típica (std, cuánto se separan los datos de la media), el mínimo, los cuartiles y el máximo."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Filas repetidas",
+       "x": "En la tabla original hay 25 filas idénticas en las 9 columnas (probablemente la misma mezcla anotada más de una vez). Las dejamos, pero hay que saberlo: si una copia cae en entrenamiento y otra en prueba, el modelo «ve» parte del examen y el resultado sale algo más optimista."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Atípicos: no se borran por reflejo",
+       "x": "Un atípico es un valor muy alejado del resto (fuera de 1,5 veces el IQR). Aquí hay 4 resistencias muy altas (por encima de 79,8 MPa): son ensayos reales de hormigón de alta resistencia, no errores. Se anotan; no se eliminan sin motivo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(df.head())                            # las 5 primeras filas\nprint()\nprint(df.describe().round(1))              # resumen: media, mínimo, máximo...\nprint()\nprint(\"Valores que faltan en nuestras dos columnas:\")\nprint(df.isna().sum())\n\n# ¿Hay filas repetidas en la tabla original (las 9 columnas)?\ntabla_completa = pd.concat([entradas, salida], axis=1)\nprint(\"\\nFilas idénticas en las 9 columnas:\", int(tabla_completa.duplicated().sum()))\n\n# Atípicos: puntos fuera de 1,5 veces el rango intercuartílico (IQR)\nprint()\nfor col in [\"Cemento\", \"Resistencia\"]:\n    q1, q3 = df[col].quantile([0.25, 0.75])\n    iqr = q3 - q1\n    fuera = df[(df[col] < q1 - 1.5 * iqr) | (df[col] > q3 + 1.5 * iqr)]\n    print(f\"{col}: IQR = {iqr:.1f} | atípicos: {len(fuera)} de {len(df)} ({100*len(fuera)/len(df):.1f} %)\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df.head()",
+         "Las 5 primeras filas."
+        ],
+        [
+         "df.describe().round(1)",
+         "Resumen estadístico, redondeado a 1 decimal."
+        ],
+        [
+         "df.isna().sum()",
+         "Cuenta los valores que faltan en cada columna."
+        ],
+        [
+         "pd.concat([entradas, salida], axis=1).duplicated().sum()",
+         "Cuenta las filas repetidas en la tabla original."
+        ],
+        [
+         "df[col].quantile([0.25, 0.75])",
+         "Los cuartiles Q1 y Q3; IQR = Q3 − Q1."
+        ],
+        [
+         "q1 − 1.5·IQR, q3 + 1.5·IQR",
+         "Los límites; fuera de ellos, un valor es atípico."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "   Cemento  Resistencia\n0    540.0        79.99\n1    540.0        61.89\n2    332.5        40.27\n3    332.5        41.05\n4    198.6        44.30\n\n       Cemento  Resistencia\ncount   1030.0       1030.0\nmean     281.2         35.8\nstd      104.5         16.7\nmin      102.0          2.3\n25%      192.4         23.7\n50%      272.9         34.4\n75%      350.0         46.1\nmax      540.0         82.6\n\nValores que faltan en nuestras dos columnas:\nCemento        0\nResistencia    0\ndtype: int64\n\nFilas idénticas en las 9 columnas: 25\n\nCemento: IQR = 157.6 | atípicos: 0 de 1030 (0.0 %)\nResistencia: IQR = 22.4 | atípicos: 4 de 1030 (0.4 %)"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Columna",
+        "Media",
+        "Mínimo",
+        "Máximo",
+        "Qué dice"
+       ],
+       "filas": [
+        [
+         "Cemento",
+         "281,2 kg/m³",
+         "102",
+         "540",
+         "Mezclas desde muy pobres hasta muy ricas en cemento. Este será el rango de validez del modelo."
+        ],
+        [
+         "Resistencia",
+         "35,8 MPa",
+         "2,3",
+         "82,6",
+         "Muy variable: desde casi nada (hormigón recién hecho) hasta hormigón de alta resistencia."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo se lee",
+       "x": "No falta ningún dato (0 y 0). Hay 25 filas repetidas en la tabla original. Del cemento, ningún atípico; de la resistencia, 4 de 1.030 (0,4 %), todos por el lado alto."
+      },
+      {
+       "t": "h",
+       "x": "Cómo se reparten los datos"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "t",
+       "titulo": "Histograma del cemento",
+       "x": "Mueve el deslizador para agrupar los ensayos en más o menos barras."
+      },
+      {
+       "t": "leer",
+       "ver": "Barras que cuentan cuántos ensayos hay en cada tramo de cemento.",
+       "leer": "Mira dónde se acumulan las barras y hasta dónde llegan.",
+       "dice": "La mitad central de las mezclas lleva entre 192 y 350 kg/m³ de cemento; las muy ricas (más de 450 kg/m³) son solo 76 de 1.030 (el 7 %).",
+       "ojo": "Con pocos datos en los extremos, las predicciones allí serán menos fiables."
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "p",
+       "titulo": "Histograma de la resistencia",
+       "x": "La resistencia que queremos predecir: cuántos ensayos caen en cada tramo."
+      },
+      {
+       "t": "leer",
+       "ver": "Barras que cuentan cuántos ensayos hay en cada tramo de resistencia.",
+       "leer": "Una campana centrada indica datos repartidos de forma equilibrada; una cola indica valores extremos.",
+       "dice": "La mitad central está entre 24 y 46 MPa (los cuartiles), con una cola larga hacia los valores altos.",
+       "ojo": "Esa cola alta son los atípicos: pocos ensayos, pero reales."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas",
+         "1030"
+        ],
+        [
+         "Valores que faltan",
+         "0 y 0"
+        ],
+        [
+         "Filas idénticas (9 columnas)",
+         "25"
+        ],
+        [
+         "Cemento: media",
+         "281.2"
+        ],
+        [
+         "Resistencia: media",
+         "35.8"
+        ],
+        [
+         "Atípicos en el cemento",
+         "0"
+        ],
+        [
+         "Atípicos en la resistencia",
+         "4 (0.4 %)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos datos faltan en nuestras dos columnas?",
+      "ok": "Ninguno",
+      "mal": [
+       "103",
+       "25",
+       "4"
+      ],
+      "exp": "isna().sum() da 0 y 0."
+     },
+     {
+      "q": "¿Qué es un valor atípico según el IQR?",
+      "ok": "Un valor fuera de 1,5 veces el IQR por debajo de Q1 o por encima de Q3",
+      "mal": [
+       "Cualquier valor mayor que la media",
+       "Un valor que falta",
+       "Un valor repetido"
+      ],
+      "exp": "Regla del rango intercuartílico."
+     },
+     {
+      "q": "¿Cuántos atípicos hay en la resistencia?",
+      "ok": "4 de 1.030 (el 0,4 %)",
+      "mal": [
+       "Ninguno",
+       "25",
+       "Más de 100"
+      ],
+      "exp": "Todos por el lado alto."
+     },
+     {
+      "q": "Los 4 atípicos de resistencia son…",
+      "ok": "Ensayos reales de hormigón de alta resistencia, que se anotan y no se borran por reflejo",
+      "mal": [
+       "Errores que hay que borrar siempre",
+       "Datos inventados",
+       "Valores negativos"
+      ],
+      "exp": "Atípico no significa error."
+     },
+     {
+      "q": "¿Qué indica «std» en describe()?",
+      "ok": "Cuánto se separan los datos de la media",
+      "mal": [
+       "El número de filas",
+       "El máximo",
+       "La suma"
+      ],
+      "exp": "Es la desviación típica."
+     },
+     {
+      "q": "¿Cuál es la media de resistencia?",
+      "ok": "Unos 35,8 MPa",
+      "mal": [
+       "Unos 281 MPa",
+       "Unos 2 MPa",
+       "Unos 82 MPa"
+      ],
+      "exp": "35,8 MPa."
+     },
+     {
+      "q": "¿Entre qué valores de cemento tenemos ensayos?",
+      "ok": "Entre 102 y 540 kg/m³",
+      "mal": [
+       "Entre 0 y 1.000",
+       "Entre 50 y 200",
+       "Entre 300 y 600"
+      ],
+      "exp": "Es el rango válido del modelo."
+     },
+     {
+      "q": "¿Por qué importan las filas repetidas?",
+      "ok": "Porque si una copia cae en prueba y otra en entrenamiento, el resultado sale algo optimista",
+      "mal": [
+       "Porque hacen el programa más lento",
+       "Porque no se pueden dibujar",
+       "Porque son siempre errores"
+      ],
+      "exp": "Es una pequeña fuga de información."
+     },
+     {
+      "q": "¿Cuántas filas idénticas hay en la tabla original?",
+      "ok": "25",
+      "mal": [
+       "0",
+       "4",
+       "1.030"
+      ],
+      "exp": "duplicated().sum() da 25."
+     },
+     {
+      "q": "¿Qué muestra un histograma?",
+      "ok": "Cuántos datos caen en cada tramo",
+      "mal": [
+       "La relación entre dos variables",
+       "La recta",
+       "Los errores del programa"
+      ],
+      "exp": "Barras de frecuencia."
+     },
+     {
+      "q": "Si casi no hay ensayos con más de 450 kg/m³, las predicciones allí serán…",
+      "ok": "Menos fiables",
+      "mal": [
+       "Más fiables",
+       "Exactas",
+       "Imposibles de calcular"
+      ],
+      "exp": "Con pocos datos, más incertidumbre."
+     },
+     {
+      "q": "¿Para qué guardamos el mínimo y máximo de cemento?",
+      "ok": "Para no extrapolar: no predecir fuera del rango conocido",
+      "mal": [
+       "Para borrar datos",
+       "Para cambiar las unidades",
+       "Para dibujar el histograma"
+      ],
+      "exp": "Se usa en el paso 9."
+     },
+     {
+      "q": "¿Por qué es útil mirar los datos antes de modelar?",
+      "ok": "Para conocer rangos, huecos, repeticiones y atípicos",
+      "mal": [
+       "Para ganar tiempo",
+       "Para que R² sea mayor",
+       "No hace falta"
+      ],
+      "exp": "Evita sorpresas."
+     },
+     {
+      "q": "¿Qué comando cuenta los valores que faltan?",
+      "ok": "df.isna().sum()",
+      "mal": [
+       "df.head()",
+       "df.shape",
+       "df.corr()"
+      ],
+      "exp": "Cuenta nulos por columna."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Dibujar el diagrama de dispersión",
+   "fuente": "Cuaderno de Colab · Resistencia del hormigón según el cemento (UCI nº 165, Concrete Compressive Strength)",
+   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dibujar un punto por ensayo: cemento en horizontal, resistencia en vertical."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "plt.scatter(x, y) dibuja la nube; corr() calcula la correlación, y entrenamos la vista comparando con las demás variables."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Hay que mirar antes de calcular. Si los puntos forman una línea, una recta tiene sentido; si forman una bola, poco."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver la tendencia a ojo. Esperamos una relación positiva pero moderada: más cemento, más resistencia, con mucha dispersión."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "La correlación es un número entre −1 y +1. Cerca de +1: la nube sube formando casi una recta. Cerca de 0: es redonda. Aquí saldrá 0,498: una relación real, pero que deja mucho sin explicar."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "r y r²",
+       "x": "El cuadrado de la correlación, r² = 0,248, es el R² de la recta simple: el cemento explica aproximadamente la cuarta parte de lo que varía la resistencia. El 75 % restante depende de otras cosas."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "plt.figure(figsize=(9, 5.5))\nplt.scatter(df[\"Cemento\"], df[\"Resistencia\"], alpha=0.4)\nplt.xlabel(\"Cemento (kg por m³ de hormigón)\")\nplt.ylabel(\"Resistencia a compresión (MPa)\")\nplt.title(\"Cemento frente a resistencia\")\nplt.grid(True)\nplt.show()\n\n# Un número que resume la relación: el coeficiente de correlación (de -1 a +1)\nr = df[\"Cemento\"].corr(df[\"Resistencia\"])\nprint(\"Correlación cemento–resistencia:\", round(r, 3))\nprint(\"Su cuadrado (r²):\", round(r ** 2, 3))\n\n# ¿Y las otras variables de entrada? Correlación de cada una con la resistencia\nprint(\"\\nCorrelación de la resistencia con cada variable de entrada:\")\nprint(entradas.corrwith(df[\"Resistencia\"]).round(3).sort_values(ascending=False))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "plt.scatter(df['Cemento'], df['Resistencia'], alpha=0.4)",
+         "Dibuja un punto por ensayo; alpha es la transparencia."
+        ],
+        [
+         "plt.xlabel / ylabel / title",
+         "Pone nombre a los ejes y al gráfico."
+        ],
+        [
+         "df['Cemento'].corr(df['Resistencia'])",
+         "Correlación entre cemento y resistencia."
+        ],
+        [
+         "r ** 2",
+         "El cuadrado de r: el R² de la recta simple."
+        ],
+        [
+         "entradas.corrwith(df['Resistencia'])",
+         "Correlación de cada variable de entrada con la resistencia."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "h",
+       "x": "Tu diagrama de dispersión"
+      },
+      {
+       "t": "lab",
+       "modo": "nube",
+       "x": "Cada punto es un ensayo real. Prueba a ver solo entrenamiento o prueba, y a dibujar la recta que calculará el programa."
+      },
+      {
+       "t": "leer",
+       "ver": "Cada punto es un ensayo: su posición horizontal es el cemento y la vertical, la resistencia. La nube tiene 1.030 puntos.",
+       "leer": "Mira hacia dónde va la nube y cuánto se abre: si sube, la relación es positiva; si es ancha, es débil.",
+       "dice": "La nube sube, pero es ancha: con el mismo cemento hay resistencias muy distintas. La correlación es 0,498: moderada.",
+       "ojo": "Entre 290 y 310 kg/m³ de cemento hay 77 ensayos, con resistencias desde unos 10 hasta unos 57 MPa. Esa dispersión limita lo que una recta puede lograr."
+      },
+      {
+       "t": "salida",
+       "x": "Correlación cemento–resistencia: 0.498\nSu cuadrado (r²): 0.248\n\nCorrelación de la resistencia con cada variable de entrada:\nCement                0.498\nSuperplasticizer      0.366\nAge                   0.329\nBlast Furnace Slag    0.135\nFly Ash              -0.106\nCoarse Aggregate     -0.165\nFine Aggregate       -0.167\nWater                -0.290\ndtype: float64"
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo se lee",
+       "x": "0,498 es una correlación positiva y moderada (entre 0,3 y 0,7). Su cuadrado, 0,248, anticipa el R² de la recta."
+      },
+      {
+       "t": "h",
+       "x": "Y las demás variables, ¿se relacionan más?"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Correlación con la resistencia",
+        "Lectura"
+       ],
+       "filas": [
+        [
+         "Cemento",
+         "+0,498",
+         "La más relacionada (moderada)"
+        ],
+        [
+         "Superplastificante",
+         "+0,366",
+         "Moderada"
+        ],
+        [
+         "Edad (días)",
+         "+0,329",
+         "Moderada; actúa de forma curva"
+        ],
+        [
+         "Escoria de alto horno",
+         "+0,135",
+         "Débil"
+        ],
+        [
+         "Ceniza volante",
+         "−0,106",
+         "Débil"
+        ],
+        [
+         "Árido grueso",
+         "−0,165",
+         "Débil"
+        ],
+        [
+         "Árido fino",
+         "−0,167",
+         "Débil"
+        ],
+        [
+         "Agua",
+         "−0,290",
+         "Débil-moderada y negativa: más agua, menos resistencia"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Lo que cuenta la tabla",
+       "x": "El cemento es la variable más correlacionada, pero ninguna pasa de 0,5. El agua tiene signo negativo: más agua en la mezcla, menos resistencia. Es el comportamiento conocido del hormigón, y los datos lo reflejan."
+      },
+      {
+       "t": "h",
+       "x": "Compara con tres casos típicos"
+      },
+      {
+       "t": "nubes3"
+      },
+      {
+       "t": "leer",
+       "ver": "Tres nubes de ejemplo: una que sube, una redonda y una que baja.",
+       "leer": "Compara la forma de tu nube con estas tres para decidir si una recta tiene sentido.",
+       "dice": "La nuestra está entre la primera y la segunda: sube, pero con mucho abanico."
+      },
+      {
+       "t": "glosa",
+       "filas": [
+        [
+         "Correlación cercana a +1",
+         "La nube sube formando casi una línea recta"
+        ],
+        [
+         "Correlación 0,3 a 0,7 (nuestro caso: 0,498)",
+         "La nube sube pero está ancha: relación moderada"
+        ],
+        [
+         "Correlación cercana a 0",
+         "La nube es redonda: no hay relación lineal"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Correlación cemento–resistencia",
+         "0.498"
+        ],
+        [
+         "r²",
+         "0.248"
+        ],
+        [
+         "Relación",
+         "positiva y moderada"
+        ],
+        [
+         "Variable más correlacionada",
+         "el cemento"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué dibuja plt.scatter()?",
+      "ok": "Un punto por cada registro",
+      "mal": [
+       "Una barra por registro",
+       "Una recta",
+       "Una tabla"
+      ],
+      "exp": "Diagrama de dispersión."
+     },
+     {
+      "q": "¿Qué va en el eje horizontal?",
+      "ok": "El cemento (x, la entrada)",
+      "mal": [
+       "La resistencia",
+       "El número de ensayo",
+       "La correlación"
+      ],
+      "exp": "x en horizontal."
+     },
+     {
+      "q": "La nube sube pero es ancha. ¿Qué indica?",
+      "ok": "Relación positiva pero moderada",
+      "mal": [
+       "Relación perfecta",
+       "Ninguna relación",
+       "Relación negativa"
+      ],
+      "exp": "Sube = positiva; ancha = moderada."
+     },
+     {
+      "q": "¿Cuál es la correlación entre cemento y resistencia?",
+      "ok": "Aproximadamente 0,498",
+      "mal": [
+       "−0,948",
+       "0",
+       "1,000"
+      ],
+      "exp": "Moderada y positiva."
+     },
+     {
+      "q": "¿Qué es r² = 0,248?",
+      "ok": "La parte de la variación de la resistencia que explica el cemento con una recta",
+      "mal": [
+       "El error de la recta",
+       "El número de datos",
+       "La pendiente"
+      ],
+      "exp": "R² de la recta simple."
+     },
+     {
+      "q": "¿Por qué la correlación con el agua es negativa?",
+      "ok": "Porque más agua en la mezcla va con menos resistencia",
+      "mal": [
+       "Porque hay un error",
+       "Porque el agua no se mide",
+       "Porque es la causa de todo"
+      ],
+      "exp": "Signo negativo = sube una, baja la otra."
+     },
+     {
+      "q": "¿Qué variable tiene la correlación más alta con la resistencia?",
+      "ok": "El cemento",
+      "mal": [
+       "La escoria",
+       "El árido fino",
+       "La ceniza volante"
+      ],
+      "exp": "0,498 frente a 0,366 del siguiente."
+     },
+     {
+      "q": "Una correlación entre 0,3 y 0,7 se considera…",
+      "ok": "Moderada",
+      "mal": [
+       "Fuerte",
+       "Débil",
+       "Perfecta"
+      ],
+      "exp": "Regla del libro."
+     },
+     {
+      "q": "¿Entre qué valores va la correlación?",
+      "ok": "Entre −1 y +1",
+      "mal": [
+       "Entre 0 y 100",
+       "Entre 0 y 1.000",
+       "No tiene límites"
+      ],
+      "exp": "Extremos −1 y +1."
+     },
+     {
+      "q": "¿Qué demuestra una correlación de 0,5?",
+      "ok": "Que dos variables van juntas de forma moderada, no que una sea la única causa",
+      "mal": [
+       "Que el cemento determina la resistencia",
+       "Que el modelo será perfecto",
+       "Que no hay otros factores"
+      ],
+      "exp": "Correlación no es causalidad."
+     },
+     {
+      "q": "¿Para qué sirve dibujar los datos antes de ajustar la recta?",
+      "ok": "Para comprobar que una recta tiene sentido",
+      "mal": [
+       "Para ganar tiempo",
+       "Para que R² sea mayor",
+       "No hace falta"
+      ],
+      "exp": "El cuarteto de Anscombe lo demuestra."
+     },
+     {
+      "q": "¿Qué hace alpha=0.4 en plt.scatter?",
+      "ok": "Hace los puntos semitransparentes para ver dónde se acumulan",
+      "mal": [
+       "Cambia el color a azul",
+       "Quita parte de los puntos",
+       "Dibuja la recta"
+      ],
+      "exp": "Transparencia."
+     },
+     {
+      "q": "Entre 290 y 310 kg/m³ de cemento hay ensayos de resistencia muy distinta (de 10 a 57 MPa). ¿Qué significa?",
+      "ok": "Que el cemento solo no basta para predecir con precisión",
+      "mal": [
+       "Que los datos están mal",
+       "Que la recta será perfecta",
+       "Que sobran datos"
+      ],
+      "exp": "Faltan otras variables."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Separar entrenamiento y prueba",
+   "fuente": "Cuaderno de Colab · Resistencia del hormigón según el cemento (UCI nº 165, Concrete Compressive Strength)",
+   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dividir los ensayos en dos grupos: 80 % para entrenar y 20 % para probar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "train_test_split(X, y, test_size=0.20, random_state=42). Además calculamos un modelo base y probamos 5 repartos distintos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si nos examinamos con las preguntas con las que estudiamos, la nota no vale. Hay que probar con ensayos que el modelo no ha visto."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener ensayos «nuevos» para medir cómo se comportará el modelo de verdad."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como un examen: estudias con unos apuntes (entrenamiento) y te examinas con preguntas nuevas (prueba). random_state=42 es una semilla: repite siempre el mismo reparto para que tus números coincidan con los de esta página."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El modelo base: «hay que ganarle»",
+       "x": "El modelo base es el más tonto posible: predecir siempre la media de la resistencia, sin mirar el cemento. Si nuestra recta no lo mejora, no sirve para nada. Aquí su error típico (RMSE) es de 16,05 MPa."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = df[[\"Cemento\"]]                        # entrada (tabla de una columna)\ny = df[\"Resistencia\"]                      # salida\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y,\n    test_size=0.20,                        # 20 % para prueba\n    random_state=42,                       # repartir siempre igual\n)\n\nprint(\"Ensayos de entrenamiento:\", len(X_train))\nprint(\"Ensayos de prueba:\", len(X_test))\n\n# Modelo base: predecir SIEMPRE la media de entrenamiento (sin usar el cemento)\nrmse_base = np.sqrt(mean_squared_error(y_test, np.full(len(y_test), y_train.mean())))\nprint(f\"\\nModelo base (siempre la media): RMSE = {rmse_base:.2f} MPa  <- hay que ganarle\")\n\n# ¿Cuánto cambian las métricas según cómo se reparta? Probamos 5 semillas distintas\nprint(\"\\nSemilla |   R²   |  MAE\")\nfor semilla in [0, 1, 2, 3, 4]:\n    Xa, Xb, ya, yb = train_test_split(X, y, test_size=0.20, random_state=semilla)\n    pb = LinearRegression().fit(Xa, ya).predict(Xb)\n    print(f\"   {semilla}    | {r2_score(yb, pb):.3f}  | {mean_absolute_error(yb, pb):.2f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "X = df[['Cemento']]",
+         "La entrada, como tabla de una columna (con dobles corchetes)."
+        ],
+        [
+         "y = df['Resistencia']",
+         "La salida."
+        ],
+        [
+         "train_test_split(..., test_size=0.20, random_state=42)",
+         "Reparte: 20 % prueba, el resto entrenamiento, siempre igual."
+        ],
+        [
+         "np.full(len(y_test), y_train.mean())",
+         "Una predicción «tonta»: siempre la media de entrenamiento."
+        ],
+        [
+         "for semilla in [0, 1, 2, 3, 4]",
+         "Repite el reparto con otras semillas para ver cuánto cambian las métricas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Ensayos de entrenamiento: 824\nEnsayos de prueba: 206\n\nModelo base (siempre la media): RMSE = 16.05 MPa  <- hay que ganarle\n\nSemilla |   R²   |  MAE\n   0    | 0.322  | 11.25\n   1    | 0.242  | 11.11\n   2    | 0.170  | 11.76\n   3    | 0.190  | 12.75\n   4    | 0.204  | 12.74"
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo se lee",
+       "x": "824 ensayos para entrenar y 206 para probar. El modelo base se equivoca 16,05 MPa de media (RMSE): es la cifra que debe mejorar la recta."
+      },
+      {
+       "t": "h",
+       "x": "Cinco repartos distintos"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Semilla",
+        "R² en prueba",
+        "MAE (MPa)"
+       ],
+       "filas": [
+        [
+         "0",
+         "0,322",
+         "11,25"
+        ],
+        [
+         "1",
+         "0,242",
+         "11,11"
+        ],
+        [
+         "2",
+         "0,170",
+         "11,76"
+        ],
+        [
+         "3",
+         "0,190",
+         "12,75"
+        ],
+        [
+         "4",
+         "0,204",
+         "12,74"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Con un modelo flojo, el reparto importa",
+       "x": "El R² oscila entre 0,17 y 0,32 solo por cambiar qué ensayos van a prueba. Cuando un modelo explica poco, la nota depende mucho de la suerte del reparto. Por eso nunca hay que fiarse de una sola cifra, y por eso en proyectos posteriores se usa la validación cruzada."
+      },
+      {
+       "t": "graf",
+       "modo": "reparto",
+       "x": "Cada cuadradito es un ensayo (una muestra de 200 de los 1.030). Azul: entrenamiento. Ámbar: prueba."
+      },
+      {
+       "t": "leer",
+       "ver": "Una muestra de ensayos coloreada según vaya a entrenamiento o a prueba.",
+       "leer": "Fíjate en que los dos grupos están mezclados por todo el rango de cemento.",
+       "dice": "Entrenamiento y prueba cubren todo el rango, así que la prueba es representativa.",
+       "ojo": "La mezcla es aleatoria: otra semilla daría otro reparto y otras métricas."
+      },
+      {
+       "t": "lab",
+       "modo": "nube",
+       "x": "Mira solo los ensayos de entrenamiento, solo los de prueba o todos."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ensayos de entrenamiento",
+         "824"
+        ],
+        [
+         "Ensayos de prueba",
+         "206"
+        ],
+        [
+         "RMSE del modelo base",
+         "16.05"
+        ],
+        [
+         "R² con las 5 semillas",
+         "de 0.170 a 0.322"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué porcentaje de datos usamos para entrenar?",
+      "ok": "80 %",
+      "mal": [
+       "20 %",
+       "50 %",
+       "100 %"
+      ],
+      "exp": "test_size=0.20."
+     },
+     {
+      "q": "¿Cuántos ensayos hay en el conjunto de prueba?",
+      "ok": "206",
+      "mal": [
+       "824",
+       "1.030",
+       "20"
+      ],
+      "exp": "El 20 % de 1.030."
+     },
+     {
+      "q": "¿Y en entrenamiento?",
+      "ok": "824",
+      "mal": [
+       "206",
+       "1.030",
+       "80"
+      ],
+      "exp": "El 80 %."
+     },
+     {
+      "q": "¿Para qué sirve el conjunto de prueba?",
+      "ok": "Para medir cómo se comporta el modelo con datos que no ha visto",
+      "mal": [
+       "Para entrenar más",
+       "Para dibujar",
+       "Para borrar datos"
+      ],
+      "exp": "Es el examen."
+     },
+     {
+      "q": "¿Qué hace random_state=42?",
+      "ok": "Repite siempre el mismo reparto",
+      "mal": [
+       "Mezcla distinto cada vez",
+       "Elige 42 filas",
+       "Cambia las unidades"
+      ],
+      "exp": "Es una semilla."
+     },
+     {
+      "q": "¿Qué es el modelo base?",
+      "ok": "Predecir siempre la media sin usar el cemento",
+      "mal": [
+       "La recta perfecta",
+       "Un modelo curvo",
+       "El mejor modelo"
+      ],
+      "exp": "Es el rival que hay que ganar."
+     },
+     {
+      "q": "¿Cuál es el RMSE del modelo base?",
+      "ok": "Unos 16,05 MPa",
+      "mal": [
+       "Unos 1,6 MPa",
+       "0",
+       "Unos 160 MPa"
+      ],
+      "exp": "Error típico de «predecir la media»."
+     },
+     {
+      "q": "¿Por qué probamos 5 semillas?",
+      "ok": "Para ver cuánto cambian las métricas según el reparto",
+      "mal": [
+       "Para que salgan iguales",
+       "Para entrenar más",
+       "Es obligatorio"
+      ],
+      "exp": "Con un modelo flojo cambian mucho."
+     },
+     {
+      "q": "El R² de las semillas va de 0,17 a 0,32. ¿Qué indica?",
+      "ok": "Que con un modelo flojo la nota depende mucho del reparto",
+      "mal": [
+       "Que el código falla",
+       "Que los datos son falsos",
+       "Que 0,32 es el valor correcto"
+      ],
+      "exp": "No hay que fiarse de una sola cifra."
+     },
+     {
+      "q": "¿Por qué no se evalúa con los mismos datos del entrenamiento?",
+      "ok": "Porque la nota sería demasiado optimista",
+      "mal": [
+       "Porque no se puede",
+       "Porque es más lento",
+       "Porque no hay datos"
+      ],
+      "exp": "El modelo ya los conoce."
+     },
+     {
+      "q": "¿Por qué X lleva dobles corchetes, df[['Cemento']]?",
+      "ok": "Porque scikit-learn necesita la entrada como tabla, no como lista",
+      "mal": [
+       "Por estética",
+       "Para doblar el valor",
+       "Para quitar nulos"
+      ],
+      "exp": "Tabla de una columna."
+     },
+     {
+      "q": "Si dos ensayos idénticos caen uno en entrenamiento y otro en prueba…",
+      "ok": "El resultado puede salir algo optimista",
+      "mal": [
+       "No pasa nada nunca",
+       "El programa se detiene",
+       "Se borran solos"
+      ],
+      "exp": "Es una pequeña fuga de información."
+     },
+     {
+      "q": "Una recta que no mejora al modelo base…",
+      "ok": "No aporta nada útil",
+      "mal": [
+       "Es perfecta",
+       "Es mejor siempre",
+       "Tiene R² = 1"
+      ],
+      "exp": "Hay que ganarle al modelo tonto."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Ajustar la recta",
+   "fuente": "Cuaderno de Colab · Resistencia del hormigón según el cemento (UCI nº 165, Concrete Compressive Strength)",
+   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Encontrar la mejor recta resistencia = m · cemento + b."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LinearRegression().fit(X_train, y_train) calcula m y b con el método de mínimos cuadrados."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La mejor recta es la que deja los errores al cuadrado más pequeños en conjunto. m dice cuántos MPa gana el hormigón por cada kg/m³ de cemento."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener una fórmula para predecir la resistencia de una mezcla."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "m es la inclinación: si m = 0,078, cada kilo más de cemento por metro cúbico añade 0,078 MPa. b es el punto donde la recta corta el eje vertical, es decir, la resistencia que daría con 0 kg de cemento."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El intercepto no siempre tiene sentido físico",
+       "x": "b = 13,8 MPa dice que sin cemento habría 13,8 MPa de resistencia, lo cual es absurdo: no existe hormigón sin cemento (el mínimo real es 102 kg/m³). Es solo el punto matemático por el que pasa la recta; no hay que interpretarlo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "modelo = LinearRegression()\nmodelo.fit(X_train, y_train)               # «entrenar»: encontrar la mejor recta con los ensayos de entrenamiento\n\npendiente = modelo.coef_[0]                # m: MPa que cambian por cada kg/m³ de cemento\nintercepto = modelo.intercept_             # b: resistencia estimada con 0 kg de cemento (solo un punto de partida matemático)\n\nprint(f\"Pendiente (m):   {pendiente:.4f} MPa por kg/m³\")\nprint(f\"Por cada 100 kg/m³ más de cemento: {pendiente*100:.2f} MPa\")\nprint(f\"Intercepto (b):  {intercepto:.3f} MPa\")\nsigno_b = \"−\" if intercepto < 0 else \"+\"\nprint(f\"Ecuación:  Resistencia = {pendiente:.4f} · Cemento {signo_b} {abs(intercepto):.3f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "LinearRegression()",
+         "Crea un modelo de regresión lineal vacío."
+        ],
+        [
+         "modelo.fit(X_train, y_train)",
+         "Lo entrena: calcula la mejor recta con los ensayos de entrenamiento."
+        ],
+        [
+         "modelo.coef_[0]",
+         "La pendiente m."
+        ],
+        [
+         "modelo.intercept_",
+         "El intercepto b."
+        ],
+        [
+         "pendiente * 100",
+         "Cuánto cambia la resistencia por cada 100 kg/m³ más de cemento."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Pendiente (m):   0.0779 MPa por kg/m³\nPor cada 100 kg/m³ más de cemento: 7.79 MPa\nIntercepto (b):  13.785 MPa\nEcuación:  Resistencia = 0.0779 · Cemento + 13.785"
+      },
+      {
+       "t": "kpis",
+       "items": [
+        {
+         "v": "0,0779",
+         "x": "pendiente m (MPa por kg/m³)",
+         "c": "#38bdf8"
+        },
+        {
+         "v": "7,79",
+         "x": "MPa más por cada 100 kg/m³",
+         "c": "#4ade80"
+        },
+        {
+         "v": "13,785",
+         "x": "intercepto b (MPa)",
+         "c": "#fbbf24"
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo se lee",
+       "x": "Por cada 100 kg/m³ más de cemento, la recta estima 7,8 MPa más de resistencia. La ecuación es: Resistencia = 0,0779 · Cemento + 13,785."
+      },
+      {
+       "t": "graf",
+       "modo": "anatomia",
+       "x": "Mueve el deslizador: ¿cuánto cambia la resistencia si la mezcla lleva más cemento?"
+      },
+      {
+       "t": "leer",
+       "ver": "La recta y un tramo de subida marcado sobre ella.",
+       "leer": "La pendiente es la altura que sube la recta por cada unidad que avanzas hacia la derecha.",
+       "dice": "Cada 100 kg/m³ de cemento más suben la recta unos 7,8 MPa.",
+       "ojo": "La pendiente es una media: no garantiza que una mezcla concreta gane esos 7,8 MPa."
+      },
+      {
+       "t": "lab",
+       "modo": "recta",
+       "x": "Mueve la pendiente y el intercepto y mira cómo cambian SSE, R², RMSE y MAE. Pulsa «Ir a la solución del programa»."
+      },
+      {
+       "t": "leer",
+       "ver": "Una recta que tú ajustas con dos deslizadores, con el error de cada punto dibujado.",
+       "leer": "Busca los valores con el SSE más pequeño: esa es la mejor recta.",
+       "dice": "La mejor recta tiene m ≈ 0,078 y b ≈ 13,8. Con R² bajo, incluso la mejor recta deja errores grandes.",
+       "ojo": "Aquí el SSE mínimo sigue siendo enorme: el problema no es la recta, sino que falta información."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Pendiente m",
+         "0.0779"
+        ],
+        [
+         "Por cada 100 kg/m³",
+         "7.79 MPa"
+        ],
+        [
+         "Intercepto b",
+         "13.785"
+        ],
+        [
+         "Ecuación",
+         "Resistencia = 0.0779 · Cemento + 13.785"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué calcula LinearRegression().fit()?",
+      "ok": "La pendiente y el intercepto de la mejor recta",
+      "mal": [
+       "Los atípicos",
+       "El histograma",
+       "Los nulos"
+      ],
+      "exp": "Ajusta la recta."
+     },
+     {
+      "q": "¿Con qué datos se ajusta la recta?",
+      "ok": "Con los de entrenamiento",
+      "mal": [
+       "Con los de prueba",
+       "Con los de otro proyecto",
+       "Sin datos"
+      ],
+      "exp": "X_train, y_train."
+     },
+     {
+      "q": "¿Qué mide la pendiente m?",
+      "ok": "Cuántos MPa cambia la resistencia por cada kg/m³ de cemento",
+      "mal": [
+       "La resistencia media",
+       "El error",
+       "El número de datos"
+      ],
+      "exp": "Inclinación de la recta."
+     },
+     {
+      "q": "Con m = 0,0779, ¿cuánto sube la resistencia por cada 100 kg/m³ más de cemento?",
+      "ok": "Unos 7,8 MPa",
+      "mal": [
+       "Unos 0,08 MPa",
+       "Unos 78 MPa",
+       "Nada"
+      ],
+      "exp": "0,0779 × 100."
+     },
+     {
+      "q": "¿Qué es el intercepto b?",
+      "ok": "El valor de y donde la recta corta el eje vertical (x = 0)",
+      "mal": [
+       "La pendiente",
+       "El error medio",
+       "El R²"
+      ],
+      "exp": "Punto de partida de la recta."
+     },
+     {
+      "q": "¿Por qué no hay que interpretar b = 13,8 MPa como resistencia sin cemento?",
+      "ok": "Porque no existe hormigón sin cemento: x = 0 está fuera de los datos",
+      "mal": [
+       "Porque es negativo",
+       "Porque está mal calculado",
+       "Porque la recta es curva"
+      ],
+      "exp": "Extrapolación absurda."
+     },
+     {
+      "q": "¿Qué método usa para encontrar la mejor recta?",
+      "ok": "Mínimos cuadrados",
+      "mal": [
+       "Adivinar",
+       "Máxima altura",
+       "Media simple"
+      ],
+      "exp": "Minimiza la suma de errores al cuadrado."
+     },
+     {
+      "q": "La pendiente es positiva. ¿Qué indica?",
+      "ok": "Que a más cemento, más resistencia estimada",
+      "mal": [
+       "Que a más cemento, menos resistencia",
+       "Que no hay relación",
+       "Que el modelo falla"
+      ],
+      "exp": "Positiva = sube."
+     },
+     {
+      "q": "¿Qué es el SSE?",
+      "ok": "La suma de los errores al cuadrado",
+      "mal": [
+       "La media de los datos",
+       "El número de filas",
+       "La pendiente"
+      ],
+      "exp": "Cuanto menor, mejor ajusta."
+     },
+     {
+      "q": "¿Por qué la mejor recta deja errores grandes en este proyecto?",
+      "ok": "Porque el cemento solo explica una parte de la resistencia",
+      "mal": [
+       "Porque el código es lento",
+       "Porque hay pocos datos",
+       "Porque la recta es mala"
+      ],
+      "exp": "Faltan otras variables."
+     },
+     {
+      "q": "¿Qué escribe la ecuación Resistencia = 0,0779 · Cemento + 13,785?",
+      "ok": "La recta con la que se predice",
+      "mal": [
+       "Los datos originales",
+       "La media",
+       "Los residuos"
+      ],
+      "exp": "Fórmula de predicción."
+     },
+     {
+      "q": "Si mueves la pendiente a 0, la recta es…",
+      "ok": "Horizontal: predice siempre lo mismo",
+      "mal": [
+       "Vertical",
+       "Perfecta",
+       "Curva"
+      ],
+      "exp": "m = 0 → recta plana."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Evaluar con ensayos nuevos",
+   "fuente": "Cuaderno de Colab · Resistencia del hormigón según el cemento (UCI nº 165, Concrete Compressive Strength)",
+   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Usar la recta para predecir los ensayos de prueba y medir cuánto se equivoca."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "predict() calcula las predicciones; R², RMSE y MAE miden el acierto, y los comparamos con el modelo base."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un R² bajo no es un fallo del programa: es información. Aquí dice que el cemento solo explica una parte pequeña de la resistencia."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber si el modelo es útil o si hay que buscar más variables."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Las tres medidas",
+       "x": "R² dice qué parte de la variación explica la recta (0 = nada, 1 = todo). RMSE es el error típico, que castiga más los errores grandes. MAE es el error medio, sin signo. Las dos últimas están en MPa, la unidad de lo que predecimos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "y_pred = modelo.predict(X_test)            # lo que predice la recta para los ensayos de prueba\n\ncomparacion = pd.DataFrame({\n    \"Cemento (kg/m³)\": X_test[\"Cemento\"].values.round(0),\n    \"Resistencia real\": y_test.values.round(1),\n    \"Resistencia predicha\": y_pred.round(1),\n})\nprint(comparacion.head(8))\nprint()\n\nr2 = r2_score(y_test, y_pred)\nrmse = np.sqrt(mean_squared_error(y_test, y_pred))\nmae = mean_absolute_error(y_test, y_pred)\n\nprint(\"RESULTADOS DEL MODELO (ensayos de prueba)\")\nprint(f\"R²:    {r2:.4f}\")\nprint(f\"RMSE:  {rmse:.2f} MPa\")\nprint(f\"MAE:   {mae:.2f} MPa\")\n\nprint(f\"\\nModelo base (siempre la media): RMSE = {rmse_base:.2f}  ->  la recta lo reduce un {100*(1 - rmse/rmse_base):.0f} %\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "modelo.predict(X_test)",
+         "Calcula la resistencia que predice la recta para cada ensayo de prueba."
+        ],
+        [
+         "r2_score(y_test, y_pred)",
+         "R²: la parte de la variación que explica el modelo."
+        ],
+        [
+         "np.sqrt(mean_squared_error(...))",
+         "RMSE: el error típico, en MPa."
+        ],
+        [
+         "mean_absolute_error(...)",
+         "MAE: el error medio absoluto, en MPa."
+        ],
+        [
+         "100 * (1 − rmse / rmse_base)",
+         "Cuánto reduce el error la recta respecto al modelo base."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "   Cemento (kg/m³)  Resistencia real  Resistencia predicha\n0            266.0              52.9                  34.5\n1            363.0              55.9                  42.0\n2            390.0              74.5                  44.2\n3            363.0              35.3                  42.0\n4            145.0              10.5                  25.1\n5            276.0              44.3                  35.3\n6            149.0              23.7                  25.4\n7            252.0              45.4                  33.4\n\nRESULTADOS DEL MODELO (ensayos de prueba)\nR²:    0.2518\nRMSE:  13.88 MPa\nMAE:   11.56 MPa\n\nModelo base (siempre la media): RMSE = 16.05  ->  la recta lo reduce un 14 %"
+      },
+      {
+       "t": "kpis",
+       "items": [
+        {
+         "v": "0,252",
+         "x": "R² (prueba)",
+         "c": "#38bdf8"
+        },
+        {
+         "v": "13,88",
+         "x": "RMSE (MPa)",
+         "c": "#fbbf24"
+        },
+        {
+         "v": "11,56",
+         "x": "MAE (MPa)",
+         "c": "#fb7185"
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Valor",
+        "Cómo se interpreta"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,252",
+         "La recta explica el 25 % de la variación de la resistencia"
+        ],
+        [
+         "MAE",
+         "11,56 MPa",
+         "En promedio, la predicción se equivoca en 11,6 MPa"
+        ],
+        [
+         "RMSE",
+         "13,88 MPa",
+         "Parecido al MAE, pero más sensible a los errores grandes"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "¿Es mucho o poco error?",
+       "x": "Un MAE de 11,6 MPa sobre una resistencia media de 35,8 es un error del 32 %: casi un tercio. Para una estructura, eso es mucho. Para una primera estimación orientativa, sirve de poco."
+      },
+      {
+       "t": "gauge",
+       "valor": 0.252,
+       "etq": "R² en ensayos de prueba · explica el 25 % de la variación"
+      },
+      {
+       "t": "h",
+       "x": "Comparación con el modelo base"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "RMSE (MPa)",
+        "Qué hace"
+       ],
+       "filas": [
+        [
+         "Base (siempre la media)",
+         "16,05",
+         "No usa el cemento"
+        ],
+        [
+         "Recta con cemento",
+         "13,88",
+         "Usa el cemento"
+        ],
+        [
+         "Mejora",
+         "14 %",
+         "Menos error que el modelo base"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Una mejora modesta pero real",
+       "x": "La recta mejora un 14 % al modelo base: el cemento aporta información, pero poca. Un modelo que apenas mejora al «tonto» es una señal clara de que faltan variables."
+      },
+      {
+       "t": "h",
+       "x": "Qué significa un R² de 0,25"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "R²",
+        "Lectura habitual"
+       ],
+       "filas": [
+        [
+         "Cerca de 0",
+         "El modelo no explica casi nada"
+        ],
+        [
+         "0,2 – 0,3 (nuestro caso)",
+         "Explica poco: sirve para ver una tendencia, no para predecir con precisión"
+        ],
+        [
+         "0,7 – 0,9",
+         "Explica bastante (como el consumo de un coche según su peso)"
+        ],
+        [
+         "Cerca de 1",
+         "Explica casi todo (sospecha si es demasiado perfecto)"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Cada punto es un ensayo de prueba: resistencia predicha (horizontal) frente a real (vertical). Sobre la diagonal, acierto perfecto."
+      },
+      {
+       "t": "leer",
+       "ver": "La resistencia que predice la recta frente a la real, para cada ensayo de prueba.",
+       "leer": "Cuanto más cerca de la diagonal, mejor predicción. Si los puntos forman una nube ancha, el modelo es impreciso.",
+       "dice": "Los puntos forman una nube ancha alrededor de la diagonal: para la misma predicción hay resistencias reales muy distintas.",
+       "ojo": "Las predicciones se concentran entre 23 y 56 MPa, mientras que las resistencias reales llegan a 80: la recta no puede predecir los valores extremos."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "R²",
+         "0.2518"
+        ],
+        [
+         "RMSE",
+         "13.88 MPa"
+        ],
+        [
+         "MAE",
+         "11.56 MPa"
+        ],
+        [
+         "Mejora sobre el modelo base",
+         "14 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué mide R²?",
+      "ok": "La parte de la variación de la resistencia que explica el modelo",
+      "mal": [
+       "El error en MPa",
+       "El número de datos",
+       "La pendiente"
+      ],
+      "exp": "R² de 0 a 1."
+     },
+     {
+      "q": "¿Cuánto vale el R² en los ensayos de prueba?",
+      "ok": "Aproximadamente 0,25",
+      "mal": [
+       "0,95",
+       "1",
+       "0,05"
+      ],
+      "exp": "0,2518."
+     },
+     {
+      "q": "¿Qué significa un R² de 0,25?",
+      "ok": "Que la recta explica solo una cuarta parte de la variación",
+      "mal": [
+       "Que acierta el 25 % de las veces",
+       "Que el modelo está roto",
+       "Que el cemento no influye"
+      ],
+      "exp": "R² no es porcentaje de aciertos."
+     },
+     {
+      "q": "¿Qué mide el MAE?",
+      "ok": "El error medio absoluto, en MPa",
+      "mal": [
+       "La pendiente",
+       "El R²",
+       "El número de filas"
+      ],
+      "exp": "Error medio sin signo."
+     },
+     {
+      "q": "Un MAE de 11,56 MPa significa que…",
+      "ok": "De media, la predicción se equivoca en unos 11,6 MPa",
+      "mal": [
+       "El modelo acierta el 11 %",
+       "Hay 11 ensayos mal",
+       "La recta pasa por 11"
+      ],
+      "exp": "En unidades de la salida."
+     },
+     {
+      "q": "¿Qué mide el RMSE?",
+      "ok": "Un error típico que castiga más los errores grandes",
+      "mal": [
+       "La media de los datos",
+       "La pendiente",
+       "El número de columnas"
+      ],
+      "exp": "Raíz del error cuadrático medio."
+     },
+     {
+      "q": "¿Cuánto mejora la recta al modelo base?",
+      "ok": "Un 14 %",
+      "mal": [
+       "Un 56 %",
+       "Un 90 %",
+       "No mejora nada"
+      ],
+      "exp": "RMSE 16,05 → 13,88."
+     },
+     {
+      "q": "Un modelo que apenas mejora al modelo base indica que…",
+      "ok": "Faltan variables que expliquen mejor",
+      "mal": [
+       "El modelo es excelente",
+       "Los datos están mal",
+       "El código falla"
+      ],
+      "exp": "Lo básico de «hay que ganarle»."
+     },
+     {
+      "q": "¿Es un fallo que el R² sea bajo?",
+      "ok": "No: es información sobre cuánto explica la variable",
+      "mal": [
+       "Sí, hay que borrar el modelo",
+       "Sí, el programa está mal",
+       "Solo si el MAE es alto"
+      ],
+      "exp": "Un R² bajo es un resultado válido."
+     },
+     {
+      "q": "Un MAE de 11,6 sobre una media de 35,8 equivale a…",
+      "ok": "Un error de aproximadamente el 32 %",
+      "mal": [
+       "Un 3 %",
+       "Un 90 %",
+       "Un 0,3 %"
+      ],
+      "exp": "11,6 / 35,8."
+     },
+     {
+      "q": "¿Se puede usar este modelo para dimensionar una estructura?",
+      "ok": "No: el error es demasiado grande",
+      "mal": [
+       "Sí, con total seguridad",
+       "Sí, si R² > 0",
+       "Solo con 100 ensayos"
+      ],
+      "exp": "Sirve para ver una tendencia."
+     },
+     {
+      "q": "En el gráfico real frente a predicho, un acierto perfecto está…",
+      "ok": "Sobre la diagonal",
+      "mal": [
+       "Arriba del todo",
+       "A la izquierda",
+       "En el eje horizontal"
+      ],
+      "exp": "Predicho = real."
+     },
+     {
+      "q": "¿Por qué la recta no predice resistencias de 80 MPa?",
+      "ok": "Porque con solo el cemento sus predicciones se quedan entre unos 23 y 56 MPa",
+      "mal": [
+       "Porque hay un error",
+       "Porque faltan datos de cemento",
+       "Porque los 80 MPa son falsos"
+      ],
+      "exp": "La recta no capta lo que depende de otras variables."
+     },
+     {
+      "q": "¿Por qué comparamos con un modelo base?",
+      "ok": "Para saber si el modelo aporta algo",
+      "mal": [
+       "Para que el R² salga mayor",
+       "Para ahorrar tiempo",
+       "No es necesario"
+      ],
+      "exp": "Es el rival mínimo."
+     },
+     {
+      "q": "RMSE y MAE se miden en…",
+      "ok": "La unidad de lo que se predice (MPa)",
+      "mal": [
+       "Sin unidades",
+       "Kilos",
+       "Porcentaje"
+      ],
+      "exp": "MPa."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Mirar los errores y buscar otra variable",
+   "fuente": "Cuaderno de Colab · Resistencia del hormigón según el cemento (UCI nº 165, Concrete Compressive Strength)",
+   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dibujar la recta sobre los datos, representar los residuos y comparar el cemento con las demás variables, una a una."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "plt.scatter para la recta y los residuos; un bucle repite la regresión con cada variable usando la misma partición."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los errores grandes y repartidos por todas partes son señal de que faltan variables. La comparación enseña cuál aporta más."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir cuál sería el siguiente paso: aquí, sumar variables (regresión múltiple)."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Residuos",
+       "x": "Un residuo es el error de una predicción: real menos predicho. Si es positivo, el hormigón aguantó más de lo que decía la recta; si es negativo, menos. Si los errores se reparten al azar alrededor de cero, la recta no tiene un fallo sistemático; solo le falta información."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Un R² bajo no siempre es una recta mal elegida",
+       "x": "Aquí los residuos no dibujan una curva ni un abanico: se reparten con una dispersión parecida en todo el rango. Eso quiere decir que la recta es la forma correcta, pero que el cemento solo explica una parte. El problema es de variables, no de forma."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# 1) La recta sobre los ensayos de prueba\nx_linea = pd.DataFrame({\"Cemento\": np.linspace(X[\"Cemento\"].min(), X[\"Cemento\"].max(), 100)})\ny_linea = modelo.predict(x_linea)\n\nplt.figure(figsize=(9, 5.5))\nplt.scatter(X_test[\"Cemento\"], y_test, alpha=0.6, label=\"Datos reales\")\nplt.plot(x_linea[\"Cemento\"], y_linea, color=\"red\", linewidth=2, label=\"Recta de regresión\")\nplt.xlabel(\"Cemento (kg por m³)\")\nplt.ylabel(\"Resistencia (MPa)\")\nplt.title(\"Modelo de regresión lineal simple\")\nplt.legend()\nplt.grid(True)\nplt.show()\n\n# 2) Los residuos: lo que se le escapa a la recta\nresiduos = y_test - y_pred\nplt.figure(figsize=(9, 4.5))\nplt.scatter(y_pred, residuos, alpha=0.6)\nplt.axhline(0, color=\"red\", linestyle=\"--\")       # línea de error cero\nplt.xlabel(\"Resistencia predicha (MPa)\")\nplt.ylabel(\"Residuo (MPa)\")\nplt.title(\"Análisis de residuos\")\nplt.grid(True)\nplt.show()\n\nprint(f\"Residuo medio: {residuos.mean():.2f} MPa | dispersión de los residuos: {residuos.std():.2f} MPa\")\nprint(f\"Errores mayores de 20 MPa: {int((residuos.abs() > 20).sum())} de {len(residuos)}\")\n\n# 3) Con una sola variable no basta: ¿y si usamos otra como entrada? (misma partición)\nvariables = pd.DataFrame({\n    \"Cemento\": columna(entradas, \"cement\"),\n    \"Escoria\": columna(entradas, \"slag\"),\n    \"Ceniza volante\": columna(entradas, \"ash\"),\n    \"Agua\": columna(entradas, \"water\"),\n    \"Superplastificante\": columna(entradas, \"superplastic\"),\n    \"Árido grueso\": columna(entradas, \"coarse\"),\n    \"Árido fino\": columna(entradas, \"fine\"),\n    \"Edad (días)\": columna(entradas, \"age\"),\n})\nvariables[\"log(Edad)\"] = np.log(variables[\"Edad (días)\"])    # la edad actúa de forma curva: probamos su logaritmo\n\nprint(\"\\nR² en los ensayos de prueba, usando cada variable sola:\")\nfor nombre in variables.columns:\n    Xa, Xb, ya, yb = train_test_split(variables[[nombre]], y, test_size=0.20, random_state=42)\n    pb = LinearRegression().fit(Xa, ya).predict(Xb)\n    print(f\"  {nombre:<20} R² = {r2_score(yb, pb):6.3f}\")\n\n# Adelanto: ¿y si usamos dos variables a la vez? (regresión múltiple, el siguiente nivel)\ndos = variables[[\"Cemento\", \"log(Edad)\"]]\nXa, Xb, ya, yb = train_test_split(dos, y, test_size=0.20, random_state=42)\npb = LinearRegression().fit(Xa, ya).predict(Xb)\nprint(f\"\\nAdelanto: cemento + log(Edad) a la vez  ->  R² = {r2_score(yb, pb):.3f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "plt.scatter(...) + plt.plot(...)",
+         "Dibuja los datos reales y la recta de regresión."
+        ],
+        [
+         "residuos = y_test − y_pred",
+         "El error de cada predicción."
+        ],
+        [
+         "plt.axhline(0, ...)",
+         "Línea de error cero, como referencia."
+        ],
+        [
+         "residuos.abs() > 20",
+         "Cuenta los errores mayores de 20 MPa."
+        ],
+        [
+         "for nombre in variables.columns",
+         "Repite la regresión con cada variable, una a una."
+        ],
+        [
+         "np.log(variables['Edad (días)'])",
+         "El logaritmo de la edad: la edad actúa de forma curva (sube deprisa al principio y luego se frena)."
+        ],
+        [
+         "variables[['Cemento', 'log(Edad)']]",
+         "Un adelanto: dos variables a la vez (regresión múltiple)."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "h",
+       "x": "La recta sobre los datos"
+      },
+      {
+       "t": "lab",
+       "modo": "nube",
+       "rec": true,
+       "titulo": "La recta sobre los datos",
+       "x": "La recta verde es la que calculó el programa. Mira cuánto se separan los puntos de ella."
+      },
+      {
+       "t": "leer",
+       "ver": "Los ensayos de la muestra y la recta calculada con los de entrenamiento.",
+       "leer": "Cuanto más pegados estén los puntos a la recta, mejor predice. Fíjate en cuánto se separan.",
+       "dice": "Los puntos están muy dispersos alrededor de la recta en todo el rango: la recta marca la tendencia, pero no a cada ensayo.",
+       "ojo": "Con unos 300 kg/m³ la recta dice ≈ 37 MPa, pero hay ensayos que llegan a 57 MPa y otros que se quedan en 10."
+      },
+      {
+       "t": "h",
+       "x": "Los residuos"
+      },
+      {
+       "t": "lab",
+       "modo": "residuos",
+       "x": "Cada punto es el error de una predicción en los ensayos de prueba. La línea roja es error cero; las amarillas marcan donde cae el ≈ 95 % de los errores."
+      },
+      {
+       "t": "leer",
+       "ver": "Cada punto es el error de un ensayo de prueba (real − predicho) frente a lo que predijo la recta.",
+       "leer": "Si los puntos se reparten al azar alrededor de la línea roja, la recta es suficiente. Una curva o un abanico indican que falta algo.",
+       "dice": "Los errores están centrados casi en cero (error medio +0,65) y se reparten en una banda ancha: hay 34 errores mayores de 20 MPa de 206 (el 16 %).",
+       "ojo": "Hay 19 errores por encima de +20 MPa (hormigones más resistentes de lo previsto) y 15 por debajo de −20."
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "r",
+       "titulo": "Histograma de los errores",
+       "x": "Cuántos errores caen en cada tramo. Debería parecerse a una campana centrada en cero."
+      },
+      {
+       "t": "leer",
+       "ver": "Barras que cuentan cuántos errores caen en cada tramo.",
+       "leer": "Una campana centrada en cero indica que el modelo no se equivoca siempre en el mismo sentido.",
+       "dice": "Los errores forman una campana ancha centrada cerca de cero: la mitad de las predicciones se desvía más de 10 MPa.",
+       "ojo": "Con 206 ensayos de prueba la forma es algo irregular."
+      },
+      {
+       "t": "salida",
+       "x": "Residuo medio: 0.65 MPa | dispersión de los residuos: 13.90 MPa\nErrores mayores de 20 MPa: 34 de 206\n\nR² en los ensayos de prueba, usando cada variable sola:\n  Cemento              R² =  0.252\n  Escoria              R² = -0.010\n  Ceniza volante       R² = -0.050\n  Agua                 R² =  0.096\n  Superplastificante   R² =  0.174\n  Árido grueso         R² =  0.017\n  Árido fino           R² =  0.040\n  Edad (días)          R² =  0.096\n  log(Edad)            R² =  0.290\n\nAdelanto: cemento + log(Edad) a la vez  ->  R² = 0.545"
+      },
+      {
+       "t": "h",
+       "x": "¿Qué variable explica más por sí sola?"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable (sola)",
+        "R² en prueba",
+        "Lectura"
+       ],
+       "filas": [
+        [
+         "log(Edad)",
+         "0,290",
+         "La mejor: la edad actúa de forma curva"
+        ],
+        [
+         "Cemento",
+         "0,252",
+         "La mejor de las variables sin transformar"
+        ],
+        [
+         "Superplastificante",
+         "0,174",
+         "Algo"
+        ],
+        [
+         "Agua",
+         "0,096",
+         "Poco"
+        ],
+        [
+         "Edad (días, sin transformar)",
+         "0,096",
+         "Poco: la relación es curva"
+        ],
+        [
+         "Árido fino",
+         "0,040",
+         "Casi nada"
+        ],
+        [
+         "Árido grueso",
+         "0,017",
+         "Casi nada"
+        ],
+        [
+         "Escoria",
+         "−0,010",
+         "Nada (negativo = peor que predecir la media)"
+        ],
+        [
+         "Ceniza volante",
+         "−0,050",
+         "Nada"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Lo que cuenta la tabla",
+       "x": "Ninguna variable explica ni un tercio por sí sola. La edad, sin transformar, apenas sirve (0,096), pero con su logaritmo sube a 0,290 y supera al cemento: la edad influye de forma curva, no en línea recta. Un R² negativo significa que el modelo predice peor que la media."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Adelanto: dos variables a la vez",
+       "x": "Con cemento y log(Edad) juntos, el R² sube a 0,545: más del doble que el cemento solo. Eso es una regresión múltiple, el siguiente nivel de los proyectos."
+      },
+      {
+       "t": "h",
+       "x": "Tres formas típicas de residuos"
+      },
+      {
+       "t": "patrones"
+      },
+      {
+       "t": "leer",
+       "ver": "Tres formas típicas de residuos: al azar (bien), en curva (la relación no es una recta) y en abanico (el error crece).",
+       "leer": "Compara con el gráfico de residuos de arriba para ver a cuál se parece más.",
+       "dice": "El nuestro se parece al caso al azar, pero con una banda muy ancha: no es un problema de forma de la recta, sino de información que falta."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Residuo medio",
+         "0.65 MPa"
+        ],
+        [
+         "Errores mayores de 20 MPa",
+         "34 de 206"
+        ],
+        [
+         "Mejor variable sola",
+         "log(Edad), R² = 0.290"
+        ],
+        [
+         "R² del cemento solo",
+         "0.252"
+        ],
+        [
+         "Adelanto: cemento + log(Edad)",
+         "R² = 0.545"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es un residuo?",
+      "ok": "La diferencia entre el valor real y el predicho",
+      "mal": [
+       "La pendiente",
+       "El R²",
+       "Un dato que falta"
+      ],
+      "exp": "real − predicho."
+     },
+     {
+      "q": "Un residuo positivo indica que…",
+      "ok": "El valor real fue mayor que el predicho",
+      "mal": [
+       "El valor real fue menor",
+       "No hay error",
+       "Falta un dato"
+      ],
+      "exp": "El hormigón aguantó más de lo previsto."
+     },
+     {
+      "q": "Si los residuos se reparten al azar alrededor de cero, ¿qué indica?",
+      "ok": "Que la recta no tiene un fallo sistemático",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que hay un error de código",
+       "Que faltan filas"
+      ],
+      "exp": "Forma adecuada."
+     },
+     {
+      "q": "Una curva en los residuos indicaría…",
+      "ok": "Que la relación no es una recta",
+      "mal": [
+       "Que el modelo es excelente",
+       "Que hay más datos",
+       "Que el R² es 1"
+      ],
+      "exp": "La recta no capta la forma."
+     },
+     {
+      "q": "En este proyecto, ¿qué problema indican los errores grandes y dispersos?",
+      "ok": "Que faltan variables, no que la recta tenga mala forma",
+      "mal": [
+       "Que el programa falla",
+       "Que la recta es curva",
+       "Que sobran datos"
+      ],
+      "exp": "El cemento explica poco."
+     },
+     {
+      "q": "¿Cuántos errores superan los 20 MPa en la prueba?",
+      "ok": "34 de 206",
+      "mal": [
+       "2 de 206",
+       "0",
+       "206 de 206"
+      ],
+      "exp": "El 16 %."
+     },
+     {
+      "q": "¿Qué variable explica más por sí sola, una vez transformada?",
+      "ok": "log(Edad)",
+      "mal": [
+       "El agua",
+       "La escoria",
+       "La ceniza volante"
+      ],
+      "exp": "R² = 0,290."
+     },
+     {
+      "q": "¿Por qué usamos el logaritmo de la edad?",
+      "ok": "Porque la edad actúa de forma curva: sube deprisa al principio y luego se frena",
+      "mal": [
+       "Porque lo pide scikit-learn",
+       "Para ahorrar memoria",
+       "Para borrar atípicos"
+      ],
+      "exp": "Una recta se ajusta mejor con la edad transformada."
+     },
+     {
+      "q": "¿Qué significa un R² negativo en la comparación?",
+      "ok": "Que esa variable sola predice peor que la media",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que hay un error de signo",
+       "Que el R² es 1"
+      ],
+      "exp": "Peor que el modelo base."
+     },
+     {
+      "q": "¿Qué R² se obtiene con cemento y log(Edad) a la vez?",
+      "ok": "Alrededor de 0,545",
+      "mal": [
+       "0",
+       "0,02",
+       "Más de 0,95"
+      ],
+      "exp": "Más del doble que el cemento solo."
+     },
+     {
+      "q": "Usar dos variables a la vez se llama…",
+      "ok": "Regresión múltiple",
+      "mal": [
+       "Regresión simple",
+       "Clasificación",
+       "Validación"
+      ],
+      "exp": "Siguiente nivel."
+     },
+     {
+      "q": "¿Para qué sirve comparar variables con la misma partición?",
+      "ok": "Para que la comparación sea justa",
+      "mal": [
+       "Para que salgan iguales",
+       "Para borrar datos",
+       "Por rapidez"
+      ],
+      "exp": "Mismos ensayos de prueba para todas."
+     },
+     {
+      "q": "La edad, sin transformar, tiene R² = 0,096. ¿Qué indica?",
+      "ok": "Que su relación con la resistencia no es una recta",
+      "mal": [
+       "Que la edad no influye",
+       "Que hay un error",
+       "Que la edad es perfecta"
+      ],
+      "exp": "Con el logaritmo sube a 0,29."
+     },
+     {
+      "q": "¿Un R² bajo prueba que el cemento no influye?",
+      "ok": "No: influye, pero solo explica una parte",
+      "mal": [
+       "Sí, nada",
+       "Sí, si es menor que 0,5",
+       "Solo si el MAE es bajo"
+      ],
+      "exp": "Correlación 0,498."
+     },
+     {
+      "q": "Si el error medio de los residuos es +0,65, ¿qué indica?",
+      "ok": "Que el modelo casi no se equivoca siempre en el mismo sentido",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que hay 0,65 errores",
+       "Que R² = 0,65"
+      ],
+      "exp": "Centrados casi en cero."
+     },
+     {
+      "q": "¿Qué es un abanico en los residuos?",
+      "ok": "El error crece al aumentar la predicción",
+      "mal": [
+       "Que el error es cero",
+       "Que hay pocos datos",
+       "Que la recta es perfecta"
+      ],
+      "exp": "Heterocedasticidad."
+     },
+     {
+      "q": "En el gráfico de errores, la banda amarilla marca…",
+      "ok": "Donde cae el 95 % de los errores aproximadamente",
+      "mal": [
+       "El máximo",
+       "La media",
+       "Los datos que faltan"
+      ],
+      "exp": "Cuanto más ancha, menos preciso."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Poner un rango a la predicción",
+   "fuente": "Cuaderno de Colab · Resistencia del hormigón según el cemento (UCI nº 165, Concrete Compressive Strength)",
+   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Predecir la resistencia con 300 kg/m³ de cemento y dar un rango del 95 %."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "statsmodels calcula el intervalo de predicción; comprobamos con los ensayos de prueba qué parte cae dentro de su intervalo (cobertura)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una predicción sin rango da una falsa sensación de precisión. Aquí el rango será muy ancho, y eso es lo honesto."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuánto fiarse de una predicción concreta."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Dos intervalos que no deben confundirse",
+       "x": "El intervalo de confianza de la recta dice entre qué valores está la resistencia MEDIA de todas las mezclas con 300 kg/m³. El intervalo de predicción dice dónde caerá UNA mezcla concreta. El segundo es mucho más ancho, porque incluye la variación de cada mezcla."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "No extrapolar",
+       "x": "Solo hay ensayos entre 102 y 540 kg/m³ de cemento. Fuera de ese rango, la recta no sabe nada: lo que diga es una extrapolación y no hay que fiarse."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X_stats = sm.add_constant(X_train)               # statsmodels necesita la columna del intercepto («const»)\nmodelo_stats = sm.OLS(y_train, X_stats).fit()\n\nnueva = pd.DataFrame({\"const\": [1.0], \"Cemento\": [300.0]})          # queremos predecir para 300 kg/m³\npred = modelo_stats.get_prediction(nueva).summary_frame(alpha=0.05)  # 95 % de confianza\n\nprint(\"Cemento: 300 kg/m³\")\nprint(f\"Resistencia estimada: {pred['mean'].iloc[0]:.1f} MPa\")\nprint(f\"Rango del 95 %:       de {pred['obs_ci_lower'].iloc[0]:.1f} a {pred['obs_ci_upper'].iloc[0]:.1f} MPa\")\nprint(f\"Intervalo de confianza de la recta (95 %): de {pred['mean_ci_lower'].iloc[0]:.1f} a {pred['mean_ci_upper'].iloc[0]:.1f} MPa  <- la resistencia MEDIA de las mezclas con 300 kg/m³\")\nprint(f\"Intervalo de predicción (95 %):            de {pred['obs_ci_lower'].iloc[0]:.1f} a {pred['obs_ci_upper'].iloc[0]:.1f} MPa  <- la resistencia de UNA mezcla concreta\")\n\n# ¿Cumple lo que promete? Cobertura: qué parte de los ensayos de prueba cae dentro de su intervalo\nbandas = modelo_stats.get_prediction(sm.add_constant(X_test)).summary_frame(alpha=0.05)\ndentro = ((y_test.values >= bandas[\"obs_ci_lower\"].values) & (y_test.values <= bandas[\"obs_ci_upper\"].values)).mean()\nprint(f\"\\nCobertura medida en los ensayos de prueba: {100*dentro:.1f} % (debería rondar el 95 %)\")\nprint()\nprint(modelo_stats.summary().tables[1])\nprint()\nprint(f\"Rango de cemento con datos: {df['Cemento'].min():.0f} a {df['Cemento'].max():.0f} kg/m³\")\nprint(\"¿300 kg/m³ está dentro del rango?\", df['Cemento'].min() <= 300 <= df['Cemento'].max())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "sm.OLS(y_train, X_stats).fit()",
+         "Ajusta la misma recta con statsmodels, que da información estadística."
+        ],
+        [
+         "get_prediction(nueva).summary_frame(alpha=0.05)",
+         "Calcula predicción e intervalos al 95 %."
+        ],
+        [
+         "mean_ci_lower / mean_ci_upper",
+         "Intervalo de confianza de la recta (resistencia media)."
+        ],
+        [
+         "obs_ci_lower / obs_ci_upper",
+         "Intervalo de predicción (una mezcla concreta)."
+        ],
+        [
+         "dentro = (...).mean()",
+         "Cobertura: la parte de los ensayos de prueba que cae dentro de su intervalo."
+        ],
+        [
+         "df['Cemento'].min() <= 300 <= df['Cemento'].max()",
+         "Comprueba que 300 kg/m³ está dentro del rango con datos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Cemento: 300 kg/m³\nResistencia estimada: 37.2 MPa\nRango del 95 %:       de 8.4 a 65.9 MPa\nIntervalo de confianza de la recta (95 %): de 36.1 a 38.2 MPa  <- la resistencia MEDIA de las mezclas con 300 kg/m³\nIntervalo de predicción (95 %):            de 8.4 a 65.9 MPa  <- la resistencia de UNA mezcla concreta\n\nCobertura medida en los ensayos de prueba: 97.6 % (debería rondar el 95 %)\n\n==============================================================================\n                 coef    std err          t      P>|t|      [0.025      0.975]\n------------------------------------------------------------------------------\nconst         13.7852      1.439      9.581      0.000      10.961      16.609\nCemento        0.0779      0.005     16.407      0.000       0.069       0.087\n==============================================================================\n\nRango de cemento con datos: 102 a 540 kg/m³\n¿300 kg/m³ está dentro del rango? True"
+      },
+      {
+       "t": "kpis",
+       "items": [
+        {
+         "v": "37,2 MPa",
+         "x": "resistencia estimada con 300 kg/m³",
+         "c": "#38bdf8"
+        },
+        {
+         "v": "8,4 – 65,9",
+         "x": "rango de predicción del 95 % (MPa)",
+         "c": "#fbbf24"
+        },
+        {
+         "v": "97,6 %",
+         "x": "cobertura en los ensayos de prueba",
+         "c": "#4ade80"
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Intervalo",
+        "Valores (MPa)",
+        "Qué responde"
+       ],
+       "filas": [
+        [
+         "Confianza de la recta (95 %)",
+         "36,1 a 38,2",
+         "¿Cuál es la resistencia media de las mezclas con 300 kg/m³?"
+        ],
+        [
+         "Predicción (95 %)",
+         "8,4 a 65,9",
+         "¿Qué resistencia tendrá UNA mezcla concreta con 300 kg/m³?"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Un rango de ±29 MPa",
+       "x": "El intervalo de predicción va de 8,4 a 65,9 MPa: ±29 MPa alrededor de la estimación. Casi cualquier resistencia razonable cabe en él. Es honesto: con solo el cemento no se puede decir mucho más. La media, en cambio, está bien estimada (36 a 38 MPa), porque tenemos muchos ensayos."
+      },
+      {
+       "t": "h",
+       "x": "Con otros contenidos de cemento (reto 1)"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Cemento (kg/m³)",
+        "Estimación (MPa)",
+        "Rango del 95 % (MPa)"
+       ],
+       "filas": [
+        [
+         "150",
+         "25,5",
+         "−3,3 a 54,3"
+        ],
+        [
+         "200",
+         "29,4",
+         "0,6 a 58,1"
+        ],
+        [
+         "300",
+         "37,2",
+         "8,4 a 65,9"
+        ],
+        [
+         "400",
+         "44,9",
+         "16,2 a 73,7"
+        ],
+        [
+         "500",
+         "52,7",
+         "23,9 a 81,6"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Un rango que baja de cero",
+       "x": "Con 150 kg/m³ el límite inferior es −3,3 MPa: una resistencia negativa no existe. Es un recordatorio de que la recta es una aproximación y de que el intervalo asume que los errores son iguales en todo el rango. Una buena señal de que el modelo es demasiado simple."
+      },
+      {
+       "t": "h",
+       "x": "¿Cumple lo que promete?"
+      },
+      {
+       "t": "kpis",
+       "items": [
+        {
+         "v": "97,6 %",
+         "x": "ensayos de prueba dentro de su intervalo",
+         "c": "#4ade80"
+        },
+        {
+         "v": "95 %",
+         "x": "lo prometido",
+         "c": "#fbbf24"
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cobertura",
+       "x": "Un intervalo del 95 % debería contener al 95 % de los ensayos nuevos. Aquí contiene al 97,6 %: cumple, y con algo de holgura. Es decir, el intervalo es fiable, aunque ancho."
+      },
+      {
+       "t": "graf",
+       "modo": "banda",
+       "x": "Mueve el cemento: la predicción es el punto blanco y su rango del 95 %, la barra amarilla. Prueba con 600 kg/m³."
+      },
+      {
+       "t": "leer",
+       "ver": "La predicción de resistencia (punto) y su rango del 95 % (barra) para el cemento que elijas.",
+       "leer": "Mira cuánto mide la barra: cuanto más larga, menos precisa es la predicción.",
+       "dice": "La barra es larguísima en todo el rango: la predicción tiene poca precisión.",
+       "ojo": "Con más de 540 kg/m³ no hay ensayos: es extrapolar y no hay que fiarse."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Resistencia estimada con 300 kg/m³",
+         "37.2 MPa"
+        ],
+        [
+         "Rango de predicción del 95 %",
+         "8.4 a 65.9 MPa"
+        ],
+        [
+         "Intervalo de confianza de la recta",
+         "36.1 a 38.2 MPa"
+        ],
+        [
+         "Cobertura en prueba",
+         "97.6 %"
+        ],
+        [
+         "¿300 kg/m³ dentro del rango?",
+         "True"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué diferencia hay entre el intervalo de confianza y el de predicción?",
+      "ok": "El de confianza es para la media; el de predicción, para un caso concreto",
+      "mal": [
+       "Ninguna",
+       "El de predicción es más estrecho",
+       "El de confianza es para los atípicos"
+      ],
+      "exp": "El de predicción siempre es más ancho."
+     },
+     {
+      "q": "¿Cuál es la resistencia estimada con 300 kg/m³?",
+      "ok": "Unos 37 MPa",
+      "mal": [
+       "Unos 3 MPa",
+       "Unos 370 MPa",
+       "Unos 80 MPa"
+      ],
+      "exp": "37,2 MPa."
+     },
+     {
+      "q": "¿Cuál es el rango de predicción del 95 %?",
+      "ok": "De 8,4 a 65,9 MPa",
+      "mal": [
+       "De 36,1 a 38,2",
+       "De 0 a 1",
+       "De 30 a 40"
+      ],
+      "exp": "Muy ancho."
+     },
+     {
+      "q": "¿Por qué el rango de predicción es tan ancho?",
+      "ok": "Porque el cemento solo explica una parte de la resistencia",
+      "mal": [
+       "Porque hay un error",
+       "Porque faltan filas",
+       "Porque la recta es curva"
+      ],
+      "exp": "Mucha variación sin explicar."
+     },
+     {
+      "q": "¿Qué mide la cobertura?",
+      "ok": "La parte de los ensayos de prueba que cae dentro del intervalo",
+      "mal": [
+       "La pendiente",
+       "El R²",
+       "El número de filas"
+      ],
+      "exp": "Debería rondar el 95 %."
+     },
+     {
+      "q": "La cobertura medida es 97,6 %. ¿Cumple lo prometido?",
+      "ok": "Sí: es de al menos el 95 %",
+      "mal": [
+       "No, es demasiado baja",
+       "No se puede saber",
+       "Es imposible"
+      ],
+      "exp": "Cumple con holgura."
+     },
+     {
+      "q": "¿Entre qué valores de cemento hay datos?",
+      "ok": "Entre 102 y 540 kg/m³",
+      "mal": [
+       "Entre 0 y 1.000",
+       "Entre 50 y 200",
+       "Entre 300 y 600"
+      ],
+      "exp": "Rango válido."
+     },
+     {
+      "q": "Predecir con 800 kg/m³ de cemento sería…",
+      "ok": "Extrapolar: no hay ensayos tan ricos",
+      "mal": [
+       "Más fiable",
+       "Exacto",
+       "Igual de fiable"
+      ],
+      "exp": "Fuera del rango no hay que fiarse."
+     },
+     {
+      "q": "Con 150 kg/m³, el límite inferior del intervalo es −3,3 MPa. ¿Qué indica?",
+      "ok": "Que la recta es una aproximación: una resistencia negativa no existe",
+      "mal": [
+       "Que el hormigón tiene resistencia negativa",
+       "Que hay un error de código",
+       "Que el cemento es perjudicial"
+      ],
+      "exp": "Aviso de modelo demasiado simple."
+     },
+     {
+      "q": "¿Para qué sirve dar un rango y no solo un número?",
+      "ok": "Para mostrar cuánta incertidumbre tiene la predicción",
+      "mal": [
+       "Para que parezca más preciso",
+       "Para ahorrar cálculo",
+       "Para cambiar las unidades"
+      ],
+      "exp": "Una predicción sin rango engaña."
+     },
+     {
+      "q": "El intervalo de confianza de la recta (36,1 a 38,2) es muy estrecho porque…",
+      "ok": "Hay muchos ensayos para estimar la media",
+      "mal": [
+       "Es un error",
+       "Los ensayos son iguales",
+       "El modelo es perfecto"
+      ],
+      "exp": "Estimar la media es más fácil que predecir un caso."
+     },
+     {
+      "q": "Si el 95 % de los ensayos de prueba cayera fuera del intervalo, ¿qué significaría?",
+      "ok": "Que el intervalo no cumple lo que promete",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que el intervalo es muy ancho",
+       "Que hay datos de más"
+      ],
+      "exp": "Cobertura mal calibrada."
+     },
+     {
+      "q": "¿Qué librería calcula los intervalos aquí?",
+      "ok": "statsmodels",
+      "mal": [
+       "matplotlib",
+       "pandas",
+       "ucimlrepo"
+      ],
+      "exp": "OLS y get_prediction."
+     },
+     {
+      "q": "¿Qué significa alpha=0.05?",
+      "ok": "Un intervalo del 95 %",
+      "mal": [
+       "5 datos",
+       "Un 5 % de error exacto",
+       "Un intervalo del 5 %"
+      ],
+      "exp": "1 − 0,05 = 0,95."
+     },
+     {
+      "q": "Con más variables, el rango de predicción debería…",
+      "ok": "Estrecharse",
+      "mal": [
+       "Ensancharse",
+       "Desaparecer",
+       "Quedarse igual siempre"
+      ],
+      "exp": "Explicas más, te equivocas menos."
+     },
+     {
+      "q": "Una recta con intervalo de ±29 MPa…",
+      "ok": "Sirve para ver una tendencia, no para dimensionar",
+      "mal": [
+       "Es perfecta para diseñar",
+       "Es exacta",
+       "Tiene R² = 1"
+      ],
+      "exp": "Imprecisa."
+     },
+     {
+      "q": "¿Qué intervalo usarías para decir «esta mezcla concreta tendrá…»?",
+      "ok": "El de predicción",
+      "mal": [
+       "El de confianza",
+       "Ninguno",
+       "El de la media"
+      ],
+      "exp": "Para un caso concreto."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Contar el resultado en cinco frases",
+   "fuente": "Cuaderno de Colab · Resistencia del hormigón según el cemento (UCI nº 165, Concrete Compressive Strength)",
+   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Resumir el proyecto con una plantilla de cinco frases: pregunta, datos, resultado, limitaciones y conclusión."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "El cuaderno rellena la plantilla con tus propios números."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Saber contar un resultado, también uno modesto, es tan importante como calcularlo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Copiar este texto en tu informe o en la web."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Frase",
+        "Qué cuenta",
+        "Ejemplo del proyecto"
+       ],
+       "filas": [
+        [
+         "1. Pregunta",
+         "Qué queríamos saber",
+         "¿Qué resistencia tiene el hormigón según su cemento?"
+        ],
+        [
+         "2. Datos",
+         "Con qué lo estudiamos",
+         "1.030 ensayos reales, cemento entre 102 y 540 kg/m³"
+        ],
+        [
+         "3. Resultado",
+         "Qué salió, con números",
+         "+7,8 MPa por cada 100 kg/m³; R² = 0,25"
+        ],
+        [
+         "4. Limitaciones",
+         "Qué no se puede afirmar",
+         "Una sola variable; error típico grande; ensayos de laboratorio"
+        ],
+        [
+         "5. Conclusión",
+         "Qué hacer con ello",
+         "Estimación orientativa con rango ancho; usar más variables"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "rango_ini, rango_fin = df[\"Cemento\"].min(), df[\"Cemento\"].max()\nsigno = \"sube\" if pendiente > 0 else \"baja\"\n\nprint(\"1. Pregunta: ¿qué resistencia tiene el hormigón según el cemento que lleva?\")\nprint(f\"2. Datos: {len(df)} ensayos reales de laboratorio, con cemento entre {rango_ini:.0f} y {rango_fin:.0f} kg/m³.\")\nprint(f\"3. Resultado: por cada 100 kg/m³ más de cemento, la resistencia {signo} unos {abs(pendiente)*100:.1f} MPa (R² = {r2:.2f}: el cemento explica solo el {r2*100:.0f} % de la variación).\")\nprint(f\"4. Limitaciones: con una sola variable el error típico es grande (MAE = {mae:.1f} MPa) y faltan otras como la edad del hormigón o el agua; son ensayos de laboratorio de unas mezclas concretas.\")\nprint(f\"5. Conclusión: con 300 kg/m³ de cemento la resistencia estimada es de unos {pred['mean'].iloc[0]:.0f} MPa, pero el rango del 95 % va de {pred['obs_ci_lower'].iloc[0]:.0f} a {pred['obs_ci_upper'].iloc[0]:.0f} MPa: para afinar hay que usar más variables (regresión múltiple).\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "rango_ini, rango_fin",
+         "El mínimo y máximo de cemento con datos."
+        ],
+        [
+         "signo = 'sube' if pendiente > 0 else 'baja'",
+         "Elige la palabra según el signo de la pendiente."
+        ],
+        [
+         "print(f'...')",
+         "Escribe cada frase insertando tus números."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "1. Pregunta: ¿qué resistencia tiene el hormigón según el cemento que lleva?\n2. Datos: 1030 ensayos reales de laboratorio, con cemento entre 102 y 540 kg/m³.\n3. Resultado: por cada 100 kg/m³ más de cemento, la resistencia sube unos 7.8 MPa (R² = 0.25: el cemento explica solo el 25 % de la variación).\n4. Limitaciones: con una sola variable el error típico es grande (MAE = 11.6 MPa) y faltan otras como la edad del hormigón o el agua; son ensayos de laboratorio de unas mezclas concretas.\n5. Conclusión: con 300 kg/m³ de cemento la resistencia estimada es de unos 37 MPa, pero el rango del 95 % va de 8 a 66 MPa: para afinar hay que usar más variables (regresión múltiple)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Frase que no debes escribir",
+       "x": "«El cemento determina la resistencia del hormigón.» La regresión simple muestra una relación moderada, no prueba que el cemento sea la única causa: la edad, el agua y los aditivos también cuentan."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Retos para consolidar",
+       "x": "1) Básico: cambia 300 kg/m³ por 200, 250, 350 y 450 en el paso 9 y compara las predicciones y sus rangos. 2) Intermedio: cambia test_size (0.30, 0.10) y mira cómo cambian R², RMSE y MAE. 3) Avanzado: repite el proyecto con log(Edad) como entrada y compara R² y residuos."
+      },
+      {
+       "t": "gauge",
+       "valor": 0.252,
+       "etq": "R² en ensayos de prueba · explica el 25 % de la variación"
+      },
+      {
+       "t": "graf",
+       "modo": "banda",
+       "x": "Y la predicción con su rango, como la contarías en la frase 5."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Frases",
+         "5"
+        ],
+        [
+         "Resultado",
+         "+7.8 MPa por cada 100 kg/m³; R² = 0.25"
+        ],
+        [
+         "Conclusión",
+         "37 MPa con 300 kg/m³, rango de 8 a 66 MPa"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas frases tiene la plantilla?",
+      "ok": "Cinco",
+      "mal": [
+       "Tres",
+       "Diez",
+       "Una"
+      ],
+      "exp": "Pregunta, datos, resultado, limitaciones, conclusión."
+     },
+     {
+      "q": "¿Qué cuenta la frase 1?",
+      "ok": "La pregunta que queríamos responder",
+      "mal": [
+       "El resultado",
+       "Las limitaciones",
+       "El código"
+      ],
+      "exp": "Plantea el problema."
+     },
+     {
+      "q": "¿Qué cuenta la frase 3?",
+      "ok": "El resultado, con números",
+      "mal": [
+       "La pregunta",
+       "La licencia",
+       "El código"
+      ],
+      "exp": "Ejemplo: +7,8 MPa y R² = 0,25."
+     },
+     {
+      "q": "¿Qué debe incluir la frase de limitaciones?",
+      "ok": "Lo que el modelo no permite afirmar",
+      "mal": [
+       "Solo los aciertos",
+       "La licencia",
+       "El código"
+      ],
+      "exp": "Una sola variable, error grande…"
+     },
+     {
+      "q": "¿Qué frase NO debes escribir?",
+      "ok": "«El cemento determina la resistencia del hormigón»",
+      "mal": [
+       "«El cemento explica el 25 % de la variación»",
+       "«Hay una relación moderada»",
+       "«Faltan variables»"
+      ],
+      "exp": "Correlación no es causalidad."
+     },
+     {
+      "q": "¿Por qué es importante contar un R² bajo con honestidad?",
+      "ok": "Porque saber contar un resultado modesto es parte del trabajo",
+      "mal": [
+       "Porque no importa",
+       "Para esconderlo",
+       "Para borrar el modelo"
+      ],
+      "exp": "La honestidad evita malas decisiones."
+     },
+     {
+      "q": "¿Cuál es la conclusión práctica de este proyecto?",
+      "ok": "Es una estimación orientativa con rango ancho; para afinar hay que usar más variables",
+      "mal": [
+       "Es un modelo exacto",
+       "El cemento no influye",
+       "Hay que usar menos datos"
+      ],
+      "exp": "Siguiente paso: regresión múltiple."
+     },
+     {
+      "q": "¿Por qué se incluye el rango de predicción en la conclusión?",
+      "ok": "Para no dar una falsa sensación de precisión",
+      "mal": [
+       "Por estética",
+       "Para alargar el texto",
+       "No se incluye"
+      ],
+      "exp": "Honestidad."
+     },
+     {
+      "q": "¿Qué proponen los retos?",
+      "ok": "Cambiar el cemento, el reparto y probar con log(Edad)",
+      "mal": [
+       "Borrar los datos",
+       "Cambiar de dataset",
+       "No hay retos"
+      ],
+      "exp": "Para consolidar."
+     },
+     {
+      "q": "¿Qué variable explicó más por sí sola, tras transformarla?",
+      "ok": "log(Edad)",
+      "mal": [
+       "El agua",
+       "Las cenizas",
+       "El árido fino"
+      ],
+      "exp": "R² = 0,29."
+     },
+     {
+      "q": "¿Qué se puede decir de este modelo con R² = 0,25?",
+      "ok": "Muestra una tendencia útil, pero no sirve para predecir con precisión",
+      "mal": [
+       "Que es perfecto",
+       "Que no hay relación",
+       "Que explica el 75 %"
+      ],
+      "exp": "El 75 % queda sin explicar."
+     },
+     {
+      "q": "Una buena conclusión debería…",
+      "ok": "Decir qué se puede hacer con el resultado y qué no",
+      "mal": [
+       "Esconder las limitaciones",
+       "Repetir los datos",
+       "No incluir números"
+      ],
+      "exp": "Resultado + límites."
+     }
+    ]
+   }
+  }
  }
 }

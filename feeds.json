@@ -1055,36 +1055,33 @@
     {
       "id": "hormigon-cemento",
       "titulo": "Resistencia del hormigón según el cemento",
-      "estado": "idea",
+      "estado": "proximo",
       "area": "ingeniería",
       "tipo": "Regresión",
       "tecnica": "Regresión lineal simple",
-      "descripcion": "Predecir la resistencia del hormigón a partir de la cantidad de cemento.",
+      "descripcion": "Predecir la resistencia a compresión del hormigón a partir de los kilos de cemento por metro cúbico, con ensayos reales de laboratorio, y descubrir qué aspecto tiene un modelo flojo.",
       "dataset": {
-        "nombre": "Concrete Compressive Strength (UCI)",
+        "nombre": "Concrete Compressive Strength (UCI, I-Cheng Yeh)",
         "url": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
-        "verificado": false
+        "verificado": true
       },
-      "objetivo": "Practicar la recta simple con datos de ingeniería civil y ver cuándo una sola variable se queda corta.",
-      "datos": "Ensayos reales de laboratorio de mezclas de hormigón.",
+      "objetivo": "Repetir la regresión lineal simple con datos de ingeniería civil y aprender algo nuevo: qué hacer cuando la relación existe pero es moderada. Medir el modelo contra un modelo base, comparar el cemento con las demás variables, dar un rango de predicción honesto y ver por qué una sola variable se queda corta.",
+      "datos": "1.030 ensayos reales de laboratorio de mezclas de hormigón (I-Cheng Yeh, 1998): cemento, escoria, ceniza volante, agua, superplastificante, áridos y edad en días. Aquí usamos solo el cemento (entrada, kg por m³ de mezcla) y la resistencia a compresión (salida, MPa). Licencia CC BY 4.0.",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn",
-        "matplotlib"
+        "statsmodels"
       ],
-      "metrica": "R², RMSE y MAE.",
-      "esquema": [
-        "Cargar los datos y revisarlos.",
-        "Dibujar resistencia frente a cemento.",
-        "Ajustar la recta y evaluar con datos de prueba.",
-        "Comparar con otra variable de entrada.",
-        "Anotar límites."
-      ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Ensayos de laboratorio de unas mezclas concretas.",
-      "codigo": "",
-      "entrega": {},
+      "metrica": "R², RMSE y MAE (en MPa), comparados con un modelo base; intervalo de predicción del 95 % y su cobertura; R² de cada variable por separado.",
+      "esquema": null,
+      "resultados": "La recta ajustada es resistencia = 0,0779 × cemento + 13,79: por cada 100 kg/m³ más de cemento, unos 7,8 MPa más. Con ensayos de prueba (que el modelo no vio): R² = 0,25, RMSE = 13,9 y MAE = 11,6 MPa; solo un 14 % menos de error que predecir siempre la media (RMSE 16,05). Con otros repartos el R² va de 0,17 a 0,32. Para 300 kg/m³ estima 37 MPa, pero el rango de predicción del 95 % va de 8 a 66 MPa y cubre al 97,6 % de los ensayos de prueba. Entre las variables, solas, gana log(Edad) (R² = 0,29) al cemento (0,25); juntas suben a 0,55.",
+      "limitaciones": "Son ensayos de laboratorio de unas mezclas concretas: no sirven para dimensionar una estructura real. Con una sola variable el error es grande (MAE ≈ 32 % de la resistencia media) y el rango de predicción, enorme (±29 MPa); con 150 kg/m³ su límite inferior es negativo, lo cual es imposible. Hay 25 filas idénticas en la tabla original que pueden hacer los resultados algo optimistas. Solo es fiable entre 102 y 540 kg/m³. Con un modelo flojo, la nota cambia mucho según el reparto entrenamiento/prueba.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb"
+      },
       "noticias_palabras": [
         "hormigón",
         "concrete",
@@ -1092,8 +1089,265 @@
       ],
       "bloque": "regresion",
       "nivel": "basico",
-      "tiempo": "45 min",
-      "dificultad": 3
+      "tiempo": "1 h",
+      "dificultad": 3,
+      "flujo": {
+        "entrada": [
+          "🧱",
+          "Cemento",
+          "entrada (x) · kg/m³"
+        ],
+        "modelo": [
+          "⚙️",
+          "Recta",
+          "y = m·x + b"
+        ],
+        "salida": [
+          "🏗️",
+          "Resistencia",
+          "salida (y) · MPa"
+        ]
+      },
+      "registros": "1.030 ensayos reales · UCI",
+      "conclusion": "El cemento por sí solo explica solo el 25 % de la variación de la resistencia, con un error típico de 11,6 MPa, y mejora un 14 % al modelo base. La recta tiene la forma adecuada (los residuos no dibujan curva ni abanico): lo que falta son variables. La edad (en logaritmo) explica más que el cemento y, juntas, llegan a R² = 0,55. Es el paso natural hacia la regresión múltiple.",
+      "graficos_texto": [
+        [
+          "1 · Nube de puntos",
+          "Cada punto es un ensayo. La nube sube, pero es muy ancha: con el mismo cemento hay resistencias muy distintas."
+        ],
+        [
+          "2 · Recta de regresión",
+          "La recta calculada con los ensayos de entrenamiento y dibujada sobre los de prueba. Marca la tendencia, no a cada ensayo."
+        ],
+        [
+          "3 · Análisis de residuos",
+          "El error de cada predicción (real − predicho). Se reparte alrededor del cero con una banda muy ancha: no es un fallo de forma, sino de información."
+        ]
+      ],
+      "pasos": [
+        {
+          "titulo": "Datos, correlación y un aviso: qué vamos a mirar",
+          "que": "Repasar qué es una tabla de datos, la correlación y el aviso de Anscombe.",
+          "como": "Con el nivel básico del libro: variables X e Y, los cinco comandos de pandas, el gráfico de dispersión, la correlación r y el cuarteto de Anscombe.",
+          "porque": "Hay que saber leer una tabla y una nube de puntos, y recordar que los números resumen pueden engañar.",
+          "para": "Llegar al código sabiendo qué vamos a mirar y por qué un R² bajo no es un fallo.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.1",
+              "p": 6,
+              "t": "Qué es un dataset: la tabla de datos"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.1",
+              "p": 8,
+              "t": "Mirar antes de calcular: el gráfico de dispersión"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.1",
+              "p": 18,
+              "t": "Un aviso importante: el cuarteto de Anscombe"
+            }
+          ]
+        },
+        {
+          "titulo": "Descargar y abrir los datos",
+          "que": "Traer la tabla de ensayos de hormigón y quedarnos con cemento y resistencia.",
+          "como": "Con ucimlrepo se descarga el conjunto nº 165 de UCI. Una función busca las columnas por nombre y comprobamos con assert que las unidades tienen sentido.",
+          "porque": "Antes de analizar nada hay que saber con qué se trabaja y en qué unidades.",
+          "para": "Tener la tabla en Python, lista para usar.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.3",
+              "p": 5,
+              "t": "El archivo CSV y sus separadores"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.3",
+              "p": 7,
+              "t": "Los «supermercados» de datos"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.3",
+              "p": 8,
+              "t": "Pandas en diez minutos"
+            }
+          ]
+        },
+        {
+          "titulo": "Revisar la tabla",
+          "que": "Mirar la tabla, buscar huecos, filas repetidas y atípicos.",
+          "como": "head(), describe(), isna().sum(), duplicated() y la regla del rango intercuartílico (IQR).",
+          "porque": "Conviene conocer los datos antes de modelar: sus rangos, si hay huecos y si hay filas repetidas o valores extremos.",
+          "para": "Saber entre qué cantidades de cemento es válido el modelo.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.3",
+              "p": 9,
+              "t": "EDA en cinco preguntas"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.3",
+              "p": 11,
+              "t": "Valores que faltan"
+            }
+          ]
+        },
+        {
+          "titulo": "Dibujar el diagrama de dispersión",
+          "que": "Dibujar un punto por ensayo y medir la correlación.",
+          "como": "plt.scatter dibuja la nube; corr() mide la relación con el cemento y con cada variable.",
+          "porque": "Hay que mirar antes de calcular: así se ve si una recta tiene sentido y cuánto explica.",
+          "para": "Ver la tendencia y anticipar un R² bajo.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.1",
+              "p": 8,
+              "t": "Mirar antes de calcular: el gráfico de dispersión"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.5",
+              "p": 4,
+              "t": "¿Por qué diagnosticar? El cuarteto de Anscombe"
+            }
+          ]
+        },
+        {
+          "titulo": "Separar entrenamiento y prueba",
+          "que": "Dividir los ensayos en 80 % para entrenar y 20 % para probar, y fijar un modelo base.",
+          "como": "train_test_split con random_state=42; modelo base = predecir siempre la media; 5 repartos distintos.",
+          "porque": "Para medir con ensayos nuevos, y para ver cuánto cambian las notas con un modelo flojo.",
+          "para": "Tener una prueba justa y un rival mínimo al que ganar.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.8",
+              "p": 8,
+              "t": "El modelo de referencia («el tonto»)"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.8",
+              "p": 7,
+              "t": "Train/test: no te examines con las preguntas que ya viste"
+            }
+          ]
+        },
+        {
+          "titulo": "Ajustar la recta",
+          "que": "Encontrar la mejor recta resistencia = m · cemento + b.",
+          "como": "LinearRegression().fit() calcula m y b con mínimos cuadrados. Con deslizadores puedes probar otras rectas y ver su error.",
+          "porque": "La mejor recta es la que deja los errores al cuadrado más pequeños.",
+          "para": "Tener una fórmula para predecir.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.2",
+              "p": 13,
+              "t": "La fórmula de la pendiente y el intercepto"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.2",
+              "p": 19,
+              "t": "Qué significan m y b"
+            }
+          ]
+        },
+        {
+          "titulo": "Evaluar con ensayos nuevos",
+          "que": "Medir cuánto se equivoca la recta con ensayos de prueba.",
+          "como": "R², RMSE y MAE, comparados con el modelo base.",
+          "porque": "Un R² bajo es información: dice cuánto explica la variable.",
+          "para": "Saber si el modelo es útil o hay que buscar más variables.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.1",
+              "p": 12,
+              "t": "R²: ¿cuánto explica la recta?"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.4",
+              "p": 4,
+              "t": "Las métricas, a fondo"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.8",
+              "p": 9,
+              "t": "El modelo de referencia («el tonto»)"
+            }
+          ]
+        },
+        {
+          "titulo": "Mirar los errores y buscar otra variable",
+          "que": "Estudiar los residuos y comparar el cemento con las demás variables.",
+          "como": "Gráfico de residuos, histograma de errores y una regresión por cada variable con la misma partición.",
+          "porque": "Los errores grandes y repartidos al azar indican que faltan variables; la comparación enseña cuál aporta más.",
+          "para": "Decidir el siguiente paso: sumar variables.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.5",
+              "p": 5,
+              "t": "Los 4 gráficos de diagnóstico"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.4",
+              "p": 7,
+              "t": "Residuos: seis patrones con números"
+            }
+          ]
+        },
+        {
+          "titulo": "Poner un rango a la predicción",
+          "que": "Predecir con 300 kg/m³ y dar un rango del 95 %.",
+          "como": "statsmodels calcula los intervalos de confianza y de predicción; comprobamos la cobertura con los ensayos de prueba.",
+          "porque": "Una predicción sin rango da una falsa sensación de precisión.",
+          "para": "Saber cuánto fiarse de una predicción concreta.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.8",
+              "p": 5,
+              "t": "Los dos intervalos en un ejemplo"
+            },
+            {
+              "r": "modulo-1",
+              "s": "1.1",
+              "p": 15,
+              "t": "Interpolar sí, extrapolar con cuidado"
+            }
+          ]
+        },
+        {
+          "titulo": "Contar el resultado en cinco frases",
+          "que": "Resumir el proyecto con una plantilla de cinco frases.",
+          "como": "Pregunta, datos, resultado, limitaciones y conclusión, con tus números.",
+          "porque": "Saber contar un resultado, también uno modesto, es parte del trabajo.",
+          "para": "Copiar el texto en tu informe o en la web.",
+          "ayuda": [
+            {
+              "r": "modulo-1",
+              "s": "1.1",
+              "p": 25,
+              "t": "Cómo contar tus resultados: plantilla de informe en 5 frases"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "potencia-central-regresion-multiple",
@@ -2492,7 +2746,11 @@
         "Regresion_Lineal__nivel_básico.pdf"
       ],
       "ayuda_nivel": "regresion-basico",
-      "palabra": "basico|b sico"
+      "palabra": "basico|b sico",
+      "ayuda_tambien": [
+        "regresion-medio",
+        "regresion-avanzado"
+      ]
     },
     {
       "id": "modulo-1-medio",
@@ -3273,7 +3531,776 @@
       "palabra": "medio",
       "ayuda_nivel": "regresion-medio",
       "ayuda_tambien": [
-        "regresion-basico"
+        "regresion-basico",
+        "regresion-avanzado"
+      ]
+    },
+    {
+      "id": "modulo-1-avanzado",
+      "titulo": "Módulo 1 · Nivel avanzado · Regresión lineal simple",
+      "autor": "Book Profesional IA · Edición 2025-2026",
+      "archivo": "Regresion_Lineal_nivel_avanzado.pdf",
+      "descripcion": "Apuntes de nivel avanzado: inferencia, bootstrap, validación, diagnóstico formal (Cook, leverage, errores robustos), atípicos, fuga de datos y casos de estudio completos. Ayuda para los proyectos de regresión de nivel avanzado y para ir más allá en los demás.",
+      "submodulos": [
+        {
+          "n": "1.1",
+          "titulo": "Práctica con datasets reales",
+          "nivel": "avanzado",
+          "paginas": 28,
+          "sub": "Inferencia, validación y diagnóstico con datos reales",
+          "secciones": [
+            [
+              "1",
+              "Cómo usar este documento",
+              3
+            ],
+            [
+              "2",
+              "Objetivos, requisitos y modelo estadístico",
+              5
+            ],
+            [
+              "3",
+              "Seis formas de ajustar la misma recta",
+              6
+            ],
+            [
+              "4",
+              "Inferencia: cuánta confianza merece cada número",
+              8
+            ],
+            [
+              "5",
+              "Diagnóstico y transformaciones (Auto MPG)",
+              11
+            ],
+            [
+              "6",
+              "Comparar modelos: R² ajustado, AIC y BIC",
+              13
+            ],
+            [
+              "7",
+              "Validación y sobreajuste",
+              14
+            ],
+            [
+              "8",
+              "Valores atípicos, leverage e influencia",
+              16
+            ],
+            [
+              "9",
+              "Fuga de datos y otras trampas",
+              18
+            ],
+            [
+              "10",
+              "Heterocedasticidad en la práctica: errores robustos y WLS (Advertising)",
+              20
+            ],
+            [
+              "11",
+              "Cuánto pesa el tamaño de la muestra",
+              22
+            ],
+            [
+              "12",
+              "Caso de estudio: longitud y peso de peces (Fish Market)",
+              23
+            ],
+            [
+              "13",
+              "Caso de estudio: coste del seguro, edad y fumadores (Insurance)",
+              25
+            ],
+            [
+              "14",
+              "Pipeline reutilizable y tabla maestra",
+              27
+            ],
+            [
+              "15",
+              "Problemas resueltos de nivel universitario",
+              29
+            ],
+            [
+              "16",
+              "Mini-test de 14 preguntas con explicación",
+              32
+            ],
+            [
+              "17",
+              "Checklist del analista antes de publicar un resultado",
+              34
+            ],
+            [
+              "18",
+              "Glosario del nivel",
+              35
+            ],
+            [
+              "19",
+              "Siguiente paso",
+              36
+            ]
+          ]
+        },
+        {
+          "n": "1.2",
+          "titulo": "Mínimos cuadrados: la matemática de la recta",
+          "nivel": "avanzado",
+          "paginas": 29,
+          "sub": "Geometría, varianzas, Gauss-Markov y la cara numérica de MCO",
+          "secciones": [
+            [
+              "1",
+              "Cómo usar este documento",
+              3
+            ],
+            [
+              "2",
+              "Objetivos, requisitos y marco de supuestos",
+              5
+            ],
+            [
+              "3",
+              "Forma matricial: las ecuaciones normales",
+              6
+            ],
+            [
+              "4",
+              "Geometría: mínimos cuadrados como proyección",
+              7
+            ],
+            [
+              "5",
+              "La precisión de los estimadores: Var(m), Var(b) y Cov(b, m)",
+              8
+            ],
+            [
+              "6",
+              "Predicción: varianza de ŷ e intervalos ₀",
+              10
+            ],
+            [
+              "7",
+              "Insesgadez y teorema de Gauss-Markov",
+              12
+            ],
+            [
+              "8",
+              "Cuando G3 falla: mínimos cuadrados ponderados",
+              14
+            ],
+            [
+              "9",
+              "Máxima verosimilitud y el estimador de σ²",
+              16
+            ],
+            [
+              "10",
+              "Descenso de gradiente: llegar al fondo del cuenco paso a paso",
+              18
+            ],
+            [
+              "11",
+              "Ruido en x: el sesgo de atenuación",
+              20
+            ],
+            [
+              "12",
+              "L1 frente a L2: regresión por la mediana y robustez",
+              22
+            ],
+            [
+              "13",
+              "Regresión por el origen: cuando b = 0 se impone",
+              23
+            ],
+            [
+              "14",
+              "Aritmética en el ordenador: condicionamiento y centrado",
+              25
+            ],
+            [
+              "15",
+              "Problemas resueltos de nivel universitario",
+              27
+            ],
+            [
+              "16",
+              "Mini-test de 14 preguntas con explicación",
+              29
+            ],
+            [
+              "17",
+              "Checklist del analista matemático",
+              31
+            ],
+            [
+              "18",
+              "Glosario del nivel",
+              32
+            ],
+            [
+              "19",
+              "Siguiente paso",
+              33
+            ]
+          ]
+        },
+        {
+          "n": "1.3",
+          "titulo": "El ecosistema del dato (Kaggle, UCI, OpenML)",
+          "nivel": "avanzado",
+          "paginas": 24,
+          "sub": "Validación por reglas, datos faltantes MCAR/MAR/MNAR, censura, fugas y reproducibilidad",
+          "secciones": [
+            [
+              "1",
+              "Cómo usar este documento",
+              3
+            ],
+            [
+              "2",
+              "Objetivos, requisitos y repaso formal",
+              4
+            ],
+            [
+              "3",
+              "Lectura robusta y eficiente de CSV",
+              4
+            ],
+            [
+              "4",
+              "Validación por reglas",
+              6
+            ],
+            [
+              "5",
+              "Mecanismos de datos faltantes: MCAR, MAR y MNAR",
+              8
+            ],
+            [
+              "6",
+              "Evaluar imputadores con valores ocultos",
+              10
+            ],
+            [
+              "7",
+              "Atípicos: IQR, z y MAD",
+              11
+            ],
+            [
+              "8",
+              "Datos censurados: el modelo Tobit",
+              13
+            ],
+            [
+              "9",
+              "Fugas de datos y pipelines",
+              14
+            ],
+            [
+              "10",
+              "Reproducibilidad: versiones, semillas y huella de los datos",
+              16
+            ],
+            [
+              "11",
+              "Telemetría de sensores: picos, congelados y huecos",
+              17
+            ],
+            [
+              "12",
+              "Problemas de universidad",
+              18
+            ],
+            [
+              "13",
+              "Ejercicios propuestos con solución",
+              19
+            ],
+            [
+              "14",
+              "Examen: test de 14 preguntas",
+              21
+            ],
+            [
+              "15",
+              "Checklist profesional y compendio",
+              23
+            ],
+            [
+              "16",
+              "Glosario del nivel",
+              24
+            ],
+            [
+              "17",
+              "Siguiente paso",
+              24
+            ]
+          ]
+        },
+        {
+          "n": "1.4",
+          "titulo": "Evaluación del modelo",
+          "nivel": "avanzado",
+          "paginas": 16,
+          "sub": "Sesgo-varianza, optimismo, bootstrap, validación por grupos/tiempo e intervalos conformales",
+          "secciones": [
+            [
+              "1",
+              "Cómo usar este documento",
+              3
+            ],
+            [
+              "2",
+              "Objetivos y requisitos",
+              3
+            ],
+            [
+              "3",
+              "Descomposición sesgo-varianza",
+              4
+            ],
+            [
+              "4",
+              "Optimismo del error de entrenamiento",
+              5
+            ],
+            [
+              "5",
+              "Leave-one-out sin reajustar",
+              6
+            ],
+            [
+              "6",
+              "Elegir K en la validación cruzada",
+              6
+            ],
+            [
+              "7",
+              "Incertidumbre de la métrica: bootstrap",
+              8
+            ],
+            [
+              "8",
+              "Validación por grupos",
+              9
+            ],
+            [
+              "9",
+              "Validación en series temporales",
+              10
+            ],
+            [
+              "10",
+              "Costes asimétricos",
+              10
+            ],
+            [
+              "11",
+              "Intervalos de predicción conformales",
+              11
+            ],
+            [
+              "12",
+              "Ejercicios resueltos",
+              13
+            ],
+            [
+              "13",
+              "Examen (16 preguntas)",
+              13
+            ],
+            [
+              "14",
+              "Checklist profesional",
+              16
+            ],
+            [
+              "15",
+              "Siguiente paso",
+              16
+            ]
+          ]
+        },
+        {
+          "n": "1.5",
+          "titulo": "Diagnóstico de la regresión",
+          "nivel": "avanzado",
+          "paginas": 13,
+          "sub": "Errores robustos, ponderación, Box-Cox, enmascaramiento y regresión robusta",
+          "secciones": [
+            [
+              "1",
+              "Cómo usar este documento",
+              3
+            ],
+            [
+              "2",
+              "Objetivos y requisitos",
+              3
+            ],
+            [
+              "3",
+              "Heterocedasticidad: cuánto miente el intervalo clásico",
+              4
+            ],
+            [
+              "4",
+              "Mínimos cuadrados ponderados (WLS)",
+              5
+            ],
+            [
+              "5",
+              "Autocorrelación: el IC que se cae a pedazos",
+              5
+            ],
+            [
+              "6",
+              "Box-Cox: elegir la transformación con datos",
+              6
+            ],
+            [
+              "7",
+              "Influencia: Cook verificado y enmascaramiento",
+              7
+            ],
+            [
+              "8",
+              "Regresión robusta: Huber, Theil-Sen y RANSAC",
+              8
+            ],
+            [
+              "9",
+              "Cuando los tests protestan demasiado",
+              9
+            ],
+            [
+              "10",
+              "Ejercicios resueltos",
+              10
+            ],
+            [
+              "11",
+              "Examen (16 preguntas)",
+              11
+            ],
+            [
+              "12",
+              "Checklist profesional",
+              13
+            ],
+            [
+              "13",
+              "Siguiente paso",
+              13
+            ]
+          ]
+        },
+        {
+          "n": "1.6",
+          "titulo": "Guía de los 4 gráficos de diagnóstico",
+          "nivel": "avanzado",
+          "paginas": 11,
+          "sub": "Residuos estudentizados, contornos de Cook, bandas del Q-Q y orden de las correcciones",
+          "secciones": [
+            [
+              "1",
+              "Cómo usar este documento",
+              3
+            ],
+            [
+              "2",
+              "Objetivos y requisitos",
+              3
+            ],
+            [
+              "3",
+              "La matemática del gráfico 4",
+              4
+            ],
+            [
+              "4",
+              "Leer el Q-Q a ojo: cuánto nos podemos fiar",
+              4
+            ],
+            [
+              "5",
+              "Potencia y falsas alarmas de las alarmas",
+              6
+            ],
+            [
+              "6",
+              "Varios problemas a la vez: ¿qué se corrige primero?",
+              7
+            ],
+            [
+              "7",
+              "Ejercicios resueltos",
+              8
+            ],
+            [
+              "8",
+              "Examen (16 preguntas)",
+              9
+            ],
+            [
+              "9",
+              "Checklist profesional",
+              11
+            ],
+            [
+              "10",
+              "Siguiente paso",
+              11
+            ]
+          ]
+        },
+        {
+          "n": "1.7",
+          "titulo": "Aplicando el diagnóstico al proyecto energético",
+          "nivel": "avanzado",
+          "paginas": 11,
+          "sub": "Modelar la varianza, ponderar con pesos estimados y medir qué remedio funciona",
+          "secciones": [
+            [
+              "1",
+              "Cómo usar este documento",
+              3
+            ],
+            [
+              "2",
+              "Objetivos y entorno",
+              3
+            ],
+            [
+              "3",
+              "La varianza como función",
+              3
+            ],
+            [
+              "4",
+              "FGLS: ponderar con pesos estimados",
+              4
+            ],
+            [
+              "5",
+              "Simulación Monte Carlo de los remedios",
+              5
+            ],
+            [
+              "6",
+              "Intervalos de predicción con varianza variable",
+              6
+            ],
+            [
+              "7",
+              "Reglas de decisión para producción",
+              8
+            ],
+            [
+              "8",
+              "Ejercicios resueltos",
+              8
+            ],
+            [
+              "9",
+              "Test de 16 preguntas",
+              8
+            ],
+            [
+              "10",
+              "Checklist imprimible",
+              11
+            ],
+            [
+              "11",
+              "Glosario del nivel",
+              11
+            ],
+            [
+              "12",
+              "Siguiente paso",
+              11
+            ]
+          ]
+        },
+        {
+          "n": "1.8",
+          "titulo": "Predecir con honestidad: intervalos y train/test",
+          "nivel": "avanzado",
+          "paginas": 12,
+          "sub": "El «+1» como leverage, intervalos conformal y validación que respeta el tiempo",
+          "secciones": [
+            [
+              "1",
+              "Cómo usar este documento",
+              3
+            ],
+            [
+              "2",
+              "Objetivos y entorno",
+              3
+            ],
+            [
+              "3",
+              "Derivación: el «+1» es el ruido; h₀ es el leverage",
+              4
+            ],
+            [
+              "4",
+              "Supuestos y cobertura condicional",
+              5
+            ],
+            [
+              "5",
+              "Intervalos conformal (split)",
+              5
+            ],
+            [
+              "6",
+              "Intervalos tras transformar",
+              7
+            ],
+            [
+              "7",
+              "Validación según la estructura de los datos",
+              7
+            ],
+            [
+              "8",
+              "Reglas de decisión",
+              8
+            ],
+            [
+              "9",
+              "Ejercicios resueltos",
+              8
+            ],
+            [
+              "10",
+              "Test de 16 preguntas",
+              9
+            ],
+            [
+              "11",
+              "Checklist imprimible",
+              11
+            ],
+            [
+              "12",
+              "Glosario del nivel",
+              11
+            ],
+            [
+              "13",
+              "Siguiente paso",
+              12
+            ]
+          ]
+        },
+        {
+          "n": "1.9",
+          "titulo": "Inferencia en la regresión simple",
+          "nivel": "avanzado",
+          "paginas": 15,
+          "sub": "Distribuciones exactas, robustez, potencia, F/Wald/LR, p-hacking, bandas simultáneas y visión bayesiana",
+          "secciones": [
+            [
+              "1",
+              "Cómo usar este documento",
+              3
+            ],
+            [
+              "2",
+              "Fundamento teórico",
+              3
+            ],
+            [
+              "3",
+              "Robustez a la normalidad",
+              4
+            ],
+            [
+              "4",
+              "Heterocedasticidad y apalancamiento: cuándo falla",
+              4
+            ],
+            [
+              "5",
+              "Potencia exacta y efecto mínimo detectable",
+              5
+            ],
+            [
+              "6",
+              "Tres contrastes: F, Wald y razón de verosimilitudes",
+              6
+            ],
+            [
+              "7",
+              "p-hacking y maldición del ganador",
+              6
+            ],
+            [
+              "8",
+              "Bandas simultáneas de Working-Hotelling",
+              7
+            ],
+            [
+              "9",
+              "Equivalencia (TOST): demostrar que no hay efecto relevante",
+              8
+            ],
+            [
+              "10",
+              "Visión bayesiana",
+              9
+            ],
+            [
+              "11",
+              "Ejercicios resueltos",
+              9
+            ],
+            [
+              "12",
+              "Mini-proyecto",
+              10
+            ],
+            [
+              "13",
+              "Test de autoevaluación (30 preguntas)",
+              10
+            ],
+            [
+              "14",
+              "Checklist",
+              14
+            ],
+            [
+              "15",
+              "Cierre del Módulo 1",
+              15
+            ]
+          ]
+        }
+      ],
+      "alternativos": [
+        "Regresion_Lineal_nivel_avanzado.pdf",
+        "Regresion Lineal nivel avanzado.pdf",
+        "Regresion_Lineal__nivel_avanzado.pdf",
+        "Modulo 1 nivel avanzado all.pdf",
+        "Modulo_1_nivel_avanzado_all.pdf"
+      ],
+      "palabra": "avanzado",
+      "ayuda_nivel": "regresion-avanzado",
+      "ayuda_tambien": [
+        "regresion-basico",
+        "regresion-medio"
       ]
     }
   ],
