@@ -534,7 +534,7 @@ JUEGO_CSS = r"""
 .jg-kp div{background:var(--superficie2);border-radius:8px;padding:8px 10px;text-align:center}
 .jg-kp small{display:block;color:var(--suave);font-size:.72rem;text-transform:uppercase}.jg-kp b{font-family:monospace;font-size:1.05rem}
 .jg-pred{display:grid;gap:10px;margin-top:10px}.jg-pred label{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.jg-pred input{width:150px;padding:8px 10px;border-radius:8px;border:1px solid var(--linea);background:var(--superficie2);color:var(--tinta);font-size:1rem}
+.jg-det{margin-top:10px}.jg-det summary{cursor:pointer;color:var(--acento)}.jg-pred input{width:150px;padding:8px 10px;border-radius:8px;border:1px solid var(--linea);background:var(--superficie2);color:var(--tinta);font-size:1rem}
 .jg-btn{padding:11px 22px;border-radius:999px;border:1px solid var(--acento);background:rgba(56,189,248,.16);color:var(--acento);font-weight:700;font-size:1rem;cursor:pointer}
 .jg-btn:disabled{opacity:.4;cursor:not-allowed}
 .jg-aviso{color:#fbbf24;font-size:.88rem;min-height:1.2em}
@@ -559,7 +559,7 @@ JUEGO_JS = r"""
 (function(){
 'use strict';
 var raiz=document.getElementById('jg'); if(!raiz) return;
-var CASOS=__CASOS__, NIVEL='regresion-basico', CLAVE='mm-juego:'+NIVEL, NP=40, PROY='../proyectos/potencia-central-regresion-simple-paso-';
+var CASOS=__CASOS__, NIVEL='__NIVEL__', MEDIO=('__NIVEL__'==='regresion-medio'), CLAVE='mm-juego:'+NIVEL, NP=40, PROY='../proyectos/potencia-central-regresion-simple-paso-';
 var ultimo=-1, S=null, cache={};
 function $(s,c){return (c||document).querySelector(s);}
 function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
@@ -630,9 +630,10 @@ function prepara(c,D){
   var ia=ols(x,y), ev=evalua(x,y,ia.m,ia.b);
   var rg=xmx-xmn;
   return {c:c,N:N,x:x,y:y,ex:ex,ey:ey,ia:ia,ev:ev,xout:xmx+0.3*rg,xmn:xmn,xmx:xmx,
-          ymn:Math.min.apply(null,y),ymx:Math.max.apply(null,y),um:0,yc:ia.my,ub:ia.my,reveal:false,ans:{},intento:0,nota1:null};
+          ymn:Math.min.apply(null,y),ymx:Math.max.apply(null,y),um:MEDIO?null:0,yc:ia.my,ub:ia.my,reveal:false,ans:{},intento:0,nota1:null};
 }
 function pinta_ronda(){
+  if(MEDIO) return pinta_medio();
   var c=S.c, ia=S.ia, mR=2.5*Math.abs(ia.m), yrg=0.75*(S.ymx-S.ymn), un_x=c.xu||c.xq;
   var L=['A','B','C'];
   raiz.innerHTML=
@@ -673,6 +674,7 @@ function actualiza(){
   dibuja();
 }
 function valida(){
+  if(MEDIO) return valida_medio();
   var ok=true,f=[1,2,5,6]; f.forEach(function(n){ if(!$('input[name=q'+n+']:checked')) ok=false; });
   $$('.jg-p').forEach(function(e){ if(num(e.value)===null) ok=false; });
   $('#jg-comp').disabled=!ok; $('#jg-aviso').textContent=ok?'':'Responde todas las preguntas y escribe las tres predicciones para poder comparar.';
@@ -695,7 +697,7 @@ function dibuja(sel){
   g.fillStyle='rgba(56,189,248,.7)'; S.x.forEach(function(v,i){g.beginPath();g.arc(X(v),Y(S.y[i]),3,0,6.3);g.fill();});
   g.save(); g.beginPath(); g.rect(L,T,W-L-R,H-T-B); g.clip();
   function recta(m,b,col,dash,w){g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(X(xa),Y(m*xa+b));g.lineTo(X(xb),Y(m*xb+b));g.stroke();g.setLineDash([]);}
-  recta(S.um,S.ub,'#60a5fa',[],2.5);
+  if(S.um!==null&&isFinite(S.um)&&isFinite(S.ub)) recta(S.um,S.ub,'#60a5fa',[],2.5);
   if(S.reveal) recta(S.ia.m,S.ia.b,'#4ade80',[7,5],2.5);
   g.restore();
   ['A','B','C'].forEach(function(l,i){
@@ -709,6 +711,7 @@ function dibuja(sel){
   });
 }
 function comparar(){
+  if(MEDIO) return comparar_medio();
   var c=S.c, ia=S.ia, L=['A','B','C'];
   S.reveal=true; S.pu=$$('.jg-p').map(function(e){return num(e.value);}); S.pa=S.ex.map(function(v){return ia.m*v+ia.b;});
   var ans={}; [1,2,5,6].forEach(function(n){ans[n]=$('input[name=q'+n+']:checked').value;});
@@ -758,10 +761,120 @@ function comparar(){
   '<p class="jg-fuente"><b>Sobre estos datos:</b> '+esc(c.nota)+'</p><p class="jg-fuente">Fuente: '+esc(c.fuente)+'. '+esc(c.licencia)+'</p>'+
   '<button class="jg-btn" id="jg-rep">Reintentar este caso (no puntúa)</button> <button class="jg-btn" id="jg-nueva">Nueva ronda con otro caso</button></section>';
   $('#jg-comp').disabled=true; $$('#jg input').forEach(function(e){e.disabled=true;});
-  $('#jg-rep').addEventListener('click',function(){ S.um=0; S.yc=S.ia.my; S.ub=S.ia.my; S.reveal=false; S.intento++; window.scrollTo(0,0); pinta_ronda(); });
+  $('#jg-rep').addEventListener('click',function(){ S.um=MEDIO?null:0; S.yc=S.ia.my; S.ub=S.ia.my; S.reveal=false; S.intento++; window.scrollTo(0,0); pinta_ronda(); });
   $('#jg-nueva').addEventListener('click',function(){window.scrollTo(0,0); nuevaRonda();});
   dibuja(); dibuja('#jg-cv2');
   $('#jg-res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function csvDescarga(){
+  var t=S.c.xl.replace(/[;,]/g,' ')+','+S.c.yl.replace(/[;,]/g,' ')+'\n'; S.x.forEach(function(v,i){t+=v+','+S.y[i]+'\n';});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'})); a.download='registros-'+S.c.id+'.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+function opsPorc(r2){
+  var c=Math.round(r2*100), v=[c,100-c,Math.round(c/2),Math.min(99,c+25),Math.max(1,c-25)], o=[],i;
+  for(i=0;i<v.length&&o.length<3;i++){ if(o.indexOf(v[i])<0&&Math.abs(v[i]-c)+0===Math.abs(v[i]-c)&&(i===0||Math.abs(v[i]-c)>=8)) o.push(v[i]); }
+  while(o.length<3) o.push(Math.max(1,Math.min(99,c+10*o.length+10)));
+  return {ops:shuffle(o.map(function(x){return [String(x),'Alrededor del '+x+' %'];})),cor:String(c)};
+}
+function pinta_medio(){
+  var c=S.c, ia=S.ia, L=['A','B','C'], po=opsPorc(ia.r2); S.po=po;
+  var pen=shuffle([['ok','Lo que cambia '+esc(c.yq)+' por cada unidad que aumenta '+esc(c.xq)],['b','El valor de '+esc(c.yq)+' cuando '+esc(c.xq)+' vale 0'],['r2','Cuánto de bien se ajusta la recta a los puntos']]);
+  var filas=S.x.map(function(v,i){return '<tr><td>'+(i+1)+'</td><td>'+fmt(v,c.xd)+'</td><td>'+fmt(S.y[i],c.yd+1)+'</td></tr>';}).join('');
+  raiz.innerHTML=
+  '<section class="jg-card"><div class="jg-etq">'+(c.sint?'Caso sintético (inventado)':'Caso real '+(c.total-c.libres+1)+' de '+c.total)+(S.intento?' · repetición, no puntúa':'')+' · Nivel medio: con cálculos</div>'+
+  '<h2>'+esc(c.titulo)+'</h2><p>'+esc(c.contexto)+'</p><p class="jg-tarea"><b>Tu misión:</b> '+esc(c.mision)+'</p>'+
+  '<p class="jg-datos">Tienes <b>'+NP+'</b> registros reales (de '+fmt(S.N,0)+' que tiene la tabla completa). <b>'+esc(c.xn)+'</b>'+un(c.xu)+' es x y <b>'+esc(c.yn)+'</b>'+un(c.yu)+' es y. En este nivel <b>calculas tú</b> la recta con cualquier herramienta (Excel, Colab, calculadora) y escribes los resultados.</p></section>'+
+  '<section class="jg-card"><h3>Los datos</h3><div class="jg-cv"><canvas id="jg-cv"></canvas></div>'+
+  '<p class="jg-leyenda"><span class="p1"></span> registros reales · <span class="p2"></span> tu recta (aparece cuando escribes m y b) · líneas ámbar: los tres valores de x que tendrás que predecir</p>'+
+  '<p><button class="jg-btn" id="jg-csv" type="button">⬇ Descargar los '+NP+' registros (CSV)</button></p>'+
+  '<details class="jg-det"><summary>Ver la tabla de datos</summary><div class="jg-sc"><table class="jg-tb"><thead><tr><th>#</th><th>'+esc(c.xl)+'</th><th>'+esc(c.yl)+'</th></tr></thead><tbody>'+filas+'</tbody></table></div></details></section>'+
+  '<section class="jg-card"><h3>Tus cálculos</h3>'+
+  '<div class="jg-q"><b>1. La recta de mínimos cuadrados.</b> Pendiente m e intercepto b de y = m·x + b. Usa punto como decimal o coma.<div class="jg-pred">'+
+  '<label><span>Pendiente m ('+esc(c.yu||'y')+' por cada '+esc(c.xpor||c.xu||'unidad de x')+')</span><input type="text" inputmode="decimal" class="jg-in" id="jg-im" placeholder="m"></label>'+
+  '<label><span>Intercepto b'+un(c.yu)+'</span><input type="text" inputmode="decimal" class="jg-in" id="jg-ib" placeholder="b"></label></div></div>'+
+  '<div class="jg-q"><b>2. El error de tu recta sobre los '+NP+' registros.</b> SSE = suma de los errores al cuadrado, y R².<div class="jg-pred">'+
+  '<label><span>SSE</span><input type="text" inputmode="decimal" class="jg-in" id="jg-isse" placeholder="SSE"></label>'+
+  '<label><span>R² (entre 0 y 1)</span><input type="text" inputmode="decimal" class="jg-in" id="jg-ir2" placeholder="R²"></label></div></div>'+
+  '<div class="jg-q"><b>3. Predice con tu recta</b> '+esc(c.yq)+un(c.yu)+' en cada caso:<div class="jg-pred">'+
+  S.ex.map(function(v,i){return '<label><span>'+L[i]+': '+esc(c.xn)+' = <b>'+fmt(v,c.xd)+'</b>'+sp(c.xu)+'</span><input type="text" inputmode="decimal" class="jg-p" data-i="'+i+'" placeholder="predicción"></label>';}).join('')+'</div></div>'+
+  q_radio(5,'Te piden predecir para '+esc(c.xq)+' = '+fmt(S.xout,c.xd)+sp(c.xu)+', fuera del rango de tus datos ('+fmt(S.xmn,c.xd)+' a '+fmt(S.xmx,c.xd)+'). ¿Qué haces?',[['si','Me fío: la recta lo calcula igual'],['no','No me fío: no hay datos ahí, es extrapolar']])+
+  q_radio(6,'Con el R² de la mejor recta, ¿qué porcentaje de la variación de '+esc(c.yq)+' explica la recta?',po.ops)+
+  q_radio(7,'¿Qué significa la pendiente m?',pen)+
+  '<p class="jg-aviso" id="jg-aviso"></p><button class="jg-btn" id="jg-comp" disabled>Comparar con la IA</button></section>'+
+  '<div id="jg-res"></div>';
+  $('#jg-csv').addEventListener('click',csvDescarga);
+  function ev(){ var m=num($('#jg-im').value), b=num($('#jg-ib').value); S.um=(m!==null&&b!==null)?m:null; S.ub=b; dibuja(); valida(); }
+  $('#jg-im').addEventListener('input',ev); $('#jg-ib').addEventListener('input',ev);
+  $$('#jg input[type=radio]').forEach(function(e){e.addEventListener('change',valida);});
+  $$('.jg-p,.jg-in').forEach(function(e){e.addEventListener('input',valida);});
+  $('#jg-comp').addEventListener('click',comparar); valida(); dibuja();
+}
+function valida_medio(){
+  var ok=true; [5,6,7].forEach(function(n){ if(!$('input[name=q'+n+']:checked')) ok=false; });
+  $$('.jg-p,.jg-in').forEach(function(e){ if(num(e.value)===null) ok=false; });
+  $('#jg-comp').disabled=!ok; $('#jg-aviso').textContent=ok?'':'Escribe todos los cálculos y responde las preguntas para poder comparar.';
+}
+function tramo(err,t1,t2,pt){return err<=t1?pt:(err<=t2?pt/2:0);}
+function comparar_medio(){
+  var c=S.c, ia=S.ia, L=['A','B','C'];
+  S.reveal=true; S.pu=$$('.jg-p').map(function(e){return num(e.value);}); S.pa=S.ex.map(function(v){return ia.m*v+ia.b;});
+  var m=num($('#jg-im').value), b=num($('#jg-ib').value), sseU=num($('#jg-isse').value), r2U=num($('#jg-ir2').value);
+  S.um=m; S.ub=b;
+  var eu=evalua(S.x,S.y,m,b), yc=m*ia.mx+b, dy=Math.abs(yc-ia.my);
+  var pM=tramo(Math.abs(m-ia.m)/Math.abs(ia.m),0.03,0.10,10), pB=tramo(dy,0.15*S.ev.rmse,0.5*S.ev.rmse,10);
+  var pS=tramo(Math.abs(sseU-eu.sse)/eu.sse,0.05,0.15,8), r2Real=1-eu.sse/ia.sst, pR=tramo(Math.abs(r2U-r2Real),0.02,0.05,7);
+  var ptsPred=0, filas='';
+  S.ex.forEach(function(v,i){
+    var eU=Math.abs(S.pu[i]-S.ey[i]), eA=Math.abs(S.pa[i]-S.ey[i]), p=10*Math.max(0,1-eU/(3*S.ev.rmse)); ptsPred+=p;
+    filas+='<tr><td>'+L[i]+'</td><td>'+fmt(v,c.xd)+'</td><td>'+fmt(S.pu[i],c.yd+1)+'</td><td>'+fmt(S.pa[i],c.yd+1)+'</td><td><b>'+fmt(S.ey[i],c.yd+1)+'</b></td><td>'+fmt(eU,c.yd+1)+'</td><td>'+fmt(eA,c.yd+1)+'</td><td>'+(eU<eA?'<span class="jg-ok">Tú</span>':(eU===eA?'Empate':'IA'))+'</td></tr>';
+  });
+  var ans={}; [5,6,7].forEach(function(n){ans[n]=$('input[name=q'+n+']:checked').value;});
+  var NOM={si:'Me fío',no:'No me fío (extrapolar)',ok:'Lo que cambia y por cada unidad de x',b:'El valor de y cuando x vale 0',r2:'Cuánto se ajusta la recta'};
+  var conc=[{n:5,t:'Extrapolar',cor:'no',paso:9,exp:'Fuera del rango de los datos la recta no tiene información: es una extrapolación.',nom:NOM[ans[5]],cn:NOM.no,w:12},
+            {n:6,t:'Qué explica el R²',cor:po_c(),paso:7,exp:'R² = '+fmt(ia.r2,3)+': la recta explica ≈ '+fmt(ia.r2*100,0)+' % de la variación de y.',nom:'Alrededor del '+ans[6]+' %',cn:'Alrededor del '+po_c()+' %',w:12},
+            {n:7,t:'Significado de la pendiente',cor:'ok',paso:6,exp:'La pendiente es el cambio de y por cada unidad que aumenta x. El valor en x = 0 es b y el ajuste es R².',nom:NOM[ans[7]],cn:NOM.ok,w:11}];
+  function po_c(){return S.po.cor;}
+  var ptsConc=0, tc='';
+  conc.forEach(function(q){var ok=ans[q.n]===q.cor; if(ok) ptsConc+=q.w; q.ok=ok;
+    tc+='<tr><td>'+esc(q.t)+'</td><td>'+esc(q.nom)+'</td><td>'+esc(q.cn)+'</td><td>'+(ok?'<span class="jg-ok">✓</span>':'<span class="jg-ko">✗</span>')+'</td><td>'+esc(q.exp)+'</td></tr>';});
+  var ptsCalc=pM+pB+pS+pR, nota=Math.round(ptsCalc+ptsPred+ptsConc), cal=nota>=85?'Sobresaliente':nota>=70?'Notable':nota>=50?'Aprobado':'A repasar';
+  var aciertos=[],fallos=[];
+  (pM===10?aciertos:fallos).push(pM===10?'Pendiente correcta.':'Tu pendiente ('+fs(m)+') se aparta de la de mínimos cuadrados ('+fs(ia.m)+'). <a href="'+PROY+'6.html">Repasa el paso 6</a>.');
+  (pB===10?aciertos:fallos).push(pB===10?'Tu recta pasa por donde debe en el centro de los datos.':'Tu recta queda a '+fs(dy)+sp(c.yu)+' de la correcta en el centro de los datos. Revisa el intercepto.');
+  (pS===8?aciertos:fallos).push(pS===8?'SSE coherente con tu recta.':'El SSE que escribes ('+fs(sseU)+') no corresponde a tu recta (sería '+fs(eu.sse)+'). <a href="'+PROY+'6.html">Repasa el paso 6</a>.');
+  (pR===7?aciertos:fallos).push(pR===7?'R² coherente con tu recta.':'Tu R² ('+fmt(r2U,3)+') no corresponde a tu recta (sería '+fmt(r2Real,3)+'). <a href="'+PROY+'7.html">Repasa el paso 7</a>.');
+  if(ptsPred<18) fallos.push('Tus predicciones se alejan del valor real. Compruébalas sustituyendo x en tu recta.');
+  var gan=0; S.ex.forEach(function(v,i){ if(Math.abs(S.pu[i]-S.ey[i])<Math.abs(S.pa[i]-S.ey[i])) gan++; });
+  if(gan>0) aciertos.push('En '+gan+' de 3 predicciones te acercaste más al valor real que la IA.');
+  conc.forEach(function(q){ if(q.ok) aciertos.push('Acertaste: '+q.t.toLowerCase()+'.'); else fallos.push('Fallaste: '+q.t.toLowerCase()+'. <a href="'+PROY+q.paso+'.html">Repasa el paso '+q.paso+'</a>.'); });
+  var hist=[]; try{hist=JSON.parse(localStorage.getItem(CLAVE)||'[]');}catch(e){}
+  if(!S.intento){ S.nota1=nota; hist.push({n:nota,c:c.id}); hist=hist.slice(-10); try{localStorage.setItem(CLAVE,JSON.stringify(hist));}catch(e){} if(!c.sint) marca(c.id); }
+  var ult=hist.slice(-3), media=ult.reduce(function(a,b2){return a+b2.n;},0)/ult.length, consejo;
+  if(S.intento) consejo='Repetición de práctica: no puntúa. Tu nota oficial en este caso fue '+S.nota1+'. Esta vez has sacado '+nota+(nota>S.nota1?' (has mejorado).':'.');
+  else if(ult.length>=3&&media>=80) consejo='Tu media de las últimas 3 rondas es '+fmt(media,0)+': estás listo para el nivel avanzado (lo abriremos pronto).';
+  else if(nota<50) consejo='Conviene que repases los pasos indicados antes de otra ronda; si el cálculo te cuesta, practica antes en el nivel básico.';
+  else consejo='Sigue en el nivel medio: con 3 rondas seguidas por encima de 80 de media te propondré subir'+(ult.length>=3?' (ahora llevas '+fmt(media,0)+')':'')+'.';
+  $('#jg-res').innerHTML=
+  '<section class="jg-card jg-nota"><div class="jg-n"><b>'+nota+'</b><small>/ 100</small></div><div><h2>'+cal+'</h2><p>'+consejo+'</p></div></section>'+
+  '<section class="jg-card"><h3>Tu recta contra la de la IA</h3><div class="jg-cv"><canvas id="jg-cv2"></canvas></div>'+
+  '<p class="jg-leyenda"><span class="p2"></span> tu recta · <span class="p3"></span> recta de la IA · ◯ valor real · ■ tu predicción · ◆ predicción de la IA</p>'+
+  '<table class="jg-tb"><thead><tr><th></th><th>Pendiente m</th><th>Intercepto b</th><th>SSE</th><th>R²</th></tr></thead><tbody>'+
+  '<tr><td>Tú (lo que escribiste)</td><td>'+fs(m)+'</td><td>'+fs(b)+'</td><td>'+fs(sseU)+'</td><td>'+fmt(r2U,3)+'</td></tr>'+
+  '<tr><td>Tu recta, calculada</td><td>'+fs(m)+'</td><td>'+fs(b)+'</td><td>'+fs(eu.sse)+'</td><td>'+fmt(r2Real,3)+'</td></tr>'+
+  '<tr><td>IA (mínimos cuadrados)</td><td>'+fs(ia.m)+'</td><td>'+fs(ia.b)+'</td><td>'+fs(S.ev.sse)+'</td><td>'+fmt(ia.r2,3)+'</td></tr></tbody></table>'+
+  '<p class="jg-nota-p">Si calculas bien, tu recta coincide con la de la IA: es el mismo método, y es normal empatar en la recta. Aquí se puntúa que los cálculos sean correctos y coherentes, y lo que decides con ellos.</p></section>'+
+  '<section class="jg-card"><h3>Predicciones sobre datos nuevos</h3><div class="jg-sc"><table class="jg-tb"><thead><tr><th></th><th>'+esc(c.xn)+'</th><th>Tu predicción</th><th>IA</th><th>Valor real</th><th>Tu error</th><th>Error IA</th><th>Más cerca</th></tr></thead><tbody>'+filas+'</tbody></table></div></section>'+
+  '<section class="jg-card"><h3>Preguntas de comprensión</h3><div class="jg-sc"><table class="jg-tb"><thead><tr><th>Pregunta</th><th>Tu respuesta</th><th>Correcta</th><th></th><th>Por qué</th></tr></thead><tbody>'+tc+'</tbody></table></div></section>'+
+  '<section class="jg-card"><h3>Valoración</h3><div class="jg-val"><div><h4>En qué has acertado</h4><ul>'+(aciertos.length?aciertos.map(function(t){return '<li>'+t+'</li>';}).join(''):'<li>Esta vez nada: ¡a por la siguiente!</li>')+'</ul></div>'+
+  '<div><h4>En qué has fallado</h4><ul>'+(fallos.length?fallos.map(function(t){return '<li>'+t+'</li>';}).join(''):'<li>Sin fallos en esta ronda.</li>')+'</ul></div></div>'+
+  '<p class="jg-reparto">Puntuación: cálculos '+fmt(ptsCalc,0)+'/35 · predicciones '+fmt(ptsPred,0)+'/30 · preguntas '+fmt(ptsConc,0)+'/35.</p>'+
+  '<p class="jg-fuente"><b>Sobre estos datos:</b> '+esc(c.nota)+'</p><p class="jg-fuente">Fuente: '+esc(c.fuente)+'. '+esc(c.licencia)+'</p>'+
+  '<button class="jg-btn" id="jg-rep">Reintentar este caso (no puntúa)</button> <button class="jg-btn" id="jg-nueva">Nueva ronda con otro caso</button></section>';
+  $('#jg-comp').disabled=true; $$('#jg input').forEach(function(e){e.disabled=true;});
+  $('#jg-rep').addEventListener('click',function(){ S.um=null; S.reveal=false; S.intento++; window.scrollTo(0,0); pinta_ronda(); });
+  $('#jg-nueva').addEventListener('click',function(){window.scrollTo(0,0); nuevaRonda();});
+  dibuja(); dibuja('#jg-cv2'); $('#jg-res').scrollIntoView({behavior:'smooth',block:'start'});
 }
 window.addEventListener('resize',function(){ if(S&&$('#jg-cv')){ dibuja(); dibuja('#jg-cv2'); } });
 nuevaRonda();
@@ -2535,10 +2648,10 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
         for nombre, clave, desc, activo in niveles:
             subs = [("Básico", "🟢"), ("Medio", "🟡"), ("Avanzado", "🔴")] if clave != "experto" else [("Experto", "⚫")]
             for sub, ico in subs:
-                on = activo and sub == "Básico"
+                on = activo and sub in ("Básico", "Medio")
                 titulo = f"{ico} {nombre} · {sub}" if clave != "experto" else f"{ico} Experto"
                 if on:
-                    tarj.append(f'<a class="jg-nivel on" href="tu-contra-la-ia/regresion-basico.html"><h3>{titulo}</h3><p>{esc(desc)}</p>'
+                    tarj.append(f'<a class="jg-nivel on" href="tu-contra-la-ia/regresion-{sub.lower()}.html"><h3>{titulo}</h3><p>{esc(desc)}</p>'
                                 f'<span class="estado publicado">Disponible · juega ahora</span></a>')
                 else:
                     tarj.append(f'<div class="jg-nivel off"><h3>{titulo}</h3><p>{esc(desc)}</p><span class="estado idea">Próximamente</span></div>')
@@ -2554,17 +2667,19 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
         self.escribir("tu-contra-la-ia.html", self.pagina("Tú contra la IA", cuerpo, "", "juego",
                       descripcion="Compite contra un modelo de IA con datos reales y recibe una valoración."))
         casos = self.casos_juego()
-        cuerpo2 = ('<p class="migas"><a href="../tu-contra-la-ia.html">← Tú contra la IA</a></p>'
-                   '<h2>Regresión · Básico <span class="estado publicado">Ronda de práctica</span></h2>'
-                   '<div id="jg" class="jg"><noscript><p class="vacio">Este juego necesita JavaScript.</p></noscript></div>'
-                   f'<script src="../juego-regresion-basico.js" defer></script>')
-        self.escribir("tu-contra-la-ia/regresion-basico.html", self.pagina("Tú contra la IA · Regresión básico", cuerpo2, "../", "juego",
-                      descripcion="Ronda de regresión básica contra la IA con datos reales."))
+        for sub, niv in (("Básico", "basico"), ("Medio", "medio")):
+            cuerpo2 = ('<p class="migas"><a href="../tu-contra-la-ia.html">← Tú contra la IA</a></p>'
+                       f'<h2>Regresión · {sub} <span class="estado publicado">Ronda de práctica</span></h2>'
+                       '<div id="jg" class="jg"><noscript><p class="vacio">Este juego necesita JavaScript.</p></noscript></div>'
+                       f'<script src="../juego-regresion-{niv}.js" defer></script>')
+            self.escribir(f"tu-contra-la-ia/regresion-{niv}.html", self.pagina(f"Tú contra la IA · Regresión {niv}", cuerpo2, "../", "juego",
+                          descripcion=f"Ronda de regresión ({niv}) contra la IA con datos reales."))
         for c in casos:
             origen = RAIZ / f"juego--{c['id']}.json"
             self.copiar(origen, f"juego/{c['id']}.json")
             self.escribir(f"juego/{c['id']}.js", "window.MMD=window.MMD||{};window.MMD[" + json.dumps(c["id"]) + "]=" + origen.read_text(encoding="utf-8") + ";")
-        self.escribir("juego-regresion-basico.js", JUEGO_JS.replace("__CASOS__", json.dumps(casos, ensure_ascii=False)))
+        for niv in ("regresion-basico", "regresion-medio"):
+            self.escribir(f"juego-{niv}.js", JUEGO_JS.replace("__CASOS__", json.dumps(casos, ensure_ascii=False)).replace("__NIVEL__", niv))
 
     def sobre(self):
         sitio = self.cfg["sitio"]
