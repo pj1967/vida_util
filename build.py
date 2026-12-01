@@ -513,6 +513,261 @@ FAVICON_SVG = '<svg viewBox="4 4 58 58" xmlns="http://www.w3.org/2000/svg" role=
 FAVICON = "data:image/svg+xml," + quote(FAVICON_SVG)
 
 # ----------------------------------------------------------------- interactividad
+JUEGO_CSS = r"""
+.jg{max-width:860px}
+.jg-card{background:var(--superficie);border:1px solid var(--linea);border-radius:14px;padding:18px 20px;margin:16px 0}
+.jg-card h2{margin:4px 0 8px;font-size:1.35rem}.jg-card h3{margin:0 0 12px;font-size:1.1rem}
+.jg-etq{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--acento);color:var(--acento)}
+.jg-tarea{background:rgba(251,191,36,.09);border-left:3px solid #fbbf24;padding:8px 12px;border-radius:6px}
+.jg-datos{color:var(--suave);font-size:.93rem}
+.jg-cv{width:100%}.jg-cv canvas{display:block;width:100%;background:#0b1424;border:1px solid var(--linea);border-radius:10px}
+.jg-leyenda{color:var(--suave);font-size:.85rem;margin:8px 0 0}
+.jg-leyenda span{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:3px}
+.jg-leyenda .p1{background:rgba(56,189,248,.7)}.jg-leyenda .p2{background:#60a5fa;border-radius:2px}.jg-leyenda .p3{background:#4ade80;border-radius:2px}
+.jg-q{margin:18px 0;padding-top:14px;border-top:1px solid var(--linea)}
+.jg-ops{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.jg-ops label{padding:8px 12px;border:1px solid var(--linea);border-radius:8px;cursor:pointer;background:var(--superficie2)}
+.jg-ops label:hover{border-color:var(--acento)}
+.jg-sl{display:grid;gap:12px;margin:12px 0}.jg-sl label{display:block;font-size:.92rem}
+.jg-sl output{float:right;font-family:monospace;color:var(--acento)}.jg-sl input{width:100%}
+.jg-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.jg-kp div{background:var(--superficie2);border-radius:8px;padding:8px 10px;text-align:center}
+.jg-kp small{display:block;color:var(--suave);font-size:.72rem;text-transform:uppercase}.jg-kp b{font-family:monospace;font-size:1.05rem}
+.jg-pred{display:grid;gap:10px;margin-top:10px}.jg-pred label{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.jg-pred input{width:150px;padding:8px 10px;border-radius:8px;border:1px solid var(--linea);background:var(--superficie2);color:var(--tinta);font-size:1rem}
+.jg-btn{padding:11px 22px;border-radius:999px;border:1px solid var(--acento);background:rgba(56,189,248,.16);color:var(--acento);font-weight:700;font-size:1rem;cursor:pointer}
+.jg-btn:disabled{opacity:.4;cursor:not-allowed}
+.jg-aviso{color:#fbbf24;font-size:.88rem;min-height:1.2em}
+.jg-nota{display:flex;gap:20px;align-items:center;border-color:#4ade80}
+.jg-n{min-width:110px;text-align:center}.jg-n b{font-size:3.2rem;line-height:1;color:#4ade80}.jg-n small{display:block;color:var(--suave)}
+.jg-tb{width:100%;border-collapse:collapse;font-size:.9rem}.jg-tb th,.jg-tb td{padding:7px 9px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+.jg-tb th{color:var(--suave);font-size:.78rem;text-transform:uppercase}
+.jg-sc{overflow-x:auto}.jg-ok{color:#4ade80;font-weight:700}.jg-ko{color:#fb7185;font-weight:700}
+.jg-val{display:grid;grid-template-columns:1fr 1fr;gap:18px}.jg-val h4{margin:0 0 6px}.jg-val ul{margin:0;padding-left:18px}.jg-val li{margin:4px 0}
+.jg-bcalc{display:block;color:var(--suave);font-size:.84rem}.jg-bcalc b{color:var(--acento);font-family:monospace}
+.jg-nota-p,.jg-fuente,.jg-reparto{color:var(--suave);font-size:.88rem}
+.jg-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:16px 0}
+.jg-nivel{display:flex;flex-direction:column;gap:6px;background:var(--superficie);border:1px solid var(--linea);border-radius:12px;padding:14px 16px}
+.jg-nivel.on{border-color:var(--acento)}.jg-nivel.off{opacity:.55}.jg-nivel h3{margin:0;font-size:1.02rem}.jg-nivel p{margin:0;color:var(--suave);font-size:.88rem}
+.jg-pasos{counter-reset:p;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.jg-pasos li{counter-increment:p;background:var(--superficie);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.jg-pasos li:before{content:counter(p);display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:rgba(56,189,248,.18);color:var(--acento);font-weight:700;margin-right:8px}
+@media(max-width:640px){.jg-val{grid-template-columns:1fr}.jg-nota{flex-direction:column;text-align:center}}
+"""
+
+JUEGO_JS = r"""
+(function(){
+'use strict';
+var raiz=document.getElementById('jg'); if(!raiz) return;
+var CASOS=__CASOS__, NIVEL='regresion-basico', CLAVE='mm-juego:'+NIVEL, NP=40, PROY='../proyectos/potencia-central-regresion-simple-paso-';
+var ultimo=-1, S=null, cache={};
+function $(s,c){return (c||document).querySelector(s);}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+function fmt(v,d){return v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fs(v){var a=Math.abs(v); if(a===0) return '0'; var d=Math.max(0,Math.min(6,3-Math.floor(Math.log(a)/Math.LN10))); return fmt(v,d);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function un(u){return u?' ('+esc(u)+')':'';}
+function sp(u){return u?' '+esc(u):'';}
+function num(s){var v=parseFloat(String(s).replace(',','.')); return isFinite(v)?v:null;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function cargar(c){
+  if(c.D) return Promise.resolve(c.D);
+  if(!cache[c.id]) cache[c.id]=new Promise(function(ok,fail){
+    function porScript(){var s=document.createElement('script'); s.onload=function(){if(window.MMD&&window.MMD[c.id]) ok(window.MMD[c.id]); else fail(new Error('no'));}; s.onerror=function(){fail(new Error('no'));}; s.src=c.src.replace(/[.]json$/,'.js'); document.head.appendChild(s);}
+    if(location.protocol==='file:'){porScript();return;}
+    fetch(c.src).then(function(r){if(!r.ok) throw new Error('no'); return r.json();}).then(ok,porScript);
+  });
+  return cache[c.id];
+}
+function ols(x,y){
+  var n=x.length,mx=0,my=0,i; for(i=0;i<n;i++){mx+=x[i];my+=y[i];} mx/=n; my/=n;
+  var sxx=0,sxy=0,syy=0; for(i=0;i<n;i++){sxx+=(x[i]-mx)*(x[i]-mx); sxy+=(x[i]-mx)*(y[i]-my); syy+=(y[i]-my)*(y[i]-my);}
+  var m=sxy/sxx,b=my-m*mx,r=sxy/Math.sqrt(sxx*syy); return {m:m,b:b,r:r,r2:r*r,sst:syy,mx:mx,my:my};
+}
+function evalua(x,y,m,b){var sse=0,i; for(i=0;i<x.length;i++){var e=y[i]-(m*x[i]+b); sse+=e*e;} return {sse:sse,rmse:Math.sqrt(sse/x.length)};}
+function ticks(a,b,n){var paso=(b-a)/n,p=Math.pow(10,Math.floor(Math.log(paso)/Math.LN10)),f=paso/p,q=f<1.5?1:f<3?2:f<7?5:10; paso=q*p; var t=[],v=Math.ceil(a/paso)*paso; for(;v<=b+1e-9;v+=paso) t.push(v); return t;}
+
+var CJ=CLAVE+':jugados';
+function jugados(){try{return JSON.parse(localStorage.getItem(CJ)||'[]');}catch(e){return [];}}
+function marca(id){var j=jugados(); if(j.indexOf(id)<0) j.push(id); try{localStorage.setItem(CJ,JSON.stringify(j));}catch(e){}}
+var PLANT=[
+ {t:'Horas de estudio y nota del examen',ctx:'Eres profesor y quieres saber cuánto influye el tiempo de estudio en la nota de un examen tipo test.',mis:'estimar la nota de tres alumnos según las horas que estudiaron.',xn:'Horas de estudio',xq:'las horas de estudio',xu:'h',xd:1,yn:'Nota del examen',yq:'la nota del examen',yu:'puntos',yd:1,x0:0.5,x1:12,y0:25,y1:92,xl:'Horas de estudio (h)',yl:'Nota (sobre 100)'},
+ {t:'Temperatura y venta de helados',ctx:'Gestionas un quiosco de helados en una playa y quieres prever cuántos venderás según el calor que haga.',mis:'estimar las ventas diarias de tres días según su temperatura máxima.',xn:'Temperatura máxima',xq:'la temperatura máxima',xu:'°C',xd:0,yn:'Helados vendidos',yq:'los helados vendidos',yu:'unidades',yd:0,x0:16,x1:38,y0:40,y1:420,xl:'Temperatura máxima (°C)',yl:'Helados vendidos al día'},
+ {t:'Viento y potencia de un aerogenerador',ctx:'Trabajas en un parque eólico y quieres anticipar la potencia que entregará un aerogenerador según el viento.',mis:'estimar la potencia de tres momentos según la velocidad del viento.',xn:'Velocidad del viento',xq:'la velocidad del viento',xu:'m/s',xd:1,yn:'Potencia entregada',yq:'la potencia entregada',yu:'kW',yd:0,x0:3.5,x1:12.5,y0:60,y1:1150,xl:'Velocidad del viento (m/s)',yl:'Potencia (kW)'},
+ {t:'Horas de motor y desgaste de un álabe',ctx:'Eres técnico de mantenimiento aeronáutico y mides el desgaste de los álabes de turbina en cada inspección boroscópica.',mis:'estimar el desgaste de tres álabes según las horas de funcionamiento del motor.',xn:'Horas de funcionamiento',xq:'las horas de funcionamiento',xu:'h',xd:0,yn:'Desgaste del borde del álabe',yq:'el desgaste del álabe',yu:'mm',yd:2,x0:300,x1:6000,y0:0.05,y1:0.9,xl:'Horas de funcionamiento (h)',yl:'Desgaste (mm)'},
+ {t:'Kilómetros y precio de un coche usado',ctx:'Vendes coches de ocasión y quieres fijar un precio razonable según el kilometraje.',mis:'estimar el precio de tres coches según sus kilómetros.',xn:'Kilometraje',xq:'el kilometraje',xu:'km',xd:0,yn:'Precio',yq:'el precio',yu:'€',yd:0,x0:10000,x1:200000,y0:19000,y1:4500,xl:'Kilometraje (km)',yl:'Precio (€)'},
+ {t:'Superficie y precio de una vivienda',ctx:'Trabajas en una inmobiliaria y quieres tasar pisos de un mismo barrio por su tamaño.',mis:'estimar el precio de tres pisos según su superficie.',xn:'Superficie',xq:'la superficie',xu:'m²',xd:0,yn:'Precio',yq:'el precio',yu:'miles de €',yd:0,x0:40,x1:200,y0:95,y1:430,xl:'Superficie (m²)',yl:'Precio (miles de €)'},
+ {t:'Minutos de ejercicio y calorías',ctx:'Eres entrenador y registras cuántas calorías gasta un grupo de personas en sesiones de ejercicio moderado.',mis:'estimar las calorías gastadas en tres sesiones según su duración.',xn:'Duración de la sesión',xq:'la duración de la sesión',xu:'min',xd:0,yn:'Calorías gastadas',yq:'las calorías gastadas',yu:'kcal',yd:0,x0:10,x1:90,y0:70,y1:720,xl:'Duración (min)',yl:'Calorías (kcal)'},
+ {t:'Días de cultivo y altura de una planta',ctx:'Cultivas tomates en un invernadero y quieres prever su altura según los días desde la siembra.',mis:'estimar la altura de tres plantas según los días de cultivo.',xn:'Días desde la siembra',xq:'los días desde la siembra',xu:'días',xd:0,yn:'Altura de la planta',yq:'la altura de la planta',yu:'cm',yd:0,x0:7,x1:70,y0:4,y1:95,xl:'Días desde la siembra',yl:'Altura (cm)'}
+];
+function gauss(){var u=1-Math.random(),v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function sintetico(){
+  var P=PLANT[Math.floor(Math.random()*PLANT.length)], f=0.85+0.3*Math.random(), g=0.9+0.2*Math.random();
+  var x0=P.x0*g, x1=P.x1*g, y0=P.y0*f, y1=P.y1*f, r=0.6+0.35*Math.random(), sd=Math.abs(y1-y0)*0.2887*Math.sqrt(1/(r*r)-1);
+  var t=[],p=[],i; for(i=0;i<300;i++){var x=x0+(x1-x0)*Math.random(); t.push(Math.round(x*100)/100); p.push(Math.round((y0+(y1-y0)*(x-x0)/(x1-x0)+sd*gauss())*1000)/1000);}
+  var c={}; for(var k in P) c[k]=P[k]; c.id='sint-'+Date.now(); c.sint=true; c.titulo=P.t; c.contexto=P.ctx; c.mision=P.mis;
+  c.D={t:t,p:p}; c.nota='Datos sintéticos generados por el juego para este caso: sus valores son inventados, aunque verosímiles. Sirven para practicar cuando ya has resuelto todos los casos reales de este nivel.';
+  c.fuente='Generador de Mente Máquina'; c.licencia='Datos sintéticos, sin licencia de terceros.'; return c;
+}
+function nuevaRonda(){
+  var jug=jugados(), libres=CASOS.filter(function(c){return jug.indexOf(c.id)<0;}), c;
+  if(libres.length){ raiz.innerHTML='<p class="jg-carga">Eligiendo un caso real que no hayas jugado…</p>'; c=libres[Math.floor(Math.random()*libres.length)]; c.libres=libres.length; }
+  else { raiz.innerHTML='<p class="jg-carga">Has resuelto todos los casos reales de este nivel. Generando un caso nuevo…</p>'; c=sintetico(); }
+  c.total=CASOS.length;
+  cargar(c).then(function(D){ S=prepara(c,D); pinta_ronda(); }).catch(function(){
+    raiz.innerHTML='<p class="vacio">No se han podido cargar los datos de este caso. Recarga la página.</p>';
+  });
+}
+function prepara(c,D){
+  var N=D.t.length, idx=[],i; for(i=0;i<N;i++) idx.push(i); shuffle(idx);
+  var tr=idx.slice(0,NP), resto=idx.slice(NP);
+  var x=tr.map(function(i){return D.t[i];}), y=tr.map(function(i){return D.p[i];});
+  var xmn=Math.min.apply(null,x), xmx=Math.max.apply(null,x);
+  var cand=resto.filter(function(i){return D.t[i]>xmn&&D.t[i]<xmx;}).sort(function(a,b){return D.t[a]-D.t[b];});
+  var tercio=Math.floor(cand.length/3), pr=[];
+  for(i=0;i<3;i++){var lo=i*tercio, hi=i===2?cand.length:(i+1)*tercio; pr.push(cand[lo+Math.floor(Math.random()*(hi-lo))]);}
+  var ex=pr.map(function(i){return D.t[i];}), ey=pr.map(function(i){return D.p[i];});
+  var ia=ols(x,y), ev=evalua(x,y,ia.m,ia.b);
+  var rg=xmx-xmn;
+  return {c:c,N:N,x:x,y:y,ex:ex,ey:ey,ia:ia,ev:ev,xout:xmx+0.3*rg,xmn:xmn,xmx:xmx,
+          ymn:Math.min.apply(null,y),ymx:Math.max.apply(null,y),um:0,yc:ia.my,ub:ia.my,reveal:false,ans:{},intento:0,nota1:null};
+}
+function pinta_ronda(){
+  var c=S.c, ia=S.ia, mR=2.5*Math.abs(ia.m), yrg=0.75*(S.ymx-S.ymn), un_x=c.xu||c.xq;
+  var L=['A','B','C'];
+  raiz.innerHTML=
+  '<section class="jg-card"><div class="jg-etq">'+(c.sint?'Caso sintético (inventado)':'Caso real '+(c.total-c.libres+1)+' de '+c.total)+(S.intento?' · repetición, no puntúa':'')+'</div>'+
+  '<h2>'+esc(c.titulo)+'</h2><p>'+esc(c.contexto)+'</p>'+
+  '<p class="jg-tarea"><b>Tu misión:</b> '+esc(c.mision)+'</p>'+
+  '<p class="jg-datos">Tienes <b>'+NP+'</b> registros reales (de '+fmt(S.N,0)+' que tiene la tabla completa). <b>'+esc(c.xn)+'</b>'+un(c.xu)+' es la entrada (x) y <b>'+esc(c.yn)+'</b>'+un(c.yu)+', lo que hay que predecir (y).</p></section>'+
+  '<section class="jg-card"><h3>Los datos</h3><div class="jg-cv"><canvas id="jg-cv"></canvas></div>'+
+  '<p class="jg-leyenda"><span class="p1"></span> registros reales · <span class="p2"></span> tu recta · líneas ámbar: los tres valores de x que tendrás que predecir (A, B y C)</p></section>'+
+  '<section class="jg-card"><h3>Las preguntas</h3>'+
+  q_radio(1,'¿Qué tipo de relación ves entre '+esc(c.xq)+' y '+esc(c.yq)+'?',[['pos','Positiva: si x sube, y tiende a subir'],['neg','Negativa: si x sube, y tiende a bajar'],['nula','No hay relación clara']])+
+  q_radio(2,'¿Qué fuerza tiene esa relación?',[['debil','Débil (la nube es casi redonda)'],['mod','Moderada (sube o baja, pero muy abierta)'],['fuerte','Fuerte (los puntos siguen una línea)']])+
+  '<div class="jg-q"><b>3. Dibuja tu recta.</b> Mueve la pendiente y el intercepto hasta que la recta pase lo mejor posible por la nube. El error (SSE) debe bajar.'+
+  '<div class="jg-sl"><label>Pendiente m ('+esc(c.yu)+' por cada '+esc(un_x)+') <output id="jg-mv"></output><input type="range" id="jg-m" min="'+(-mR)+'" max="'+mR+'" step="'+(mR/300)+'" value="0"></label>'+
+  '<label>Altura de la recta en el centro de los datos (cuando x = '+fmt(ia.mx,c.xd)+') <output id="jg-bv"></output><input type="range" id="jg-b" min="'+(ia.my-yrg)+'" max="'+(ia.my+yrg)+'" step="'+(yrg/300)+'" value="'+ia.my+'"></label>'+
+  '<small class="jg-bcalc">Con esa altura, el intercepto b (el valor en x = 0) sale solo: <b id="jg-b2"></b></small></div>'+
+  '<div class="jg-kp"><div><small>Tu SSE</small><b id="jg-sse"></b></div><div><small>Tu R²</small><b id="jg-r2"></b></div><div><small>Tu RMSE</small><b id="jg-rm"></b></div></div></div>'+
+  '<div class="jg-q"><b>4. Predice.</b> Con tu recta (o con tu ojo), ¿qué valor de '+esc(c.yq)+' esperas para cada caso?'+un(c.yu)+'<div class="jg-pred">'+
+  S.ex.map(function(v,i){return '<label><span>'+L[i]+': '+esc(c.xn)+' = <b>'+fmt(v,c.xd)+'</b>'+sp(c.xu)+'</span><input type="text" inputmode="decimal" class="jg-p" data-i="'+i+'" placeholder="tu predicción"></label>';}).join('')+'</div></div>'+
+  q_radio(5,'Te piden predecir para '+esc(c.xq)+' = '+fmt(S.xout,c.xd)+sp(c.xu)+', que está fuera del rango de tus datos ('+fmt(S.xmn,c.xd)+' a '+fmt(S.xmx,c.xd)+'). ¿Qué haces?',[['si','Me fío: la recta lo calcula igual'],['no','No me fío: no hay datos ahí, es extrapolar']])+
+  q_radio(6,'¿Qué R² esperas de la mejor recta posible con estos '+NP+' registros?',[['bajo','Bajo (menos de 0,3)'],['medio','Medio (entre 0,3 y 0,7)'],['alto','Alto (más de 0,7)']])+
+  '<p class="jg-aviso" id="jg-aviso"></p><button class="jg-btn" id="jg-comp" disabled>Comparar con la IA</button></section>'+
+  '<div id="jg-res"></div>';
+  $('#jg-m').addEventListener('input',actualiza); $('#jg-b').addEventListener('input',actualiza);
+  $$('#jg input[type=radio]').forEach(function(e){e.addEventListener('change',valida);});
+  $$('.jg-p').forEach(function(e){e.addEventListener('input',valida);});
+  $('#jg-comp').addEventListener('click',comparar);
+  actualiza(); valida(); dibuja();
+}
+function q_radio(n,txt,ops){
+  return '<div class="jg-q"><b>'+n+'. '+txt+'</b><div class="jg-ops">'+ops.map(function(o){return '<label><input type="radio" name="q'+n+'" value="'+o[0]+'"> '+o[1]+'</label>';}).join('')+'</div></div>';
+}
+function actualiza(){
+  S.um=parseFloat($('#jg-m').value); S.yc=parseFloat($('#jg-b').value); S.ub=S.yc-S.um*S.ia.mx;
+  var e=evalua(S.x,S.y,S.um,S.ub), r2=1-e.sse/S.ia.sst;
+  $('#jg-mv').textContent=fs(S.um); $('#jg-bv').textContent=fs(S.yc); $('#jg-b2').textContent=fs(S.ub)+sp(S.c.yu);
+  $('#jg-sse').textContent=fs(e.sse); $('#jg-r2').textContent=fmt(r2,3); $('#jg-rm').textContent=fs(e.rmse)+' '+S.c.yu;
+  dibuja();
+}
+function valida(){
+  var ok=true,f=[1,2,5,6]; f.forEach(function(n){ if(!$('input[name=q'+n+']:checked')) ok=false; });
+  $$('.jg-p').forEach(function(e){ if(num(e.value)===null) ok=false; });
+  $('#jg-comp').disabled=!ok; $('#jg-aviso').textContent=ok?'':'Responde todas las preguntas y escribe las tres predicciones para poder comparar.';
+}
+function dibuja(sel){
+  var cv=$(sel||'#jg-cv'); if(!cv) return; var c=S.c;
+  var W=cv.parentNode.clientWidth||640, H=Math.round(Math.min(380,Math.max(260,W*0.55))), dpr=window.devicePixelRatio||1;
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px';
+  var g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  var L=60,R=14,T=14,B=40, xa=Math.min(S.xmn,Math.min.apply(null,S.ex)), xb=Math.max(S.xmx,Math.max.apply(null,S.ex));
+  var ya=S.ymn, yb=S.ymx;
+  if(S.reveal){ S.ey.concat(S.pu,S.pa).forEach(function(v){ya=Math.min(ya,v);yb=Math.max(yb,v);}); }
+  var px=(xb-xa)*0.05, py=(yb-ya)*0.08; xa-=px; xb+=px; ya-=py; yb+=py;
+  function X(v){return L+(v-xa)/(xb-xa)*(W-L-R);} function Y(v){return H-B-(v-ya)/(yb-ya)*(H-T-B);}
+  g.font='12px sans-serif'; g.strokeStyle='#22304a'; g.fillStyle='#9aa8bf'; g.lineWidth=1;
+  ticks(ya,yb,5).forEach(function(v){g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.textAlign='right';g.fillText(fmt(v,v%1?1:0),L-6,Y(v)+4);});
+  ticks(xa,xb,6).forEach(function(v){g.beginPath();g.moveTo(X(v),T);g.lineTo(X(v),H-B);g.stroke();g.textAlign='center';g.fillText(fmt(v,v%1?1:0),X(v),H-B+16);});
+  g.fillStyle='#cbd5e1'; g.textAlign='center'; g.fillText(c.xl,L+(W-L-R)/2,H-6);
+  g.save(); g.translate(14,T+(H-T-B)/2); g.rotate(-Math.PI/2); g.fillText(c.yl,0,0); g.restore();
+  g.fillStyle='rgba(56,189,248,.7)'; S.x.forEach(function(v,i){g.beginPath();g.arc(X(v),Y(S.y[i]),3,0,6.3);g.fill();});
+  g.save(); g.beginPath(); g.rect(L,T,W-L-R,H-T-B); g.clip();
+  function recta(m,b,col,dash,w){g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(X(xa),Y(m*xa+b));g.lineTo(X(xb),Y(m*xb+b));g.stroke();g.setLineDash([]);}
+  recta(S.um,S.ub,'#60a5fa',[],2.5);
+  if(S.reveal) recta(S.ia.m,S.ia.b,'#4ade80',[7,5],2.5);
+  g.restore();
+  ['A','B','C'].forEach(function(l,i){
+    g.strokeStyle='#fbbf24'; g.setLineDash([4,4]); g.lineWidth=1.2; g.beginPath(); g.moveTo(X(S.ex[i]),T); g.lineTo(X(S.ex[i]),H-B); g.stroke(); g.setLineDash([]);
+    g.fillStyle='#fbbf24'; g.textAlign='center'; g.fillText(l,X(S.ex[i]),T+11);
+    if(S.reveal){
+      g.fillStyle='#fff'; g.beginPath(); g.arc(X(S.ex[i]),Y(S.ey[i]),6,0,6.3); g.fill();
+      g.fillStyle='#60a5fa'; g.fillRect(X(S.ex[i])-4,Y(S.pu[i])-4,8,8);
+      g.fillStyle='#4ade80'; g.beginPath(); g.moveTo(X(S.ex[i]),Y(S.pa[i])-6); g.lineTo(X(S.ex[i])+6,Y(S.pa[i])); g.lineTo(X(S.ex[i]),Y(S.pa[i])+6); g.lineTo(X(S.ex[i])-6,Y(S.pa[i])); g.fill();
+    }
+  });
+}
+function comparar(){
+  var c=S.c, ia=S.ia, L=['A','B','C'];
+  S.reveal=true; S.pu=$$('.jg-p').map(function(e){return num(e.value);}); S.pa=S.ex.map(function(v){return ia.m*v+ia.b;});
+  var ans={}; [1,2,5,6].forEach(function(n){ans[n]=$('input[name=q'+n+']:checked').value;});
+  var eu=evalua(S.x,S.y,S.um,S.ub), ratio=Math.min(1,S.ev.sse/eu.sse), r2u=1-eu.sse/ia.sst;
+  var ptsRecta=40*ratio, ptsPred=0, filas='';
+  S.ex.forEach(function(v,i){
+    var eU=Math.abs(S.pu[i]-S.ey[i]), eA=Math.abs(S.pa[i]-S.ey[i]), p=10*Math.max(0,1-eU/(3*S.ev.rmse)); ptsPred+=p;
+    filas+='<tr><td>'+L[i]+'</td><td>'+fmt(v,c.xd)+'</td><td>'+fmt(S.pu[i],c.yd+1)+'</td><td>'+fmt(S.pa[i],c.yd+1)+'</td><td><b>'+fmt(S.ey[i],c.yd+1)+'</b></td><td>'+fmt(eU,c.yd+1)+'</td><td>'+fmt(eA,c.yd+1)+'</td><td>'+(eU<eA?'<span class="jg-ok">Tú</span>':(eU===eA?'Empate':'IA'))+'</td></tr>';
+  });
+  var rr=ia.r>0.1?'pos':(ia.r<-0.1?'neg':'nula'), af=Math.abs(ia.r), ff=af<0.3?'debil':(af<0.7?'mod':'fuerte'), r2c=ia.r2<0.3?'bajo':(ia.r2<0.7?'medio':'alto');
+  var NOM={pos:'Positiva',neg:'Negativa',nula:'Sin relación clara',debil:'Débil',mod:'Moderada',fuerte:'Fuerte',si:'Me fío',no:'No me fío (extrapolar)',bajo:'Bajo (< 0,3)',medio:'Medio (0,3–0,7)',alto:'Alto (> 0,7)'};
+  var conc=[
+   {n:1,t:'Tipo de relación',cor:rr,exp:'En esta muestra r = '+fmt(ia.r,3)+'.',paso:4},
+   {n:2,t:'Fuerza de la relación',cor:ff,exp:'|r| = '+fmt(af,3)+': por debajo de 0,3 es débil, hasta 0,7 moderada y por encima fuerte.',paso:4},
+   {n:5,t:'Extrapolar',cor:'no',exp:'Fuera del rango de los datos la recta no tiene información: es una extrapolación y no hay que fiarse.',paso:9},
+   {n:6,t:'R² esperado',cor:r2c,exp:'La mejor recta de esta muestra tiene R² = '+fmt(ia.r2,3)+'.',paso:7}];
+  var ptsConc=0, tc='';
+  conc.forEach(function(q){var ok=ans[q.n]===q.cor; if(ok) ptsConc+=7.5; q.ok=ok;
+    tc+='<tr><td>'+esc(q.t)+'</td><td>'+NOM[ans[q.n]]+'</td><td>'+NOM[q.cor]+'</td><td>'+(ok?'<span class="jg-ok">✓</span>':'<span class="jg-ko">✗</span>')+'</td><td>'+esc(q.exp)+'</td></tr>';});
+  var nota=Math.round(ptsRecta+ptsPred+ptsConc), cal=nota>=85?'Sobresaliente':nota>=70?'Notable':nota>=50?'Aprobado':'A repasar';
+  var aciertos=[], fallos=[];
+  if(ratio>=0.8) aciertos.push('Tu recta está muy cerca de la mejor posible (SSE solo un '+fmt((eu.sse/S.ev.sse-1)*100,0)+' % mayor).'); else fallos.push('Tu recta deja un SSE '+fmt(eu.sse/S.ev.sse,1)+' veces el de la IA. Ajusta primero la pendiente y luego el intercepto. <a href="'+PROY+'6.html">Repasa el paso 6</a>.');
+  var gan=0; S.ex.forEach(function(v,i){ if(Math.abs(S.pu[i]-S.ey[i])<Math.abs(S.pa[i]-S.ey[i])) gan++; });
+  if(gan>0) aciertos.push('En '+gan+' de 3 predicciones te acercaste más al valor real que la IA. Es posible: la recta de la IA es la mejor para los '+NP+' registros, no para los nuevos.');
+  if(ptsPred<18) fallos.push('Tus predicciones se alejan bastante del valor real. Léelas sobre la recta, no a ojo. <a href="'+PROY+'7.html">Repasa el paso 7</a>.');
+  conc.forEach(function(q){ if(q.ok) aciertos.push('Acertaste: '+q.t.toLowerCase()+'.'); else fallos.push('Fallaste: '+q.t.toLowerCase()+'. <a href="'+PROY+q.paso+'.html">Repasa el paso '+q.paso+'</a>.'); });
+  var hist=[]; try{hist=JSON.parse(localStorage.getItem(CLAVE)||'[]');}catch(e){}
+  if(!S.intento){ S.nota1=nota; hist.push({n:nota,c:c.id}); hist=hist.slice(-10); try{localStorage.setItem(CLAVE,JSON.stringify(hist));}catch(e){} if(!c.sint) marca(c.id); }
+  var ult=hist.slice(-3), media=ult.reduce(function(a,b){return a+b.n;},0)/ult.length, consejo;
+  if(ult.length>=3&&media>=80) consejo='Tu media de las últimas 3 rondas es '+fmt(media,0)+': estás listo para subir al nivel medio (lo abriremos pronto).';
+  else if(nota<50) consejo='Conviene que te quedes en este nivel y repases los pasos indicados antes de otra ronda.';
+  else consejo='Sigue en el nivel básico: con 3 rondas seguidas por encima de 80 de media te propondré subir'+(ult.length>=3?' (ahora llevas '+fmt(media,0)+')':'')+'.';
+  if(S.intento) consejo='Repetición de práctica: no puntúa. Tu nota oficial en este caso fue '+S.nota1+'. Esta vez has sacado '+nota+(nota>S.nota1?' (has mejorado).':'.');
+  $('#jg-res').innerHTML=
+  '<section class="jg-card jg-nota"><div class="jg-n"><b>'+nota+'</b><small>/ 100</small></div><div><h2>'+cal+'</h2><p>'+consejo+'</p></div></section>'+
+  '<section class="jg-card"><h3>Tu recta contra la de la IA</h3><div class="jg-cv"><canvas id="jg-cv2"></canvas></div>'+
+  '<p class="jg-leyenda"><span class="p2"></span> tu recta · <span class="p3"></span> recta de la IA · ◯ valor real · ■ tu predicción · ◆ predicción de la IA</p>'+
+  '<table class="jg-tb"><thead><tr><th></th><th>Pendiente m</th><th>Intercepto b</th><th>SSE</th><th>R²</th><th>RMSE</th></tr></thead><tbody>'+
+  '<tr><td>Tú</td><td>'+fs(S.um)+'</td><td>'+fs(S.ub)+'</td><td>'+fs(eu.sse)+'</td><td>'+fmt(r2u,3)+'</td><td>'+fs(eu.rmse)+'</td></tr>'+
+  '<tr><td>IA (mínimos cuadrados)</td><td>'+fs(ia.m)+'</td><td>'+fs(ia.b)+'</td><td>'+fs(S.ev.sse)+'</td><td>'+fmt(ia.r2,3)+'</td><td>'+fs(S.ev.rmse)+'</td></tr></tbody></table>'+
+  '<p class="jg-nota-p">Sobre los '+NP+' registros que viste, la IA no puede perder en SSE: su recta es, matemáticamente, la de menor error. La partida de verdad está abajo, en datos que ninguno de los dos había visto.</p></section>'+
+  '<section class="jg-card"><h3>Predicciones sobre datos nuevos</h3><div class="jg-sc"><table class="jg-tb"><thead><tr><th></th><th>'+esc(c.xn)+'</th><th>Tu predicción</th><th>IA</th><th>Valor real</th><th>Tu error</th><th>Error IA</th><th>Más cerca</th></tr></thead><tbody>'+filas+'</tbody></table></div></section>'+
+  '<section class="jg-card"><h3>Preguntas de comprensión</h3><div class="jg-sc"><table class="jg-tb"><thead><tr><th>Pregunta</th><th>Tu respuesta</th><th>Correcta</th><th></th><th>Por qué</th></tr></thead><tbody>'+tc+'</tbody></table></div></section>'+
+  '<section class="jg-card"><h3>Valoración</h3><div class="jg-val"><div><h4>En qué has acertado</h4><ul>'+(aciertos.length?aciertos.map(function(t){return '<li>'+t+'</li>';}).join(''):'<li>Esta vez nada: ¡a por la siguiente!</li>')+'</ul></div>'+
+  '<div><h4>En qué has fallado</h4><ul>'+(fallos.length?fallos.map(function(t){return '<li>'+t+'</li>';}).join(''):'<li>Sin fallos en esta ronda.</li>')+'</ul></div></div>'+
+  '<p class="jg-reparto">Puntuación: recta '+fmt(ptsRecta,0)+'/40 · predicciones '+fmt(ptsPred,0)+'/30 · preguntas '+fmt(ptsConc,0)+'/30.</p>'+
+  '<p class="jg-fuente"><b>Sobre estos datos:</b> '+esc(c.nota)+'</p><p class="jg-fuente">Fuente: '+esc(c.fuente)+'. '+esc(c.licencia)+'</p>'+
+  '<button class="jg-btn" id="jg-rep">Reintentar este caso (no puntúa)</button> <button class="jg-btn" id="jg-nueva">Nueva ronda con otro caso</button></section>';
+  $('#jg-comp').disabled=true; $$('#jg input').forEach(function(e){e.disabled=true;});
+  $('#jg-rep').addEventListener('click',function(){ S.um=0; S.yc=S.ia.my; S.ub=S.ia.my; S.reveal=false; S.intento++; window.scrollTo(0,0); pinta_ronda(); });
+  $('#jg-nueva').addEventListener('click',function(){window.scrollTo(0,0); nuevaRonda();});
+  dibuja(); dibuja('#jg-cv2');
+  $('#jg-res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+window.addEventListener('resize',function(){ if(S&&$('#jg-cv')){ dibuja(); dibuja('#jg-cv2'); } });
+nuevaRonda();
+})();
+"""
+
 META_DEF = {
     "xl": "Temperatura ambiente (°C)", "yl": "Potencia (MW)", "xu": "°C", "yu": "MW",
     "xn": "Temperatura", "yn": "Potencia", "xv": "T",
@@ -1529,6 +1784,7 @@ class Sitio:
             f'<a href="{raiz}index.html"{act("portada")}>Portada</a>',
             f'<a href="{raiz}proyectos.html"{act("proyectos")}>Proyectos</a>',
             f'<a href="{raiz}retos.html"{act("retos")}>Retos de datos</a>',
+            f'<a href="{raiz}tu-contra-la-ia.html"{act("juego")}>Tú contra la IA</a>',
             *([f'<a href="{raiz}biblioteca.html"{act("biblioteca")}>Biblioteca</a>'] if self.recursos else []),
             f'<details class="desplegable{desplegable_act}"><summary>Noticias</summary>'
             f'<div class="panel"><a href="{raiz}noticias.html">Todas las noticias</a>{temas_html}</div></details>',
@@ -2227,6 +2483,88 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
         self.escribir("retos.html", self.pagina(
             "Retos de datos", cuerpo, "", "retos",
             descripcion="Plataformas de retos de datos para aprender inteligencia artificial."))
+
+    CASOS_JUEGO = [
+        {"id": "pinguinos-aleta-masa", "titulo": "Pesar pingüinos sin pesarlos",
+         "contexto": "Eres biólogo en la Estación Palmer, en la Antártida. Capturar y pesar a cada pingüino los estresa, así que quieres estimar su masa a partir de una medida fácil: la longitud de la aleta.",
+         "mision": "estimar la masa corporal de tres pingüinos a partir de la longitud de su aleta.",
+         "xn": "Longitud de la aleta", "xq": "la longitud de la aleta", "xu": "mm", "xd": 0,
+         "yn": "Masa corporal", "yq": "la masa corporal", "yu": "g", "yd": 0,
+         "xl": "Longitud de la aleta (mm)", "yl": "Masa corporal (g)",
+         "nota": "Son 342 pingüinos de tres especies mezcladas (Adelia, Barbijo y Papúa); la especie también influye en la masa, por eso la nube es más ancha de lo que cabría esperar.",
+         "fuente": "Palmer Penguins, Gorman, Williams y Fraser (2014), Palmer Station LTER, paquete palmerpenguins", "licencia": "Dominio público (CC0)."},
+        {"id": "co2-mauna-loa", "titulo": "El CO₂ del observatorio de Mauna Loa",
+         "contexto": "Trabajas con la serie de dióxido de carbono atmosférico medida desde 1958 en el observatorio de Mauna Loa (Hawái), la más larga del mundo. Quieres saber a qué ritmo sube y qué valor tenía o tendrá en cada fecha.",
+         "mision": "estimar la concentración de CO₂ para tres fechas distintas.",
+         "xn": "Fecha (año)", "xq": "la fecha (en años)", "xu": "", "xpor": "año", "xd": 1,
+         "yn": "CO₂ atmosférico", "yq": "el CO₂", "yu": "ppm", "yd": 1,
+         "xl": "Fecha (año)", "yl": "CO₂ medio mensual (ppm)",
+         "nota": "Son medias mensuales, 1958 a 2026. Los puntos oscilan un poco alrededor de la tendencia por el ciclo anual de la vegetación. En un pronóstico real no se repartirían los meses al azar entre entrenamiento y prueba; aquí lo hacemos para practicar.",
+         "fuente": "NOAA Global Monitoring Laboratory, Mauna Loa; copia en Datahub (datasets/co2-ppm)", "licencia": "Dominio público (ODC-PDDL)."},
+        {"id": "temperatura-global-nasa", "titulo": "¿Cuánto se calienta la Tierra?",
+         "contexto": "Eres analista climático. La NASA publica cada año la anomalía de la temperatura media global: cuántos grados por encima o por debajo está respecto al promedio de 1951 a 1980. Quieres estimar el calentamiento por década.",
+         "mision": "estimar la anomalía de temperatura de tres años distintos.",
+         "xn": "Año", "xq": "el año", "xu": "", "xpor": "año", "xd": 0,
+         "yn": "Anomalía de temperatura", "yq": "la anomalía de temperatura", "yu": "°C", "yd": 2,
+         "xl": "Año", "yl": "Anomalía de temperatura global (°C)",
+         "nota": "Un dato por año (1880 a 2025). La temperatura varía de un año a otro por causas naturales, por eso los puntos se separan de la tendencia. Con series temporales, el paso del tiempo importa más de lo que enseña una recta simple.",
+         "fuente": "NASA GISS, GISTEMP v4 (anomalía anual), copia en Datahub (datasets/global-temp)", "licencia": "Datos públicos de la NASA (ODC-PDDL en la copia)."},
+        {"id": "abulon-diametro-anillos", "titulo": "La edad de un abulón",
+         "contexto": "Trabajas en una piscifactoría de abulones, unos moluscos marinos. Para saber la edad de uno hay que cortar la concha y contar los anillos al microscopio: lento y caro. Te preguntas si bastaría con medir su diámetro.",
+         "mision": "estimar el número de anillos (edad aproximada) de tres abulones a partir de su diámetro.",
+         "xn": "Diámetro de la concha", "xq": "el diámetro de la concha", "xu": "mm", "xd": 0,
+         "yn": "Anillos de la concha", "yq": "los anillos de la concha", "yu": "anillos", "yd": 0,
+         "xl": "Diámetro de la concha (mm)", "yl": "Anillos de la concha (edad ≈ anillos + 1,5 años)",
+         "nota": "4.177 abulones medidos en Tasmania. La relación es moderada y la dispersión crece con el tamaño: los abulones grandes pueden tener muy distintas edades. Con un solo dato, la predicción tiene un error amplio.",
+         "fuente": "UCI Machine Learning Repository, Abalone (nº 1), Nash, Sellers, Talbot, Cawthorn y Ford, DOI 10.24432/C55C7W", "licencia": "Licencia CC BY 4.0."},
+    ]
+
+    def casos_juego(self):
+        out = []
+        for c in self.CASOS_JUEGO:
+            if (RAIZ / f"juego--{c['id']}.json").exists():
+                out.append(dict(c, src=f"../juego/{c['id']}.json"))
+        return out
+
+    def paginas_juego(self):
+        niveles = [("Regresión", "regresion", "Predecir un número con datos reales: la recta, el error y el rango.", True),
+                   ("Clasificación", "clasificacion", "Decidir entre categorías: umbral, matriz de confusión, falsos positivos.", False),
+                   ("Redes neuronales", "redes", "Cuándo una red supera a un modelo sencillo y cuándo no.", False),
+                   ("Experto", "experto", "Casos mixtos de cualquier ámbito, sin pistas.", False)]
+        tarj = []
+        for nombre, clave, desc, activo in niveles:
+            subs = [("Básico", "🟢"), ("Medio", "🟡"), ("Avanzado", "🔴")] if clave != "experto" else [("Experto", "⚫")]
+            for sub, ico in subs:
+                on = activo and sub == "Básico"
+                titulo = f"{ico} {nombre} · {sub}" if clave != "experto" else f"{ico} Experto"
+                if on:
+                    tarj.append(f'<a class="jg-nivel on" href="tu-contra-la-ia/regresion-basico.html"><h3>{titulo}</h3><p>{esc(desc)}</p>'
+                                f'<span class="estado publicado">Disponible · juega ahora</span></a>')
+                else:
+                    tarj.append(f'<div class="jg-nivel off"><h3>{titulo}</h3><p>{esc(desc)}</p><span class="estado idea">Próximamente</span></div>')
+        cuerpo = ('<h2>Tú contra la IA</h2>'
+                  '<p class="desc">Aquí no lees: decides. Te damos un caso real, un enunciado y unas preguntas; tú propones tu respuesta, '
+                  'la IA propone la suya y después se comparan con el valor real. Al final recibes una nota y una valoración de en qué has acertado y en qué has fallado.</p>'
+                  '<ol class="jg-pasos"><li><b>Caso real</b>: cada ronda elige al azar uno, con datos de verdad.</li>'
+                  '<li><b>Tu respuesta</b>: lees la nube de puntos, dibujas tu recta y predices.</li>'
+                  '<li><b>La IA responde</b>: la recta de mínimos cuadrados, el mismo método de los proyectos.</li>'
+                  '<li><b>Valoración</b>: nota sobre 100, aciertos, fallos y qué paso del curso repasar.</li></ol>'
+                  f'<div class="jg-hub">{"".join(tarj)}</div>'
+                  '<p class="desc">De momento juegas en solitario y sin premios: tu progreso se guarda solo en este navegador.</p>')
+        self.escribir("tu-contra-la-ia.html", self.pagina("Tú contra la IA", cuerpo, "", "juego",
+                      descripcion="Compite contra un modelo de IA con datos reales y recibe una valoración."))
+        casos = self.casos_juego()
+        cuerpo2 = ('<p class="migas"><a href="../tu-contra-la-ia.html">← Tú contra la IA</a></p>'
+                   '<h2>Regresión · Básico <span class="estado publicado">Ronda de práctica</span></h2>'
+                   '<div id="jg" class="jg"><noscript><p class="vacio">Este juego necesita JavaScript.</p></noscript></div>'
+                   f'<script src="../juego-regresion-basico.js" defer></script>')
+        self.escribir("tu-contra-la-ia/regresion-basico.html", self.pagina("Tú contra la IA · Regresión básico", cuerpo2, "../", "juego",
+                      descripcion="Ronda de regresión básica contra la IA con datos reales."))
+        for c in casos:
+            origen = RAIZ / f"juego--{c['id']}.json"
+            self.copiar(origen, f"juego/{c['id']}.json")
+            self.escribir(f"juego/{c['id']}.js", "window.MMD=window.MMD||{};window.MMD[" + json.dumps(c["id"]) + "]=" + origen.read_text(encoding="utf-8") + ";")
+        self.escribir("juego-regresion-basico.js", JUEGO_JS.replace("__CASOS__", json.dumps(casos, ensure_ascii=False)))
 
     def sobre(self):
         sitio = self.cfg["sitio"]
@@ -2980,7 +3318,7 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
         if self.salida.exists():
             shutil.rmtree(self.salida)
         self.salida.mkdir(parents=True)
-        self.escribir("estilo.css", CSS)
+        self.escribir("estilo.css", CSS + JUEGO_CSS)
         self.escribir("interactivo.js", JS.replace("__METADEF__", json.dumps(META_DEF, ensure_ascii=False)))
         self.escribir(".nojekyll", "")
         self.portada()
@@ -2991,6 +3329,7 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
         self.pagina_proyectos()
         self.paginas_pasos()
         self.pagina_retos()
+        self.paginas_juego()
         self.sobre()
         self.copiar_recursos()
         self.pagina_biblioteca()
