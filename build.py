@@ -2651,7 +2651,7 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
                 on = activo and sub in ("Básico", "Medio")
                 titulo = f"{ico} {nombre} · {sub}" if clave != "experto" else f"{ico} Experto"
                 if on:
-                    tarj.append(f'<a class="jg-nivel on" href="tu-contra-la-ia/regresion-{sub.lower()}.html"><h3>{titulo}</h3><p>{esc(desc)}</p>'
+                    tarj.append(f'<a class="jg-nivel on" href="tu-contra-la-ia/regresion-{sub.lower().replace(chr(225), chr(97))}.html"><h3>{titulo}</h3><p>{esc(desc)}</p>'
                                 f'<span class="estado publicado">Disponible · juega ahora</span></a>')
                 else:
                     tarj.append(f'<div class="jg-nivel off"><h3>{titulo}</h3><p>{esc(desc)}</p><span class="estado idea">Próximamente</span></div>')
