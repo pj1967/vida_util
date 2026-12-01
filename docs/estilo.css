@@ -468,7 +468,7 @@ table.glosa td:first-child{width:42%;font-family:ui-monospace,Menlo,Consolas,mon
 .jg-kp div{background:var(--superficie2);border-radius:8px;padding:8px 10px;text-align:center}
 .jg-kp small{display:block;color:var(--suave);font-size:.72rem;text-transform:uppercase}.jg-kp b{font-family:monospace;font-size:1.05rem}
 .jg-pred{display:grid;gap:10px;margin-top:10px}.jg-pred label{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.jg-pred input{width:150px;padding:8px 10px;border-radius:8px;border:1px solid var(--linea);background:var(--superficie2);color:var(--tinta);font-size:1rem}
+.jg-det{margin-top:10px}.jg-det summary{cursor:pointer;color:var(--acento)}.jg-pred input{width:150px;padding:8px 10px;border-radius:8px;border:1px solid var(--linea);background:var(--superficie2);color:var(--tinta);font-size:1rem}
 .jg-btn{padding:11px 22px;border-radius:999px;border:1px solid var(--acento);background:rgba(56,189,248,.16);color:var(--acento);font-weight:700;font-size:1rem;cursor:pointer}
 .jg-btn:disabled{opacity:.4;cursor:not-allowed}
 .jg-aviso{color:#fbbf24;font-size:.88rem;min-height:1.2em}
