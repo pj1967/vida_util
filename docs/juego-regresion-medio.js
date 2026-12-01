@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var raiz=document.getElementById('jg'); if(!raiz) return;
-var CASOS=[{"id": "pinguinos-aleta-masa", "titulo": "Pesar pingüinos sin pesarlos", "contexto": "Eres biólogo en la Estación Palmer, en la Antártida. Capturar y pesar a cada pingüino los estresa, así que quieres estimar su masa a partir de una medida fácil: la longitud de la aleta.", "mision": "estimar la masa corporal de tres pingüinos a partir de la longitud de su aleta.", "xn": "Longitud de la aleta", "xq": "la longitud de la aleta", "xu": "mm", "xd": 0, "yn": "Masa corporal", "yq": "la masa corporal", "yu": "g", "yd": 0, "xl": "Longitud de la aleta (mm)", "yl": "Masa corporal (g)", "nota": "Son 342 pingüinos de tres especies mezcladas (Adelia, Barbijo y Papúa); la especie también influye en la masa, por eso la nube es más ancha de lo que cabría esperar.", "fuente": "Palmer Penguins, Gorman, Williams y Fraser (2014), Palmer Station LTER, paquete palmerpenguins", "licencia": "Dominio público (CC0).", "src": "../juego/pinguinos-aleta-masa.json"}, {"id": "co2-mauna-loa", "titulo": "El CO₂ del observatorio de Mauna Loa", "contexto": "Trabajas con la serie de dióxido de carbono atmosférico medida desde 1958 en el observatorio de Mauna Loa (Hawái), la más larga del mundo. Quieres saber a qué ritmo sube y qué valor tenía o tendrá en cada fecha.", "mision": "estimar la concentración de CO₂ para tres fechas distintas.", "xn": "Fecha (año)", "xq": "la fecha (en años)", "xu": "", "xpor": "año", "xd": 1, "yn": "CO₂ atmosférico", "yq": "el CO₂", "yu": "ppm", "yd": 1, "xl": "Fecha (año)", "yl": "CO₂ medio mensual (ppm)", "nota": "Son medias mensuales, 1958 a 2026. Los puntos oscilan un poco alrededor de la tendencia por el ciclo anual de la vegetación. En un pronóstico real no se repartirían los meses al azar entre entrenamiento y prueba; aquí lo hacemos para practicar.", "fuente": "NOAA Global Monitoring Laboratory, Mauna Loa; copia en Datahub (datasets/co2-ppm)", "licencia": "Dominio público (ODC-PDDL).", "src": "../juego/co2-mauna-loa.json"}, {"id": "temperatura-global-nasa", "titulo": "¿Cuánto se calienta la Tierra?", "contexto": "Eres analista climático. La NASA publica cada año la anomalía de la temperatura media global: cuántos grados por encima o por debajo está respecto al promedio de 1951 a 1980. Quieres estimar el calentamiento por década.", "mision": "estimar la anomalía de temperatura de tres años distintos.", "xn": "Año", "xq": "el año", "xu": "", "xpor": "año", "xd": 0, "yn": "Anomalía de temperatura", "yq": "la anomalía de temperatura", "yu": "°C", "yd": 2, "xl": "Año", "yl": "Anomalía de temperatura global (°C)", "nota": "Un dato por año (1880 a 2025). La temperatura varía de un año a otro por causas naturales, por eso los puntos se separan de la tendencia. Con series temporales, el paso del tiempo importa más de lo que enseña una recta simple.", "fuente": "NASA GISS, GISTEMP v4 (anomalía anual), copia en Datahub (datasets/global-temp)", "licencia": "Datos públicos de la NASA (ODC-PDDL en la copia).", "src": "../juego/temperatura-global-nasa.json"}, {"id": "abulon-diametro-anillos", "titulo": "La edad de un abulón", "contexto": "Trabajas en una piscifactoría de abulones, unos moluscos marinos. Para saber la edad de uno hay que cortar la concha y contar los anillos al microscopio: lento y caro. Te preguntas si bastaría con medir su diámetro.", "mision": "estimar el número de anillos (edad aproximada) de tres abulones a partir de su diámetro.", "xn": "Diámetro de la concha", "xq": "el diámetro de la concha", "xu": "mm", "xd": 0, "yn": "Anillos de la concha", "yq": "los anillos de la concha", "yu": "anillos", "yd": 0, "xl": "Diámetro de la concha (mm)", "yl": "Anillos de la concha (edad ≈ anillos + 1,5 años)", "nota": "4.177 abulones medidos en Tasmania. La relación es moderada y la dispersión crece con el tamaño: los abulones grandes pueden tener muy distintas edades. Con un solo dato, la predicción tiene un error amplio.", "fuente": "UCI Machine Learning Repository, Abalone (nº 1), Nash, Sellers, Talbot, Cawthorn y Ford, DOI 10.24432/C55C7W", "licencia": "Licencia CC BY 4.0.", "src": "../juego/abulon-diametro-anillos.json"}], NIVEL='regresion-medio', MEDIO=('regresion-medio'==='regresion-medio'), CLAVE='mm-juego:'+NIVEL, NP=40, PROY='../proyectos/potencia-central-regresion-simple-paso-';
+var CASOS=[{"id": "pinguinos-aleta-masa", "titulo": "Pesar pingüinos sin pesarlos", "contexto": "Eres biólogo en la Estación Palmer, en la Antártida. Capturar y pesar a cada pingüino los estresa, así que quieres estimar su masa a partir de una medida fácil: la longitud de la aleta.", "mision": "estimar la masa corporal de tres pingüinos a partir de la longitud de su aleta.", "xn": "Longitud de la aleta", "xq": "la longitud de la aleta", "xu": "mm", "xd": 0, "yn": "Masa corporal", "yq": "la masa corporal", "yu": "g", "yd": 0, "xl": "Longitud de la aleta (mm)", "yl": "Masa corporal (g)", "nota": "Son 342 pingüinos de tres especies mezcladas (Adelia, Barbijo y Papúa); la especie también influye en la masa, por eso la nube es más ancha de lo que cabría esperar.", "fuente": "Palmer Penguins, Gorman, Williams y Fraser (2014), Palmer Station LTER, paquete palmerpenguins", "licencia": "Dominio público (CC0).", "src": "../juego/pinguinos-aleta-masa.json"}, {"id": "co2-mauna-loa", "titulo": "El CO₂ del observatorio de Mauna Loa", "contexto": "Trabajas con la serie de dióxido de carbono atmosférico medida desde 1958 en el observatorio de Mauna Loa (Hawái), la más larga del mundo. Quieres saber a qué ritmo sube y qué valor tenía o tendrá en cada fecha.", "mision": "estimar la concentración de CO₂ para tres fechas distintas.", "xn": "Fecha (año)", "xq": "la fecha (en años)", "xu": "", "xpor": "año", "xd": 1, "yn": "CO₂ atmosférico", "yq": "el CO₂", "yu": "ppm", "yd": 1, "xl": "Fecha (año)", "yl": "CO₂ medio mensual (ppm)", "nota": "Son medias mensuales, 1958 a 2026. Los puntos oscilan un poco alrededor de la tendencia por el ciclo anual de la vegetación. En un pronóstico real no se repartirían los meses al azar entre entrenamiento y prueba; aquí lo hacemos para practicar.", "fuente": "NOAA Global Monitoring Laboratory, Mauna Loa; copia en Datahub (datasets/co2-ppm)", "licencia": "Dominio público (ODC-PDDL).", "src": "../juego/co2-mauna-loa.json"}, {"id": "temperatura-global-nasa", "titulo": "¿Cuánto se calienta la Tierra?", "contexto": "Eres analista climático. La NASA publica cada año la anomalía de la temperatura media global: cuántos grados por encima o por debajo está respecto al promedio de 1951 a 1980. Quieres estimar el calentamiento por década.", "mision": "estimar la anomalía de temperatura de tres años distintos.", "xn": "Año", "xq": "el año", "xu": "", "xpor": "año", "xd": 0, "yn": "Anomalía de temperatura", "yq": "la anomalía de temperatura", "yu": "°C", "yd": 2, "xl": "Año", "yl": "Anomalía de temperatura global (°C)", "nota": "Un dato por año (1880 a 2025). La temperatura varía de un año a otro por causas naturales, por eso los puntos se separan de la tendencia. Con series temporales, el paso del tiempo importa más de lo que enseña una recta simple.", "fuente": "NASA GISS, GISTEMP v4 (anomalía anual), copia en Datahub (datasets/global-temp)", "licencia": "Datos públicos de la NASA (ODC-PDDL en la copia).", "src": "../juego/temperatura-global-nasa.json"}, {"id": "abulon-diametro-anillos", "titulo": "La edad de un abulón", "contexto": "Trabajas en una piscifactoría de abulones, unos moluscos marinos. Para saber la edad de uno hay que cortar la concha y contar los anillos al microscopio: lento y caro. Te preguntas si bastaría con medir su diámetro.", "mision": "estimar el número de anillos (edad aproximada) de tres abulones a partir de su diámetro.", "xn": "Diámetro de la concha", "xq": "el diámetro de la concha", "xu": "mm", "xd": 0, "yn": "Anillos de la concha", "yq": "los anillos de la concha", "yu": "anillos", "yd": 0, "xl": "Diámetro de la concha (mm)", "yl": "Anillos de la concha (edad ≈ anillos + 1,5 años)", "nota": "4.177 abulones medidos en Tasmania. La relación es moderada y la dispersión crece con el tamaño: los abulones grandes pueden tener muy distintas edades. Con un solo dato, la predicción tiene un error amplio.", "fuente": "UCI Machine Learning Repository, Abalone (nº 1), Nash, Sellers, Talbot, Cawthorn y Ford, DOI 10.24432/C55C7W", "licencia": "Licencia CC BY 4.0.", "src": "../juego/abulon-diametro-anillos.json"}], NIVEL='regresion-medio', MEDIO=('regresion-medio'==='regresion-medio'), AV=('regresion-medio'==='regresion-avanzado'), TC=2.0244, CLAVE='mm-juego:'+NIVEL, NP=40, PROY='../proyectos/potencia-central-regresion-simple-paso-';
 var ultimo=-1, S=null, cache={};
 function $(s,c){return (c||document).querySelector(s);}
 function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
@@ -73,10 +73,11 @@ function prepara(c,D){
   var ia=ols(x,y), ev=evalua(x,y,ia.m,ia.b);
   var rg=xmx-xmn;
   return {c:c,N:N,x:x,y:y,ex:ex,ey:ey,ia:ia,ev:ev,xout:xmx+0.3*rg,xmn:xmn,xmx:xmx,
-          ymn:Math.min.apply(null,y),ymx:Math.max.apply(null,y),um:MEDIO?null:0,yc:ia.my,ub:ia.my,reveal:false,ans:{},intento:0,nota1:null};
+          ymn:Math.min.apply(null,y),ymx:Math.max.apply(null,y),um:(MEDIO||AV)?null:0,yc:ia.my,ub:ia.my,reveal:false,ans:{},intento:0,nota1:null};
 }
 function pinta_ronda(){
   if(MEDIO) return pinta_medio();
+  if(AV) return pinta_av();
   var c=S.c, ia=S.ia, mR=2.5*Math.abs(ia.m), yrg=0.75*(S.ymx-S.ymn), un_x=c.xu||c.xq;
   var L=['A','B','C'];
   raiz.innerHTML=
@@ -117,7 +118,7 @@ function actualiza(){
   dibuja();
 }
 function valida(){
-  if(MEDIO) return valida_medio();
+  if(MEDIO||AV) return valida_medio();
   var ok=true,f=[1,2,5,6]; f.forEach(function(n){ if(!$('input[name=q'+n+']:checked')) ok=false; });
   $$('.jg-p').forEach(function(e){ if(num(e.value)===null) ok=false; });
   $('#jg-comp').disabled=!ok; $('#jg-aviso').textContent=ok?'':'Responde todas las preguntas y escribe las tres predicciones para poder comparar.';
@@ -155,6 +156,7 @@ function dibuja(sel){
 }
 function comparar(){
   if(MEDIO) return comparar_medio();
+  if(AV) return comparar_av();
   var c=S.c, ia=S.ia, L=['A','B','C'];
   S.reveal=true; S.pu=$$('.jg-p').map(function(e){return num(e.value);}); S.pa=S.ex.map(function(v){return ia.m*v+ia.b;});
   var ans={}; [1,2,5,6].forEach(function(n){ans[n]=$('input[name=q'+n+']:checked').value;});
@@ -204,7 +206,7 @@ function comparar(){
   '<p class="jg-fuente"><b>Sobre estos datos:</b> '+esc(c.nota)+'</p><p class="jg-fuente">Fuente: '+esc(c.fuente)+'. '+esc(c.licencia)+'</p>'+
   '<button class="jg-btn" id="jg-rep">Reintentar este caso (no puntúa)</button> <button class="jg-btn" id="jg-nueva">Nueva ronda con otro caso</button></section>';
   $('#jg-comp').disabled=true; $$('#jg input').forEach(function(e){e.disabled=true;});
-  $('#jg-rep').addEventListener('click',function(){ S.um=MEDIO?null:0; S.yc=S.ia.my; S.ub=S.ia.my; S.reveal=false; S.intento++; window.scrollTo(0,0); pinta_ronda(); });
+  $('#jg-rep').addEventListener('click',function(){ S.um=(MEDIO||AV)?null:0; S.yc=S.ia.my; S.ub=S.ia.my; S.reveal=false; S.intento++; window.scrollTo(0,0); pinta_ronda(); });
   $('#jg-nueva').addEventListener('click',function(){window.scrollTo(0,0); nuevaRonda();});
   dibuja(); dibuja('#jg-cv2');
   $('#jg-res').scrollIntoView({behavior:'smooth',block:'start'});
@@ -254,8 +256,8 @@ function pinta_medio(){
   $('#jg-comp').addEventListener('click',comparar); valida(); dibuja();
 }
 function valida_medio(){
-  var ok=true; [5,6,7].forEach(function(n){ if(!$('input[name=q'+n+']:checked')) ok=false; });
-  $$('.jg-p,.jg-in').forEach(function(e){ if(num(e.value)===null) ok=false; });
+  var ok=true; (AV?[5,6,7,8]:[5,6,7]).forEach(function(n){ if(!$('input[name=q'+n+']:checked')) ok=false; });
+  $$('.jg-p,.jg-p2,.jg-in').forEach(function(e){ if(num(e.value)===null) ok=false; });
   $('#jg-comp').disabled=!ok; $('#jg-aviso').textContent=ok?'':'Escribe todos los cálculos y responde las preguntas para poder comparar.';
 }
 function tramo(err,t1,t2,pt){return err<=t1?pt:(err<=t2?pt/2:0);}
@@ -312,6 +314,111 @@ function comparar_medio(){
   '<section class="jg-card"><h3>Valoración</h3><div class="jg-val"><div><h4>En qué has acertado</h4><ul>'+(aciertos.length?aciertos.map(function(t){return '<li>'+t+'</li>';}).join(''):'<li>Esta vez nada: ¡a por la siguiente!</li>')+'</ul></div>'+
   '<div><h4>En qué has fallado</h4><ul>'+(fallos.length?fallos.map(function(t){return '<li>'+t+'</li>';}).join(''):'<li>Sin fallos en esta ronda.</li>')+'</ul></div></div>'+
   '<p class="jg-reparto">Puntuación: cálculos '+fmt(ptsCalc,0)+'/35 · predicciones '+fmt(ptsPred,0)+'/30 · preguntas '+fmt(ptsConc,0)+'/35.</p>'+
+  '<p class="jg-fuente"><b>Sobre estos datos:</b> '+esc(c.nota)+'</p><p class="jg-fuente">Fuente: '+esc(c.fuente)+'. '+esc(c.licencia)+'</p>'+
+  '<button class="jg-btn" id="jg-rep">Reintentar este caso (no puntúa)</button> <button class="jg-btn" id="jg-nueva">Nueva ronda con otro caso</button></section>';
+  $('#jg-comp').disabled=true; $$('#jg input').forEach(function(e){e.disabled=true;});
+  $('#jg-rep').addEventListener('click',function(){ S.um=null; S.reveal=false; S.intento++; window.scrollTo(0,0); pinta_ronda(); });
+  $('#jg-nueva').addEventListener('click',function(){window.scrollTo(0,0); nuevaRonda();});
+  dibuja(); dibuja('#jg-cv2'); $('#jg-res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function diag(){
+  var n=S.x.length,ia=S.ia,sxx=0,i; for(i=0;i<n;i++) sxx+=(S.x[i]-ia.mx)*(S.x[i]-ia.mx);
+  var s2=S.ev.sse/(n-2), s=Math.sqrt(s2), sem=s/Math.sqrt(sxx), cook=[], lev=[], res=[];
+  for(i=0;i<n;i++){ var h=1/n+(S.x[i]-ia.mx)*(S.x[i]-ia.mx)/sxx, e=S.y[i]-(ia.m*S.x[i]+ia.b); lev.push(h); res.push(e); cook.push(e*e/(2*s2)*h/((1-h)*(1-h))); }
+  var imax=0, ilev=0; for(i=1;i<n;i++){ if(cook[i]>cook[imax]) imax=i; if(lev[i]>lev[ilev]) ilev=i; }
+  var mx=0,ma=0,k; for(i=0;i<n;i++){mx+=S.x[i];ma+=Math.abs(res[i]);} mx/=n; ma/=n; var sxa=0,saa=0,sxx2=0;
+  for(i=0;i<n;i++){ sxa+=(S.x[i]-mx)*(Math.abs(res[i])-ma); saa+=Math.pow(Math.abs(res[i])-ma,2); sxx2+=Math.pow(S.x[i]-mx,2); }
+  var rh=sxa/Math.sqrt(saa*sxx2);
+  function pi(x0){var h=Math.sqrt(1+1/n+(x0-ia.mx)*(x0-ia.mx)/sxx), c=ia.m*x0+ia.b; return {c:c,lo:c-TC*s*h,hi:c+TC*s*h};}
+  return {s:s,sem:sem,sxx:sxx,imax:imax,ilev:ilev,rh:rh,pi:pi,cook:cook,icl:[ia.m-TC*sem,ia.m+TC*sem]};
+}
+function pinta_av(){
+  var c=S.c, ia=S.ia, L=['A','B','C'], D=diag(); S.D=D;
+  var cand=[D.imax]; if(D.ilev!==D.imax) cand.push(D.ilev); while(cand.length<3){var r=Math.floor(Math.random()*S.x.length); if(cand.indexOf(r)<0) cand.push(r);}
+  var opI=shuffle(cand.map(function(i){return [String(i),'El registro nº '+(i+1)+' ('+fmt(S.x[i],c.xd)+sp(c.xu)+', '+fmt(S.y[i],c.yd+1)+sp(c.yu)+')'];}));
+  var filas=S.x.map(function(v,i){return '<tr><td>'+(i+1)+'</td><td>'+fmt(v,c.xd)+'</td><td>'+fmt(S.y[i],c.yd+1)+'</td></tr>';}).join('');
+  raiz.innerHTML=
+  '<section class="jg-card"><div class="jg-etq">'+(c.sint?'Caso sintético (inventado)':'Caso real '+(c.total-c.libres+1)+' de '+c.total)+(S.intento?' · repetición, no puntúa':'')+' · Nivel avanzado: inferencia y diagnóstico</div>'+
+  '<h2>'+esc(c.titulo)+'</h2><p>'+esc(c.contexto)+'</p><p class="jg-tarea"><b>Tu misión:</b> '+esc(c.mision)+' Esta vez no basta con un número: debes decir <b>cuánta confianza merece</b> y vigilar que el modelo no te engañe.</p>'+
+  '<p class="jg-datos">Tienes <b>'+NP+'</b> registros reales (de '+fmt(S.N,0)+'). <b>'+esc(c.xn)+'</b>'+un(c.xu)+' es x y <b>'+esc(c.yn)+'</b>'+un(c.yu)+' es y. Calcula con Excel, Colab o calculadora. Para el 95 % usa <b>t = 2,024</b> (38 grados de libertad).</p></section>'+
+  '<section class="jg-card"><h3>Los datos</h3><div class="jg-cv"><canvas id="jg-cv"></canvas></div>'+
+  '<p class="jg-leyenda"><span class="p1"></span> registros reales · <span class="p2"></span> tu recta · líneas ámbar: los tres valores de x que debes predecir</p>'+
+  '<p><button class="jg-btn" id="jg-csv" type="button">⬇ Descargar los '+NP+' registros (CSV)</button></p>'+
+  '<details class="jg-det"><summary>Ver la tabla de datos</summary><div class="jg-sc"><table class="jg-tb"><thead><tr><th>#</th><th>'+esc(c.xl)+'</th><th>'+esc(c.yl)+'</th></tr></thead><tbody>'+filas+'</tbody></table></div></details></section>'+
+  '<section class="jg-card"><h3>Tus cálculos</h3>'+
+  '<div class="jg-q"><b>1. La recta.</b><div class="jg-pred"><label><span>Pendiente m</span><input type="text" inputmode="decimal" class="jg-in" id="jg-im" placeholder="m"></label><label><span>Intercepto b'+un(c.yu)+'</span><input type="text" inputmode="decimal" class="jg-in" id="jg-ib" placeholder="b"></label></div></div>'+
+  '<div class="jg-q"><b>2. ¿Cuánta confianza merece la pendiente?</b> Error típico de los residuos s = √(SSE/(n−2)), error estándar de m, y el intervalo de confianza al 95 % de m (m ± t·SE).<div class="jg-pred">'+
+  '<label><span>s (error típico residual)'+un(c.yu)+'</span><input type="text" inputmode="decimal" class="jg-in" id="jg-is" placeholder="s"></label>'+
+  '<label><span>Error estándar de m</span><input type="text" inputmode="decimal" class="jg-in" id="jg-isem" placeholder="SE(m)"></label>'+
+  '<label><span>IC 95 % de m: límite inferior</span><input type="text" inputmode="decimal" class="jg-in" id="jg-ilo" placeholder="inferior"></label>'+
+  '<label><span>IC 95 % de m: límite superior</span><input type="text" inputmode="decimal" class="jg-in" id="jg-ihi" placeholder="superior"></label></div></div>'+
+  '<div class="jg-q"><b>3. Intervalos de predicción al 95 %</b> para tres casos nuevos (donde caerá el 95 % de los valores reales):'+
+  S.ex.map(function(v,i){return '<div class="jg-pred"><label><span>'+L[i]+': '+esc(c.xn)+' = <b>'+fmt(v,c.xd)+'</b>'+sp(c.xu)+' → desde</span><input type="text" inputmode="decimal" class="jg-p" data-i="'+i+'" placeholder="inferior"></label><label><span>hasta</span><input type="text" inputmode="decimal" class="jg-p2" data-i="'+i+'" placeholder="superior"></label></div>';}).join('')+'</div>'+
+  q_radio(5,'Te piden predecir para '+esc(c.xq)+' = '+fmt(S.xout,c.xd)+sp(c.xu)+', fuera del rango de tus datos ('+fmt(S.xmn,c.xd)+' a '+fmt(S.xmx,c.xd)+'). ¿Qué haces con el intervalo de la fórmula?',[['no','No me fío: la fórmula supone que el modelo vale ahí y no lo sé'],['si','Me fío: el intervalo ya incluye la incertidumbre']])+
+  q_radio(6,'¿Es significativa la pendiente (el IC 95 % de m deja fuera el 0)?',[['si','Sí: hay evidencia de relación'],['no','No: no se puede descartar pendiente 0']])+
+  q_radio(7,'¿Qué registro es el más influyente (mayor distancia de Cook: lejos en x y con residuo grande)?',opI)+
+  q_radio(8,'Mira los residuos: ¿cómo cambia su dispersión al aumentar x?',[['abre','Se abre: hay más dispersión con x grandes (heterocedasticidad)'],['cons','Se mantiene parecida (varianza constante)'],['cierra','Se cierra: menos dispersión con x grandes']])+
+  '<p class="jg-aviso" id="jg-aviso"></p><button class="jg-btn" id="jg-comp" disabled>Comparar con la IA</button></section><div id="jg-res"></div>';
+  $('#jg-csv').addEventListener('click',csvDescarga);
+  function ev(){ var m=num($('#jg-im').value), b=num($('#jg-ib').value); S.um=(m!==null&&b!==null)?m:null; S.ub=b; dibuja(); valida(); }
+  $('#jg-im').addEventListener('input',ev); $('#jg-ib').addEventListener('input',ev);
+  $$('#jg input[type=radio]').forEach(function(e){e.addEventListener('change',valida);});
+  $$('.jg-p,.jg-p2,.jg-in').forEach(function(e){e.addEventListener('input',valida);});
+  $('#jg-comp').addEventListener('click',comparar); valida(); dibuja();
+}
+function comparar_av(){
+  var c=S.c, ia=S.ia, D=S.D, L=['A','B','C'];
+  var m=num($('#jg-im').value), b=num($('#jg-ib').value), sU=num($('#jg-is').value), semU=num($('#jg-isem').value), loU=num($('#jg-ilo').value), hiU=num($('#jg-ihi').value);
+  var lo=$$('.jg-p').map(function(e){return num(e.value);}), hi=$$('.jg-p2').map(function(e){return num(e.value);});
+  S.reveal=true; S.um=m; S.ub=b; S.pu=S.ex.map(function(v){return m*v+b;}); S.pa=S.ex.map(function(v){return ia.m*v+ia.b;});
+  var yc=m*ia.mx+b, dy=Math.abs(yc-ia.my);
+  var pM=tramo(Math.abs(m-ia.m)/Math.abs(ia.m),0.03,0.10,6), pB=tramo(dy,0.15*S.ev.rmse,0.5*S.ev.rmse,6);
+  var pS=tramo(Math.abs(sU-D.s)/D.s,0.03,0.10,5), pE=tramo(Math.abs(semU-D.sem)/D.sem,0.03,0.10,5);
+  var pI=tramo(Math.abs(loU-D.icl[0])/(2*TC*D.sem),0.03,0.10,4)+tramo(Math.abs(hiU-D.icl[1])/(2*TC*D.sem),0.03,0.10,4);
+  var ptsPI=0, filas='';
+  S.ex.forEach(function(v,i){
+    var P=D.pi(v), l=Math.min(lo[i],hi[i]), h=Math.max(lo[i],hi[i]), dentro=S.ey[i]>=l&&S.ey[i]<=h, rat=(h-l)/(P.hi-P.lo);
+    var p=(dentro?6:0)+(rat<=1.5?4:(rat<=2.5?2:0)); if(rat<0.5) p=Math.min(p,dentro?6:0); ptsPI+=p; if(!dentro) ; 
+    filas+='<tr><td>'+L[i]+'</td><td>'+fmt(v,c.xd)+'</td><td>'+fmt(l,c.yd+1)+' a '+fmt(h,c.yd+1)+'</td><td>'+fmt(P.lo,c.yd+1)+' a '+fmt(P.hi,c.yd+1)+'</td><td><b>'+fmt(S.ey[i],c.yd+1)+'</b></td><td>'+(dentro?'<span class="jg-ok">dentro</span>':'<span class="jg-ko">fuera</span>')+'</td><td>'+fmt(rat,2)+'×</td></tr>';
+  });
+  var ans={}; [5,6,7,8].forEach(function(n){ans[n]=$('input[name=q'+n+']:checked').value;});
+  var sig=(D.icl[0]>0||D.icl[1]<0)?'si':'no', het=D.rh>0.25?'abre':(D.rh<-0.25?'cierra':'cons');
+  var NH={abre:'Se abre',cons:'Se mantiene',cierra:'Se cierra'}, NS={si:'Sí',no:'No'};
+  var conc=[
+   {t:'Extrapolar con el intervalo',cor:'no',nom:ans[5]==='no'?'No me fío':'Me fío',cn:'No me fío',paso:9,w:8,exp:'El intervalo supone que la recta sigue valiendo fuera del rango observado; eso no se puede comprobar con los datos.'},
+   {t:'Significación de la pendiente',cor:sig,nom:NS[ans[6]],cn:NS[sig],paso:7,w:8,exp:'IC 95 % de m = ['+fs(D.icl[0])+'; '+fs(D.icl[1])+']: '+(sig==='si'?'no incluye el 0.':'incluye el 0.')},
+   {t:'Registro más influyente',cor:String(D.imax),nom:'Registro nº '+(parseInt(ans[7],10)+1),cn:'Registro nº '+(D.imax+1),paso:8,w:12,exp:'Mayor distancia de Cook ('+fmt(D.cook[D.imax],2)+'): combina distancia al centro de x y tamaño del residuo.'},
+   {t:'Dispersión de los residuos',cor:het,nom:NH[ans[8]],cn:NH[het],paso:10,w:12,exp:'Correlación entre x y |residuo| = '+fmt(D.rh,2)+': por encima de 0,25 se abre y por debajo de −0,25 se cierra.'}];
+  var ptsConc=0, tc='';
+  conc.forEach(function(q,k){var a=[ans[5],ans[6],ans[7],ans[8]][k], ok=(a===q.cor); if(ok) ptsConc+=q.w; q.ok=ok;
+    tc+='<tr><td>'+esc(q.t)+'</td><td>'+esc(q.nom)+'</td><td>'+esc(q.cn)+'</td><td>'+(ok?'<span class="jg-ok">✓</span>':'<span class="jg-ko">✗</span>')+'</td><td>'+esc(q.exp)+'</td></tr>';});
+  var ptsCalc=pM+pB+pS+pE+pI, nota=Math.round(ptsCalc+ptsPI+ptsConc), cal=nota>=85?'Sobresaliente':nota>=70?'Notable':nota>=50?'Aprobado':'A repasar';
+  var aciertos=[],fallos=[];
+  (pM+pB>=12?aciertos:fallos).push(pM+pB>=12?'Recta correcta.':'Tu recta se aparta de la de mínimos cuadrados (m = '+fs(ia.m)+', b = '+fs(ia.b)+').');
+  (pS+pE+pI>=18?aciertos:fallos).push(pS+pE+pI>=18?'Inferencia sobre la pendiente bien calculada.':'Revisa la inferencia: s = '+fs(D.s)+', SE(m) = '+fs(D.sem)+', IC 95 % = ['+fs(D.icl[0])+'; '+fs(D.icl[1])+']. <a href="'+PROY+'7.html">Repasa el paso 7</a>.');
+  (ptsPI>=24?aciertos:fallos).push(ptsPI>=24?'Tus intervalos de predicción son útiles: cubren el valor real sin ser demasiado anchos.':'Tus intervalos de predicción fallan al cubrir el valor real o son demasiado anchos/estrechos. Fórmula: ŷ ± t·s·√(1 + 1/n + (x₀−x̄)²/Sxx).');
+  conc.forEach(function(q){ if(q.ok) aciertos.push('Acertaste: '+q.t.toLowerCase()+'.'); else fallos.push('Fallaste: '+q.t.toLowerCase()+'. <a href="'+PROY+q.paso+'.html">Repasa el paso '+q.paso+'</a>.'); });
+  var hist=[]; try{hist=JSON.parse(localStorage.getItem(CLAVE)||'[]');}catch(e){}
+  if(!S.intento){ S.nota1=nota; hist.push({n:nota,c:c.id}); hist=hist.slice(-10); try{localStorage.setItem(CLAVE,JSON.stringify(hist));}catch(e){} if(!c.sint) marca(c.id); }
+  var ult=hist.slice(-3), media=ult.reduce(function(a,b2){return a+b2.n;},0)/ult.length, consejo;
+  if(S.intento) consejo='Repetición de práctica: no puntúa. Tu nota oficial en este caso fue '+S.nota1+'. Esta vez has sacado '+nota+(nota>S.nota1?' (has mejorado).':'.');
+  else if(ult.length>=3&&media>=80) consejo='Tu media de las últimas 3 rondas es '+fmt(media,0)+': dominas la regresión simple. Cuando abramos clasificación estarás listo para dar el salto.';
+  else if(nota<50) consejo='Conviene que repases los pasos indicados; si la inferencia se te atraganta, vuelve un momento al nivel medio.';
+  else consejo='Sigue en el nivel avanzado: con 3 rondas seguidas por encima de 80 de media estarás listo para el siguiente bloque'+(ult.length>=3?' (ahora llevas '+fmt(media,0)+')':'')+'.';
+  $('#jg-res').innerHTML=
+  '<section class="jg-card jg-nota"><div class="jg-n"><b>'+nota+'</b><small>/ 100</small></div><div><h2>'+cal+'</h2><p>'+consejo+'</p></div></section>'+
+  '<section class="jg-card"><h3>Tu recta contra la de la IA</h3><div class="jg-cv"><canvas id="jg-cv2"></canvas></div>'+
+  '<p class="jg-leyenda"><span class="p2"></span> tu recta · <span class="p3"></span> recta de la IA · ◯ valor real · ■ tu predicción central · ◆ predicción de la IA</p>'+
+  '<table class="jg-tb"><thead><tr><th></th><th>m</th><th>b</th><th>s</th><th>SE(m)</th><th>IC 95 % de m</th></tr></thead><tbody>'+
+  '<tr><td>Tú</td><td>'+fs(m)+'</td><td>'+fs(b)+'</td><td>'+fs(sU)+'</td><td>'+fs(semU)+'</td><td>'+fs(loU)+' a '+fs(hiU)+'</td></tr>'+
+  '<tr><td>IA</td><td>'+fs(ia.m)+'</td><td>'+fs(ia.b)+'</td><td>'+fs(D.s)+'</td><td>'+fs(D.sem)+'</td><td>'+fs(D.icl[0])+' a '+fs(D.icl[1])+'</td></tr></tbody></table></section>'+
+  '<section class="jg-card"><h3>Intervalos de predicción sobre datos nuevos</h3><div class="jg-sc"><table class="jg-tb"><thead><tr><th></th><th>'+esc(c.xn)+'</th><th>Tu intervalo</th><th>Intervalo de la IA</th><th>Valor real</th><th>¿Lo cubres?</th><th>Anchura vs IA</th></tr></thead><tbody>'+filas+'</tbody></table></div>'+
+  '<p class="jg-nota-p">Un intervalo al 95 % bien calibrado cubre el valor real 19 de cada 20 veces. Aquí se premia cubrir el valor real sin dar un intervalo inútilmente ancho (hasta 1,5 veces el de la IA).</p></section>'+
+  '<section class="jg-card"><h3>Diagnóstico</h3><div class="jg-sc"><table class="jg-tb"><thead><tr><th>Pregunta</th><th>Tu respuesta</th><th>Correcta</th><th></th><th>Por qué</th></tr></thead><tbody>'+tc+'</tbody></table></div></section>'+
+  '<section class="jg-card"><h3>Valoración</h3><div class="jg-val"><div><h4>En qué has acertado</h4><ul>'+(aciertos.length?aciertos.map(function(t){return '<li>'+t+'</li>';}).join(''):'<li>Esta vez nada: ¡a por la siguiente!</li>')+'</ul></div>'+
+  '<div><h4>En qué has fallado</h4><ul>'+(fallos.length?fallos.map(function(t){return '<li>'+t+'</li>';}).join(''):'<li>Sin fallos en esta ronda.</li>')+'</ul></div></div>'+
+  '<p class="jg-reparto">Puntuación: recta e inferencia '+fmt(ptsCalc,0)+'/30 · intervalos de predicción '+fmt(ptsPI,0)+'/30 · diagnóstico '+fmt(ptsConc,0)+'/40.</p>'+
   '<p class="jg-fuente"><b>Sobre estos datos:</b> '+esc(c.nota)+'</p><p class="jg-fuente">Fuente: '+esc(c.fuente)+'. '+esc(c.licencia)+'</p>'+
   '<button class="jg-btn" id="jg-rep">Reintentar este caso (no puntúa)</button> <button class="jg-btn" id="jg-nueva">Nueva ronda con otro caso</button></section>';
   $('#jg-comp').disabled=true; $$('#jg input').forEach(function(e){e.disabled=true;});
