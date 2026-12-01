@@ -447,3 +447,43 @@ table.glosa td:first-child{width:42%;font-family:ui-monospace,Menlo,Consolas,mon
  ol.pasos>li::before{background:#fff!important;border:1px solid #000}
  li.item{break-inside:avoid}
 }
+
+.jg{max-width:860px}
+.jg-card{background:var(--superficie);border:1px solid var(--linea);border-radius:14px;padding:18px 20px;margin:16px 0}
+.jg-card h2{margin:4px 0 8px;font-size:1.35rem}.jg-card h3{margin:0 0 12px;font-size:1.1rem}
+.jg-etq{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--acento);color:var(--acento)}
+.jg-tarea{background:rgba(251,191,36,.09);border-left:3px solid #fbbf24;padding:8px 12px;border-radius:6px}
+.jg-datos{color:var(--suave);font-size:.93rem}
+.jg-cv{width:100%}.jg-cv canvas{display:block;width:100%;background:#0b1424;border:1px solid var(--linea);border-radius:10px}
+.jg-leyenda{color:var(--suave);font-size:.85rem;margin:8px 0 0}
+.jg-leyenda span{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:3px}
+.jg-leyenda .p1{background:rgba(56,189,248,.7)}.jg-leyenda .p2{background:#60a5fa;border-radius:2px}.jg-leyenda .p3{background:#4ade80;border-radius:2px}
+.jg-q{margin:18px 0;padding-top:14px;border-top:1px solid var(--linea)}
+.jg-ops{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.jg-ops label{padding:8px 12px;border:1px solid var(--linea);border-radius:8px;cursor:pointer;background:var(--superficie2)}
+.jg-ops label:hover{border-color:var(--acento)}
+.jg-sl{display:grid;gap:12px;margin:12px 0}.jg-sl label{display:block;font-size:.92rem}
+.jg-sl output{float:right;font-family:monospace;color:var(--acento)}.jg-sl input{width:100%}
+.jg-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.jg-kp div{background:var(--superficie2);border-radius:8px;padding:8px 10px;text-align:center}
+.jg-kp small{display:block;color:var(--suave);font-size:.72rem;text-transform:uppercase}.jg-kp b{font-family:monospace;font-size:1.05rem}
+.jg-pred{display:grid;gap:10px;margin-top:10px}.jg-pred label{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.jg-pred input{width:150px;padding:8px 10px;border-radius:8px;border:1px solid var(--linea);background:var(--superficie2);color:var(--tinta);font-size:1rem}
+.jg-btn{padding:11px 22px;border-radius:999px;border:1px solid var(--acento);background:rgba(56,189,248,.16);color:var(--acento);font-weight:700;font-size:1rem;cursor:pointer}
+.jg-btn:disabled{opacity:.4;cursor:not-allowed}
+.jg-aviso{color:#fbbf24;font-size:.88rem;min-height:1.2em}
+.jg-nota{display:flex;gap:20px;align-items:center;border-color:#4ade80}
+.jg-n{min-width:110px;text-align:center}.jg-n b{font-size:3.2rem;line-height:1;color:#4ade80}.jg-n small{display:block;color:var(--suave)}
+.jg-tb{width:100%;border-collapse:collapse;font-size:.9rem}.jg-tb th,.jg-tb td{padding:7px 9px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+.jg-tb th{color:var(--suave);font-size:.78rem;text-transform:uppercase}
+.jg-sc{overflow-x:auto}.jg-ok{color:#4ade80;font-weight:700}.jg-ko{color:#fb7185;font-weight:700}
+.jg-val{display:grid;grid-template-columns:1fr 1fr;gap:18px}.jg-val h4{margin:0 0 6px}.jg-val ul{margin:0;padding-left:18px}.jg-val li{margin:4px 0}
+.jg-bcalc{display:block;color:var(--suave);font-size:.84rem}.jg-bcalc b{color:var(--acento);font-family:monospace}
+.jg-nota-p,.jg-fuente,.jg-reparto{color:var(--suave);font-size:.88rem}
+.jg-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:16px 0}
+.jg-nivel{display:flex;flex-direction:column;gap:6px;background:var(--superficie);border:1px solid var(--linea);border-radius:12px;padding:14px 16px}
+.jg-nivel.on{border-color:var(--acento)}.jg-nivel.off{opacity:.55}.jg-nivel h3{margin:0;font-size:1.02rem}.jg-nivel p{margin:0;color:var(--suave);font-size:.88rem}
+.jg-pasos{counter-reset:p;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.jg-pasos li{counter-increment:p;background:var(--superficie);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.jg-pasos li:before{content:counter(p);display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:rgba(56,189,248,.18);color:var(--acento);font-weight:700;margin-right:8px}
+@media(max-width:640px){.jg-val{grid-template-columns:1fr}.jg-nota{flex-direction:column;text-align:center}}
