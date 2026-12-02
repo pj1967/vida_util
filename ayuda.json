@@ -10977,5 +10977,3076 @@
     ]
    }
   }
+ },
+ "potencia-central-regresion-multiple": {
+  "1": {
+   "titulo": "De una pista a cuatro: qué cambia con la regresión múltiple",
+   "fuente": "Repaso del proyecto 1 (recta simple) · sin código en este paso",
+   "intro": "Antes de tocar datos, repasa lo que ya sabes de la recta simple y entiende qué añade usar varias variables a la vez.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. Lo que ya sabemos: una pista"
+    },
+    {
+     "t": "p",
+     "x": "En el proyecto 1 predijimos la potencia de una central eléctrica usando solo la temperatura ambiente. La recta daba un R² de 0,90: ya explicaba el 90 % de la variación. Pero la central también mide otras tres cosas que cambian a lo largo del día."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Variable",
+      "Qué mide",
+      "Unidad",
+      "Papel"
+     ],
+     "filas": [
+      [
+       "Temperatura",
+       "Temperatura del aire ambiente",
+       "°C",
+       "Pista (X)"
+      ],
+      [
+       "Vacío",
+       "Presión del vapor en el escape de la turbina",
+       "cm Hg",
+       "Pista (X)"
+      ],
+      [
+       "Presión",
+       "Presión del aire ambiente",
+       "mbar",
+       "Pista (X)"
+      ],
+      [
+       "Humedad",
+       "Humedad relativa del aire",
+       "%",
+       "Pista (X)"
+      ],
+      [
+       "Potencia",
+       "Potencia eléctrica neta que entrega la central",
+       "MW",
+       "Objetivo (Y)"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Qué es la regresión múltiple"
+    },
+    {
+     "t": "p",
+     "x": "La regresión lineal múltiple es la misma idea que la recta, pero con varias pistas a la vez. En lugar de «potencia = m × temperatura + b», escribimos «potencia = b + m₁ × temperatura + m₂ × vacío + m₃ × presión + m₄ × humedad». Cada pendiente mide cuánto cambia la potencia al mover esa variable, manteniendo las demás quietas."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Añadir tres variables más al modelo de la recta y medir cuánto mejora."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Con la misma librería (scikit-learn), cambiando solo las columnas de entrada."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "La potencia depende de más cosas que la temperatura; ignorarlas deja error sin explicar."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Saber cuánto vale cada variable extra y cuándo merece la pena añadirla."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Más variables no siempre es mejor",
+     "x": "Cada variable extra puede mejorar el ajuste, pero también complicar la interpretación y, si se repite con otra, aportar poco. Lo comprobaremos con números."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar los datos, comprobar unidades y explorarlos (incluida la correlación entre variables)."
+      ],
+      [
+       "4 y 5",
+       "Separar entrenamiento y prueba y fijar el punto de partida: la recta simple."
+      ],
+      [
+       "6 y 7",
+       "Ajustar el modelo de cuatro variables y comparar, variable a variable."
+      ],
+      [
+       "8 y 9",
+       "Interpretar los coeficientes, vigilar la colinealidad y diagnosticar los errores."
+      ],
+      [
+       "10",
+       "Predecir un caso nuevo y contar el resultado con honestidad."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué añade la regresión múltiple a la recta simple?",
+      "ok": "Varias variables de entrada a la vez",
+      "mal": [
+       "Una variable de salida más",
+       "Más filas de datos",
+       "Un gráfico distinto"
+      ],
+      "exp": "Mismo método, más pistas."
+     },
+     {
+      "q": "¿Cuál es la variable objetivo (Y) del proyecto?",
+      "ok": "La potencia eléctrica neta (MW)",
+      "mal": [
+       "La temperatura",
+       "La humedad",
+       "El vacío"
+      ],
+      "exp": "Es lo que queremos predecir."
+     },
+     {
+      "q": "¿Cuántas variables de entrada tiene este proyecto?",
+      "ok": "Cuatro",
+      "mal": [
+       "Una",
+       "Dos",
+       "Diez"
+      ],
+      "exp": "Temperatura, vacío, presión y humedad."
+     },
+     {
+      "q": "¿Qué R² tenía la recta simple con la temperatura?",
+      "ok": "Alrededor de 0,90",
+      "mal": [
+       "Alrededor de 0,25",
+       "Exactamente 1",
+       "Alrededor de 0,50"
+      ],
+      "exp": "Explicaba cerca del 90 % de la variación."
+     },
+     {
+      "q": "En una regresión múltiple, ¿qué mide cada pendiente?",
+      "ok": "El cambio de la potencia al mover esa variable manteniendo las demás quietas",
+      "mal": [
+       "La media de la potencia",
+       "El error total",
+       "La correlación con todas las demás"
+      ],
+      "exp": "Es el efecto «a igualdad de las demás»."
+     },
+     {
+      "q": "¿En qué unidad se mide el vacío del escape?",
+      "ok": "cm Hg",
+      "mal": [
+       "°C",
+       "MW",
+       "%"
+      ],
+      "exp": "Es presión del vapor en el escape de la turbina."
+     },
+     {
+      "q": "¿Siempre es mejor añadir más variables?",
+      "ok": "No: pueden aportar poco o complicar la interpretación",
+      "mal": [
+       "Sí, siempre",
+       "Solo si son decimales",
+       "Solo con pocas filas"
+      ],
+      "exp": "Hay que comprobarlo con datos de prueba."
+     },
+     {
+      "q": "¿Qué librería usaremos para ajustar el modelo?",
+      "ok": "scikit-learn (y statsmodels para la estadística)",
+      "mal": [
+       "Solo matplotlib",
+       "Excel",
+       "Ninguna"
+      ],
+      "exp": "Las mismas que en proyectos anteriores."
+     },
+     {
+      "q": "¿Qué pasos se dedican a interpretar coeficientes y colinealidad?",
+      "ok": "Los pasos 8 y 9",
+      "mal": [
+       "El paso 2",
+       "El paso 4",
+       "El paso 10 solamente"
+      ],
+      "exp": "Interpretar y diagnosticar."
+     },
+     {
+      "q": "¿Qué dato elige la central como objetivo en lugar de la temperatura?",
+      "ok": "Ninguno: la temperatura pasa a ser una más de las pistas",
+      "mal": [
+       "La humedad",
+       "El vacío",
+       "El tiempo"
+      ],
+      "exp": "La potencia sigue siendo el objetivo."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del repaso a la conclusión."
+     },
+     {
+      "q": "¿Para qué sirve comparar con la recta simple?",
+      "ok": "Para medir cuánto mejora el modelo al añadir variables",
+      "mal": [
+       "Para borrar la recta",
+       "Para cambiar de dataset",
+       "Para quitar la temperatura"
+      ],
+      "exp": "Es el punto de partida del paso 5."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos y comprobar que las unidades tienen sentido",
+   "fuente": "Cuaderno de Colab · Potencia de la central con 4 variables (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Descargar los 9.568 registros de la central y ponerlos en una tabla con nombres claros."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Con ucimlrepo bajamos el conjunto nº 294 y renombramos las columnas a Temperatura, Vacío, Presión, Humedad y Potencia."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los nombres originales (AT, V, AP, RH, PE) son crípticos; y una unidad mal puesta estropea todo después."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de una tabla limpia y comprobada con assert: si algo está fuera de lo razonable, el programa se detiene."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Columna original",
+        "Nombre en la tabla",
+        "Unidad",
+        "Rango razonable (assert)"
+       ],
+       "filas": [
+        [
+         "AT",
+         "Temperatura",
+         "°C",
+         "0 a 45"
+        ],
+        [
+         "V",
+         "Vacio",
+         "cm Hg",
+         "20 a 90"
+        ],
+        [
+         "AP",
+         "Presion",
+         "mbar",
+         "980 a 1040"
+        ],
+        [
+         "RH",
+         "Humedad",
+         "%",
+         "20 a 101"
+        ],
+        [
+         "PE",
+         "Potencia",
+         "MW",
+         "400 a 520"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como comprobar los ingredientes antes de cocinar: si en la receta pone «2 kg de sal» en vez de «2 g», mejor darse cuenta antes de empezar."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Sobre los datos",
+       "x": "Los datos vienen de una central de ciclo combinado, medidos durante seis años (2006–2011) con la central a plena carga. Licencia CC BY 4.0 (UCI nº 294)."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "central = fetch_ucirepo(id=294)            # conjunto nº 294: Combined Cycle Power Plant\n\ndf = pd.concat([central.data.features, central.data.targets], axis=1)   # una sola tabla\ndf = df.rename(columns={\"AT\": \"Temperatura\",   # °C, temperatura ambiente\n                        \"V\": \"Vacio\",          # cm Hg, vacío del escape de la turbina\n                        \"AP\": \"Presion\",       # mbar, presión ambiente\n                        \"RH\": \"Humedad\",       # %, humedad relativa\n                        \"PE\": \"Potencia\"})     # MW, potencia eléctrica neta (lo que queremos predecir)\ndf = df.dropna()                           # quitar filas incompletas, si las hubiera\n\n# Comprobación de unidades: si algo está mal, el programa se detiene aquí\nassert df[\"Temperatura\"].between(0, 45).all(), \"Temperatura fuera de lo razonable\"\nassert df[\"Vacio\"].between(20, 90).all(), \"Vacío fuera de lo razonable\"\nassert df[\"Presion\"].between(980, 1040).all(), \"Presión fuera de lo razonable\"\nassert df[\"Humedad\"].between(20, 101).all(), \"Humedad fuera de lo razonable\"\nassert df[\"Potencia\"].between(400, 520).all(), \"Potencia fuera de lo razonable\"\n\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Comprobación de unidades superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "fetch_ucirepo(id=294)",
+         "Descarga el conjunto de datos nº 294 de UCI."
+        ],
+        [
+         "pd.concat([...], axis=1)",
+         "Pega las columnas de entrada y la de salida en una sola tabla."
+        ],
+        [
+         "df.rename(columns={...})",
+         "Cambia los nombres crípticos por otros claros."
+        ],
+        [
+         "df.dropna()",
+         "Quita las filas con huecos (aquí no hay)."
+        ],
+        [
+         "assert ... between(a, b).all()",
+         "Si algún valor cae fuera del rango razonable, el programa se detiene con un mensaje."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Filas y columnas: (9568, 5)\nComprobación de unidades superada"
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Si falla un assert",
+       "x": "Significaría que una unidad está mal (por ejemplo, la presión en pascales y no en mbar). Revisa la descripción de la columna antes de seguir."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(9568, 5)"
+        ],
+        [
+         "Comprobación",
+         "Comprobación de unidades superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas tiene la tabla?",
+      "ok": "9.568",
+      "mal": [
+       "1.030",
+       "4.177",
+       "500"
+      ],
+      "exp": "Son 9.568 registros."
+     },
+     {
+      "q": "¿Cuántas columnas tiene?",
+      "ok": "5 (cuatro de entrada y una de salida)",
+      "mal": [
+       "4",
+       "9",
+       "10"
+      ],
+      "exp": "AT, V, AP, RH y PE."
+     },
+     {
+      "q": "¿Qué mide la columna Potencia?",
+      "ok": "La potencia eléctrica neta (MW)",
+      "mal": [
+       "La temperatura del aire",
+       "La humedad",
+       "El vacío"
+      ],
+      "exp": "Es la variable objetivo."
+     },
+     {
+      "q": "¿Qué hace df.dropna()?",
+      "ok": "Quita las filas con valores que faltan",
+      "mal": [
+       "Ordena la tabla",
+       "Dibuja un gráfico",
+       "Suma las columnas"
+      ],
+      "exp": "Aquí no había ninguna."
+     },
+     {
+      "q": "¿Para qué sirve assert?",
+      "ok": "Para detener el programa si un valor no es razonable",
+      "mal": [
+       "Para dibujar",
+       "Para guardar el archivo",
+       "Para renombrar columnas"
+      ],
+      "exp": "Es una red de seguridad."
+     },
+     {
+      "q": "¿Qué unidad tiene la presión ambiente?",
+      "ok": "mbar",
+      "mal": [
+       "MW",
+       "°C",
+       "cm Hg"
+      ],
+      "exp": "Alrededor de 1013 mbar."
+     },
+     {
+      "q": "¿Qué librería baja el conjunto de UCI?",
+      "ok": "ucimlrepo",
+      "mal": [
+       "numpy",
+       "matplotlib",
+       "sklearn"
+      ],
+      "exp": "fetch_ucirepo(id=294)."
+     },
+     {
+      "q": "¿Por qué se renombran las columnas?",
+      "ok": "Para que se entiendan (AT, V, AP, RH, PE son crípticos)",
+      "mal": [
+       "Porque lo exige Python",
+       "Para cambiar los datos",
+       "Para borrar filas"
+      ],
+      "exp": "Claridad."
+     },
+     {
+      "q": "¿Qué licencia tiene el conjunto de datos?",
+      "ok": "CC BY 4.0",
+      "mal": [
+       "Privada",
+       "Solo uso comercial",
+       "No tiene"
+      ],
+      "exp": "Hay que citar la fuente."
+     },
+     {
+      "q": "Si la temperatura saliera de 3000, ¿qué haría el assert?",
+      "ok": "Detener el programa con un mensaje de error",
+      "mal": [
+       "Corregir el valor",
+       "Ignorarlo",
+       "Borrar la fila"
+      ],
+      "exp": "Fuera del rango razonable."
+     },
+     {
+      "q": "¿Cuántos años abarcan las mediciones?",
+      "ok": "Alrededor de seis (2006–2011)",
+      "mal": [
+       "Un día",
+       "Un mes",
+       "Cien años"
+      ],
+      "exp": "A plena carga."
+     },
+     {
+      "q": "¿Qué fuente tiene el conjunto de datos?",
+      "ok": "UCI Machine Learning Repository, nº 294",
+      "mal": [
+       "Kaggle",
+       "Un periódico",
+       "Una encuesta"
+      ],
+      "exp": "Combined Cycle Power Plant."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: resumen, atípicos y cómo se relacionan las variables",
+   "fuente": "Cuaderno de Colab · Potencia de la central con 4 variables (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar la tabla, buscar valores raros y calcular la correlación entre todas las variables."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "describe(), duplicated(), regla del IQR y df.corr()."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Con varias variables, además de su relación con la potencia hay que ver cómo se relacionan entre sí."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Descubrir que la temperatura y el vacío se parecen mucho (r = 0,84), lo que importará en el paso 8."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Correlación con la potencia",
+        "Lectura"
+       ],
+       "filas": [
+        [
+         "Temperatura",
+         "−0,95",
+         "Muy fuerte y negativa: más calor, menos potencia"
+        ],
+        [
+         "Vacío",
+         "−0,87",
+         "Fuerte y negativa"
+        ],
+        [
+         "Presión",
+         "+0,52",
+         "Moderada y positiva"
+        ],
+        [
+         "Humedad",
+         "+0,39",
+         "Débil-moderada y positiva"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "x": "Potencia que queremos predecir: cuántos registros caen en cada tramo.",
+       "var": "p",
+       "titulo": "Histograma de la potencia"
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Pistas que se repiten",
+       "x": "Temperatura y vacío tienen r = 0,84 entre sí: miden cosas distintas, pero van muy juntas. Cuando dos pistas se solapan, el modelo no sabe bien a cuál atribuir el efecto. Lo veremos con el VIF en el paso 8."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(df.head())                            # las 5 primeras filas\nprint()\nprint(df.describe().round(1))              # resumen: media, mínimo, máximo...\nprint()\nprint(\"Filas repetidas:\", int(df.duplicated().sum()))\nprint()\n# Atípicos: puntos fuera de 1,5 veces el rango intercuartílico (IQR)\nfor col in df.columns:\n    q1, q3 = df[col].quantile([0.25, 0.75])\n    iqr = q3 - q1\n    fuera = ((df[col] < q1 - 1.5 * iqr) | (df[col] > q3 + 1.5 * iqr)).sum()\n    print(f\"{col}: {int(fuera)} valores fuera de lo habitual\")\nprint()\nprint(\"Correlación entre todas las variables:\")\nprint(df.corr().round(2))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df.describe()",
+         "Resumen: media, mínimo, máximo y cuartiles de cada columna."
+        ],
+        [
+         "df.duplicated().sum()",
+         "Cuenta filas idénticas a otra."
+        ],
+        [
+         "q1, q3 = df[col].quantile([0.25, 0.75])",
+         "Primer y tercer cuartil."
+        ],
+        [
+         "fuera = (...)",
+         "Valores fuera de 1,5 × IQR: candidatos a atípicos."
+        ],
+        [
+         "df.corr()",
+         "Matriz con la correlación de cada variable con todas las demás."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "   Temperatura  Vacio  Presion  Humedad  Potencia\n0        14.96  41.76  1024.07    73.17    463.26\n1        25.18  62.96  1020.04    59.08    444.37\n2         5.11  39.40  1012.16    92.14    488.56\n3        20.86  57.32  1010.24    76.64    446.48\n4        10.82  37.50  1009.23    96.62    473.90\n\n       Temperatura   Vacio  Presion  Humedad  Potencia\ncount       9568.0  9568.0   9568.0   9568.0    9568.0\nmean          19.7    54.3   1013.3     73.3     454.4\nstd            7.5    12.7      5.9     14.6      17.1\nmin            1.8    25.4    992.9     25.6     420.3\n25%           13.5    41.7   1009.1     63.3     439.8\n50%           20.3    52.1   1012.9     75.0     451.6\n75%           25.7    66.5   1017.3     84.8     468.4\nmax           37.1    81.6   1033.3    100.2     495.8\n\nFilas repetidas: 41\n\nTemperatura: 0 valores fuera de lo habitual\nVacio: 0 valores fuera de lo habitual\nPresion: 88 valores fuera de lo habitual\nHumedad: 12 valores fuera de lo habitual\nPotencia: 0 valores fuera de lo habitual\n\nCorrelación entre todas las variables:\n             Temperatura  Vacio  Presion  Humedad  Potencia\nTemperatura         1.00   0.84    -0.51    -0.54     -0.95\nVacio               0.84   1.00    -0.41    -0.31     -0.87\nPresion            -0.51  -0.41     1.00     0.10      0.52\nHumedad            -0.54  -0.31     0.10     1.00      0.39\nPotencia           -0.95  -0.87     0.52     0.39      1.00"
+      },
+      {
+       "t": "leer",
+       "ver": "La matriz de correlación",
+       "leer": "Mira la última columna (Potencia) y después las correlaciones entre pistas.",
+       "dice": "Potencia depende sobre todo de la temperatura (−0,95); pero temperatura y vacío están muy relacionadas entre sí (0,84).",
+       "ojo": "Una correlación fuerte no prueba causa y efecto."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Sobre los atípicos",
+       "x": "88 valores de presión y 12 de humedad quedan fuera de 1,5 × IQR, pero son medidas físicas posibles (temporales de baja presión, niebla): no los eliminamos. Y hay 41 filas repetidas; con mediciones a intervalos fijos, que dos coincidan es normal."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas repetidas",
+         "41"
+        ],
+        [
+         "Atípicos de presión",
+         "88"
+        ],
+        [
+         "Corr. temperatura–potencia",
+         "−0,95"
+        ],
+        [
+         "Corr. temperatura–vacío",
+         "0,84"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué variable se relaciona más con la potencia?",
+      "ok": "La temperatura (r = −0,95)",
+      "mal": [
+       "La presión",
+       "La humedad",
+       "Todas igual"
+      ],
+      "exp": "Es la correlación más fuerte."
+     },
+     {
+      "q": "¿Qué signo tiene la relación temperatura–potencia?",
+      "ok": "Negativo",
+      "mal": [
+       "Positivo",
+       "No hay relación",
+       "Siempre cero"
+      ],
+      "exp": "Más calor, menos potencia."
+     },
+     {
+      "q": "¿Qué correlación hay entre temperatura y vacío?",
+      "ok": "Alta (0,84): las dos pistas se parecen",
+      "mal": [
+       "Cero",
+       "Negativa",
+       "No se puede calcular"
+      ],
+      "exp": "Se solapan."
+     },
+     {
+      "q": "¿Por qué importa que dos pistas se parezcan?",
+      "ok": "Porque el modelo no sabe a cuál atribuir el efecto",
+      "mal": [
+       "Porque rompe Python",
+       "Porque sobran filas",
+       "Porque no importa"
+      ],
+      "exp": "Colinealidad."
+     },
+     {
+      "q": "¿Cuántos atípicos de presión señala la regla del IQR?",
+      "ok": "88",
+      "mal": [
+       "0",
+       "500",
+       "3"
+      ],
+      "exp": "Son medidas físicas posibles."
+     },
+     {
+      "q": "¿Los eliminamos?",
+      "ok": "No: son medidas posibles",
+      "mal": [
+       "Sí, todos",
+       "Solo los de humedad",
+       "Sí, la mitad"
+      ],
+      "exp": "No hay motivo físico para hacerlo."
+     },
+     {
+      "q": "¿Qué hace df.corr()?",
+      "ok": "Calcula la correlación entre todas las columnas",
+      "mal": [
+       "Quita atípicos",
+       "Ordena filas",
+       "Dibuja la recta"
+      ],
+      "exp": "Matriz de correlación."
+     },
+     {
+      "q": "¿Cuántas filas repetidas hay?",
+      "ok": "41",
+      "mal": [
+       "0",
+       "1.000",
+       "9.000"
+      ],
+      "exp": "Coincidencias normales en mediciones fijas."
+     },
+     {
+      "q": "¿Qué mide el IQR?",
+      "ok": "La distancia entre el primer y el tercer cuartil",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El número de filas"
+      ],
+      "exp": "Sirve para detectar atípicos."
+     },
+     {
+      "q": "Una correlación alta entre dos variables, ¿prueba que una causa la otra?",
+      "ok": "No: solo indica que van juntas",
+      "mal": [
+       "Sí, siempre",
+       "Solo si es negativa",
+       "Solo si es 1"
+      ],
+      "exp": "Correlación no es causalidad."
+     },
+     {
+      "q": "¿Qué variable tiene la correlación más débil con la potencia?",
+      "ok": "La humedad (+0,39)",
+      "mal": [
+       "La temperatura",
+       "El vacío",
+       "Ninguna"
+      ],
+      "exp": "Aun así veremos que aporta."
+     },
+     {
+      "q": "¿Qué aparece en la última fila de describe()?",
+      "ok": "El máximo de cada columna",
+      "mal": [
+       "La media",
+       "El mínimo",
+       "El número de filas"
+      ],
+      "exp": "max."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar entrenamiento y prueba: el examen justo",
+   "fuente": "Cuaderno de Colab · Potencia de la central con 4 variables (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dividir los 9.568 registros: 80 % para que el modelo aprenda y 20 % para examinarlo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "train_test_split con test_size = 0,20 y random_state = 42."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un modelo evaluado con los mismos datos con los que aprendió hace trampa; hay que examinarlo con datos que no ha visto."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir cuánto vale el modelo con ejemplos nuevos. Usamos el mismo reparto que en el proyecto 1 para poder comparar."
+        }
+       ]
+      },
+      {
+       "t": "graf",
+       "modo": "reparto",
+       "x": "Cada cuadradito es una muestra de registros. Azul: entrenamiento. Ámbar: prueba."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como estudiar con unos problemas y examinarte con otros distintos. Si el examen repite los problemas que ya hiciste, sacarás buena nota sin haber aprendido nada."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "random_state = 42",
+       "x": "Fija el azar del reparto: así todos obtenemos los mismos resultados. Con otro valor saldrían números algo distintos; en el paso 9 verás cuánto."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = df[[\"Temperatura\", \"Vacio\", \"Presion\", \"Humedad\"]]   # las cuatro pistas\ny = df[\"Potencia\"]                                       # lo que queremos predecir\n\nX_ent, X_prueba, y_ent, y_prueba = train_test_split(\n    X, y, test_size=0.20, random_state=42)               # 80 % para aprender, 20 % para examinar\n\nprint(\"Entrenamiento:\", len(X_ent), \"filas\")\nprint(\"Prueba:       \", len(X_prueba), \"filas\")\nprint()\nprint(\"Potencia media en entrenamiento:\", round(y_ent.mean(), 2), \"MW\")\nprint(\"Potencia media en prueba:       \", round(y_prueba.mean(), 2), \"MW\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "X = df[[...]]",
+         "La tabla con las cuatro pistas."
+        ],
+        [
+         "y = df['Potencia']",
+         "La columna objetivo."
+        ],
+        [
+         "train_test_split(X, y, test_size=0.20, random_state=42)",
+         "Reparte al azar el 80 % y el 20 %."
+        ],
+        [
+         "len(X_ent)",
+         "Cuántas filas se quedaron en cada parte."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 7654 filas\nPrueba:        1914 filas\n\nPotencia media en entrenamiento: 454.43 MW\nPotencia media en prueba:        454.1 MW"
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Comprobación",
+       "x": "Las dos potencias medias casi coinciden (454,43 y 454,10 MW): el reparto es representativo."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento",
+         "7654 filas"
+        ],
+        [
+         "Prueba",
+         "1914 filas"
+        ],
+        [
+         "Potencia media (ent./prueba)",
+         "454,43 / 454,10 MW"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué porcentaje se usa para entrenar?",
+      "ok": "80 %",
+      "mal": [
+       "20 %",
+       "50 %",
+       "100 %"
+      ],
+      "exp": "El resto se reserva para el examen."
+     },
+     {
+      "q": "¿Cuántas filas quedan para la prueba?",
+      "ok": "1.914",
+      "mal": [
+       "7.654",
+       "9.568",
+       "500"
+      ],
+      "exp": "El 20 %."
+     },
+     {
+      "q": "¿Por qué no se evalúa con los datos de entrenamiento?",
+      "ok": "Porque el modelo ya los vio: sería hacer trampa",
+      "mal": [
+       "Porque son pocos",
+       "Porque están desordenados",
+       "Por la licencia"
+      ],
+      "exp": "Hay que examinar con datos nuevos."
+     },
+     {
+      "q": "¿Qué fija random_state = 42?",
+      "ok": "El reparto al azar, para repetirlo igual",
+      "mal": [
+       "El número de filas",
+       "El modelo",
+       "La unidad"
+      ],
+      "exp": "Mismos resultados para todos."
+     },
+     {
+      "q": "¿Qué significa test_size = 0,20?",
+      "ok": "Que el 20 % de los datos es para la prueba",
+      "mal": [
+       "Que hay 20 filas",
+       "Que hay 20 variables",
+       "Que el error es del 20 %"
+      ],
+      "exp": "Fracción de prueba."
+     },
+     {
+      "q": "¿Qué contiene X?",
+      "ok": "Las cuatro variables de entrada",
+      "mal": [
+       "La potencia",
+       "Solo la temperatura",
+       "El error"
+      ],
+      "exp": "Las pistas."
+     },
+     {
+      "q": "¿Qué contiene y?",
+      "ok": "La potencia (lo que predecimos)",
+      "mal": [
+       "La temperatura",
+       "El vacío",
+       "La presión"
+      ],
+      "exp": "El objetivo."
+     },
+     {
+      "q": "¿Por qué se usa el mismo reparto que en el proyecto 1?",
+      "ok": "Para poder comparar los resultados de forma justa",
+      "mal": [
+       "Por costumbre",
+       "Porque no hay otro",
+       "Para ahorrar tiempo"
+      ],
+      "exp": "Misma prueba para ambos modelos."
+     },
+     {
+      "q": "Las potencias medias de entrenamiento y prueba casi coinciden. ¿Qué indica?",
+      "ok": "Que el reparto es representativo",
+      "mal": [
+       "Que hay un error",
+       "Que el modelo es perfecto",
+       "Que sobran datos"
+      ],
+      "exp": "454,43 frente a 454,10."
+     },
+     {
+      "q": "¿El reparto es al azar?",
+      "ok": "Sí, mezcla los registros antes de repartir",
+      "mal": [
+       "No, coge los primeros",
+       "No, coge los últimos",
+       "Solo por temperatura"
+      ],
+      "exp": "Aleatorio."
+     },
+     {
+      "q": "¿Qué pasaría con otro random_state?",
+      "ok": "Saldrían números algo distintos",
+      "mal": [
+       "Fallaría el programa",
+       "Cambiarían los datos",
+       "Nada en absoluto"
+      ],
+      "exp": "El azar del reparto cambia un poco."
+     },
+     {
+      "q": "¿Qué función hace el reparto?",
+      "ok": "train_test_split",
+      "mal": [
+       "describe",
+       "corr",
+       "assert"
+      ],
+      "exp": "De sklearn.model_selection."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Punto de partida: la recta simple con la temperatura",
+   "fuente": "Cuaderno de Colab · Potencia de la central con 4 variables (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Repetir el modelo del proyecto 1 con este reparto, para tener contra qué comparar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LinearRegression con una sola columna y las métricas R², RMSE y MAE sobre los datos de prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una mejora solo se puede medir frente a un punto de partida. Y frente a un modelo «tonto» que siempre predice la media."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber que partimos de R² = 0,90 y de un error típico de 5,4 MW."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Métrica",
+        "Qué mide",
+        "Mejor cuando…"
+       ],
+       "filas": [
+        [
+         "R²",
+         "Qué parte de la variación explica el modelo (0 a 1)",
+         "Es más alto"
+        ],
+        [
+         "RMSE",
+         "Error típico, penaliza más los errores grandes (MW)",
+         "Es más bajo"
+        ],
+        [
+         "MAE",
+         "Error medio en valor absoluto (MW)",
+         "Es más bajo"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es la nota que tiene el alumno antes de hacer el curso de refuerzo. Sin saber de dónde parte, no podrías decir si el curso sirvió."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Punto de partida: la recta simple del proyecto 1 (solo la temperatura)\nsimple = LinearRegression().fit(X_ent[[\"Temperatura\"]], y_ent)\npred_simple = simple.predict(X_prueba[[\"Temperatura\"]])\n\nr2_s = r2_score(y_prueba, pred_simple)\nrmse_s = mean_squared_error(y_prueba, pred_simple) ** 0.5\nmae_s = mean_absolute_error(y_prueba, pred_simple)\n\n# Modelo «tonto»: predecir siempre la media de entrenamiento\nrmse_media = (((y_prueba - y_ent.mean()) ** 2).mean()) ** 0.5\n\nprint(f\"Recta simple: potencia = {simple.coef_[0]:.3f} × temperatura + {simple.intercept_:.2f}\")\nprint(f\"R² en prueba:  {r2_s:.4f}\")\nprint(f\"RMSE en prueba: {rmse_s:.3f} MW\")\nprint(f\"MAE en prueba:  {mae_s:.3f} MW\")\nprint(f\"RMSE de predecir siempre la media: {rmse_media:.3f} MW\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "LinearRegression().fit(X_ent[['Temperatura']], y_ent)",
+         "Aprende la recta solo con la temperatura y solo con datos de entrenamiento."
+        ],
+        [
+         "simple.predict(X_prueba[[...]])",
+         "Predice la potencia de los registros de prueba."
+        ],
+        [
+         "r2_score / mean_squared_error / mean_absolute_error",
+         "Calculan R², RMSE (con ** 0.5) y MAE."
+        ],
+        [
+         "rmse_media",
+         "Error de un modelo que siempre dijera «la potencia media»."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Recta simple: potencia = -2.177 × temperatura + 497.15\nR² en prueba:  0.9003\nRMSE en prueba: 5.377 MW\nMAE en prueba:  4.277 MW\nRMSE de predecir siempre la media: 17.034 MW"
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Mira cómo se reparten los puntos (usa el modelo de 4 variables que veremos en el paso 6, como referencia visual de un buen ajuste)."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Lectura",
+       "x": "La recta simple ya reduce el error de 17,0 MW (predecir siempre la media) a 5,4 MW. Es un buen punto de partida, difícil de batir por mucho."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Recta",
+         "potencia = −2,177 × temperatura + 497,15"
+        ],
+        [
+         "R² en prueba",
+         "0,9003"
+        ],
+        [
+         "RMSE",
+         "5,377 MW"
+        ],
+        [
+         "MAE",
+         "4,277 MW"
+        ],
+        [
+         "RMSE de la media",
+         "17,034 MW"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Con cuántas variables trabaja el modelo de partida?",
+      "ok": "Una: la temperatura",
+      "mal": [
+       "Cuatro",
+       "Dos",
+       "Ninguna"
+      ],
+      "exp": "La recta simple."
+     },
+     {
+      "q": "¿Qué pendiente tiene la recta?",
+      "ok": "−2,177 MW por °C",
+      "mal": [
+       "+2,177",
+       "0",
+       "−21,77"
+      ],
+      "exp": "Por cada grado más, 2,2 MW menos."
+     },
+     {
+      "q": "¿Qué R² obtiene en prueba?",
+      "ok": "0,9003",
+      "mal": [
+       "0,25",
+       "0,50",
+       "1,00"
+      ],
+      "exp": "Explica el 90 % de la variación."
+     },
+     {
+      "q": "¿Qué error típico (RMSE) tiene?",
+      "ok": "5,377 MW",
+      "mal": [
+       "17 MW",
+       "0,9 MW",
+       "50 MW"
+      ],
+      "exp": "Error típico de las predicciones."
+     },
+     {
+      "q": "¿Qué es el modelo «tonto» de la media?",
+      "ok": "Predecir siempre la potencia media",
+      "mal": [
+       "Predecir 0",
+       "Predecir al azar",
+       "No predecir"
+      ],
+      "exp": "Sirve de comparación."
+     },
+     {
+      "q": "¿Cuánto error tendría ese modelo?",
+      "ok": "17,034 MW",
+      "mal": [
+       "5,377 MW",
+       "0 MW",
+       "1 MW"
+      ],
+      "exp": "El RMSE de la media."
+     },
+     {
+      "q": "¿Con qué datos se miden las métricas?",
+      "ok": "Con los de prueba",
+      "mal": [
+       "Con los de entrenamiento",
+       "Con todos",
+       "Con ninguno"
+      ],
+      "exp": "El examen justo."
+     },
+     {
+      "q": "¿Qué mide el MAE?",
+      "ok": "El error medio en valor absoluto",
+      "mal": [
+       "La correlación",
+       "El número de filas",
+       "La pendiente"
+      ],
+      "exp": "4,277 MW."
+     },
+     {
+      "q": "¿Por qué se repite el modelo del proyecto 1?",
+      "ok": "Para tener un punto de partida con el que comparar",
+      "mal": [
+       "Porque estaba mal",
+       "Para cambiar los datos",
+       "Por costumbre"
+      ],
+      "exp": "Medir la mejora."
+     },
+     {
+      "q": "Si el RMSE baja, ¿el modelo es…?",
+      "ok": "Mejor",
+      "mal": [
+       "Peor",
+       "Igual",
+       "No se sabe"
+      ],
+      "exp": "Menos error."
+     },
+     {
+      "q": "¿Qué hace .fit()?",
+      "ok": "Hace que el modelo aprenda con los datos de entrenamiento",
+      "mal": [
+       "Dibuja un gráfico",
+       "Borra filas",
+       "Calcula la correlación"
+      ],
+      "exp": "Ajusta los coeficientes."
+     },
+     {
+      "q": "¿Qué hace .predict()?",
+      "ok": "Calcula la predicción para nuevos datos",
+      "mal": [
+       "Aprende",
+       "Descarga datos",
+       "Renombra columnas"
+      ],
+      "exp": "Usa lo aprendido."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Regresión múltiple: las cuatro variables a la vez",
+   "fuente": "Cuaderno de Colab · Potencia de la central con 4 variables (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ajustar un solo modelo con temperatura, vacío, presión y humedad."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "El mismo LinearRegression, pero con X_ent completo (cuatro columnas)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Cada variable aporta información distinta; juntas explican más variación que la temperatura sola."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Obtener la ecuación completa y comprobar cuánto baja el error."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Elemento",
+        "En la ecuación",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Intercepto",
+         "potencia cuando todas las variables valen 0",
+         "454,57 MW"
+        ],
+        [
+         "Temperatura",
+         "MW por cada °C más",
+         "−1,986"
+        ],
+        [
+         "Vacío",
+         "MW por cada cm Hg más",
+         "−0,232"
+        ],
+        [
+         "Presión",
+         "MW por cada mbar más",
+         "+0,062"
+        ],
+        [
+         "Humedad",
+         "MW por cada 1 % más",
+         "−0,158"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El intercepto no se interpreta",
+       "x": "Un día con 0 °C, 0 cm Hg de vacío, 0 mbar y 0 % de humedad no existe: el intercepto es solo un ajuste matemático, no una potencia real."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Antes mirabas solo el termómetro para adivinar cuánto rinde la central. Ahora miras además el vacío, la presión y la humedad, y combinas las cuatro lecturas."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "multiple = LinearRegression().fit(X_ent, y_ent)       # ahora con las cuatro variables a la vez\npred_mult = multiple.predict(X_prueba)\n\nr2_m = r2_score(y_prueba, pred_mult)\nrmse_m = mean_squared_error(y_prueba, pred_mult) ** 0.5\nmae_m = mean_absolute_error(y_prueba, pred_mult)\n\nprint(\"Ecuación del modelo:\")\nprint(f\"  potencia = {multiple.intercept_:.2f}\")\nfor nombre, coef in zip(X.columns, multiple.coef_):\n    print(f\"           {coef:+.4f} × {nombre}\")\nprint()\nprint(f\"R² en prueba:   {r2_m:.4f}\")\nprint(f\"RMSE en prueba: {rmse_m:.3f} MW\")\nprint(f\"MAE en prueba:  {mae_m:.3f} MW\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "LinearRegression().fit(X_ent, y_ent)",
+         "Aprende una pendiente por cada una de las cuatro variables."
+        ],
+        [
+         "multiple.intercept_",
+         "El término constante b."
+        ],
+        [
+         "multiple.coef_",
+         "Las cuatro pendientes, en el orden de las columnas."
+        ],
+        [
+         "zip(X.columns, multiple.coef_)",
+         "Empareja cada pendiente con el nombre de su variable."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Ecuación del modelo:\n  potencia = 454.57\n           -1.9859 × Temperatura\n           -0.2321 × Vacio\n           +0.0622 × Presion\n           -0.1581 × Humedad\n\nR² en prueba:   0.9301\nRMSE en prueba: 4.503 MW\nMAE en prueba:  3.596 MW"
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Cada punto es un registro de prueba: potencia predicha (horizontal) frente a real (vertical). Sobre la diagonal, acierto perfecto. Cambia el margen de tolerancia."
+      },
+      {
+       "t": "leer",
+       "ver": "La ecuación",
+       "leer": "Mira el signo de cada coeficiente.",
+       "dice": "Más temperatura, más vacío y más humedad bajan la potencia; más presión la sube un poco.",
+       "ojo": "Los coeficientes son «a igualdad de las demás»; no se pueden leer como si cada variable actuara sola."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Intercepto",
+         "454,57 MW"
+        ],
+        [
+         "Temperatura",
+         "−1,9859"
+        ],
+        [
+         "Vacío",
+         "−0,2321"
+        ],
+        [
+         "Presión",
+         "+0,0622"
+        ],
+        [
+         "Humedad",
+         "−0,1581"
+        ],
+        [
+         "R² en prueba",
+         "0,9301"
+        ],
+        [
+         "RMSE",
+         "4,503 MW"
+        ],
+        [
+         "MAE",
+         "3,596 MW"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas pendientes tiene el modelo?",
+      "ok": "Cuatro, una por variable",
+      "mal": [
+       "Una",
+       "Dos",
+       "Cinco"
+      ],
+      "exp": "Más el intercepto."
+     },
+     {
+      "q": "¿Qué R² obtiene en prueba?",
+      "ok": "0,9301",
+      "mal": [
+       "0,25",
+       "0,9003",
+       "0,50"
+      ],
+      "exp": "Mejor que 0,9003."
+     },
+     {
+      "q": "¿Qué RMSE obtiene?",
+      "ok": "4,503 MW",
+      "mal": [
+       "5,377 MW",
+       "17 MW",
+       "0,9 MW"
+      ],
+      "exp": "Menos error que la recta simple."
+     },
+     {
+      "q": "¿Qué signo tiene el coeficiente de la presión?",
+      "ok": "Positivo (+0,062)",
+      "mal": [
+       "Negativo",
+       "Cero",
+       "No tiene"
+      ],
+      "exp": "Más presión, algo más de potencia."
+     },
+     {
+      "q": "¿Qué indica el signo negativo de la humedad?",
+      "ok": "Más humedad, menos potencia (con las demás fijas)",
+      "mal": [
+       "Más humedad, más potencia",
+       "Que sobra la variable",
+       "Un error del programa"
+      ],
+      "exp": "−0,158 MW por cada 1 %."
+     },
+     {
+      "q": "¿Se puede interpretar el intercepto como una potencia real?",
+      "ok": "No: sale de valores imposibles (todo a cero)",
+      "mal": [
+       "Sí, siempre",
+       "Sí, es la potencia máxima",
+       "Solo en invierno"
+      ],
+      "exp": "Es un ajuste matemático."
+     },
+     {
+      "q": "¿Qué es .coef_?",
+      "ok": "Las pendientes del modelo",
+      "mal": [
+       "Los datos",
+       "El error",
+       "El R²"
+      ],
+      "exp": "Una por variable."
+     },
+     {
+      "q": "¿Qué es .intercept_?",
+      "ok": "El término constante b",
+      "mal": [
+       "La pendiente",
+       "El R²",
+       "El RMSE"
+      ],
+      "exp": "454,57 MW."
+     },
+     {
+      "q": "¿Con qué datos se miden R² y RMSE?",
+      "ok": "Con los de prueba",
+      "mal": [
+       "Con los de entrenamiento",
+       "Con ninguno",
+       "Con los 9.568"
+      ],
+      "exp": "El examen justo."
+     },
+     {
+      "q": "¿Qué diferencia hay respecto al paso 5 al llamar a .fit()?",
+      "ok": "Se pasan las cuatro columnas en lugar de una",
+      "mal": [
+       "Se cambia de librería",
+       "Se quitan filas",
+       "Se usa otro dataset"
+      ],
+      "exp": "X_ent completo."
+     },
+     {
+      "q": "En el gráfico real frente a predicho, ¿qué es la diagonal?",
+      "ok": "La predicción perfecta",
+      "mal": [
+       "La media",
+       "El error",
+       "Los atípicos"
+      ],
+      "exp": "Real = predicho."
+     },
+     {
+      "q": "¿Qué significa «a igualdad de las demás»?",
+      "ok": "Moviendo solo esa variable y manteniendo las otras quietas",
+      "mal": [
+       "Moviendo todas a la vez",
+       "Sin usar datos",
+       "Solo en la prueba"
+      ],
+      "exp": "Así se lee cada pendiente."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Comparar: ¿cuánto mejora cada variable?",
+   "fuente": "Cuaderno de Colab · Potencia de la central con 4 variables (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Añadir las variables de una en una y ver cómo evolucionan R², RMSE y MAE."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle que reajusta el modelo con 1, 2, 3 y 4 variables y lo mide con los datos de prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "No todas las variables aportan lo mismo: algunas mejoran mucho el modelo y otras apenas."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir qué variables merece la pena medir y mantener."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variables usadas",
+        "R²",
+        "RMSE (MW)",
+        "MAE (MW)"
+       ],
+       "filas": [
+        [
+         "Temperatura",
+         "0,9003",
+         "5,377",
+         "4,277"
+        ],
+        [
+         "+ Vacío",
+         "0,9170",
+         "4,906",
+         "3,887"
+        ],
+        [
+         "+ Presión",
+         "0,9195",
+         "4,833",
+         "3,830"
+        ],
+        [
+         "+ Humedad",
+         "0,9301",
+         "4,503",
+         "3,596"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como añadir ingredientes a una receta de uno en uno y probarla cada vez: el primero cambia mucho el sabor; los siguientes, cada vez menos, y alguno apenas se nota."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una variable débil sola puede ayudar acompañada",
+       "x": "La humedad por sí sola explica solo un 15 % (R² = 0,15), pero añadida al resto sube el R² de 0,9195 a 0,9301. La presión, con R² = 0,27 sola, aporta menos en conjunto. El valor de una variable depende de qué otras lleva el modelo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Añadimos las variables de una en una, en este orden, y medimos con los datos de prueba\norden = [\"Temperatura\", \"Vacio\", \"Presion\", \"Humedad\"]\nprint(f\"{'Variables usadas':<42}{'R²':>8}{'RMSE':>9}{'MAE':>8}\")\nusadas = []\nfor v in orden:\n    usadas.append(v)\n    mod = LinearRegression().fit(X_ent[usadas], y_ent)\n    p = mod.predict(X_prueba[usadas])\n    print(f\"{' + '.join(usadas):<42}{r2_score(y_prueba, p):>8.4f}\"\n          f\"{mean_squared_error(y_prueba, p) ** 0.5:>9.3f}{mean_absolute_error(y_prueba, p):>8.3f}\")\n\nprint()\nprint(\"Cada variable por sí sola:\")\nfor v in orden:\n    mod = LinearRegression().fit(X_ent[[v]], y_ent)\n    print(f\"  {v:<12} R² = {r2_score(y_prueba, mod.predict(X_prueba[[v]])):.4f}\")\n\nmejora = 100 * (rmse_s - rmse_m) / rmse_s\nprint(f\"\\nEl error RMSE baja un {mejora:.0f} % al pasar de 1 a 4 variables\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "orden = [...]",
+         "El orden en que añadimos las variables."
+        ],
+        [
+         "usadas.append(v)",
+         "Suma una variable más a la lista de las usadas."
+        ],
+        [
+         "X_ent[usadas]",
+         "Selecciona solo esas columnas."
+        ],
+        [
+         "f'{...:<42}{...:>8.4f}'",
+         "Formatea la tabla: texto a la izquierda y números alineados."
+        ],
+        [
+         "mejora = 100 * (rmse_s - rmse_m) / rmse_s",
+         "Porcentaje que baja el error al pasar de 1 a 4 variables."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Variables usadas                                R²     RMSE     MAE\nTemperatura                                 0.9003    5.377   4.277\nTemperatura + Vacio                         0.9170    4.906   3.887\nTemperatura + Vacio + Presion               0.9195    4.833   3.830\nTemperatura + Vacio + Presion + Humedad     0.9301    4.503   3.596\n\nCada variable por sí sola:\n  Temperatura  R² = 0.9003\n  Vacio        R² = 0.7587\n  Presion      R² = 0.2673\n  Humedad      R² = 0.1518\n\nEl error RMSE baja un 16 % al pasar de 1 a 4 variables"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de comparación",
+       "leer": "Mira cuánto sube el R² en cada fila.",
+       "dice": "El mayor salto lo da el vacío (+0,017). La humedad aporta más que la presión (+0,011 frente a +0,0025).",
+       "ojo": "Las mejoras cada vez son menores: es normal."
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Compara la nube: con 4 variables los puntos se pegan más a la diagonal que con la recta simple."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "R² con 1 variable",
+         "0,9003"
+        ],
+        [
+         "R² con 4 variables",
+         "0,9301"
+        ],
+        [
+         "RMSE",
+         "5,377 → 4,503 MW"
+        ],
+        [
+         "Mejora del error",
+         "16 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué R² tiene el modelo con 4 variables?",
+      "ok": "0,9301",
+      "mal": [
+       "0,9003",
+       "0,9170",
+       "0,25"
+      ],
+      "exp": "El mejor de la tabla."
+     },
+     {
+      "q": "¿Cuánto baja el RMSE al pasar de 1 a 4 variables?",
+      "ok": "Alrededor de un 16 %",
+      "mal": [
+       "1 %",
+       "50 %",
+       "No baja"
+      ],
+      "exp": "De 5,377 a 4,503."
+     },
+     {
+      "q": "¿Qué variable da el mayor salto al añadirse?",
+      "ok": "El vacío",
+      "mal": [
+       "La presión",
+       "La humedad",
+       "Ninguna"
+      ],
+      "exp": "R² de 0,9003 a 0,9170."
+     },
+     {
+      "q": "¿Qué aporta menos al añadirse segunda y tercera?",
+      "ok": "La presión (+0,0025)",
+      "mal": [
+       "La humedad",
+       "El vacío",
+       "La temperatura"
+      ],
+      "exp": "Casi nada."
+     },
+     {
+      "q": "¿Qué R² tiene la humedad por sí sola?",
+      "ok": "0,15",
+      "mal": [
+       "0,90",
+       "0,50",
+       "1,00"
+      ],
+      "exp": "Débil sola."
+     },
+     {
+      "q": "¿Por qué añadir la humedad mejora el modelo aunque sola sea débil?",
+      "ok": "Porque aporta información que las otras no tienen",
+      "mal": [
+       "Porque es la más fuerte",
+       "Por azar",
+       "Porque sube la temperatura"
+      ],
+      "exp": "Información nueva."
+     },
+     {
+      "q": "¿Es mejor siempre añadir más variables?",
+      "ok": "No: cada una aporta menos y puede complicar el modelo",
+      "mal": [
+       "Sí, sin límite",
+       "Solo con más filas",
+       "Solo si es la presión"
+      ],
+      "exp": "Hay que medir."
+     },
+     {
+      "q": "¿Con qué datos se mide cada fila de la tabla?",
+      "ok": "Con los de prueba",
+      "mal": [
+       "Con los de entrenamiento",
+       "Con ninguno",
+       "Con los 9.568"
+      ],
+      "exp": "Examen justo."
+     },
+     {
+      "q": "¿Qué variable por sí sola explica más?",
+      "ok": "La temperatura (R² = 0,90)",
+      "mal": [
+       "La humedad",
+       "La presión",
+       "El vacío"
+      ],
+      "exp": "Con diferencia."
+     },
+     {
+      "q": "¿Qué hace usadas.append(v)?",
+      "ok": "Añade una variable a la lista de las usadas",
+      "mal": [
+       "Borra una",
+       "Dibuja",
+       "Suma los datos"
+      ],
+      "exp": "Para el bucle."
+     },
+     {
+      "q": "¿Qué es mejora en el código?",
+      "ok": "El porcentaje que baja el error RMSE",
+      "mal": [
+       "El R²",
+       "La pendiente",
+       "El número de filas"
+      ],
+      "exp": "16 %."
+     },
+     {
+      "q": "El orden en que se añaden las variables, ¿cambia lo que aporta cada una?",
+      "ok": "Sí, el aporte depende de qué otras ya estén",
+      "mal": [
+       "No, es siempre igual",
+       "Solo para la presión",
+       "Solo en entrenamiento"
+      ],
+      "exp": "Por eso se lee con cuidado."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Interpretar los coeficientes y vigilar la colinealidad",
+   "fuente": "Cuaderno de Colab · Potencia de la central con 4 variables (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Leer cada coeficiente con su incertidumbre, compararlos en una escala común y medir cuánto se solapan las variables."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "statsmodels (intervalos de confianza), coeficientes estandarizados y el VIF."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Las pendientes están en unidades distintas (MW/°C, MW/mbar…): no se pueden comparar a simple vista. Y si dos variables se parecen, sus coeficientes se vuelven inestables."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber qué variable pesa más y cuánto te puedes fiar de cada coeficiente."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Coeficiente",
+        "Intervalo 95 %",
+        "Estandarizado",
+        "VIF"
+       ],
+       "filas": [
+        [
+         "Temperatura",
+         "−1,986",
+         "−2,020 a −1,952",
+         "−14,76",
+         "5,98"
+        ],
+        [
+         "Vacío",
+         "−0,232",
+         "−0,248 a −0,216",
+         "−2,95",
+         "3,94"
+        ],
+        [
+         "Presión",
+         "+0,062",
+         "+0,041 a +0,083",
+         "+0,37",
+         "1,45"
+        ],
+        [
+         "Humedad",
+         "−0,158",
+         "−0,167 a −0,149",
+         "−2,31",
+         "1,71"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Estandarizar es medir todo con la misma regla: «cuántos MW cambia la potencia cuando la variable sube lo que suele variar». Así comparas el peso de la temperatura con el de la presión, aunque una vaya en grados y otra en milibares."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué es el VIF",
+       "x": "Mide cuánto se solapa una variable con las demás. Por encima de 5 se considera alto; entre 2 y 5, moderado. Aquí la temperatura llega a 5,98: comparte mucha información con el vacío (r = 0,84). El modelo predice bien, pero el coeficiente de cada una por separado es menos fiable de interpretar."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Coeficientes con su incertidumbre (statsmodels)\nmodelo_sm = sm.OLS(y_ent, sm.add_constant(X_ent)).fit()\nprint(modelo_sm.summary().tables[1])\n\n# Coeficientes estandarizados: todo medido en «desviaciones típicas», para comparar variables\nZ = (X_ent - X_ent.mean()) / X_ent.std()\nest = LinearRegression().fit(Z, y_ent)\nprint(\"\\nCoeficientes estandarizados (MW por cada desviación típica):\")\nfor nombre, coef in zip(X.columns, est.coef_):\n    print(f\"  {nombre:<12} {coef:+.2f}\")\n\n# Colinealidad: ¿se repiten las pistas entre sí? (VIF alto = se solapan)\nXc = sm.add_constant(X)\nprint(\"\\nVIF (factor de inflación de la varianza):\")\nfor i, nombre in enumerate(X.columns, start=1):\n    print(f\"  {nombre:<12} {variance_inflation_factor(Xc.values, i):.2f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "sm.OLS(y_ent, sm.add_constant(X_ent)).fit()",
+         "Ajusta el mismo modelo con statsmodels, que da también la incertidumbre."
+        ],
+        [
+         "modelo_sm.summary().tables[1]",
+         "Tabla con coeficiente, error, t, p y el intervalo de confianza del 95 %."
+        ],
+        [
+         "(X_ent - X_ent.mean()) / X_ent.std()",
+         "Estandariza: resta la media y divide por la desviación típica."
+        ],
+        [
+         "variance_inflation_factor(...)",
+         "Calcula el VIF de cada variable."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "===============================================================================\n                  coef    std err          t      P>|t|      [0.025      0.975]\n-------------------------------------------------------------------------------\nconst         454.5691     10.901     41.700      0.000     433.201     475.938\nTemperatura    -1.9859      0.017   -115.712      0.000      -2.020      -1.952\nVacio          -0.2321      0.008    -28.422      0.000      -0.248      -0.216\nPresion         0.0622      0.011      5.881      0.000       0.041       0.083\nHumedad        -0.1581      0.005    -33.861      0.000      -0.167      -0.149\n===============================================================================\n\nCoeficientes estandarizados (MW por cada desviación típica):\n  Temperatura  -14.76\n  Vacio        -2.95\n  Presion      +0.37\n  Humedad      -2.31\n\nVIF (factor de inflación de la varianza):\n  Temperatura  5.98\n  Vacio        3.94\n  Presion      1.45\n  Humedad      1.71"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de statsmodels",
+       "leer": "Mira la columna del intervalo [0.025 0.975] de cada variable.",
+       "dice": "Ninguno de los intervalos incluye el 0: las cuatro variables aportan algo con certeza estadística.",
+       "ojo": "Que sea «significativo» no significa que sea importante: la presión tiene un peso 40 veces menor que la temperatura."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Peso relativo",
+       "x": "En escala común, la temperatura pesa unos 15 MW por desviación típica; el vacío y la humedad, 2–3 MW; la presión, menos de 0,4."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Coef. temperatura",
+         "−1,9859"
+        ],
+        [
+         "Coef. presión",
+         "+0,0622"
+        ],
+        [
+         "Estandarizado temperatura",
+         "−14,76"
+        ],
+        [
+         "VIF temperatura",
+         "5,98"
+        ],
+        [
+         "VIF presión",
+         "1,45"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué variable tiene el coeficiente estandarizado mayor (en valor absoluto)?",
+      "ok": "La temperatura (−14,76)",
+      "mal": [
+       "La presión",
+       "La humedad",
+       "El vacío"
+      ],
+      "exp": "Es la que más pesa."
+     },
+     {
+      "q": "¿Para qué se estandarizan los coeficientes?",
+      "ok": "Para compararlos aunque estén en unidades distintas",
+      "mal": [
+       "Para quitar atípicos",
+       "Para dibujar",
+       "Para añadir variables"
+      ],
+      "exp": "Misma regla para todas."
+     },
+     {
+      "q": "¿Qué mide el VIF?",
+      "ok": "Cuánto se solapa una variable con las demás",
+      "mal": [
+       "El error",
+       "La media",
+       "El número de filas"
+      ],
+      "exp": "Colinealidad."
+     },
+     {
+      "q": "¿Qué variable tiene el VIF más alto?",
+      "ok": "La temperatura (5,98)",
+      "mal": [
+       "La presión",
+       "La humedad",
+       "El vacío"
+      ],
+      "exp": "Comparte información con el vacío."
+     },
+     {
+      "q": "¿Qué indica un VIF por encima de 5?",
+      "ok": "Solapamiento alto con otras variables",
+      "mal": [
+       "Que la variable es mala",
+       "Que sobra el intercepto",
+       "Que hay un error"
+      ],
+      "exp": "Hay que interpretar con cuidado."
+     },
+     {
+      "q": "¿Incluye el 0 el intervalo de alguna variable?",
+      "ok": "Ninguna",
+      "mal": [
+       "Todas",
+       "Solo la presión",
+       "Solo la humedad"
+      ],
+      "exp": "Las cuatro aportan."
+     },
+     {
+      "q": "¿Qué coeficiente tiene la presión?",
+      "ok": "+0,062 MW por mbar",
+      "mal": [
+       "−0,062",
+       "+6,2",
+       "0"
+      ],
+      "exp": "Pequeño pero distinto de cero."
+     },
+     {
+      "q": "¿Que sea estadísticamente significativa implica que sea muy importante?",
+      "ok": "No: puede ser significativa y pesar poco",
+      "mal": [
+       "Sí, siempre",
+       "Solo si es negativa",
+       "Solo con VIF alto"
+      ],
+      "exp": "La presión es un ejemplo."
+     },
+     {
+      "q": "¿Qué librería da los intervalos de confianza?",
+      "ok": "statsmodels",
+      "mal": [
+       "matplotlib",
+       "numpy",
+       "pandas"
+      ],
+      "exp": "sm.OLS."
+     },
+     {
+      "q": "¿Por qué es menos fiable el coeficiente individual de la temperatura?",
+      "ok": "Porque se solapa con el vacío (r = 0,84)",
+      "mal": [
+       "Porque es negativo",
+       "Porque es grande",
+       "Por la unidad"
+      ],
+      "exp": "Colinealidad."
+     },
+     {
+      "q": "¿Cambia la predicción del modelo por la colinealidad?",
+      "ok": "Casi nada: predice bien aunque los coeficientes sean menos nítidos",
+      "mal": [
+       "Siempre mucho",
+       "Deja de funcionar",
+       "Se duplica"
+      ],
+      "exp": "Afecta más a la interpretación."
+     },
+     {
+      "q": "¿Qué hace .std()?",
+      "ok": "Calcula la desviación típica",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El mínimo"
+      ],
+      "exp": "Para estandarizar."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Diagnóstico: mirar los errores del modelo",
+   "fuente": "Cuaderno de Colab · Potencia de la central con 4 variables (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Estudiar los errores (real − predicho) para ver si el modelo falla de forma ordenada o con sorpresas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Estadísticos de los residuos, error por tramo de temperatura y los cinco errores mayores."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un R² alto no basta: hay que ver dónde y cómo se equivoca el modelo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Detectar límites: tramos donde el modelo es peor y casos que merece la pena revisar."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Tramo de temperatura",
+        "Registros",
+        "RMSE (MW)"
+       ],
+       "filas": [
+        [
+         "0 a 10 °C",
+         "229",
+         "4,92"
+        ],
+        [
+         "10 a 20 °C",
+         "697",
+         "4,45"
+        ],
+        [
+         "20 a 30 °C",
+         "833",
+         "4,16"
+        ],
+        [
+         "30 a 40 °C",
+         "155",
+         "5,68"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "x": "Histograma de los errores del modelo. Debería parecerse a una campana centrada en cero.",
+       "var": "r",
+       "titulo": "Histograma de los errores"
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es repasar el examen corregido: no solo la nota media, sino qué preguntas falla el alumno y si falla más en unas que en otras."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "No es ruido puro",
+       "x": "El error es algo mayor en los extremos del rango de temperatura (frío y calor intensos): ahí la relación se curva ligeramente y una recta recta lo capta peor. Es una pista de que un modelo no lineal podría mejorar."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "residuos = y_prueba - pred_mult              # error de cada predicción: real − predicho\nprint(f\"Error medio (debe ser ≈ 0): {residuos.mean():+.3f} MW\")\nprint(f\"Desviación típica del error: {residuos.std():.3f} MW\")\nprint(f\"Error máximo en valor absoluto: {residuos.abs().max():.2f} MW\")\nprint(f\"Errores a más de 3 desviaciones: {int((residuos.abs() > 3 * residuos.std()).sum())} de {len(residuos)}\")\nprint(f\"Dentro de ±9 MW (≈ 2 desviaciones): {100 * (residuos.abs() <= 9).mean():.1f} %\")\n\n# ¿El error es parecido en todo el rango de temperaturas?\ntramos = pd.cut(X_prueba[\"Temperatura\"], [0, 10, 20, 30, 40])\nprint(\"\\nRMSE por tramo de temperatura:\")\nfor tramo, grupo in residuos.groupby(tramos, observed=True):\n    print(f\"  {str(tramo):<10} n = {len(grupo):>4}   RMSE = {(grupo ** 2).mean() ** 0.5:.2f} MW\")\n\n# Los cinco errores más grandes\nprint(\"\\nLos 5 errores más grandes:\")\nprint(residuos.abs().sort_values(ascending=False).head(5).round(2))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "residuos = y_prueba - pred_mult",
+         "Error de cada predicción: real menos predicho."
+        ],
+        [
+         "residuos.mean()",
+         "Debe ser casi 0: el modelo no se pasa ni se queda corto de media."
+        ],
+        [
+         "residuos.abs() > 3 * residuos.std()",
+         "Errores a más de tres desviaciones: sospechosos."
+        ],
+        [
+         "pd.cut(X_prueba['Temperatura'], [0,10,20,30,40])",
+         "Agrupa por tramos de temperatura."
+        ],
+        [
+         "residuos.groupby(tramos)",
+         "Calcula el error de cada tramo por separado."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Error medio (debe ser ≈ 0): -0.039 MW\nDesviación típica del error: 4.504 MW\nError máximo en valor absoluto: 28.46 MW\nErrores a más de 3 desviaciones: 8 de 1914\nDentro de ±9 MW (≈ 2 desviaciones): 96.4 %\n\nRMSE por tramo de temperatura:\n  (0, 10]    n =  229   RMSE = 4.92 MW\n  (10, 20]   n =  697   RMSE = 4.45 MW\n  (20, 30]   n =  833   RMSE = 4.16 MW\n  (30, 40]   n =  155   RMSE = 5.68 MW\n\nLos 5 errores más grandes:\n8362    28.46\n1438    25.96\n1568    23.76\n1919    16.00\n1373    15.81\nName: Potencia, dtype: float64"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "x": "Mismo histograma, para comprobar que se parece a una campana.",
+       "var": "r",
+       "titulo": "Los errores, otra vez"
+      },
+      {
+       "t": "leer",
+       "ver": "Los errores por tramo",
+       "leer": "Compara el RMSE de cada tramo.",
+       "dice": "Es menor en el centro (4,2 MW entre 20 y 30 °C) y mayor en los extremos (5,7 MW a más de 30 °C).",
+       "ojo": "Un error medio global esconde que el modelo no es igual de bueno en todo el rango."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Para consolidar",
+       "x": "1) Cambia random_state=42 por 0, 1, 7 o 123 en el paso 4: el R² va de 0,92 a 0,93. 2) Busca en el cuaderno los 5 errores mayores y mira qué temperatura tenían. 3) Prueba a ajustar el modelo solo con los registros por debajo de 30 °C."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Error medio",
+         "−0,039 MW"
+        ],
+        [
+         "Desviación del error",
+         "4,504 MW"
+        ],
+        [
+         "Error máximo",
+         "28,46 MW"
+        ],
+        [
+         "Errores > 3σ",
+         "8 de 1914"
+        ],
+        [
+         "Dentro de ±9 MW",
+         "96,4 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuánto vale el error medio?",
+      "ok": "≈ 0 (−0,039 MW)",
+      "mal": [
+       "+10 MW",
+       "−50 MW",
+       "1.000 MW"
+      ],
+      "exp": "El modelo no se desvía de media."
+     },
+     {
+      "q": "¿Qué desviación típica tienen los errores?",
+      "ok": "4,504 MW",
+      "mal": [
+       "45 MW",
+       "0 MW",
+       "0,5 MW"
+      ],
+      "exp": "Casi igual al RMSE."
+     },
+     {
+      "q": "¿Qué porcentaje de errores queda dentro de ±9 MW?",
+      "ok": "96,4 %",
+      "mal": [
+       "50 %",
+       "10 %",
+       "100 %"
+      ],
+      "exp": "Casi el 95 % esperado."
+     },
+     {
+      "q": "¿En qué tramo de temperatura se equivoca menos?",
+      "ok": "Entre 20 y 30 °C (4,16 MW)",
+      "mal": [
+       "Más de 30 °C",
+       "Menos de 10 °C",
+       "En todos igual"
+      ],
+      "exp": "Es el centro del rango."
+     },
+     {
+      "q": "¿Y en cuál más?",
+      "ok": "Por encima de 30 °C (5,68 MW)",
+      "mal": [
+       "Entre 20 y 30 °C",
+       "Entre 10 y 20 °C",
+       "En ninguno"
+      ],
+      "exp": "Extremo del rango."
+     },
+     {
+      "q": "¿Qué sugiere que el error crezca en los extremos?",
+      "ok": "Que la relación se curva algo y la recta la capta peor",
+      "mal": [
+       "Que hay un fallo de Python",
+       "Que sobran datos",
+       "Que el modelo es perfecto"
+      ],
+      "exp": "Pista de no linealidad."
+     },
+     {
+      "q": "¿Cuántos errores superan 3 desviaciones?",
+      "ok": "8 de 1.914",
+      "mal": [
+       "0",
+       "500",
+       "1.000"
+      ],
+      "exp": "Muy pocos."
+     },
+     {
+      "q": "¿Qué es un residuo?",
+      "ok": "Real menos predicho",
+      "mal": [
+       "Predicho más real",
+       "La media",
+       "El R²"
+      ],
+      "exp": "El error de una predicción."
+     },
+     {
+      "q": "¿Qué forma debería tener el histograma de errores?",
+      "ok": "Una campana centrada en cero",
+      "mal": [
+       "Una línea recta",
+       "Dos picos lejanos",
+       "Plana"
+      ],
+      "exp": "Errores repartidos al azar."
+     },
+     {
+      "q": "¿Qué indica el error máximo de 28,46 MW?",
+      "ok": "Que hay casos puntuales que el modelo falla mucho",
+      "mal": [
+       "Que todo falla",
+       "Que no hay error",
+       "Que sobra la temperatura"
+      ],
+      "exp": "Merece la pena revisarlos."
+     },
+     {
+      "q": "¿Basta un R² alto para dar el modelo por bueno?",
+      "ok": "No: hay que ver dónde y cómo se equivoca",
+      "mal": [
+       "Sí, siempre",
+       "Solo con VIF bajo",
+       "Solo en prueba"
+      ],
+      "exp": "Diagnóstico."
+     },
+     {
+      "q": "¿Qué hace pd.cut?",
+      "ok": "Agrupa valores numéricos por tramos",
+      "mal": [
+       "Borra filas",
+       "Dibuja",
+       "Suma columnas"
+      ],
+      "exp": "Para el error por tramo."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Predecir un caso nuevo y contar el resultado en cinco frases",
+   "fuente": "Cuaderno de Colab · Potencia de la central con 4 variables (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Predecir la potencia para un día concreto, con su rango del 95 %, y resumir el proyecto con una plantilla de cinco frases."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "statsmodels calcula el intervalo de predicción; el cuaderno rellena la plantilla con tus números."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una predicción sin rango da falsa sensación de precisión; y saber contar un resultado es parte del trabajo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un texto listo para tu informe o la web."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Frase",
+        "Qué cuenta",
+        "Ejemplo del proyecto"
+       ],
+       "filas": [
+        [
+         "1. Pregunta",
+         "Qué queríamos saber",
+         "¿Cuánta potencia da la central según el clima y el vacío?"
+        ],
+        [
+         "2. Datos",
+         "Con qué lo estudiamos",
+         "9.568 registros de una central de ciclo combinado"
+        ],
+        [
+         "3. Resultado",
+         "Qué salió, con números",
+         "R² = 0,93 y RMSE = 4,5 MW (con una variable: 0,90 y 5,4 MW)"
+        ],
+        [
+         "4. Limitaciones",
+         "Qué no se puede afirmar",
+         "Una sola central; relación casi lineal; variables que se solapan"
+        ],
+        [
+         "5. Conclusión",
+         "Qué hacer con ello",
+         "Estimación fiable (±9 MW), mejor que la recta simple"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Frase que no debes escribir",
+       "x": "«La temperatura es la causa de que baje la potencia.» El modelo muestra una asociación fuerte y estable en esta central, pero no prueba causa y efecto: el vacío y la temperatura van muy unidos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Un caso nuevo: 20 °C, vacío 50 cm Hg, 1013 mbar y 70 % de humedad\ncaso = pd.DataFrame([[20, 50, 1013, 70]], columns=X.columns)\npred = modelo_sm.get_prediction(sm.add_constant(caso, has_constant=\"add\")).summary_frame(alpha=0.05)\n\nestimada = pred[\"mean\"].iloc[0]\nlo, hi = pred[\"obs_ci_lower\"].iloc[0], pred[\"obs_ci_upper\"].iloc[0]\nprint(f\"Potencia estimada: {estimada:.1f} MW\")\nprint(f\"Rango de predicción (95 %): de {lo:.1f} a {hi:.1f} MW\")\n\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿cuánta potencia da la central según el clima y el vacío?\")\nprint(f\"2. Datos: {len(df):,} registros de una central de ciclo combinado (UCI nº 294).\".replace(\",\", \".\"))\nprint(f\"3. Resultado: con 4 variables, R² = {r2_m:.2f} y RMSE = {rmse_m:.1f} MW (con 1 variable: {r2_s:.2f} y {rmse_s:.1f} MW).\")\nprint(\"4. Limitaciones: una sola central; relación casi lineal pero no perfecta; variables que se solapan.\")\nprint(f\"5. Conclusión: estimación fiable (±{1.96 * residuos.std():.0f} MW), mejor que la recta simple.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "get_prediction(...).summary_frame(alpha=0.05)",
+         "Predicción con intervalo del 95 %."
+        ],
+        [
+         "obs_ci_lower / obs_ci_upper",
+         "Límites del rango en el que caerá el 95 % de los casos reales."
+        ],
+        [
+         "sm.add_constant(caso, has_constant='add')",
+         "Añade la columna de unos para el intercepto."
+        ],
+        [
+         "print(f'...')",
+         "Escribe cada frase insertando tus números."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Potencia estimada: 455.2 MW\nRango de predicción (95 %): de 446.2 a 464.2 MW\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿cuánta potencia da la central según el clima y el vacío?\n2. Datos: 9.568 registros de una central de ciclo combinado (UCI nº 294).\n3. Resultado: con 4 variables, R² = 0.93 y RMSE = 4.5 MW (con 1 variable: 0.90 y 5.4 MW).\n4. Limitaciones: una sola central; relación casi lineal pero no perfecta; variables que se solapan.\n5. Conclusión: estimación fiable (±9 MW), mejor que la recta simple."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Retos para consolidar",
+       "x": "1) Básico: cambia el caso a 5 °C y a 35 °C y compara el rango. 2) Intermedio: quita la presión del modelo y mira cuánto empeora el R². 3) Avanzado: añade Temperatura² como variable y comprueba si baja el error en los extremos (anticipo de la regresión polinómica, proyecto 5)."
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Los puntos que quedan fuera de la banda de tolerancia son los casos más difíciles del modelo."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Potencia estimada",
+         "455,2 MW"
+        ],
+        [
+         "Rango del 95 %",
+         "446,2 a 464,2 MW"
+        ],
+        [
+         "Resultado",
+         "R² = 0,93 y RMSE = 4,5 MW"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué potencia estima el modelo para 20 °C, 50 cm Hg, 1013 mbar y 70 %?",
+      "ok": "455,2 MW",
+      "mal": [
+       "420 MW",
+       "495 MW",
+       "300 MW"
+      ],
+      "exp": "Es el resultado del cuaderno."
+     },
+     {
+      "q": "¿Entre qué valores queda el 95 % de los casos?",
+      "ok": "446,2 y 464,2 MW",
+      "mal": [
+       "400 y 500",
+       "454 y 456",
+       "0 y 1.000"
+      ],
+      "exp": "Rango de predicción."
+     },
+     {
+      "q": "¿Cuántas frases tiene la plantilla?",
+      "ok": "Cinco",
+      "mal": [
+       "Tres",
+       "Diez",
+       "Una"
+      ],
+      "exp": "Pregunta, datos, resultado, limitaciones y conclusión."
+     },
+     {
+      "q": "¿Qué cuenta la frase 3?",
+      "ok": "El resultado, con números",
+      "mal": [
+       "La pregunta",
+       "La licencia",
+       "El código"
+      ],
+      "exp": "R² = 0,93."
+     },
+     {
+      "q": "¿Qué frase NO debes escribir?",
+      "ok": "«La temperatura es la causa de que baje la potencia»",
+      "mal": [
+       "«La temperatura se asocia con menos potencia»",
+       "«Hay un rango del 95 %»",
+       "«Es una sola central»"
+      ],
+      "exp": "Correlación no es causalidad."
+     },
+     {
+      "q": "¿Qué incluye la frase de limitaciones?",
+      "ok": "Lo que el modelo no permite afirmar",
+      "mal": [
+       "Solo los aciertos",
+       "La licencia",
+       "El código"
+      ],
+      "exp": "Una central, relación aproximada…"
+     },
+     {
+      "q": "¿Por qué se da un rango de predicción?",
+      "ok": "Para no aparentar una precisión que no hay",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No se da"
+      ],
+      "exp": "Honestidad."
+     },
+     {
+      "q": "¿Qué mejora respecto al proyecto 1?",
+      "ok": "El error baja alrededor de un 16 %",
+      "mal": [
+       "No mejora",
+       "Se duplica",
+       "Cambia el dataset"
+      ],
+      "exp": "5,4 a 4,5 MW."
+     },
+     {
+      "q": "¿Qué hace sm.add_constant?",
+      "ok": "Añade la columna de unos para el intercepto",
+      "mal": [
+       "Quita atípicos",
+       "Renombra",
+       "Dibuja"
+      ],
+      "exp": "Necesario en statsmodels."
+     },
+     {
+      "q": "¿Qué proponen los retos?",
+      "ok": "Cambiar el caso, quitar una variable y probar Temperatura²",
+      "mal": [
+       "Borrar datos",
+       "Cambiar de central",
+       "No hay retos"
+      ],
+      "exp": "Para consolidar."
+     },
+     {
+      "q": "¿Qué proyecto sigue a este?",
+      "ok": "El 5: regresión polinómica (batería de la NASA)",
+      "mal": [
+       "El 1",
+       "El 3",
+       "Ninguno"
+      ],
+      "exp": "Siguiente de nivel medio."
+     },
+     {
+      "q": "¿Qué es una buena conclusión?",
+      "ok": "Decir qué se puede hacer con el resultado y qué no",
+      "mal": [
+       "Esconder límites",
+       "Repetir datos",
+       "No poner números"
+      ],
+      "exp": "Resultado más límites."
+     }
+    ]
+   }
+  }
  }
 }

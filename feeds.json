@@ -1352,44 +1352,147 @@
     {
       "id": "potencia-central-regresion-multiple",
       "titulo": "Potencia de la central con 4 variables",
-      "estado": "idea",
+      "estado": "proximo",
       "nivel": "medio",
       "area": "energía",
       "tipo": "Regresión",
       "tecnica": "Regresión lineal múltiple",
-      "descripcion": "Añadir temperatura, presión, humedad y vacío del escape y ver cuánto mejora la predicción.",
+      "descripcion": "Añadir temperatura, vacío, presión y humedad a la recta simple para predecir la potencia de una central eléctrica, y medir cuánto mejora el modelo y qué se puede (y qué no) interpretar de cada variable.",
       "dataset": {
-        "nombre": "Central eléctrica de ciclo combinado (UCI)",
+        "nombre": "Combined Cycle Power Plant (UCI nº 294)",
         "url": "https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant",
         "verificado": true
       },
-      "objetivo": "Entender por qué más variables mejoran el modelo y cómo se interpretan varios coeficientes a la vez.",
-      "datos": "Los mismos datos del proyecto de la recta simple, con las cuatro variables de entrada.",
+      "objetivo": "Pasar de la recta simple a la regresión lineal múltiple: ajustar el modelo con cuatro variables, compararlo con el punto de partida, interpretar los coeficientes (con su incertidumbre y en escala común), detectar solapamientos entre variables y diagnosticar dónde se equivoca.",
+      "datos": "9.568 registros de una central de ciclo combinado, medidos durante seis años a plena carga: temperatura (°C), vacío del escape (cm Hg), presión (mbar) y humedad (%) como entradas, y potencia eléctrica neta (MW) como salida. Licencia CC BY 4.0.",
       "herramientas": [
         "Python",
         "pandas",
-        "scikit-learn"
+        "matplotlib",
+        "scikit-learn",
+        "statsmodels"
       ],
-      "metrica": "R², RMSE y MAE, comparados con el modelo de la recta simple.",
-      "esquema": [
-        "Repasar el proyecto de la recta simple como punto de partida.",
-        "Mirar la correlación entre variables.",
-        "Ajustar la regresión múltiple.",
-        "Comparar el error con el del modelo simple.",
-        "Interpretar los coeficientes y sus límites."
-      ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Una sola central; la relación puede no ser del todo lineal.",
-      "codigo": "",
-      "entrega": {},
+      "metrica": "R², RMSE y MAE (en MW) comparados con la recta simple y con un modelo que siempre predice la media; coeficientes con intervalo del 95 %, coeficientes estandarizados y VIF.",
+      "esquema": null,
+      "resultados": "Con las cuatro variables: potencia = 454,57 − 1,986 × temperatura − 0,232 × vacío + 0,062 × presión − 0,158 × humedad. En datos de prueba: R² = 0,930, RMSE = 4,50 y MAE = 3,60 MW, frente a R² = 0,900, RMSE = 5,38 y MAE = 4,28 MW de la recta simple: el error baja un 16 %. El mayor salto lo da el vacío (R² de 0,900 a 0,917); la humedad aporta más que la presión. La temperatura pesa unas cinco veces más que cualquier otra variable. Para 20 °C, 50 cm Hg, 1013 mbar y 70 % de humedad estima 455,2 MW, con un rango del 95 % de 446,2 a 464,2 MW.",
+      "limitaciones": "Es una sola central, con la planta a plena carga: no sirve para otra instalación ni para otros regímenes. La temperatura y el vacío se solapan (r = 0,84, VIF de la temperatura = 5,98), así que sus coeficientes por separado son menos fiables de interpretar aunque la predicción sea buena. El error es mayor en los extremos de temperatura (5,7 MW por encima de 30 °C), señal de una ligera curvatura que una recta no capta. Hay 41 filas repetidas, que se conservan por ser mediciones a intervalos fijos. Asociación no es causalidad.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb"
+      },
       "noticias_palabras": [
         "power plant",
         "central eléctrica",
         "ciclo combinado"
       ],
       "bloque": "regresion",
-      "tiempo": "1 h",
-      "dificultad": 1
+      "tiempo": "1 h 30 min",
+      "dificultad": 2,
+      "flujo": {
+        "entrada": [
+          "🌡️",
+          "4 variables",
+          "entradas · clima y vacío"
+        ],
+        "modelo": [
+          "⚙️",
+          "Plano",
+          "y = b + m₁x₁ + … + m₄x₄"
+        ],
+        "salida": [
+          "⚡",
+          "Potencia",
+          "salida (y) · MW"
+        ]
+      },
+      "registros": "9.568 registros reales · UCI",
+      "conclusion": "Añadir tres variables a la temperatura reduce el error de la recta simple un 16 % (de 5,4 a 4,5 MW) y sube el R² de 0,90 a 0,93. La mejora es real pero decreciente: el vacío aporta mucho, la humedad algo y la presión poco. Los coeficientes se pueden leer «a igualdad de las demás», pero con cautela: la temperatura y el vacío se solapan. El siguiente paso lógico es la curvatura que se intuye en los extremos de temperatura (regresión polinómica, proyecto 5).",
+      "graficos_texto": [
+        [
+          "1 · Histograma de la potencia",
+          "Cuántos registros caen en cada tramo de potencia: la variable que queremos predecir."
+        ],
+        [
+          "2 · Real frente a predicho",
+          "Cada punto es un registro de prueba. Cuanto más cerca de la diagonal, mejor la predicción. Con 4 variables la nube es más estrecha que con la recta simple."
+        ],
+        [
+          "3 · Histograma de los errores",
+          "Los errores del modelo se reparten alrededor de cero en forma de campana: no hay un sesgo claro, aunque en los extremos de temperatura el error crece algo."
+        ]
+      ],
+      "pasos": [
+        {
+          "titulo": "De una pista a cuatro: qué cambia con la regresión múltiple",
+          "que": "Repasar la recta simple y entender qué añade usar varias variables a la vez.",
+          "como": "Con una explicación sin código: las cuatro pistas, la ecuación múltiple y el plan de los diez pasos.",
+          "porque": "La potencia depende de más cosas que la temperatura; antes de modelar hay que entender qué cambia.",
+          "para": "Llegar al código sabiendo qué esperar de cada variable."
+        },
+        {
+          "titulo": "Cargar los datos y comprobar que las unidades tienen sentido",
+          "que": "Traer la tabla de la central, renombrar las columnas y comprobar las unidades.",
+          "como": "Con ucimlrepo se descarga el conjunto nº 294 de UCI; assert detiene el programa si una unidad no tiene sentido.",
+          "porque": "Una unidad mal puesta estropea todo lo posterior.",
+          "para": "Partir de una tabla limpia y comprobada."
+        },
+        {
+          "titulo": "Explorar: resumen, atípicos y cómo se relacionan las variables",
+          "que": "Mirar la tabla, los atípicos y la correlación entre todas las variables.",
+          "como": "describe(), duplicated(), regla del IQR y la matriz de correlación.",
+          "porque": "Con varias variables hay que ver cómo se relacionan también entre sí.",
+          "para": "Descubrir que temperatura y vacío se parecen (r = 0,84)."
+        },
+        {
+          "titulo": "Separar entrenamiento y prueba: el examen justo",
+          "que": "Dividir los registros en 80 % para entrenar y 20 % para probar.",
+          "como": "train_test_split con random_state=42, el mismo reparto que en el proyecto 1.",
+          "porque": "Para medir con datos que el modelo no ha visto y poder comparar con la recta simple.",
+          "para": "Un examen justo."
+        },
+        {
+          "titulo": "Punto de partida: la recta simple con la temperatura",
+          "que": "Repetir la recta simple con este reparto como punto de partida.",
+          "como": "LinearRegression con la temperatura y las métricas R², RMSE y MAE, junto a un modelo que siempre predice la media.",
+          "porque": "Una mejora solo se mide frente a un punto de partida.",
+          "para": "Saber que partimos de R² = 0,90 y 5,4 MW de error."
+        },
+        {
+          "titulo": "Regresión múltiple: las cuatro variables a la vez",
+          "que": "Ajustar el modelo con las cuatro variables a la vez.",
+          "como": "LinearRegression con las cuatro columnas; se leen intercepto, pendientes y métricas.",
+          "porque": "Cada variable aporta información distinta.",
+          "para": "Obtener la ecuación completa y su error."
+        },
+        {
+          "titulo": "Comparar: ¿cuánto mejora cada variable?",
+          "que": "Añadir las variables de una en una y comparar las métricas.",
+          "como": "Un bucle que reajusta con 1, 2, 3 y 4 variables y mide con los datos de prueba.",
+          "porque": "No todas las variables aportan lo mismo.",
+          "para": "Decidir qué variables merece la pena medir."
+        },
+        {
+          "titulo": "Interpretar los coeficientes y vigilar la colinealidad",
+          "que": "Leer los coeficientes con su incertidumbre, en escala común, y medir el solapamiento entre variables.",
+          "como": "statsmodels, coeficientes estandarizados y VIF.",
+          "porque": "Las pendientes tienen unidades distintas y las variables parecidas vuelven inestables los coeficientes.",
+          "para": "Saber qué variable pesa más y cuánto fiarse de cada coeficiente."
+        },
+        {
+          "titulo": "Diagnóstico: mirar los errores del modelo",
+          "que": "Estudiar los errores: media, dispersión, por tramos de temperatura y los mayores.",
+          "como": "Residuos, pd.cut para agrupar y un histograma de errores.",
+          "porque": "Un R² alto no basta: hay que ver dónde y cómo se equivoca.",
+          "para": "Detectar límites del modelo y casos a revisar."
+        },
+        {
+          "titulo": "Predecir un caso nuevo y contar el resultado en cinco frases",
+          "que": "Predecir un caso con su rango del 95 % y resumir el proyecto en cinco frases.",
+          "como": "Intervalo de predicción con statsmodels y plantilla de cinco frases.",
+          "porque": "Una predicción sin rango da falsa precisión.",
+          "para": "Tener un texto listo para el informe o la web."
+        }
+      ]
     },
     {
       "id": "bateria-nasa",
