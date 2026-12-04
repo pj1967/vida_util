@@ -14048,5 +14048,2980 @@
     ]
    }
   }
+ },
+ "bateria-nasa": {
+  "1": {
+   "titulo": "Cuando la recta no basta: de la línea a la curva",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "Antes de tocar datos, entiende qué le pasa a una batería con el uso, por qué una recta se queda corta y qué es el fin de vida.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: una batería que se gasta"
+    },
+    {
+     "t": "p",
+     "x": "Una batería de litio pierde capacidad cada vez que se carga y se descarga. Al principio guarda 2,45 amperios-hora (Ah); tras cientos de ciclos guarda bastante menos. Cuando cae al 80 % de su capacidad inicial se dice que ha llegado al fin de vida: se puede seguir usando, pero ya no rinde como debe."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Dato",
+      "Qué es",
+      "Unidad"
+     ],
+     "filas": [
+      [
+       "Ciclo",
+       "Cada descarga completa de la batería (1, 2, 3…)",
+       "número"
+      ],
+      [
+       "Capacidad",
+       "Carga que entrega la batería en esa descarga",
+       "Ah"
+      ],
+      [
+       "Umbral",
+       "80 % de la capacidad inicial: el fin de vida",
+       "Ah"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Por qué una recta no basta"
+    },
+    {
+     "t": "p",
+     "x": "Una recta supone que la batería pierde lo mismo en cada ciclo. En los datos reales de esta batería no es así: pierde más deprisa al principio y más despacio después. La recta se queda por debajo o por encima de forma ordenada; los errores dibujan una curva. Cuando eso pasa, hay que usar una curva."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Ajustar una curva (un polinomio) a la capacidad de una batería real y estimar en qué ciclo llegará al fin de vida."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "El mismo LinearRegression, pero añadiendo potencias del ciclo: ciclo, ciclo², ciclo³…"
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Un polinomio es solo una regresión con columnas nuevas (las potencias). Así reutilizamos todo lo aprendido."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Ver cuándo una curva ayuda, cuándo engaña y por qué predecir el futuro es más difícil que ajustar el pasado."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Ajustar bien no es predecir bien",
+     "x": "Una curva con muchos términos puede pasar casi por todos los puntos conocidos y, sin embargo, dar disparates fuera de ellos. Este proyecto gira sobre esa idea: entrenaremos con el pasado de la batería y examinaremos con su futuro."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar los datos, comprobar unidades, descubrir y quitar las descargas cortadas y fijar el fin de vida."
+      ],
+      [
+       "4 y 5",
+       "Separar el pasado (entrenar) del futuro (probar) y fijar el punto de partida: la recta."
+      ],
+      [
+       "6 y 7",
+       "Ajustar polinomios de grado 2 y 3 y compararlos con grados altos."
+      ],
+      [
+       "8 y 9",
+       "Estimar el ciclo de fin de vida y ver cuánto cambia la estimación según los datos que tengamos."
+      ],
+      [
+       "10",
+       "Contar el resultado con honestidad."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Sobre los datos",
+     "x": "Una batería de ensayo de la NASA (conjunto de vida acelerada, batería nº 11, descargas a corriente constante). Es un ensayo de laboratorio acelerado: no representa una batería real en uso."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es el fin de vida de una batería en este proyecto?",
+      "ok": "Cuando cae al 80 % de su capacidad inicial",
+      "mal": [
+       "Cuando se descarga del todo",
+       "Cuando se calienta",
+       "Cuando se carga"
+      ],
+      "exp": "Es un umbral habitual."
+     },
+     {
+      "q": "¿Qué variable queremos predecir?",
+      "ok": "La capacidad de la batería (Ah)",
+      "mal": [
+       "El número de ciclo",
+       "La temperatura",
+       "La corriente"
+      ],
+      "exp": "Es el objetivo (Y)."
+     },
+     {
+      "q": "¿Cuál es la variable de entrada (X)?",
+      "ok": "El número de ciclo",
+      "mal": [
+       "La capacidad",
+       "La duración",
+       "La fecha"
+      ],
+      "exp": "Cada descarga completa."
+     },
+     {
+      "q": "¿Qué unidad tiene la capacidad?",
+      "ok": "Amperios-hora (Ah)",
+      "mal": [
+       "Voltios",
+       "Vatios",
+       "Grados"
+      ],
+      "exp": "Carga eléctrica entregada."
+     },
+     {
+      "q": "¿Por qué no basta una recta?",
+      "ok": "Porque la batería no pierde lo mismo en cada ciclo",
+      "mal": [
+       "Porque Python no puede",
+       "Porque hay pocos datos",
+       "Porque la recta es fea"
+      ],
+      "exp": "Pierde más al principio."
+     },
+     {
+      "q": "¿Qué es un polinomio aquí?",
+      "ok": "Una regresión con columnas nuevas: ciclo, ciclo², ciclo³…",
+      "mal": [
+       "Un tipo de batería",
+       "Un gráfico",
+       "Un error"
+      ],
+      "exp": "Se reutiliza LinearRegression."
+     },
+     {
+      "q": "¿Qué significa «ajustar bien no es predecir bien»?",
+      "ok": "Que una curva puede encajar el pasado y fallar con el futuro",
+      "mal": [
+       "Que nunca hay que ajustar",
+       "Que siempre predice bien",
+       "Que los datos son falsos"
+      ],
+      "exp": "Idea central del proyecto."
+     },
+     {
+      "q": "¿Con qué datos entrenaremos?",
+      "ok": "Con el pasado de la batería (primeros ciclos)",
+      "mal": [
+       "Con todos",
+       "Con el futuro",
+       "Con ninguno"
+      ],
+      "exp": "Y probaremos con el futuro."
+     },
+     {
+      "q": "¿Los datos son de una batería real en uso?",
+      "ok": "No: son de un ensayo acelerado de laboratorio",
+      "mal": [
+       "Sí, de un coche",
+       "Sí, de un móvil",
+       "No hay datos"
+      ],
+      "exp": "Limitación importante."
+     },
+     {
+      "q": "¿Cuántas baterías usamos?",
+      "ok": "Una (la nº 11)",
+      "mal": [
+       "Cuatro",
+       "Cien",
+       "Ninguna"
+      ],
+      "exp": "Un caso concreto."
+     },
+     {
+      "q": "¿Quién produjo los datos?",
+      "ok": "La NASA (Fricke, Nascimento y Viana, 2023)",
+      "mal": [
+       "Una empresa",
+       "Un periódico",
+       "Una encuesta"
+      ],
+      "exp": "Conjunto de vida acelerada."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos y comprobar que las unidades tienen sentido",
+   "fuente": "Cuaderno de Colab · Capacidad de una batería según los ciclos (NASA, Accelerated Life Testing, batería nº 11)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Traer a la tabla las 841 descargas de la batería nº 11 y comprobar que todo es razonable."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv sobre un archivo pequeño que preparamos a partir de los datos originales (130 MB); assert detiene el programa si algo no cuadra."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los archivos originales son enormes (millones de filas de voltaje y corriente). Calculamos de antemano la capacidad de cada descarga: corriente × tiempo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de una tabla pequeña, limpia y comprobada."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Columna",
+        "Qué es",
+        "Unidad"
+       ],
+       "filas": [
+        [
+         "ciclo",
+         "Número de la descarga, en orden",
+         "número"
+        ],
+        [
+         "capacidad_Ah",
+         "Carga entregada en la descarga",
+         "Ah"
+        ],
+        [
+         "duracion_s",
+         "Lo que duró la descarga",
+         "segundos"
+        ],
+        [
+         "corriente_media_A",
+         "Corriente media de la descarga",
+         "A"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Imagina un depósito de agua que se vacía con un grifo siempre igual. Cada ciclo anotamos cuánta agua salió (capacidad) y cuánto tiempo tardó en vaciarse (duración). Con el uso, el depósito va siendo cada vez más pequeño."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "De dónde salen los datos",
+       "x": "Del conjunto An accelerated Life Testing Dataset for Lithium-Ion Batteries with Constant and Variable Loading Conditions (K. Fricke, R. G. Nascimento y F. A. C. Viana, NASA, 2023), batería nº 11, grupo «regular». Comprueba siempre la licencia de la fuente antes de redistribuir datos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/bateria-nasa-capacidad.csv\"\ndf = pd.read_csv(URL)                      # una fila por cada descarga de la batería nº 11\n\nprint(df.head())\nprint()\nprint(\"Filas y columnas:\", df.shape)\n\n# Comprobación de unidades: si algo está mal, el programa se detiene aquí\nassert df[\"capacidad_Ah\"].between(0, 3).all(), \"Capacidad fuera de lo razonable (Ah)\"\nassert df[\"duracion_s\"].between(0, 1500).all(), \"Duración fuera de lo razonable (s)\"\nassert df[\"ciclo\"].is_monotonic_increasing, \"Los ciclos deben ir en orden\"\nprint(\"Comprobación de unidades superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "pd.read_csv(URL)",
+         "Lee la tabla desde el repositorio del proyecto."
+        ],
+        [
+         "df.head()",
+         "Muestra las primeras filas."
+        ],
+        [
+         "assert ... between(0, 3).all()",
+         "Detiene el programa si alguna capacidad es imposible."
+        ],
+        [
+         "is_monotonic_increasing",
+         "Comprueba que los ciclos van en orden."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "   ciclo  capacidad_Ah  duracion_s  corriente_media_A\n0      1        2.4516     989.752             8.9136\n1      2        2.4586     992.724             8.9122\n2      3        2.4582     992.545             8.9125\n3      4        2.4287     941.718             9.2807\n4      5        2.4375     944.732             9.2842\n\nFilas y columnas: (841, 4)\nComprobación de unidades superada"
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Si falla un assert",
+       "x": "Significaría que una unidad está mal o que el archivo no es el correcto. Revisa que has descargado bateria-nasa-capacidad.csv."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(841, 4)"
+        ],
+        [
+         "Comprobación",
+         "Comprobación de unidades superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas tiene la tabla?",
+      "ok": "841",
+      "mal": [
+       "821",
+       "9.568",
+       "1.030"
+      ],
+      "exp": "Una por cada descarga registrada."
+     },
+     {
+      "q": "¿Qué mide capacidad_Ah?",
+      "ok": "La carga que entrega la batería en una descarga",
+      "mal": [
+       "La temperatura",
+       "La duración",
+       "El voltaje"
+      ],
+      "exp": "Amperios-hora."
+     },
+     {
+      "q": "¿Qué mide duracion_s?",
+      "ok": "Cuánto duró la descarga, en segundos",
+      "mal": [
+       "La capacidad",
+       "La corriente",
+       "El número de ciclo"
+      ],
+      "exp": "Útil para detectar descargas cortadas."
+     },
+     {
+      "q": "¿Cómo se calculó la capacidad?",
+      "ok": "Corriente × tiempo durante la descarga",
+      "mal": [
+       "Midiendo la temperatura",
+       "Contando ciclos",
+       "Al azar"
+      ],
+      "exp": "Integrando la corriente."
+     },
+     {
+      "q": "¿Por qué no usamos el archivo original?",
+      "ok": "Porque pesa más de 100 MB y trae millones de filas",
+      "mal": [
+       "Porque es secreto",
+       "Porque está roto",
+       "Porque es de pago"
+      ],
+      "exp": "Preparamos una tabla pequeña."
+     },
+     {
+      "q": "¿Para qué sirve assert?",
+      "ok": "Para detener el programa si un valor no es razonable",
+      "mal": [
+       "Para dibujar",
+       "Para guardar",
+       "Para renombrar"
+      ],
+      "exp": "Red de seguridad."
+     },
+     {
+      "q": "¿Qué comprueba is_monotonic_increasing?",
+      "ok": "Que los ciclos van en orden creciente",
+      "mal": [
+       "Que no hay huecos",
+       "Que son pares",
+       "Que son decimales"
+      ],
+      "exp": "Orden temporal."
+     },
+     {
+      "q": "¿De qué institución son los datos?",
+      "ok": "NASA",
+      "mal": [
+       "Una universidad privada",
+       "Un banco",
+       "Una tienda"
+      ],
+      "exp": "Ames Research Center."
+     },
+     {
+      "q": "¿Cuántas columnas tiene la tabla?",
+      "ok": "4",
+      "mal": [
+       "10",
+       "2",
+       "7"
+      ],
+      "exp": "ciclo, capacidad, duración y corriente."
+     },
+     {
+      "q": "¿Qué unidad tiene la duración?",
+      "ok": "Segundos",
+      "mal": [
+       "Horas",
+       "Ah",
+       "Voltios"
+      ],
+      "exp": "Alrededor de 760 s."
+     },
+     {
+      "q": "¿Por qué hay que citar la fuente?",
+      "ok": "Porque los datos son de otros y la licencia lo pide",
+      "mal": [
+       "Por estética",
+       "No hace falta",
+       "Por obligación de Python"
+      ],
+      "exp": "Buenas prácticas."
+     },
+     {
+      "q": "¿Qué es una descarga?",
+      "ok": "Un ciclo en que la batería entrega su carga",
+      "mal": [
+       "Una carga",
+       "Un fallo",
+       "Un archivo"
+      ],
+      "exp": "Cada fila de la tabla."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar, limpiar y fijar el fin de vida",
+   "fuente": "Cuaderno de Colab · Capacidad de una batería según los ciclos (NASA, Accelerated Life Testing, batería nº 11)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar los datos, detectar las descargas cortadas, quedarnos con las completas y calcular el umbral de fin de vida."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "describe(), una regla sobre la duración, rolling().median() para suavizar y el 80 % de la capacidad inicial."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Hay 20 descargas en que el ensayo se interrumpió y la capacidad anotada es cero: si no las quitamos, la curva se rompe."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener 821 descargas fiables y saber que el fin de vida real ocurre en el ciclo 600."
+        }
+       ]
+      },
+      {
+       "t": "lab",
+       "modo": "nube",
+       "x": "Cada punto es una descarga. Fíjate en la forma: baja deprisa al principio y más despacio después."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como ver el contador de un depósito: si en varias lecturas el contador marca 0 porque se cortó la manguera, esas lecturas no dicen nada de cuánto agua cabe. Hay que descartarlas antes de sacar conclusiones."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Cuidado con los ceros",
+       "x": "Una capacidad de 0 Ah no es una batería muerta: es un ensayo interrumpido. Se detecta porque la duración es de unos pocos segundos, no de unos 760."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(df[[\"capacidad_Ah\", \"duracion_s\"]].describe().round(2))\nprint()\n\n# Descargas cortadas: duran menos de la mitad de lo normal (el ensayo se interrumpió)\nnormal = df[\"duracion_s\"].median()\ncortadas = df[df[\"duracion_s\"] < 0.5 * normal]\nprint(f\"Duración típica de una descarga: {normal:.0f} s\")\nprint(f\"Descargas cortadas: {len(cortadas)}  (ciclos {cortadas['ciclo'].tolist()})\")\nprint(f\"Su capacidad medida: {sorted(set(cortadas['capacidad_Ah'].round(2)))} Ah  <- no son reales\")\n\n# Nos quedamos con las descargas completas y volvemos a numerar los ciclos 1, 2, 3...\ndatos = df[df[\"duracion_s\"] >= 0.5 * normal].reset_index(drop=True)\ndatos[\"ciclo\"] = np.arange(1, len(datos) + 1)\nprint(f\"\\nDescargas completas: {len(datos)}\")\n\ncap0 = datos[\"capacidad_Ah\"].iloc[:5].mean()        # capacidad inicial = media de los 5 primeros ciclos\numbral = 0.8 * cap0                                   # fin de vida: el 80 % de la capacidad inicial\nsuave = datos[\"capacidad_Ah\"].rolling(5, center=True).median()\nciclo_real = int(datos.loc[suave < umbral, \"ciclo\"].iloc[0])\nprint(f\"Capacidad inicial: {cap0:.3f} Ah\")\nprint(f\"Umbral de fin de vida (80 %): {umbral:.3f} Ah\")\nprint(f\"Ciclo real en que se cruza el umbral: {ciclo_real}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df['duracion_s'].median()",
+         "Duración típica de una descarga."
+        ],
+        [
+         "df['duracion_s'] < 0.5 * normal",
+         "Descargas que duran menos de la mitad: sospechosas."
+        ],
+        [
+         "np.arange(1, len(datos) + 1)",
+         "Vuelve a numerar los ciclos 1, 2, 3… tras quitar las cortadas."
+        ],
+        [
+         "umbral = 0.8 * cap0",
+         "El 80 % de la capacidad inicial."
+        ],
+        [
+         "rolling(5, center=True).median()",
+         "Suaviza el ruido con la mediana de cinco ciclos vecinos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "       capacidad_Ah  duracion_s\ncount        841.00      841.00\nmean           2.03      757.91\nstd            0.35      139.08\nmin            0.00        2.02\n25%            1.94      709.14\n50%            2.06      761.31\n75%            2.20      821.11\nmax            2.46      992.72\n\nDuración típica de una descarga: 761 s\nDescargas cortadas: 20  (ciclos [48, 116, 117, 118, 158, 159, 160, 427, 445, 480, 540, 541, 542, 649, 673, 674, 675, 676, 840, 841])\nSu capacidad medida: [0.0, 0.4] Ah  <- no son reales\n\nDescargas completas: 821\nCapacidad inicial: 2.447 Ah\nUmbral de fin de vida (80 %): 1.958 Ah\nCiclo real en que se cruza el umbral: 600"
+      },
+      {
+       "t": "leer",
+       "ver": "La lista de descargas cortadas",
+       "leer": "Mira los ciclos y la capacidad que tenían.",
+       "dice": "Las 20 tienen capacidad 0 (o 0,4): son interrupciones del ensayo, no pérdidas reales.",
+       "ojo": "Se quitan antes de ajustar nada."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Cómo se decide el fin de vida",
+       "x": "Cuando la mediana de cinco ciclos seguidos cae por debajo de 1,958 Ah (el 80 % de 2,447). Eso ocurre en el ciclo 600."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Descargas cortadas",
+         "20"
+        ],
+        [
+         "Descargas completas",
+         "821"
+        ],
+        [
+         "Capacidad inicial",
+         "2,447 Ah"
+        ],
+        [
+         "Umbral (80 %)",
+         "1,958 Ah"
+        ],
+        [
+         "Ciclo real de cruce",
+         "600"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas descargas se descartan por estar cortadas?",
+      "ok": "20",
+      "mal": [
+       "0",
+       "200",
+       "821"
+      ],
+      "exp": "Tienen capacidad 0 casi todas."
+     },
+     {
+      "q": "¿Cuántas descargas completas quedan?",
+      "ok": "821",
+      "mal": [
+       "841",
+       "600",
+       "20"
+      ],
+      "exp": "841 − 20."
+     },
+     {
+      "q": "¿Cómo se detecta una descarga cortada?",
+      "ok": "Porque dura menos de la mitad de lo normal",
+      "mal": [
+       "Porque es negativa",
+       "Porque tiene decimales",
+       "Por su número de ciclo"
+      ],
+      "exp": "Duración de segundos, no de 760."
+     },
+     {
+      "q": "¿Qué capacidad inicial tiene la batería?",
+      "ok": "2,447 Ah",
+      "mal": [
+       "1,958 Ah",
+       "0 Ah",
+       "3 Ah"
+      ],
+      "exp": "Media de los cinco primeros ciclos."
+     },
+     {
+      "q": "¿Cuál es el umbral de fin de vida?",
+      "ok": "1,958 Ah",
+      "mal": [
+       "2,447 Ah",
+       "1 Ah",
+       "0 Ah"
+      ],
+      "exp": "El 80 % de la inicial."
+     },
+     {
+      "q": "¿En qué ciclo se cruza realmente el umbral?",
+      "ok": "En el 600",
+      "mal": [
+       "En el 100",
+       "En el 821",
+       "Nunca"
+      ],
+      "exp": "Con la mediana de cinco ciclos."
+     },
+     {
+      "q": "¿Por qué se suaviza con la mediana de cinco ciclos?",
+      "ok": "Para que una lectura rara no decida el cruce",
+      "mal": [
+       "Para dibujar mejor",
+       "Por costumbre",
+       "Para quitar datos"
+      ],
+      "exp": "Resistencia al ruido."
+     },
+     {
+      "q": "¿Qué forma tiene la curva de capacidad?",
+      "ok": "Baja deprisa al principio y más despacio después",
+      "mal": [
+       "Es una recta perfecta",
+       "Sube",
+       "Es plana"
+      ],
+      "exp": "Por eso la recta no basta."
+     },
+     {
+      "q": "¿Qué pasaría si no quitamos los ceros?",
+      "ok": "La curva se rompería y los ajustes saldrían mal",
+      "mal": [
+       "Nada",
+       "Mejorarían",
+       "Se duplicarían los datos"
+      ],
+      "exp": "Dato falso."
+     },
+     {
+      "q": "¿Qué hace np.arange(1, n + 1)?",
+      "ok": "Crea los números 1, 2, 3… hasta n",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "Renumera los ciclos."
+     },
+     {
+      "q": "¿Qué significa que la capacidad caiga al 80 %?",
+      "ok": "Que la batería ha llegado al fin de vida",
+      "mal": [
+       "Que está nueva",
+       "Que se ha roto",
+       "Que hay que cargarla"
+      ],
+      "exp": "Umbral habitual."
+     },
+     {
+      "q": "¿Por qué una capacidad de 0 Ah no es una batería muerta?",
+      "ok": "Porque es un ensayo interrumpido, no una pérdida real",
+      "mal": [
+       "Porque sí lo es",
+       "Porque el 0 es válido",
+       "Por la temperatura"
+      ],
+      "exp": "Se ve en la duración."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar el pasado y el futuro: el examen más exigente",
+   "fuente": "Cuaderno de Colab · Capacidad de una batería según los ciclos (NASA, Accelerated Life Testing, batería nº 11)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar con los primeros 574 ciclos y examinar con los 247 últimos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Cortamos la tabla por orden de tiempo con iloc, sin mezclar. Para comparar, hacemos también un reparto al azar."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Lo que de verdad nos interesa es el futuro de la batería. Un reparto al azar mezcla ciclos de toda su vida y solo mide si sabemos rellenar huecos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir de forma honesta si el modelo sirve para anticipar lo que todavía no ha pasado."
+        }
+       ]
+      },
+      {
+       "t": "graf",
+       "modo": "reparto",
+       "x": "Azul: ciclos de entrenamiento (el pasado). Ámbar: ciclos de prueba (el futuro)."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es la diferencia entre adivinar un trozo borrado en medio de una película (ya conoces el principio y el final) y adivinar el final sin haberlo visto. Lo segundo es predecir; lo primero, rellenar."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Un reparto al azar sería hacer trampa",
+       "x": "Con un reparto mezclado, cada ciclo de prueba tiene vecinos de entrenamiento justo al lado. Cualquier curva que ajuste bien lo ya visto parecerá excelente aunque no sepa predecir nada. En el paso 7 verás cuánto."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = datos[[\"ciclo\"]]                          # la pista: el número de ciclo\ny = datos[\"capacidad_Ah\"]                     # lo que queremos predecir\n\nk = int(0.70 * len(datos))                    # el primer 70 % de los ciclos para aprender\nX_ent, y_ent = X.iloc[:k], y.iloc[:k]\nX_prueba, y_prueba = X.iloc[k:], y.iloc[k:]   # el 30 % final, que es el futuro de la batería\n\nprint(f\"Entrenamiento: ciclos 1 a {int(X_ent['ciclo'].max())}  ({len(X_ent)} filas)\")\nprint(f\"Prueba:        ciclos {int(X_prueba['ciclo'].min())} a {int(X_prueba['ciclo'].max())}  ({len(X_prueba)} filas)\")\nprint(f\"Capacidad media en entrenamiento: {y_ent.mean():.3f} Ah\")\nprint(f\"Capacidad media en prueba:        {y_prueba.mean():.3f} Ah\")\n\n# Para comparar: un reparto al azar, que NO respeta el orden del tiempo\nXa, Xb, ya, yb = train_test_split(X, y, test_size=0.30, random_state=42)\nprint(f\"\\nReparto al azar: {len(Xa)} para entrenar y {len(Xb)} para probar, mezclados a lo largo de toda la vida\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "k = int(0.70 * len(datos))",
+         "Posición donde corta: el 70 % de las filas."
+        ],
+        [
+         "X.iloc[:k] / X.iloc[k:]",
+         "Primeras k filas para entrenar y las demás para probar, sin mezclar."
+        ],
+        [
+         "train_test_split(..., random_state=42)",
+         "El reparto al azar de siempre, solo para comparar."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: ciclos 1 a 574  (574 filas)\nPrueba:        ciclos 575 a 821  (247 filas)\nCapacidad media en entrenamiento: 2.158 Ah\nCapacidad media en prueba:        1.899 Ah\n\nReparto al azar: 574 para entrenar y 247 para probar, mezclados a lo largo de toda la vida"
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Fíjate",
+       "x": "La capacidad media de entrenamiento (2,158 Ah) es mayor que la de prueba (1,899 Ah): la batería ya está más gastada. Lo que veremos en la prueba es territorio nuevo para el modelo."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento",
+         "ciclos 1 a 574 (574 filas)"
+        ],
+        [
+         "Prueba",
+         "ciclos 575 a 821 (247 filas)"
+        ],
+        [
+         "Capacidad media (ent./prueba)",
+         "2,158 / 1,899 Ah"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos ciclos se usan para entrenar?",
+      "ok": "574 (el 70 %)",
+      "mal": [
+       "247",
+       "821",
+       "100"
+      ],
+      "exp": "Los primeros en el tiempo."
+     },
+     {
+      "q": "¿Cuántos se usan para probar?",
+      "ok": "247 (el 30 % final)",
+      "mal": [
+       "574",
+       "821",
+       "50"
+      ],
+      "exp": "El futuro de la batería."
+     },
+     {
+      "q": "¿Por qué no se reparte al azar?",
+      "ok": "Porque queremos medir si el modelo anticipa el futuro",
+      "mal": [
+       "Porque es más rápido",
+       "Por costumbre",
+       "Porque no se puede"
+      ],
+      "exp": "Un reparto al azar solo rellena huecos."
+     },
+     {
+      "q": "¿Qué hace iloc[:k]?",
+      "ok": "Coge las primeras k filas, en orden",
+      "mal": [
+       "Mezcla",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "Corte por posición."
+     },
+     {
+      "q": "¿Cuál es la capacidad media en la prueba?",
+      "ok": "1,899 Ah",
+      "mal": [
+       "2,158 Ah",
+       "2,45 Ah",
+       "0 Ah"
+      ],
+      "exp": "Menor: la batería está más gastada."
+     },
+     {
+      "q": "¿Por qué es menor la capacidad media de prueba?",
+      "ok": "Porque son ciclos posteriores, con la batería más gastada",
+      "mal": [
+       "Por un error",
+       "Por el azar",
+       "Por la temperatura"
+      ],
+      "exp": "Degradación."
+     },
+     {
+      "q": "¿Qué mide un reparto al azar en este problema?",
+      "ok": "Si sabemos rellenar huecos dentro de lo ya visto",
+      "mal": [
+       "El futuro",
+       "La temperatura",
+       "Nada"
+      ],
+      "exp": "Interpolación."
+     },
+     {
+      "q": "¿Qué es extrapolar?",
+      "ok": "Predecir fuera del rango de los datos de entrenamiento",
+      "mal": [
+       "Dibujar",
+       "Quitar atípicos",
+       "Contar filas"
+      ],
+      "exp": "Aquí, los ciclos 575 en adelante."
+     },
+     {
+      "q": "¿Qué variable va en X?",
+      "ok": "El número de ciclo",
+      "mal": [
+       "La capacidad",
+       "La duración",
+       "El umbral"
+      ],
+      "exp": "Y es la capacidad."
+     },
+     {
+      "q": "¿Qué variable va en y?",
+      "ok": "La capacidad",
+      "mal": [
+       "El ciclo",
+       "La corriente",
+       "El umbral"
+      ],
+      "exp": "Lo que se predice."
+     },
+     {
+      "q": "¿Es lo mismo entrenar con el futuro que con el pasado?",
+      "ok": "No: con el futuro sería hacer trampa",
+      "mal": [
+       "Sí",
+       "Solo en baterías",
+       "Depende del color"
+      ],
+      "exp": "No se conoce de antemano."
+     },
+     {
+      "q": "¿Qué pasa en el ciclo 600?",
+      "ok": "La batería cruza el umbral de fin de vida (dentro de la prueba)",
+      "mal": [
+       "Se carga",
+       "Se rompe",
+       "Nada"
+      ],
+      "exp": "Está 26 ciclos después del corte."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Punto de partida: la recta",
+   "fuente": "Cuaderno de Colab · Capacidad de una batería según los ciclos (NASA, Accelerated Life Testing, batería nº 11)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ajustar la mejor recta con el pasado y medir cuánto falla con el futuro."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "make_pipeline(PolynomialFeatures(1), LinearRegression()): con grado 1 el polinomio es una recta. Dividimos el ciclo entre 100 para trabajar con números pequeños."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Hay que tener contra qué comparar las curvas, y un modelo «tonto» (la media) para saber si siquiera la recta aporta."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Descubrir que la recta explica el 97 % de lo visto, pero extrapola con sesgo."
+        }
+       ]
+      },
+      {
+       "t": "lab",
+       "modo": "recta",
+       "x": "Mueve la pendiente y el intercepto y mira el error. Pulsa «Ir a la solución del programa» y observa cómo la recta queda por encima de los puntos al principio y al final, y por debajo en el medio."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es trazar la «mejor línea recta» por una curva. Puede acercarse mucho, pero en una curva siempre se queda corta en los extremos: se separa por arriba al principio, por abajo en el medio y otra vez por arriba al final."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "¿Por qué dividir entre 100?",
+       "x": "Con ciclos de 1 a 800, el cubo es del orden de 500 millones; dividir entre 100 mantiene los números pequeños y evita problemas numéricos al usar potencias."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def cruce(modelo):\n    \"\"\"Primer ciclo (hasta 3000) en que el modelo baja del umbral de fin de vida.\"\"\"\n    ciclos = np.arange(1, 3000)\n    pred = modelo.predict(pd.DataFrame({\"ciclo\": ciclos}) / 100)\n    donde = np.where(pred < umbral)[0]\n    return int(ciclos[donde[0]]) if len(donde) else None\n\n# Dividimos el ciclo entre 100 para trabajar con números pequeños (mejor para las potencias)\nrecta = make_pipeline(PolynomialFeatures(1), LinearRegression()).fit(X_ent / 100, y_ent)\npred_ent = recta.predict(X_ent / 100)\npred_prueba = recta.predict(X_prueba / 100)\n\nr2_e = r2_score(y_ent, pred_ent)\nrmse_e = mean_squared_error(y_ent, pred_ent) ** 0.5\nrmse_p = mean_squared_error(y_prueba, pred_prueba) ** 0.5\nrmse_media = (((y_prueba - y_ent.mean()) ** 2).mean()) ** 0.5\n\npend = recta[-1].coef_[1] / 100\nprint(f\"Recta: capacidad = {recta[-1].intercept_:.4f} {pend:+.6f} × ciclo\")\nprint(f\"Pierde {-pend * 100:.3f} Ah cada 100 ciclos\")\nprint(f\"R² en entrenamiento: {r2_e:.4f}   RMSE en entrenamiento: {rmse_e:.4f} Ah\")\nprint(f\"RMSE en prueba (el futuro): {rmse_p:.4f} Ah\")\nprint(f\"RMSE de predecir siempre la media: {rmse_media:.4f} Ah\")\nprint(f\"La recta cruza el umbral en el ciclo {cruce(recta)} (real: {ciclo_real})\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "PolynomialFeatures(1)",
+         "Crea las columnas 1 y ciclo (grado 1 = recta)."
+        ],
+        [
+         "make_pipeline(..., LinearRegression())",
+         "Encadena crear columnas y ajustar, en un solo paso."
+        ],
+        [
+         "X_ent / 100",
+         "Escala el ciclo para que los números sean pequeños."
+        ],
+        [
+         "cruce(recta)",
+         "Busca el primer ciclo en que la recta baja del umbral."
+        ],
+        [
+         "rmse_media",
+         "El error de predecir siempre la media: el modelo «tonto»."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Recta: capacidad = 2.3732 -0.000749 × ciclo\nPierde 0.075 Ah cada 100 ciclos\nR² en entrenamiento: 0.9723   RMSE en entrenamiento: 0.0209 Ah\nRMSE en prueba (el futuro): 0.0497 Ah\nRMSE de predecir siempre la media: 0.2628 Ah\nLa recta cruza el umbral en el ciclo 556 (real: 600)"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "r",
+       "titulo": "Errores de la recta en el futuro",
+       "x": "Los errores de la recta con los ciclos de prueba. Si la recta fuera perfecta, serían campana centrada en cero."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Lectura",
+       "x": "La recta pierde 0,075 Ah cada 100 ciclos. En el pasado se equivoca 0,021 Ah (R² de 0,97); en el futuro, 0,050 Ah. Estima el fin de vida en el ciclo 556, 44 ciclos antes del real: va demasiado deprisa, porque la batería real se degrada cada vez más despacio."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Recta",
+         "capacidad = 2,3732 − 0,000749 × ciclo"
+        ],
+        [
+         "R² en entrenamiento",
+         "0,9723"
+        ],
+        [
+         "RMSE en prueba",
+         "0,0497 Ah"
+        ],
+        [
+         "RMSE de la media",
+         "0,2628 Ah"
+        ],
+        [
+         "Cruce estimado",
+         "556 (real: 600)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuánta capacidad pierde la recta cada 100 ciclos?",
+      "ok": "Unos 0,075 Ah",
+      "mal": [
+       "7,5 Ah",
+       "0 Ah",
+       "1 Ah"
+      ],
+      "exp": "Pendiente de −0,000749 por ciclo."
+     },
+     {
+      "q": "¿Qué R² tiene la recta en entrenamiento?",
+      "ok": "0,9723",
+      "mal": [
+       "0,25",
+       "1,00",
+       "0,50"
+      ],
+      "exp": "Explica el 97 %."
+     },
+     {
+      "q": "¿Qué error tiene con el futuro?",
+      "ok": "0,0497 Ah",
+      "mal": [
+       "0,0209 Ah",
+       "0,2628 Ah",
+       "5 Ah"
+      ],
+      "exp": "RMSE en prueba."
+     },
+     {
+      "q": "¿Qué error tendría un modelo que siempre dijera la media?",
+      "ok": "0,2628 Ah",
+      "mal": [
+       "0,0497 Ah",
+       "0 Ah",
+       "1 Ah"
+      ],
+      "exp": "La recta mejora mucho al modelo tonto."
+     },
+     {
+      "q": "¿En qué ciclo cruza la recta el umbral?",
+      "ok": "En el 556",
+      "mal": [
+       "En el 600",
+       "En el 700",
+       "Nunca"
+      ],
+      "exp": "44 ciclos antes del real."
+     },
+     {
+      "q": "¿La recta es optimista o pesimista sobre el fin de vida?",
+      "ok": "Pesimista: lo adelanta",
+      "mal": [
+       "Optimista",
+       "Exacta",
+       "No estima"
+      ],
+      "exp": "Estima antes de tiempo."
+     },
+     {
+      "q": "¿Por qué falla la recta?",
+      "ok": "Porque la degradación se frena con el tiempo y la recta supone ritmo constante",
+      "mal": [
+       "Por pocos datos",
+       "Por un error de Python",
+       "Por la temperatura"
+      ],
+      "exp": "Forma curva."
+     },
+     {
+      "q": "¿Qué hace PolynomialFeatures(1)?",
+      "ok": "Deja solo ciclo, es decir, una recta",
+      "mal": [
+       "Crea ciclo²",
+       "Borra datos",
+       "Dibuja"
+      ],
+      "exp": "Grado 1."
+     },
+     {
+      "q": "¿Por qué se divide el ciclo entre 100?",
+      "ok": "Para trabajar con números pequeños al usar potencias",
+      "mal": [
+       "Para cambiar de unidad",
+       "Por estética",
+       "Para quitar atípicos"
+      ],
+      "exp": "Estabilidad numérica."
+     },
+     {
+      "q": "¿Qué es make_pipeline?",
+      "ok": "Una cadena de pasos que se ejecutan seguidos",
+      "mal": [
+       "Un gráfico",
+       "Un dataset",
+       "Un error"
+      ],
+      "exp": "Crear columnas y ajustar."
+     },
+     {
+      "q": "Si el RMSE en prueba (0,050) es mayor que en entrenamiento (0,021), ¿qué indica?",
+      "ok": "Que el futuro es más difícil que el pasado",
+      "mal": [
+       "Que hay un error",
+       "Que el modelo es perfecto",
+       "Nada"
+      ],
+      "exp": "Extrapolar cuesta."
+     },
+     {
+      "q": "¿Cómo es el error de la recta a lo largo de la vida?",
+      "ok": "Ordenado: por encima, por debajo y otra vez por encima",
+      "mal": [
+       "Aleatorio",
+       "Siempre cero",
+       "Siempre positivo"
+      ],
+      "exp": "Forma de U: señal de curvatura."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Ajustar una curva: polinomios de grado 2 y 3",
+   "fuente": "Cuaderno de Colab · Capacidad de una batería según los ciclos (NASA, Accelerated Life Testing, batería nº 11)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Añadir ciclo² (y ciclo³) como columnas nuevas y ver cuánto mejora el ajuste del pasado."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "El mismo pipeline, pero con PolynomialFeatures(2) y (3)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una curva puede seguir la forma real de la degradación: rápida al principio, lenta después."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Comprobar que el error del pasado baja de 0,021 a 0,008 Ah, y plantear la pregunta clave: ¿y el futuro?"
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "R² entrenamiento",
+        "RMSE entrenamiento (Ah)",
+        "RMSE futuro (Ah)",
+        "Cruce estimado"
+       ],
+       "filas": [
+        [
+         "Recta",
+         "0,9723",
+         "0,0209",
+         "0,0497",
+         "556"
+        ],
+        [
+         "Grado 2",
+         "0,9926",
+         "0,0108",
+         "0,0665",
+         "674"
+        ],
+        [
+         "Grado 3",
+         "0,9963",
+         "0,0076",
+         "0,0735",
+         "582"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "lab",
+       "modo": "nube",
+       "x": "Mira solo entrenamiento o solo prueba: la curva se aprende con el pasado y se examina con el futuro."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Una recta es una regla; una curva es una regla flexible. Con más potencias, la regla se dobla más y sigue mejor los puntos que ya conoce."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Ojo con la tabla",
+       "x": "El error en el pasado baja siempre al añadir grados, pero el error en el futuro sube. Eso no es un fallo: es la lección de este proyecto."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "resultados = {}\nfor grado in (2, 3):\n    mod = make_pipeline(PolynomialFeatures(grado), LinearRegression()).fit(X_ent / 100, y_ent)\n    p_e, p_p = mod.predict(X_ent / 100), mod.predict(X_prueba / 100)\n    resultados[grado] = mod\n    print(f\"--- Polinomio de grado {grado} ---\")\n    c = mod[-1].coef_\n    termino = \" \".join(f\"{c[i]:+.4f}·(ciclo/100)^{i}\" for i in range(1, grado + 1))\n    print(f\"capacidad = {mod[-1].intercept_:.4f} {termino}\")\n    print(f\"R² en entrenamiento: {r2_score(y_ent, p_e):.4f}   RMSE en entrenamiento: {mean_squared_error(y_ent, p_e) ** 0.5:.4f} Ah\")\n    print(f\"RMSE en prueba (el futuro): {mean_squared_error(y_prueba, p_p) ** 0.5:.4f} Ah\")\n    print(f\"Cruza el umbral en el ciclo {cruce(mod)} (real: {ciclo_real})\")\n    print()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "for grado in (2, 3)",
+         "Repite el ajuste con dos grados distintos."
+        ],
+        [
+         "PolynomialFeatures(grado)",
+         "Crea las columnas ciclo, ciclo², ciclo³…"
+        ],
+        [
+         "mod[-1].coef_",
+         "Los coeficientes de la regresión (el último paso del pipeline)."
+        ],
+        [
+         "resultados[grado] = mod",
+         "Guarda el modelo para usarlo luego."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "--- Polinomio de grado 2 ---\ncapacidad = 2.4135 -0.1168·(ciclo/100)^1 +0.0073·(ciclo/100)^2\nR² en entrenamiento: 0.9926   RMSE en entrenamiento: 0.0108 Ah\nRMSE en prueba (el futuro): 0.0665 Ah\nCruza el umbral en el ciclo 674 (real: 600)\n\n--- Polinomio de grado 3 ---\ncapacidad = 2.4341 -0.1596·(ciclo/100)^1 +0.0259·(ciclo/100)^2 -0.0022·(ciclo/100)^3\nR² en entrenamiento: 0.9963   RMSE en entrenamiento: 0.0076 Ah\nRMSE en prueba (el futuro): 0.0735 Ah\nCruza el umbral en el ciclo 582 (real: 600)"
+      },
+      {
+       "t": "leer",
+       "ver": "Las dos tablas",
+       "leer": "Compara el RMSE en entrenamiento y el RMSE en prueba de cada grado.",
+       "dice": "En el pasado el grado 3 es el mejor (0,0076 Ah); en el futuro es peor que la recta (0,0735 frente a 0,0497).",
+       "ojo": "Ajustar mejor lo visto no garantiza predecir mejor lo que viene."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Grado 2: R² / RMSE entren.",
+         "0,9926 / 0,0108 Ah"
+        ],
+        [
+         "Grado 2: RMSE prueba",
+         "0,0665 Ah"
+        ],
+        [
+         "Grado 3: R² / RMSE entren.",
+         "0,9963 / 0,0076 Ah"
+        ],
+        [
+         "Grado 3: RMSE prueba",
+         "0,0735 Ah"
+        ],
+        [
+         "Cruces",
+         "674 (grado 2) y 582 (grado 3)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué RMSE en entrenamiento tiene el grado 3?",
+      "ok": "0,0076 Ah",
+      "mal": [
+       "0,0209 Ah",
+       "0,0735 Ah",
+       "0,26 Ah"
+      ],
+      "exp": "El mejor en el pasado."
+     },
+     {
+      "q": "¿Qué RMSE en prueba tiene el grado 3?",
+      "ok": "0,0735 Ah",
+      "mal": [
+       "0,0076 Ah",
+       "0,0497 Ah",
+       "0,2628 Ah"
+      ],
+      "exp": "Peor que la recta."
+     },
+     {
+      "q": "¿Qué significa que el error de prueba sea mayor que el de entrenamiento?",
+      "ok": "Que el modelo extrapola peor de lo que ajusta",
+      "mal": [
+       "Que hay un error",
+       "Que es perfecto",
+       "Que sobran datos"
+      ],
+      "exp": "Sobreajuste al pasado."
+     },
+     {
+      "q": "¿Qué hace PolynomialFeatures(3)?",
+      "ok": "Crea las columnas ciclo, ciclo² y ciclo³",
+      "mal": [
+       "Dibuja",
+       "Quita datos",
+       "Divide por 3"
+      ],
+      "exp": "Más flexibilidad."
+     },
+     {
+      "q": "¿Qué R² en entrenamiento tiene el grado 2?",
+      "ok": "0,9926",
+      "mal": [
+       "0,25",
+       "0,50",
+       "1,00"
+      ],
+      "exp": "Mejor que la recta (0,9723)."
+     },
+     {
+      "q": "¿En qué ciclo estima el fin de vida el grado 2?",
+      "ok": "674",
+      "mal": [
+       "556",
+       "600",
+       "582"
+      ],
+      "exp": "74 ciclos tarde."
+     },
+     {
+      "q": "¿Y el grado 3?",
+      "ok": "582",
+      "mal": [
+       "556",
+       "674",
+       "600"
+      ],
+      "exp": "18 ciclos antes."
+     },
+     {
+      "q": "¿Un polinomio es una regresión nueva o la misma con columnas nuevas?",
+      "ok": "La misma, con columnas nuevas",
+      "mal": [
+       "Una totalmente distinta",
+       "No es regresión",
+       "Un gráfico"
+      ],
+      "exp": "Se reutiliza LinearRegression."
+     },
+     {
+      "q": "¿Para qué se guardan los modelos en resultados?",
+      "ok": "Para usarlos después sin volver a ajustarlos",
+      "mal": [
+       "Para borrarlos",
+       "Por estética",
+       "No se guardan"
+      ],
+      "exp": "Pasos siguientes."
+     },
+     {
+      "q": "Si el ajuste del pasado mejora siempre con más grados, ¿basta mirar eso?",
+      "ok": "No: hay que mirar también el futuro",
+      "mal": [
+       "Sí",
+       "Solo con grado 2",
+       "Solo en la media"
+      ],
+      "exp": "Evaluación honesta."
+     },
+     {
+      "q": "¿Qué grado es mejor para describir lo ya visto?",
+      "ok": "El 3 (de los tres probados)",
+      "mal": [
+       "La recta",
+       "El 2",
+       "Todos igual"
+      ],
+      "exp": "Menor error en entrenamiento."
+     },
+     {
+      "q": "¿Qué grado se acerca más al ciclo real de cruce?",
+      "ok": "El 3 (582, a 18 ciclos)",
+      "mal": [
+       "La recta",
+       "El 2",
+       "Ninguno"
+      ],
+      "exp": "Aunque su error global sea mayor."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Comparar grados: ajustar bien no es predecir bien",
+   "fuente": "Cuaderno de Colab · Capacidad de una batería según los ciclos (NASA, Accelerated Life Testing, batería nº 11)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Probar los grados del 1 al 8 y medir el error con el pasado, con el futuro y con un reparto al azar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle que ajusta cada grado y calcula tres RMSE."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Para ver con números cómo una curva demasiado flexible se vuelve inútil fuera de los datos de entrenamiento."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Aprender a elegir el grado con criterio y no por quien mejor ajusta el pasado."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Grado",
+        "RMSE entren. (Ah)",
+        "RMSE futuro (Ah)",
+        "RMSE al azar (Ah)",
+        "Cruce"
+       ],
+       "filas": [
+        [
+         "1",
+         "0,0209",
+         "0,0497",
+         "0,0218",
+         "556"
+        ],
+        [
+         "2",
+         "0,0108",
+         "0,0665",
+         "0,0133",
+         "674"
+        ],
+        [
+         "3",
+         "0,0076",
+         "0,0735",
+         "0,0080",
+         "582"
+        ],
+        [
+         "4",
+         "0,0063",
+         "0,1597",
+         "0,0066",
+         "—"
+        ],
+        [
+         "5",
+         "0,0056",
+         "0,3167",
+         "0,0057",
+         "585"
+        ],
+        [
+         "6",
+         "0,0055",
+         "0,1271",
+         "0,0091",
+         "596"
+        ],
+        [
+         "7",
+         "0,0109",
+         "5,8563",
+         "0,0156",
+         "572"
+        ],
+        [
+         "8",
+         "0,0174",
+         "18,9938",
+         "0,0413",
+         "570"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Lee la tabla por columnas",
+       "x": "Con el reparto al azar (interpolar), los grados 3 a 6 parecen excelentes: errores de 0,006 a 0,009 Ah. Con el futuro (extrapolar), el grado 5 se equivoca 0,32 Ah y el 8 casi 19 Ah, más que el rango entero de capacidades. Es el mismo modelo evaluado de dos formas: solo una dice la verdad sobre el futuro."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Una curva muy flexible es como un alumno que memoriza las respuestas de los ejercicios: contesta perfecto lo que ya vio y se pierde con cualquier pregunta nueva."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "El grado 4 «no cruza»",
+       "x": "En la tabla aparece — porque la curva de grado 4, fuera del rango, se curva hacia arriba y nunca baja del umbral en los 3.000 ciclos que se miran. Un absurdo físico: la capacidad no puede crecer."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(f\"{'Grado':>5}{'R² entren.':>12}{'RMSE entren.':>14}{'RMSE futuro':>13}{'RMSE al azar':>14}{'Cruce':>8}\")\nfor grado in range(1, 9):\n    mod = make_pipeline(PolynomialFeatures(grado), LinearRegression()).fit(X_ent / 100, y_ent)\n    e = mean_squared_error(y_ent, mod.predict(X_ent / 100)) ** 0.5\n    f = mean_squared_error(y_prueba, mod.predict(X_prueba / 100)) ** 0.5\n    # el mismo grado, pero con el reparto al azar (interpolar dentro de lo ya visto)\n    moda = make_pipeline(PolynomialFeatures(grado), LinearRegression()).fit(Xa / 100, ya)\n    az = mean_squared_error(yb, moda.predict(Xb / 100)) ** 0.5\n    print(f\"{grado:>5}{r2_score(y_ent, mod.predict(X_ent / 100)):>12.4f}{e:>14.4f}{f:>13.4f}{az:>14.4f}{str(cruce(mod)):>8}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "for grado in range(1, 9)",
+         "Prueba los ocho grados."
+        ],
+        [
+         "e / f / az",
+         "RMSE en entrenamiento, en el futuro y con el reparto al azar."
+        ],
+        [
+         "f'{...:>12.4f}'",
+         "Formatea la tabla con las columnas alineadas."
+        ],
+        [
+         "cruce(mod)",
+         "Ciclo estimado de fin de vida de cada grado."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Grado  R² entren.  RMSE entren.  RMSE futuro  RMSE al azar   Cruce\n    1      0.9723        0.0209       0.0497        0.0218     556\n    2      0.9926        0.0108       0.0665        0.0133     674\n    3      0.9963        0.0076       0.0735        0.0080     582\n    4      0.9975        0.0063       0.1597        0.0066    None\n    5      0.9980        0.0056       0.3167        0.0057     585\n    6      0.9981        0.0055       0.1271        0.0091     596\n    7      0.9925        0.0109       5.8563        0.0156     572\n    8      0.9809        0.0174      18.9938        0.0413     570"
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres columnas de RMSE",
+       "leer": "Compara «RMSE al azar» y «RMSE futuro» en el grado 5.",
+       "dice": "Con el azar da 0,0057 Ah y en el futuro 0,3167 Ah: más de 50 veces peor.",
+       "ojo": "Un reparto al azar hace que una curva loca parezca fiable."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Mejor RMSE en entrenamiento",
+         "grado 6 (0,0055 Ah)"
+        ],
+        [
+         "Mejor RMSE en el futuro",
+         "grado 1 (0,0497 Ah)"
+        ],
+        [
+         "RMSE futuro del grado 8",
+         "18,9938 Ah"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué grado tiene el menor error en el futuro?",
+      "ok": "El 1 (la recta)",
+      "mal": [
+       "El 3",
+       "El 5",
+       "El 8"
+      ],
+      "exp": "0,0497 Ah."
+     },
+     {
+      "q": "¿Qué grado tiene el menor error en entrenamiento?",
+      "ok": "El 6 (0,0055 Ah)",
+      "mal": [
+       "El 1",
+       "El 3",
+       "El 8"
+      ],
+      "exp": "Casi empata con el 5."
+     },
+     {
+      "q": "¿Qué pasa con el error en el futuro al subir mucho el grado?",
+      "ok": "Se dispara",
+      "mal": [
+       "Baja",
+       "No cambia",
+       "Se hace cero"
+      ],
+      "exp": "18,99 Ah en el grado 8."
+     },
+     {
+      "q": "¿Qué es el sobreajuste?",
+      "ok": "Ajustar tan bien el pasado que se falla con lo nuevo",
+      "mal": [
+       "Ajustar poco",
+       "Un error de Python",
+       "Quitar datos"
+      ],
+      "exp": "Lo que vemos en los grados altos."
+     },
+     {
+      "q": "¿Qué mide la columna «RMSE al azar»?",
+      "ok": "El error al interpolar con un reparto mezclado",
+      "mal": [
+       "El error futuro",
+       "El error medio",
+       "La media"
+      ],
+      "exp": "Rellenar huecos."
+     },
+     {
+      "q": "¿Por qué el reparto al azar favorece a las curvas flexibles?",
+      "ok": "Porque los datos de prueba tienen vecinos de entrenamiento muy cerca",
+      "mal": [
+       "Por azar",
+       "Por el grado",
+       "Por Python"
+      ],
+      "exp": "Interpolación."
+     },
+     {
+      "q": "¿Es la capacidad de una batería capaz de crecer con los ciclos?",
+      "ok": "No: la curva que sube es un absurdo físico",
+      "mal": [
+       "Sí",
+       "A veces",
+       "Solo en grado 4"
+      ],
+      "exp": "El grado 4 hace eso."
+     },
+     {
+      "q": "¿Cuánto más error tiene el grado 5 en el futuro que al azar?",
+      "ok": "Más de 50 veces",
+      "mal": [
+       "Lo mismo",
+       "Mitad",
+       "Un 10 %"
+      ],
+      "exp": "0,3167 frente a 0,0057."
+     },
+     {
+      "q": "¿Qué grado elegirías para extrapolar?",
+      "ok": "Uno bajo (la recta o el 3), con cautela",
+      "mal": [
+       "El 8",
+       "El 7",
+       "El más alto"
+      ],
+      "exp": "Los grados altos extrapolan fatal."
+     },
+     {
+      "q": "¿Qué es interpolar?",
+      "ok": "Estimar dentro del rango de los datos",
+      "mal": [
+       "Estimar fuera",
+       "Dibujar",
+       "Borrar"
+      ],
+      "exp": "Opuesto de extrapolar."
+     },
+     {
+      "q": "¿Por qué se muestra la tabla con tres tipos de error?",
+      "ok": "Para ver cómo cambia la conclusión según cómo evaluamos",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hay motivo"
+      ],
+      "exp": "Evaluación honesta."
+     },
+     {
+      "q": "¿Qué enseña el alumno que memoriza?",
+      "ok": "Que acertar lo ya visto no es saber",
+      "mal": [
+       "Que memorizar sirve",
+       "Nada",
+       "Que hay que copiar"
+      ],
+      "exp": "Metáfora del sobreajuste."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "La pregunta de verdad: ¿cuándo llega al fin de vida?",
+   "fuente": "Cuaderno de Colab · Capacidad de una batería según los ciclos (NASA, Accelerated Life Testing, batería nº 11)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Buscar el ciclo en el que cada modelo dice que la capacidad baja del umbral del 80 % y compararlo con el real."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Una función recorre ciclos hasta 3.000 y devuelve el primero por debajo del umbral."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Este es el dato que le importa a quien usa la batería. Un RMSE bajo no dice nada si el ciclo estimado está lejos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que el grado 3, peor en RMSE de prueba, estima mejor el fin de vida que la recta o el grado 2."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "Ciclo estimado",
+        "Error (ciclos)"
+       ],
+       "filas": [
+        [
+         "Recta",
+         "556",
+         "−44"
+        ],
+        [
+         "Grado 2",
+         "674",
+         "+74"
+        ],
+        [
+         "Grado 3",
+         "582",
+         "−18"
+        ],
+        [
+         "Grado 5",
+         "585",
+         "−15"
+        ]
+       ],
+       "pie": null,
+       "nota": "Umbral: 1,958 Ah (80 % de la capacidad inicial). Ciclo real de cruce: 600."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como calcular cuándo se va a vaciar un depósito. No importa solo cuánto te equivocas en cada medida, sino si aciertas el día en que se queda seco."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una sola métrica no basta",
+       "x": "El RMSE de prueba prefería la recta; el ciclo de fin de vida prefiere el grado 3. Cada métrica responde a una pregunta distinta, y hay que elegir la que coincide con el objetivo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(f\"Umbral de fin de vida: {umbral:.3f} Ah   (ciclo real de cruce: {ciclo_real})\")\nprint(f\"El entrenamiento llega hasta el ciclo {int(X_ent['ciclo'].max())}: el cruce ocurre {ciclo_real - int(X_ent['ciclo'].max())} ciclos después.\")\nprint()\nprint(f\"{'Modelo':<18}{'Ciclo estimado':>16}{'Error (ciclos)':>16}\")\nfor grado in (1, 2, 3, 5):\n    mod = make_pipeline(PolynomialFeatures(grado), LinearRegression()).fit(X_ent / 100, y_ent)\n    c = cruce(mod)\n    nombre = \"Recta\" if grado == 1 else f\"Polinomio grado {grado}\"\n    print(f\"{nombre:<18}{str(c):>16}{(c - ciclo_real if c else float('nan')):>+16.0f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "umbral",
+         "80 % de la capacidad inicial: el criterio habitual de fin de vida."
+        ],
+        [
+         "ciclo_real",
+         "Primer ciclo real por debajo del umbral."
+        ],
+        [
+         "cruce(mod)",
+         "Primer ciclo en que el modelo baja del umbral."
+        ],
+        [
+         "c - ciclo_real",
+         "Error en ciclos: negativo = adelanta, positivo = retrasa."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Umbral de fin de vida: 1.958 Ah   (ciclo real de cruce: 600)\nEl entrenamiento llega hasta el ciclo 574: el cruce ocurre 26 ciclos después.\n\nModelo              Ciclo estimado  Error (ciclos)\nRecta                          556             -44\nPolinomio grado 2              674             +74\nPolinomio grado 3              582             -18\nPolinomio grado 5              585             -15"
+      },
+      {
+       "t": "leer",
+       "ver": "La columna «Error (ciclos)»",
+       "leer": "Mira el signo y el tamaño de cada error.",
+       "dice": "La recta adelanta 44 ciclos, el grado 2 retrasa 74 y el grado 3 solo adelanta 18.",
+       "ojo": "Que el grado 3 acierte aquí no garantiza que acierte siempre: es una sola batería."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Umbral",
+         "1,958 Ah"
+        ],
+        [
+         "Cruce real",
+         "600"
+        ],
+        [
+         "Recta / grado 2",
+         "556 (−44) / 674 (+74)"
+        ],
+        [
+         "Grado 3 / grado 5",
+         "582 (−18) / 585 (−15)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuál es el umbral de fin de vida?",
+      "ok": "1,958 Ah (80 % de la inicial)",
+      "mal": [
+       "1,0 Ah",
+       "2,5 Ah",
+       "0 Ah"
+      ],
+      "exp": "Criterio habitual."
+     },
+     {
+      "q": "¿En qué ciclo cruza realmente?",
+      "ok": "En el 600",
+      "mal": [
+       "En el 556",
+       "En el 674",
+       "En el 800"
+      ],
+      "exp": "Dato real."
+     },
+     {
+      "q": "¿Qué error tiene la recta?",
+      "ok": "−44 ciclos",
+      "mal": [
+       "+74",
+       "−18",
+       "0"
+      ],
+      "exp": "Adelanta el fin de vida."
+     },
+     {
+      "q": "¿Y el grado 2?",
+      "ok": "+74 ciclos",
+      "mal": [
+       "−44",
+       "−18",
+       "0"
+      ],
+      "exp": "Lo retrasa."
+     },
+     {
+      "q": "¿Y el grado 3?",
+      "ok": "−18 ciclos",
+      "mal": [
+       "+74",
+       "−44",
+       "+5"
+      ],
+      "exp": "El más cercano de los tres."
+     },
+     {
+      "q": "¿Qué significa un error negativo?",
+      "ok": "Que el modelo estima el cruce antes del real",
+      "mal": [
+       "Que estima después",
+       "Que acierta",
+       "Que falla el código"
+      ],
+      "exp": "Adelanta."
+     },
+     {
+      "q": "¿Por qué no basta el RMSE?",
+      "ok": "Porque no dice si acertamos la fecha del fin de vida",
+      "mal": [
+       "Porque es difícil",
+       "Porque es caro",
+       "Porque no existe"
+      ],
+      "exp": "Cada métrica responde a una pregunta."
+     },
+     {
+      "q": "¿Cuántos ciclos después del corte de entrenamiento ocurre el cruce?",
+      "ok": "26",
+      "mal": [
+       "600",
+       "574",
+       "247"
+      ],
+      "exp": "600 − 574."
+     },
+     {
+      "q": "¿Hasta qué ciclo busca la función cruce?",
+      "ok": "Hasta el 3.000",
+      "mal": [
+       "Hasta el 600",
+       "Hasta el 100",
+       "Sin límite"
+      ],
+      "exp": "Si no baja, devuelve None."
+     },
+     {
+      "q": "¿Qué modelo del paso tiene menor error de cruce en valor absoluto?",
+      "ok": "El grado 5 (−15)",
+      "mal": [
+       "La recta",
+       "El grado 2",
+       "Ninguno"
+      ],
+      "exp": "Aunque extrapola fatal en RMSE."
+     },
+     {
+      "q": "¿Es fiable ese acierto del grado 5?",
+      "ok": "No: puede ser casualidad (su RMSE futuro es enorme)",
+      "mal": [
+       "Sí, siempre",
+       "Solo con más grados",
+       "Es exacto"
+      ],
+      "exp": "Acertar un punto no es acertar la curva."
+     },
+     {
+      "q": "¿Qué analogía se usa?",
+      "ok": "Calcular cuándo se vacía un depósito",
+      "mal": [
+       "Una carrera",
+       "Un mapa",
+       "Un reloj"
+      ],
+      "exp": "El día que se queda seco."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Diagnóstico: forma de los errores y estabilidad de la predicción",
+   "fuente": "Cuaderno de Colab · Capacidad de una batería según los ciclos (NASA, Accelerated Life Testing, batería nº 11)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar el error medio por tramos de vida y ver cómo cambia la estimación del fin de vida según los ciclos disponibles."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.cut para agrupar ciclos en tramos y bucle con fracciones del 50 % al 90 %."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una recta deja una firma en los residuos: + − − +. Y una predicción útil debe ir estabilizándose al llegar más datos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Poder decir con honestidad cuánto fiarse del cruce estimado."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Datos usados",
+        "Ciclos",
+        "Cruce estimado (grado 3)",
+        "Real"
+       ],
+       "filas": [
+        [
+         "50 %",
+         "410",
+         "495",
+         "600"
+        ],
+        [
+         "60 %",
+         "492",
+         "547",
+         "600"
+        ],
+        [
+         "70 %",
+         "574",
+         "582",
+         "600"
+        ],
+        [
+         "80 %",
+         "656",
+         "597",
+         "600"
+        ],
+        [
+         "90 %",
+         "738",
+         "602",
+         "600"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Los errores de la recta son positivos, negativos, negativos y positivos: una «U». Esa forma es la huella de una curva que la recta no sabe seguir. La estimación del fin de vida mejora a medida que se acerca: con la mitad de los datos se queda 105 ciclos corta, con el 90 % acierta por 2."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Ojo",
+       "x": "Que la estimación se estabilice con más datos es buena noticia, pero con pocos ciclos el error es grande. En la práctica, conviene dar un rango y revisar la predicción cada cierto tiempo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# 1) ¿Dibujan los errores una forma? (media del error por tramos de ciclos, en el entrenamiento)\ntramos = pd.cut(X_ent[\"ciclo\"], [0, 150, 300, 450, 600])\nfor nombre, mod in ((\"Recta\", recta), (\"Grado 3\", resultados[3])):\n    err = (y_ent - mod.predict(X_ent / 100))\n    print(nombre, \"- error medio por tramo de ciclos:\")\n    for tramo, g in err.groupby(tramos, observed=True):\n        print(f\"   {str(tramo):<12} {g.mean():+.4f} Ah\")\n    print()\n\n# 2) ¿Cuánto cambia la estimación según cuántos ciclos tenemos? (grado 3)\nprint(\"Estimación del ciclo de fin de vida con el polinomio de grado 3 según los datos disponibles:\")\nfor frac in (0.5, 0.6, 0.7, 0.8, 0.9):\n    n = int(frac * len(datos))\n    mod = make_pipeline(PolynomialFeatures(3), LinearRegression()).fit(X.iloc[:n] / 100, y.iloc[:n])\n    c = cruce(mod)\n    print(f\"   con los primeros {n:>3} ciclos ({int(frac * 100)} %): cruce estimado = {c}  (real: {ciclo_real})\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "pd.cut(X_ent['ciclo'], [0,150,300,450,600])",
+         "Agrupa los ciclos en cuatro tramos."
+        ],
+        [
+         "err.groupby(tramos).mean()",
+         "Error medio en cada tramo."
+        ],
+        [
+         "for frac in (0.5 … 0.9)",
+         "Reajusta usando cada vez más datos."
+        ],
+        [
+         "X.iloc[:n]",
+         "Solo los primeros n ciclos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Recta - error medio por tramo de ciclos:\n   (0, 150]     +0.0121 Ah\n   (150, 300]   -0.0173 Ah\n   (300, 450]   -0.0069 Ah\n   (450, 600]   +0.0146 Ah\n\nGrado 3 - error medio por tramo de ciclos:\n   (0, 150]     -0.0025 Ah\n   (150, 300]   +0.0039 Ah\n   (300, 450]   -0.0007 Ah\n   (450, 600]   -0.0008 Ah\n\nEstimación del ciclo de fin de vida con el polinomio de grado 3 según los datos disponibles:\n   con los primeros 410 ciclos (50 %): cruce estimado = 495  (real: 600)\n   con los primeros 492 ciclos (60 %): cruce estimado = 547  (real: 600)\n   con los primeros 574 ciclos (70 %): cruce estimado = 582  (real: 600)\n   con los primeros 656 ciclos (80 %): cruce estimado = 597  (real: 600)\n   con los primeros 738 ciclos (90 %): cruce estimado = 602  (real: 600)"
+      },
+      {
+       "t": "leer",
+       "ver": "Los dos bloques",
+       "leer": "Primero los errores por tramo de la recta y del grado 3; luego la lista de fracciones.",
+       "dice": "La recta alterna +0,012, −0,017, −0,007 y +0,015 Ah; el grado 3 queda cerca de cero en todos los tramos. La estimación sube de 495 a 602 ciclos.",
+       "ojo": "Con poca información, incluso un buen modelo se equivoca mucho al extrapolar."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Error recta por tramos",
+         "+0,0121 / −0,0173 / −0,0069 / +0,0146 Ah"
+        ],
+        [
+         "Error grado 3 por tramos",
+         "entre −0,0025 y +0,0039 Ah"
+        ],
+        [
+         "Cruces según datos",
+         "495, 547, 582, 597, 602"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué forma dibujan los errores de la recta?",
+      "ok": "Una «U»: + − − +",
+      "mal": [
+       "Plana",
+       "Aleatoria",
+       "Siempre positiva"
+      ],
+      "exp": "Firma de curvatura."
+     },
+     {
+      "q": "¿Qué significa esa forma?",
+      "ok": "Que la recta no sigue bien una relación curva",
+      "mal": [
+       "Que hay un error",
+       "Que va perfecta",
+       "Que sobran datos"
+      ],
+      "exp": "Hay estructura sin explicar."
+     },
+     {
+      "q": "¿Cómo quedan los errores del grado 3 por tramos?",
+      "ok": "Cerca de cero",
+      "mal": [
+       "Muy grandes",
+       "Siempre positivos",
+       "Siempre negativos"
+      ],
+      "exp": "Entre −0,0025 y +0,0039."
+     },
+     {
+      "q": "¿Qué cruce estima el grado 3 con el 50 % de los datos?",
+      "ok": "495",
+      "mal": [
+       "600",
+       "582",
+       "602"
+      ],
+      "exp": "105 ciclos antes."
+     },
+     {
+      "q": "¿Y con el 70 %?",
+      "ok": "582",
+      "mal": [
+       "495",
+       "602",
+       "547"
+      ],
+      "exp": "El del paso anterior."
+     },
+     {
+      "q": "¿Y con el 90 %?",
+      "ok": "602",
+      "mal": [
+       "495",
+       "547",
+       "582"
+      ],
+      "exp": "A 2 ciclos del real."
+     },
+     {
+      "q": "¿Qué tendencia sigue la estimación al añadir datos?",
+      "ok": "Se acerca al valor real",
+      "mal": [
+       "Se aleja",
+       "Se queda igual",
+       "Se vuelve aleatoria"
+      ],
+      "exp": "Se estabiliza."
+     },
+     {
+      "q": "¿Qué hace pd.cut?",
+      "ok": "Agrupa valores en tramos",
+      "mal": [
+       "Borra filas",
+       "Dibuja",
+       "Suma"
+      ],
+      "exp": "Intervalos de ciclos."
+     },
+     {
+      "q": "¿Para qué sirve ver el error por tramos?",
+      "ok": "Para detectar patrones que el modelo no capta",
+      "mal": [
+       "Para decorar",
+       "Para ahorrar tiempo",
+       "Para cambiar el dataset"
+      ],
+      "exp": "Diagnóstico."
+     },
+     {
+      "q": "¿Qué se debe dar junto al ciclo estimado?",
+      "ok": "Un rango o margen de incertidumbre",
+      "mal": [
+       "Nada",
+       "El código",
+       "Otro modelo"
+      ],
+      "exp": "Honestidad."
+     },
+     {
+      "q": "¿Con cuántos ciclos usa el 60 % de los datos?",
+      "ok": "492",
+      "mal": [
+       "574",
+       "410",
+       "656"
+      ],
+      "exp": "0,6 × 821."
+     },
+     {
+      "q": "¿Qué conviene hacer en la práctica?",
+      "ok": "Revisar la predicción periódicamente con datos nuevos",
+      "mal": [
+       "Fijarla para siempre",
+       "Olvidarla",
+       "Usar el grado 8"
+      ],
+      "exp": "Se actualiza."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Resumen del proyecto en cinco frases",
+   "fuente": "Cuaderno de Colab · Capacidad de una batería según los ciclos (NASA, Accelerated Life Testing, batería nº 11)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Rellenar una plantilla de cinco frases con los números del proyecto."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "El cuaderno inserta tus resultados en el texto con f-strings."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Saber contar un resultado, con sus límites, es parte del trabajo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un texto listo para informe o web."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Frase",
+        "Qué cuenta",
+        "Ejemplo del proyecto"
+       ],
+       "filas": [
+        [
+         "1. Pregunta",
+         "Qué queríamos saber",
+         "¿Cuándo llegará la batería al 80 % de su capacidad?"
+        ],
+        [
+         "2. Datos",
+         "Con qué lo estudiamos",
+         "821 descargas completas de una batería de ensayo de la NASA"
+        ],
+        [
+         "3. Resultado",
+         "Qué salió, con números",
+         "Recta: cruce 556; grado 3: cruce 582 (real: 600)"
+        ],
+        [
+         "4. Limitaciones",
+         "Qué no se puede afirmar",
+         "Una batería, ensayo acelerado, extrapolación incierta"
+        ],
+        [
+         "5. Conclusión",
+         "Qué hacer con ello",
+         "Seguir midiendo y dar un rango, no un único ciclo"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Licencia y alcance",
+       "x": "El conjunto de datos de la NASA no indica claramente su licencia en el README consultado. Antes de reutilizarlo en otro sitio, confírmala en la ficha oficial. Y recuerda: es una sola batería en laboratorio, no una flota real."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "mod = resultados[3]\nc3 = cruce(mod)\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿cuándo llegará una batería de litio al 80 % de su capacidad inicial?\")\nprint(f\"2. Datos: {len(datos)} descargas completas de una batería de ensayo de la NASA (conjunto de vida acelerada; licencia por verificar).\")\nprint(f\"3. Resultado: la recta falla al extrapolar (error {rmse_p:.3f} Ah, cruce en el ciclo {cruce(recta)}); el polinomio de grado 3 ajusta muy bien lo ya visto y estima el cruce en el ciclo {c3} (real: {ciclo_real}).\")\nprint(\"4. Limitaciones: una sola batería, ensayo acelerado de laboratorio, y al extrapolar todos los modelos pierden fiabilidad.\")\nprint(f\"5. Conclusión: una curva sirve para describir y para anticipar a poca distancia; para fijar el fin de vida hay que seguir midiendo y dar un rango, no un único ciclo.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "mod = resultados[3]",
+         "El modelo de grado 3 guardado en el paso 6."
+        ],
+        [
+         "cruce(mod)",
+         "Ciclo estimado de fin de vida."
+        ],
+        [
+         "print(f'...')",
+         "Escribe cada frase con tus números."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "--- Resumen en cinco frases ---\n1. Pregunta: ¿cuándo llegará una batería de litio al 80 % de su capacidad inicial?\n2. Datos: 821 descargas completas de una batería de ensayo de la NASA (conjunto de vida acelerada; licencia por verificar).\n3. Resultado: la recta falla al extrapolar (error 0.050 Ah, cruce en el ciclo 556); el polinomio de grado 3 ajusta muy bien lo ya visto y estima el cruce en el ciclo 582 (real: 600).\n4. Limitaciones: una sola batería, ensayo acelerado de laboratorio, y al extrapolar todos los modelos pierden fiabilidad.\n5. Conclusión: una curva sirve para describir y para anticipar a poca distancia; para fijar el fin de vida hay que seguir midiendo y dar un rango, no un único ciclo."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Retos para consolidar",
+       "x": "1) Básico: cambia el umbral al 85 % y mira cómo cambia el cruce. 2) Intermedio: prueba el grado 4 con los primeros 700 ciclos. 3) Avanzado: ajusta una curva exponencial (log de la capacidad) y compara con el grado 3."
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Los puntos más alejados de la diagonal son los ciclos que el modelo predice peor."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Cruce recta",
+         "556"
+        ],
+        [
+         "Cruce grado 3",
+         "582 (real 600)"
+        ],
+        [
+         "Recta: error de prueba",
+         "0,050 Ah"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas frases tiene la plantilla?",
+      "ok": "Cinco",
+      "mal": [
+       "Tres",
+       "Diez",
+       "Una"
+      ],
+      "exp": "Pregunta, datos, resultado, limitaciones y conclusión."
+     },
+     {
+      "q": "¿Qué cruce estima el grado 3?",
+      "ok": "582",
+      "mal": [
+       "556",
+       "600",
+       "674"
+      ],
+      "exp": "Real: 600."
+     },
+     {
+      "q": "¿Y la recta?",
+      "ok": "556",
+      "mal": [
+       "582",
+       "600",
+       "674"
+      ],
+      "exp": "44 ciclos antes."
+     },
+     {
+      "q": "¿Cuántas descargas completas se usan?",
+      "ok": "821",
+      "mal": [
+       "574",
+       "247",
+       "100"
+      ],
+      "exp": "Ciclos limpios."
+     },
+     {
+      "q": "¿Qué advertencia hay sobre los datos?",
+      "ok": "Es una sola batería de laboratorio y la licencia hay que verificarla",
+      "mal": [
+       "Son datos de coches",
+       "Son sintéticos",
+       "No hay ninguna"
+      ],
+      "exp": "Limitaciones."
+     },
+     {
+      "q": "¿Qué conclusión se saca?",
+      "ok": "Seguir midiendo y dar un rango, no un único ciclo",
+      "mal": [
+       "Usar el grado 8",
+       "Fijar el ciclo 600",
+       "Ignorar el modelo"
+      ],
+      "exp": "Extrapolar es incierto."
+     },
+     {
+      "q": "¿Qué frase cuenta lo que no se puede afirmar?",
+      "ok": "La cuarta, de limitaciones",
+      "mal": [
+       "La primera",
+       "La tercera",
+       "La quinta"
+      ],
+      "exp": "Honestidad."
+     },
+     {
+      "q": "¿Qué aprende este proyecto sobre la regresión polinómica?",
+      "ok": "Que ajusta bien lo visto pero extrapola con riesgo",
+      "mal": [
+       "Que siempre es mejor",
+       "Que no sirve",
+       "Que es igual que la recta"
+      ],
+      "exp": "Sobreajuste."
+     },
+     {
+      "q": "¿Qué método da un reparto honesto para series temporales?",
+      "ok": "Separar por orden de tiempo",
+      "mal": [
+       "Al azar",
+       "Por tamaño",
+       "Por nombre"
+      ],
+      "exp": "Pasado/futuro."
+     },
+     {
+      "q": "¿Qué grado tuvo menor RMSE futuro?",
+      "ok": "La recta (grado 1)",
+      "mal": [
+       "Grado 3",
+       "Grado 5",
+       "Grado 8"
+      ],
+      "exp": "0,0497 Ah."
+     },
+     {
+      "q": "¿Qué proyecto sigue?",
+      "ok": "El 6, de nivel medio",
+      "mal": [
+       "El 1",
+       "El 3",
+       "Ninguno"
+      ],
+      "exp": "Se continúa el curso."
+     },
+     {
+      "q": "¿Qué es un buen resumen?",
+      "ok": "Resultado con números y límites claros",
+      "mal": [
+       "Solo aciertos",
+       "Solo código",
+       "Sin números"
+      ],
+      "exp": "Contar con honestidad."
+     }
+    ]
+   }
+  }
  }
 }

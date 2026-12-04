@@ -1497,26 +1497,26 @@
     {
       "id": "bateria-nasa",
       "titulo": "Capacidad de una batería según los ciclos",
-      "estado": "idea",
+      "estado": "proximo",
       "nivel": "medio",
       "area": "energía",
       "tipo": "Regresión",
       "tecnica": "Regresión polinómica",
-      "descripcion": "Seguir cómo se degrada una batería de litio y estimar en qué ciclo llegará al final de su vida.",
+      "descripcion": "Seguir cómo se degrada una batería de litio, ajustar una recta y polinomios, y estimar en qué ciclo llegará al 80 % de su capacidad, aprendiendo por el camino por qué una curva muy flexible predice peor.",
       "dataset": {
-        "nombre": "NASA Li-ion Battery Aging Datasets",
+        "nombre": "NASA ALT Battery Dataset (Fricke, Nascimento y Viana, 2023), batería nº 11",
         "url": "https://data.nasa.gov/dataset/li-ion-battery-aging-datasets",
-        "verificado": true
+        "verificado": false
       },
-      "objetivo": "Ver cuándo una recta no basta y ajustar una curva a datos reales de degradación.",
-      "datos": "Ensayos de laboratorio de la NASA: baterías de litio cargadas y descargadas hasta que pierden capacidad.",
+      "objetivo": "Ver cuándo una recta no basta, ajustar curvas polinómicas, separar pasado y futuro para evaluar con honestidad y estimar el ciclo de fin de vida con un rango razonable.",
+      "datos": "821 descargas completas de una batería de litio en un ensayo de vida acelerada de la NASA: el ciclo (entrada) y la capacidad en Ah (salida). La capacidad se calcula integrando la corriente de cada descarga. Licencia por verificar en la ficha oficial.",
       "herramientas": [
         "Python",
         "pandas",
-        "SciPy",
-        "matplotlib"
+        "matplotlib",
+        "scikit-learn"
       ],
-      "metrica": "RMSE de la curva y error en el ciclo estimado de fin de vida.",
+      "metrica": "RMSE en el futuro (ciclos 575 a 821) y error, en ciclos, del fin de vida estimado.",
       "esquema": [
         "Descargar los ficheros y extraer la capacidad de cada ciclo.",
         "Dibujar capacidad frente a ciclo.",
@@ -1524,10 +1524,12 @@
         "Estimar cuándo se cruza el umbral de fin de vida.",
         "Anotar límites: pocas baterías, condiciones de laboratorio."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Ensayos de laboratorio con pocas baterías: no sirven para predecir una batería real en uso.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Recta: capacidad = 2,3732 − 0,000749 × ciclo, con R² = 0,972 en entrenamiento y RMSE de 0,050 Ah en el futuro (la media daría 0,263). Estima el fin de vida en el ciclo 556, 44 antes del real (600). Los polinomios ajustan mejor el pasado (RMSE de 0,0076 Ah con grado 3) pero fallan más en el futuro (0,0735 Ah); los grados altos se disparan (casi 19 Ah con grado 8). Aun así, el grado 3 estima el cruce en el 582 (−18 ciclos) y su estimación se estabiliza con más datos: 495, 547, 582, 597 y 602 con el 50 %, 60 %, 70 %, 80 % y 90 % de los ciclos.",
+      "limitaciones": "Es una sola batería en un ensayo de laboratorio acelerado: no representa una batería en uso real. Se extrapola solo 26 ciclos más allá del entrenamiento y todos los modelos pierden fiabilidad más lejos. Que el grado 3 acierte mejor el cruce no demuestra que sea mejor en general. La licencia del conjunto está por verificar.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb"
+      },
       "noticias_palabras": [
         "battery",
         "batería",
@@ -1535,8 +1537,113 @@
         "litio"
       ],
       "bloque": "regresion",
-      "tiempo": "1 h 15 min",
-      "dificultad": 2
+      "tiempo": "1 h 30 min",
+      "dificultad": 2,
+      "flujo": {
+        "entrada": [
+          "🔋",
+          "Ciclo",
+          "entrada · número de ciclo"
+        ],
+        "modelo": [
+          "⚙️",
+          "Curva",
+          "y = b + m₁x + m₂x² + m₃x³"
+        ],
+        "salida": [
+          "📉",
+          "Capacidad",
+          "salida (y) · Ah"
+        ]
+      },
+      "registros": "821 ciclos reales · NASA",
+      "conclusion": "Una recta describe el 97 % de la degradación pero adelanta el fin de vida 44 ciclos. Una curva ajusta mejor lo visto, pero cuanto más flexible, peor extrapola: evaluar al azar engaña. Con el grado 3 se estima el fin de vida a 18 ciclos del real, y la estimación mejora al disponer de más datos. Lo honesto es dar un rango y seguir midiendo. El siguiente paso es usar modelos que no dependan de una forma fija (árboles y bosques, proyecto 6).",
+      "graficos_texto": [
+        [
+          "1 · Capacidad frente a ciclo",
+          "Cada punto es una descarga completa. La batería pierde capacidad deprisa al principio y más despacio después."
+        ],
+        [
+          "2 · Entrenamiento y prueba",
+          "El pasado (azul) para aprender y el futuro (ámbar) para examinar."
+        ],
+        [
+          "3 · Real frente a predicho",
+          "Cuanto más cerca de la diagonal, mejor. Los errores de la recta forman una «U»."
+        ]
+      ],
+      "pasos": [
+        {
+          "titulo": "Cuando la recta no basta: de la línea a la curva",
+          "que": "Entender por qué una recta puede quedarse corta y qué añade una curva.",
+          "como": "Con una explicación sin código: la forma de la degradación, el polinomio y el plan de diez pasos.",
+          "porque": "Antes de modelar hay que saber qué se espera ver y qué riesgos tiene extrapolar.",
+          "para": "Llegar al código sabiendo qué buscar."
+        },
+        {
+          "titulo": "Cargar los datos y comprobar que las unidades tienen sentido",
+          "que": "Traer la tabla de la batería (una fila por descarga) y comprobar las unidades.",
+          "como": "pandas lee el CSV del repositorio y assert detiene el programa si algo no tiene sentido.",
+          "porque": "Una unidad mal puesta estropea todo lo posterior.",
+          "para": "Partir de una tabla limpia."
+        },
+        {
+          "titulo": "Explorar, limpiar y fijar el fin de vida",
+          "que": "Dibujar la capacidad frente al ciclo, limpiar y fijar el umbral de fin de vida (80 %).",
+          "como": "Gráfico, describe() y cálculo del primer ciclo real por debajo del umbral.",
+          "porque": "Sin umbral no hay «fin de vida» que predecir.",
+          "para": "Tener el objetivo medible: el ciclo 600."
+        },
+        {
+          "titulo": "Separar el pasado y el futuro: el examen más exigente",
+          "que": "Dividir por orden de tiempo: 70 % pasado para entrenar y 30 % futuro para probar.",
+          "como": "iloc para cortar y, como contraste, un reparto al azar.",
+          "porque": "Lo que importa es anticipar lo que aún no ha pasado.",
+          "para": "Un examen honesto."
+        },
+        {
+          "titulo": "Punto de partida: la recta",
+          "que": "Ajustar la recta y medir cuánto falla.",
+          "como": "PolynomialFeatures(1) + LinearRegression, comparados con un modelo que siempre predice la media.",
+          "porque": "Hace falta un punto de partida.",
+          "para": "Saber que la recta explica el 97 % pero adelanta el fin de vida."
+        },
+        {
+          "titulo": "Ajustar una curva: polinomios de grado 2 y 3",
+          "que": "Añadir ciclo² y ciclo³ para ajustar una curva.",
+          "como": "El mismo pipeline con grados 2 y 3.",
+          "porque": "Una curva puede seguir la degradación real.",
+          "para": "Ver que el error del pasado baja de 0,021 a 0,008 Ah."
+        },
+        {
+          "titulo": "Comparar grados: ajustar bien no es predecir bien",
+          "que": "Comparar los grados 1 a 8 con tres tipos de error.",
+          "como": "Un bucle con RMSE de entrenamiento, de futuro y con reparto al azar.",
+          "porque": "Ajustar bien lo visto no es predecir bien.",
+          "para": "Reconocer el sobreajuste y elegir un grado con criterio."
+        },
+        {
+          "titulo": "La pregunta de verdad: ¿cuándo llega al fin de vida?",
+          "que": "Estimar el ciclo de fin de vida con cada modelo.",
+          "como": "Una función que busca el primer ciclo por debajo del umbral.",
+          "porque": "Es la pregunta que importa al usuario de la batería.",
+          "para": "Ver que el grado 3 se queda a 18 ciclos y la recta a 44."
+        },
+        {
+          "titulo": "Diagnóstico: forma de los errores y estabilidad de la predicción",
+          "que": "Mirar la forma de los errores y la estabilidad de la estimación con más datos.",
+          "como": "pd.cut por tramos y reajustes con el 50 % al 90 % de los ciclos.",
+          "porque": "Una predicción útil debe estabilizarse al llegar datos.",
+          "para": "Saber cuánto fiarse del cruce estimado."
+        },
+        {
+          "titulo": "Resumen del proyecto en cinco frases",
+          "que": "Resumir el proyecto en cinco frases.",
+          "como": "Plantilla con f-strings.",
+          "porque": "Saber contar un resultado con sus límites.",
+          "para": "Tener un texto listo para informe o web."
+        }
+      ]
     },
     {
       "id": "demanda-electrica",
