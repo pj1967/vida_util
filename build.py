@@ -555,9 +555,9 @@ PORTADA_CSS = r"""
 .pt-hero.con-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.96) 0%,rgba(11,18,32,.80) 48%,rgba(11,18,32,.45) 100%),var(--foto) center/cover;z-index:0}
 .pt-hero>*{position:relative;z-index:1}
 .pt-eyebrow{display:inline-block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#38bdf8;font-weight:700}
-.pt-h1{font-size:2.7rem;line-height:1.08;margin:.3em 0 .35em;letter-spacing:-.025em;font-weight:800;border:0;padding:0}
+.pt-h1{font-size:2.4rem;text-wrap:balance;line-height:1.12;margin:.3em 0 .35em;letter-spacing:-.025em;font-weight:800;border:0;padding:0}
 .pt-h1 span{background:linear-gradient(90deg,#38bdf8,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pt-txt{max-width:640px}
+.pt-txt{max-width:760px}
 .pt-sub{color:#b8c4d8;font-size:1.06rem;margin:0 0 6px;max-width:34em}
 .pt-cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 6px}
 .pt-btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
@@ -567,8 +567,9 @@ PORTADA_CSS = r"""
 .pt-cifras{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;padding:0;margin:18px 0 0;font-size:.84rem;color:var(--suave)}
 .pt-cifras b{color:var(--tinta);font-size:1.15rem;margin-right:4px}
 .pt-arte svg{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.pt-h2{margin:36px 0 14px;font-size:1.45rem;border-left:4px solid var(--c,#38bdf8);padding-left:12px;line-height:1.2}
-.pt-h2 small{display:block;font-size:.85rem;font-weight:400;color:var(--suave);margin-top:3px}
+.pt-h2{margin:64px 0 22px;font-size:1.85rem;font-weight:800;letter-spacing:-.015em;line-height:1.15;border:0;padding:0}
+.pt-h2 small{display:block;font-size:.98rem;font-weight:400;letter-spacing:0;color:#b3bfd3;margin-top:8px;line-height:1.4}
+.pt-h2::after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:var(--c,#38bdf8);margin-top:14px}
 .pt-como{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .pt-como article{padding:20px;border-radius:16px;background:var(--superficie);border:1px solid var(--linea)}
 .pt-como i{display:block;width:44px;height:44px;color:#38bdf8;margin-bottom:10px}
@@ -613,10 +614,11 @@ PORTADA_CSS = r"""
 .pt-links{display:flex;flex-direction:column;gap:6px;font-weight:600}
 .pt-cred{font-size:.74rem;color:var(--suave);text-align:right;margin:4px 0 0}
 @media(max-width:860px){
- .pt-hero{grid-template-columns:1fr;padding:22px}.pt-h1{font-size:2.1rem}
+ .pt-h2{margin-top:48px;font-size:1.5rem}
+ .pt-hero{grid-template-columns:1fr;padding:22px}.pt-h1{font-size:1.9rem}
  .pt-como,.pt-ruta,.pt-descs{grid-template-columns:1fr}.pt-prin{grid-template-columns:1fr 1fr}.pt-juego{grid-template-columns:1fr}
 }
-@media(max-width:480px){.pt-prin{grid-template-columns:1fr}.pt-h1{font-size:1.8rem}}
+@media(max-width:480px){.pt-prin{grid-template-columns:1fr}.pt-h1{font-size:1.6rem}}
 """
 
 JUEGO_CSS = r"""
@@ -2772,7 +2774,7 @@ class Sitio:
         estilo = f' style="--foto:url({foto})"' if foto else ""
         cta1 = (f'<a class="pt-btn pt-btn1" href="proyectos/{esc(primero["id"])}.html">Empezar el curso</a>' if primero else "")
         hero = (f'<section class="{cls}"{estilo}><div class="pt-txt"><span class="pt-eyebrow">Mente Máquina · Comprender. Experimentar. Construir.</span>'
-                '<h1 class="pt-h1">Aprende ciencia de datos <span>aplicada</span></h1>'
+                '<h1 class="pt-h1">Tecnología e ingeniería, desde los fundamentos hasta la <span>aplicación real</span></h1>'
                 '<p class="pt-sub">Inteligencia artificial, ciencia de datos, ingeniería y automatización explicadas desde cero, '
                 'con datos reales y abiertos. De la teoría a la tecnología real.</p>'
                 f'<div class="pt-cta">{cta1}<a class="pt-btn pt-btn2" href="tu-contra-la-ia.html">Probar contra la IA</a></div>'
