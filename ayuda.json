@@ -26055,5 +26055,3102 @@
     ]
    }
   }
+ },
+ "emisiones-turbina-gas": {
+  "1": {
+   "titulo": "Cuando el modelo envejece: emisiones, regularización y deriva",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "Antes de tocar datos, entiende qué se predice, qué es regularizar un modelo y por qué evaluar por años cambia la historia.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: cuánto contamina una turbina de gas"
+    },
+    {
+     "t": "p",
+     "x": "Una turbina de gas de una central de ciclo combinado emite óxidos de nitrógeno (NOx) y monóxido de carbono (CO). Los límites ambientales son estrictos y medir las emisiones con sensores especiales es caro. Si pudiéramos estimarlas a partir de variables que ya se miden (temperatura ambiente, presión, temperatura de entrada a la turbina, potencia…), tendríamos un «sensor virtual»."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Dato",
+      "Qué es",
+      "Unidad"
+     ],
+     "filas": [
+      [
+       "AT, AP, AH",
+       "Temperatura, presión y humedad del aire ambiente",
+       "°C, mbar, %"
+      ],
+      [
+       "AFDP",
+       "Diferencia de presión en el filtro de aire",
+       "mbar"
+      ],
+      [
+       "GTEP",
+       "Presión de escape de la turbina de gas",
+       "mbar"
+      ],
+      [
+       "TIT, TAT",
+       "Temperatura de entrada y de salida de la turbina",
+       "°C"
+      ],
+      [
+       "TEY",
+       "Energía producida por la turbina",
+       "MWh"
+      ],
+      [
+       "CDP",
+       "Presión de descarga del compresor",
+       "mbar"
+      ],
+      [
+       "NOX (objetivo)",
+       "Emisión de óxidos de nitrógeno",
+       "mg/m³"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Tres ideas nuevas"
+    },
+    {
+     "t": "p",
+     "x": "Primera: regularizar. Un modelo muy flexible puede memorizar; la regularización lo frena (Ridge y Lasso encogen los coeficientes; en Gradient Boosting, la tasa de aprendizaje, la profundidad y el número de árboles hacen ese papel). Segunda: Gradient Boosting, que construye árboles en cadena, cada uno corrigiendo a los anteriores. Tercera, y la más importante: la deriva. Si el comportamiento de la turbina cambia con los años, un modelo entrenado con el pasado puede fallar con el futuro aunque haya sido perfecto en validación."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Predecir el NOx de 2015 con datos de 2011–2014, con regresión lineal, Ridge, Lasso y Gradient Boosting."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Entrenar con 2011–2013, elegir parámetros con 2014 y examinar con 2015, que no se toca hasta el final."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Un reparto al azar mezcla horas de todos los años y oculta la deriva."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender a elegir parámetros sin hacer trampa y a detectar que un modelo ha dejado de servir."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Este proyecto no termina bien… y eso es lo que enseña",
+     "x": "El modelo más flexible no ganará en el examen final. Mostrarlo con honestidad es parte del trabajo de un ingeniero de datos."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar, comprobar rangos y explorar (con un vistazo a la evolución por años)."
+      ],
+      [
+       "4 y 5",
+       "Separar por años y probar regresión lineal, Ridge y Lasso."
+      ],
+      [
+       "6 y 7",
+       "Gradient Boosting con parámetros elegidos en validación y examen final en 2015."
+      ],
+      [
+       "8 y 9",
+       "Reparto al azar frente a dejar un año fuera, y por qué falla el modelo."
+      ],
+      [
+       "10",
+       "Predecir un caso con su rango y contar el resultado."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Sobre los datos",
+     "x": "Gas Turbine CO and NOx Emission Data Set (UCI nº 551; Kaya, Tüfekci y Uzun, 2019): 36.733 medidas horarias de una turbina, de 2011 a 2015, con 11 variables."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué queremos predecir?",
+      "ok": "Las emisiones de NOx",
+      "mal": [
+       "La temperatura ambiente",
+       "La presión",
+       "El precio"
+      ],
+      "exp": "Objetivo (Y)."
+     },
+     {
+      "q": "¿Qué es un «sensor virtual»?",
+      "ok": "Un modelo que estima una medida difícil a partir de otras más fáciles",
+      "mal": [
+       "Un sensor roto",
+       "Un sensor nuevo",
+       "Un gráfico"
+      ],
+      "exp": "Estimación indirecta."
+     },
+     {
+      "q": "¿Qué es regularizar un modelo?",
+      "ok": "Frenar su flexibilidad para que no memorice",
+      "mal": [
+       "Dibujarlo",
+       "Aumentar datos",
+       "Borrar variables siempre"
+      ],
+      "exp": "Ridge, Lasso, parámetros de boosting."
+     },
+     {
+      "q": "¿Qué es Gradient Boosting?",
+      "ok": "Árboles encadenados, cada uno corrige a los anteriores",
+      "mal": [
+       "Un árbol solo",
+       "Una recta",
+       "Un promedio de árboles independientes"
+      ],
+      "exp": "A diferencia del Random Forest."
+     },
+     {
+      "q": "¿Qué es la deriva?",
+      "ok": "Que el comportamiento de los datos cambia con el tiempo",
+      "mal": [
+       "Un tipo de sensor",
+       "Un error de Python",
+       "Un tipo de gráfico"
+      ],
+      "exp": "El pasado deja de parecerse al futuro."
+     },
+     {
+      "q": "¿Con qué años se entrena inicialmente?",
+      "ok": "2011 a 2013",
+      "mal": [
+       "2015",
+       "2014",
+       "Todos"
+      ],
+      "exp": "Y 2014 valida."
+     },
+     {
+      "q": "¿Qué año es el examen final?",
+      "ok": "2015",
+      "mal": [
+       "2011",
+       "2013",
+       "2014"
+      ],
+      "exp": "No se toca hasta el paso 7."
+     },
+     {
+      "q": "¿Para qué sirve el año de validación?",
+      "ok": "Para elegir los parámetros sin usar el examen final",
+      "mal": [
+       "Para decorar",
+       "Para entrenar",
+       "Para nada"
+      ],
+      "exp": "Evita hacer trampa."
+     },
+     {
+      "q": "¿Qué riesgo tiene un reparto al azar con estos datos?",
+      "ok": "Que oculta la deriva",
+      "mal": [
+       "Ninguno",
+       "Que es lento",
+       "Que usa pocas filas"
+      ],
+      "exp": "Mezcla años."
+     },
+     {
+      "q": "¿Cuántas medidas tiene el conjunto?",
+      "ok": "36.733",
+      "mal": [
+       "733",
+       "3.673",
+       "367"
+      ],
+      "exp": "Medidas horarias."
+     },
+     {
+      "q": "¿De dónde vienen los datos?",
+      "ok": "UCI nº 551 (Kaya, Tüfekci y Uzun, 2019)",
+      "mal": [
+       "De un coche",
+       "De una web",
+       "De una encuesta"
+      ],
+      "exp": "Una turbina real."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos y comprobar rangos",
+   "fuente": "Cuaderno de Colab · Emisiones de una turbina de gas (UCI nº 551)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Traer a la tabla las 36.733 medidas horarias y comprobar que cada variable está en un rango razonable."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, value_counts por año y varios assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un sensor mal calibrado o una unidad equivocada estropean el modelo sin avisar."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de una tabla limpia: cinco años, sin vacíos, con siete filas repetidas que conservamos."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Año",
+        "Filas"
+       ],
+       "filas": [
+        [
+         "2011",
+         "7.411"
+        ],
+        [
+         "2012",
+         "7.628"
+        ],
+        [
+         "2013",
+         "7.152"
+        ],
+        [
+         "2014",
+         "7.158"
+        ],
+        [
+         "2015",
+         "7.384"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como revisar los registros de una máquina antes de analizarlos: ¿faltan días?, ¿hay lecturas imposibles? Aquí no, salvo una humedad de 100,2 % (un pequeño error de medida) que aceptamos."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "De dónde salen los datos",
+       "x": "Gas Turbine CO and NOx Emission Data Set, UCI nº 551 (Kaya, Tüfekci y Uzun, 2019). Comprueba la licencia en la ficha de UCI antes de redistribuirlos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/emisiones-turbina-gas.csv\"\ndf = pd.read_csv(URL)\nprint(df.head(3).round(2).to_string(index=False))\nprint()\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Filas por año:\", df[\"year\"].value_counts().sort_index().to_dict())\nprint(\"Filas repetidas:\", df.duplicated().sum(), \"   Valores vacíos:\", int(df.isna().sum().sum()))\n\n# Comprobaciones de unidades y rangos (si algo falla, el programa se detiene aquí)\nassert df[\"AT\"].between(-10, 45).all(), \"Temperatura ambiente (°C)\"\nassert df[\"AP\"].between(950, 1060).all(), \"Presión ambiente (mbar)\"\nassert df[\"AH\"].between(0, 101).all(), \"Humedad (%): el máximo real es 100,2 por error de medida\"\nassert df[\"TIT\"].between(900, 1150).all(), \"Temperatura de entrada a la turbina (°C)\"\nassert df[\"NOX\"].between(0, 200).all() and df[\"CO\"].between(0, 100).all(), \"Emisiones (mg/m³)\"\nprint(\"Comprobación superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "value_counts().sort_index()",
+         "Filas por año, en orden."
+        ],
+        [
+         "duplicated().sum()",
+         "Cuenta filas repetidas: 7."
+        ],
+        [
+         "assert ... between(a, b).all()",
+         "Detiene el programa si una variable sale de su rango."
+        ],
+        [
+         "isna().sum()",
+         "Cuenta valores vacíos: 0."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": " year   AT     AP    AH  AFDP  GTEP    TIT    TAT    TEY   CDP   CO   NOX\n 2011 4.59 1018.7 83.68  3.58 23.98 1086.2 549.83 134.67 11.90 0.33 81.95\n 2011 4.29 1018.3 84.24  3.57 23.95 1086.1 550.05 134.67 11.89 0.45 82.38\n 2011 3.90 1018.4 84.86  3.58 23.99 1086.5 550.19 135.10 12.04 0.45 83.78\n\nFilas y columnas: (36733, 12)\nFilas por año: {2011: 7411, 2012: 7628, 2013: 7152, 2014: 7158, 2015: 7384}\nFilas repetidas: 7    Valores vacíos: 0\nComprobación superada"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(36733, 12)"
+        ],
+        [
+         "Años",
+         "2011 a 2015"
+        ],
+        [
+         "Repetidas / vacíos",
+         "7 / 0"
+        ],
+        [
+         "Comprobación",
+         "Comprobación superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas tiene la tabla?",
+      "ok": "36.733",
+      "mal": [
+       "3.673",
+       "367.330",
+       "12"
+      ],
+      "exp": "Medidas horarias."
+     },
+     {
+      "q": "¿Cuántos años cubre?",
+      "ok": "Cinco (2011 a 2015)",
+      "mal": [
+       "Uno",
+       "Diez",
+       "Dos"
+      ],
+      "exp": "Más de 7.000 filas por año."
+     },
+     {
+      "q": "¿Cuántas columnas tiene?",
+      "ok": "12 (año, nueve variables y dos emisiones)",
+      "mal": [
+       "5",
+       "100",
+       "9"
+      ],
+      "exp": "Contando year, CO y NOX."
+     },
+     {
+      "q": "¿Hay valores vacíos?",
+      "ok": "No",
+      "mal": [
+       "Muchos",
+       "Algunos",
+       "Todos"
+      ],
+      "exp": "isna() da 0."
+     },
+     {
+      "q": "¿Cuántas filas repetidas hay?",
+      "ok": "Siete",
+      "mal": [
+       "Ninguna",
+       "Mil",
+       "Todas"
+      ],
+      "exp": "Las conservamos."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo no cuadra",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Entrena"
+      ],
+      "exp": "Control de calidad."
+     },
+     {
+      "q": "¿Qué anomalía se tolera en la humedad?",
+      "ok": "Un máximo de 100,2 %",
+      "mal": [
+       "Valores negativos",
+       "Valores de 1.000",
+       "Ninguna"
+      ],
+      "exp": "Pequeño error de medida."
+     },
+     {
+      "q": "¿Qué es NOX?",
+      "ok": "Óxidos de nitrógeno",
+      "mal": [
+       "Una presión",
+       "Una temperatura",
+       "Un año"
+      ],
+      "exp": "El objetivo."
+     },
+     {
+      "q": "¿Qué es TIT?",
+      "ok": "Temperatura de entrada a la turbina",
+      "mal": [
+       "Presión",
+       "Humedad",
+       "Año"
+      ],
+      "exp": "°C."
+     },
+     {
+      "q": "¿En qué unidad están las emisiones?",
+      "ok": "mg/m³",
+      "mal": [
+       "°C",
+       "mbar",
+       "MWh"
+      ],
+      "exp": "Concentración en los gases de salida."
+     },
+     {
+      "q": "¿Por qué se comprueban los rangos?",
+      "ok": "Para detectar sensores o unidades erróneas",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "Antes de modelar."
+     },
+     {
+      "q": "¿Qué es value_counts?",
+      "ok": "Cuenta cuántas veces aparece cada valor",
+      "mal": [
+       "Suma valores",
+       "Dibuja",
+       "Borra"
+      ],
+      "exp": "Filas por año."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar los datos: qué se relaciona con el NOx y qué cambia con los años",
+   "fuente": "Cuaderno de Colab · Emisiones de una turbina de gas (UCI nº 551)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver las estadísticas, las correlaciones con el NOx, la cola del CO y la evolución año a año."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "describe(), corr() y groupby('year')."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Aquí se esconde la clave del proyecto: el NOx medio baja de 70 a 60 mg/m³ en 2014."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Sospechar desde el principio que el pasado y el futuro no se parecen."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Año",
+        "NOx medio (mg/m³)",
+        "CO medio (mg/m³)",
+        "TIT media (°C)"
+       ],
+       "filas": [
+        [
+         "2011",
+         "67,58",
+         "1,57",
+         "1.084,7"
+        ],
+        [
+         "2012",
+         "68,79",
+         "2,36",
+         "1.082,9"
+        ],
+        [
+         "2013",
+         "70,01",
+         "2,72",
+         "1.081,6"
+        ],
+        [
+         "2014",
+         "60,07",
+         "2,08",
+         "1.078,8"
+        ],
+        [
+         "2015",
+         "59,89",
+         "3,13",
+         "1.079,0"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Correlación con el NOx"
+       ],
+       "filas": [
+        [
+         "AT (temperatura ambiente)",
+         "−0,56"
+        ],
+        [
+         "TIT",
+         "−0,21"
+        ],
+        [
+         "GTEP",
+         "−0,20"
+        ],
+        [
+         "AFDP",
+         "−0,19"
+        ],
+        [
+         "AP",
+         "+0,19"
+        ],
+        [
+         "AH",
+         "+0,16"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Cuando hace calor, la turbina emite menos NOx (correlación −0,56); es la relación más clara. Pero lo llamativo es la tabla de años: de 2013 a 2014 el NOx medio cae casi diez puntos sin que el resto de variables cambie tanto. Algo cambió en la turbina o en cómo se opera."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El CO es otro problema",
+       "x": "El CO tiene una cola muy larga: mediana 1,71, media 2,37 y máximo 44,1 mg/m³, con 500 horas por encima de 10. Con colas así, la media engaña y conviene trabajar con el logaritmo (paso 9)."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(df.drop(columns=\"year\").describe().round(2).T[[\"mean\", \"std\", \"min\", \"max\"]])\nprint()\nprint(\"Correlación de cada variable con las emisiones de NOx:\")\nprint(df.drop(columns=\"year\").corr()[\"NOX\"].drop([\"NOX\"]).round(2).sort_values().to_string())\nprint()\nprint(f\"CO: mediana {df['CO'].median():.2f}, media {df['CO'].mean():.2f}, máximo {df['CO'].max():.1f} mg/m³  ->  {int((df['CO'] > 10).sum())} horas por encima de 10\")\nprint()\nprint(\"Media de algunas variables por año (¿cambia la turbina con el tiempo?):\")\nprint(df.groupby(\"year\")[[\"NOX\", \"CO\", \"TIT\", \"TEY\", \"AT\"]].mean().round(2).to_string())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "describe().T",
+         "Resumen de cada variable."
+        ],
+        [
+         "corr()['NOX']",
+         "Correlación de cada variable con el NOx."
+        ],
+        [
+         "(df['CO'] > 10).sum()",
+         "Cuántas horas de CO superan 10 mg/m³."
+        ],
+        [
+         "groupby('year')[...].mean()",
+         "Medias por año de varias variables."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "         mean    std      min      max\nAT      17.71   7.45    -6.23    37.10\nAP    1013.07   6.46   985.85  1036.60\nAH      77.87  14.46    24.08   100.20\nAFDP     3.93   0.77     2.09     7.61\nGTEP    25.56   4.20    17.70    40.72\nTIT   1081.43  17.54  1000.80  1100.90\nTAT    546.16   6.84   511.04   550.61\nTEY    133.51  15.62   100.02   179.50\nCDP     12.06   1.09     9.85    15.16\nCO       2.37   2.26     0.00    44.10\nNOX     65.29  11.68    25.90   119.91\n\nCorrelación de cada variable con las emisiones de NOx:\nAT     -0.56\nTIT    -0.21\nGTEP   -0.20\nAFDP   -0.19\nCDP    -0.17\nTEY    -0.12\nTAT    -0.09\nAH      0.16\nAP      0.19\nCO      0.34\n\nCO: mediana 1.71, media 2.37, máximo 44.1 mg/m³  ->  500 horas por encima de 10\n\nMedia de algunas variables por año (¿cambia la turbina con el tiempo?):\n        NOX    CO      TIT     TEY     AT\nyear                                     \n2011  67.58  1.57  1084.73  135.75  17.11\n2012  68.79  2.36  1082.89  132.68  18.40\n2013  70.01  2.72  1081.57  132.17  17.60\n2014  60.07  2.08  1078.84  132.91  18.22\n2015  59.89  3.13  1078.97  133.99  17.23"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de años",
+       "leer": "Compara 2013 y 2014.",
+       "dice": "El NOx medio baja de 70,0 a 60,1 mg/m³ y se mantiene en 2015 (59,9).",
+       "ojo": "Es un posible cambio de régimen: un modelo entrenado antes tenderá a predecir de más."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Correlación más fuerte con el NOx",
+         "AT, −0,56"
+        ],
+        [
+         "NOx medio 2013 y 2014",
+         "70,01 y 60,07 mg/m³"
+        ],
+        [
+         "Horas con CO > 10",
+         "500"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué variable se relaciona más con el NOx?",
+      "ok": "La temperatura ambiente (−0,56)",
+      "mal": [
+       "La humedad",
+       "La presión",
+       "El filtro"
+      ],
+      "exp": "A más calor, menos NOx."
+     },
+     {
+      "q": "¿Qué le pasa al NOx medio entre 2013 y 2014?",
+      "ok": "Baja de unos 70 a unos 60 mg/m³",
+      "mal": [
+       "Sube",
+       "Igual",
+       "Se duplica"
+      ],
+      "exp": "Cambio de régimen."
+     },
+     {
+      "q": "¿Cómo se llama que los datos cambien con el tiempo?",
+      "ok": "Deriva",
+      "mal": [
+       "Ruido",
+       "Sesgo",
+       "Error"
+      ],
+      "exp": "El pasado no representa al futuro."
+     },
+     {
+      "q": "¿Qué tiene de particular el CO?",
+      "ok": "Una cola muy larga (hasta 44 mg/m³)",
+      "mal": [
+       "Es constante",
+       "Es negativo",
+       "Es siempre cero"
+      ],
+      "exp": "Mediana 1,71 y máximo 44,1."
+     },
+     {
+      "q": "¿Cuántas horas tiene el CO por encima de 10?",
+      "ok": "500",
+      "mal": [
+       "5",
+       "50.000",
+       "Ninguna"
+      ],
+      "exp": "Valores extremos."
+     },
+     {
+      "q": "¿Qué correlación tiene la presión AP con el NOx?",
+      "ok": "+0,19",
+      "mal": [
+       "−0,56",
+       "0",
+       "+0,9"
+      ],
+      "exp": "Débil."
+     },
+     {
+      "q": "¿Por qué conviene trabajar con el logaritmo del CO?",
+      "ok": "Porque una cola larga distorsiona la media",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No conviene"
+      ],
+      "exp": "Se verá en el paso 9."
+     },
+     {
+      "q": "¿Qué indica una correlación de −0,56?",
+      "ok": "Una relación negativa moderada",
+      "mal": [
+       "Una relación perfecta",
+       "Ninguna",
+       "Un error"
+      ],
+      "exp": "Sube una, baja la otra."
+     },
+     {
+      "q": "¿Qué hace groupby('year')?",
+      "ok": "Agrupa las filas por año",
+      "mal": [
+       "Borra",
+       "Dibuja",
+       "Suma todo"
+      ],
+      "exp": "Medias anuales."
+     },
+     {
+      "q": "¿Qué sospecha deja la tabla por años?",
+      "ok": "Que un modelo entrenado antes de 2014 fallará después",
+      "mal": [
+       "Que no hay datos",
+       "Que todo va bien",
+       "Nada"
+      ],
+      "exp": "Deriva."
+     },
+     {
+      "q": "¿Cuál es el NOx medio de 2015?",
+      "ok": "59,89 mg/m³",
+      "mal": [
+       "70",
+       "100",
+       "30"
+      ],
+      "exp": "Como 2014."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "Que mirar la evolución por años puede avisar de problemas",
+      "mal": [
+       "Que sobra mirar",
+       "Que hay que borrar años",
+       "Nada"
+      ],
+      "exp": "Antes de modelar."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar por años: entrenar, validar y examinar",
+   "fuente": "Cuaderno de Colab · Emisiones de una turbina de gas (UCI nº 551)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar con 2011–2013 (22.191 horas), validar con 2014 (7.158) y examinar con 2015 (7.384)."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Tres máscaras booleanas sobre el año y una función rmse()."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los parámetros se eligen con la validación; el examen final se mira una sola vez. Si se eligiera con el examen, el resultado sería optimista."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un procedimiento limpio y fijar el suelo: 13,2 mg/m³ de RMSE si siempre se predice la media."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Años",
+        "Filas",
+        "NOx medio (mg/m³)"
+       ],
+       "filas": [
+        [
+         "Entrenamiento",
+         "2011–2013",
+         "22.191",
+         "68,8"
+        ],
+        [
+         "Validación",
+         "2014",
+         "7.158",
+         "60,1"
+        ],
+        [
+         "Prueba",
+         "2015",
+         "7.384",
+         "59,9"
+        ]
+       ],
+       "pie": null,
+       "nota": "RMSE de predecir siempre la media: 13,24 en validación y 13,02 en prueba."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como un curso con tres exámenes: estudias con los apuntes (entrenamiento), haces un simulacro para decidir cómo estudiar (validación) y el examen final se hace una sola vez. Si lo repites hasta que te salga bien, ya no mide nada."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El simulacro ya avisa",
+       "x": "Entrenamiento y validación tienen NOx medio distinto (68,8 y 60,1). El modelo se enfrenta, desde la validación, a un régimen que no ha visto."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = df.drop(columns=[\"year\", \"CO\", \"NOX\"])               # las 9 variables de funcionamiento\ny = df[\"NOX\"]                                            # objetivo: emisiones de NOx (mg/m³)\n\nent = df[\"year\"] <= 2013                                 # entrenar: 2011, 2012 y 2013\nval = df[\"year\"] == 2014                                 # validar (elegir parámetros): 2014\ntest = df[\"year\"] == 2015                                # examen final: 2015, sin tocar hasta el paso 7\ntrv = df[\"year\"] <= 2014                                 # entrenamiento + validación, para el modelo final\n\nfor nombre, mascara in ((\"Entrenamiento\", ent), (\"Validación\", val), (\"Prueba\", test)):\n    print(f\"{nombre:<14} {int(mascara.sum()):>6} filas   NOx medio: {y[mascara].mean():.1f} mg/m³\")\n\ndef rmse(real, pred): return mean_squared_error(real, pred) ** 0.5\nprint()\nprint(f\"RMSE de predecir siempre la media: validación {rmse(y[val], np.full(val.sum(), y[ent].mean())):.2f}   prueba {rmse(y[test], np.full(test.sum(), y[trv].mean())):.2f} mg/m³\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df['year'] <= 2013",
+         "Máscara: filas de 2011 a 2013."
+        ],
+        [
+         "trv = df['year'] <= 2014",
+         "Entrenamiento + validación, para el modelo final."
+        ],
+        [
+         "rmse(real, pred)",
+         "Raíz del error cuadrático medio."
+        ],
+        [
+         "np.full(n, media)",
+         "Predicción tonta: siempre la media."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento   22191 filas   NOx medio: 68.8 mg/m³\nValidación       7158 filas   NOx medio: 60.1 mg/m³\nPrueba           7384 filas   NOx medio: 59.9 mg/m³\n\nRMSE de predecir siempre la media: validación 13.24   prueba 13.02 mg/m³"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas",
+         "22.191 / 7.158 / 7.384"
+        ],
+        [
+         "NOx medio",
+         "68,8 / 60,1 / 59,9 mg/m³"
+        ],
+        [
+         "RMSE de la media",
+         "13,24 (valid.) y 13,02 (prueba)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Con qué años se entrena?",
+      "ok": "2011 a 2013",
+      "mal": [
+       "2015",
+       "2014",
+       "Todos"
+      ],
+      "exp": "22.191 filas."
+     },
+     {
+      "q": "¿Con qué año se validan los parámetros?",
+      "ok": "2014",
+      "mal": [
+       "2011",
+       "2015",
+       "Ninguno"
+      ],
+      "exp": "7.158 filas."
+     },
+     {
+      "q": "¿Cuál es el examen final?",
+      "ok": "2015",
+      "mal": [
+       "2011",
+       "2013",
+       "2014"
+      ],
+      "exp": "No se toca hasta el paso 7."
+     },
+     {
+      "q": "¿Por qué no se usa 2015 para elegir parámetros?",
+      "ok": "Porque el resultado sería optimista",
+      "mal": [
+       "Por estética",
+       "Para ahorrar",
+       "No se puede"
+      ],
+      "exp": "Fuga de información."
+     },
+     {
+      "q": "¿Qué NOx medio tiene el entrenamiento?",
+      "ok": "68,8 mg/m³",
+      "mal": [
+       "60,1",
+       "59,9",
+       "100"
+      ],
+      "exp": "Más alto que validación."
+     },
+     {
+      "q": "¿Qué RMSE tiene la media en 2015?",
+      "ok": "13,02 mg/m³",
+      "mal": [
+       "0",
+       "50",
+       "3"
+      ],
+      "exp": "El suelo."
+     },
+     {
+      "q": "¿Qué avisa ya la validación?",
+      "ok": "Que el NOx medio es distinto al del entrenamiento",
+      "mal": [
+       "Que todo es igual",
+       "Que faltan datos",
+       "Nada"
+      ],
+      "exp": "Deriva."
+     },
+     {
+      "q": "¿Qué es una máscara booleana?",
+      "ok": "Una lista de verdadero y falso para elegir filas",
+      "mal": [
+       "Un gráfico",
+       "Un modelo",
+       "Un error"
+      ],
+      "exp": "Selecciona años."
+     },
+     {
+      "q": "¿Qué mide el RMSE?",
+      "ok": "El error típico en mg/m³",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El mínimo"
+      ],
+      "exp": "Raíz del error cuadrático medio."
+     },
+     {
+      "q": "¿Para qué sirve el modelo tonto?",
+      "ok": "Para tener una referencia mínima",
+      "mal": [
+       "Para entrenar",
+       "Para dibujar",
+       "No sirve"
+      ],
+      "exp": "Hay que superarlo."
+     },
+     {
+      "q": "¿Cuántas variables tiene X?",
+      "ok": "Nueve",
+      "mal": [
+       "Una",
+       "Doce",
+       "Dos"
+      ],
+      "exp": "Todas menos año, CO y NOx."
+     },
+     {
+      "q": "¿Por qué importa separar tres conjuntos?",
+      "ok": "Para elegir parámetros sin usar el examen",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No importa"
+      ],
+      "exp": "Evaluación honesta."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Regresión lineal, Ridge y Lasso: regularizar un modelo lineal",
+   "fuente": "Cuaderno de Colab · Emisiones de una turbina de gas (UCI nº 551)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ajustar la regresión lineal y dos versiones regularizadas: Ridge (encoge los coeficientes) y Lasso (puede llevarlos a cero)."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LinearRegression, Ridge(alpha) y Lasso(alpha) con StandardScaler delante."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Regularizar frena el exceso de flexibilidad; Lasso, además, elige variables."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Descubrir que aquí regularizar no ayuda: el problema no es exceso de flexibilidad sino el cambio de régimen."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "RMSE validación (mg/m³)",
+        "R² validación"
+       ],
+       "filas": [
+        [
+         "Regresión lineal",
+         "8,55",
+         "+0,265"
+        ],
+        [
+         "Ridge (alfa = 1)",
+         "8,62",
+         "+0,253"
+        ],
+        [
+         "Ridge (alfa = 10)",
+         "9,18",
+         "+0,153"
+        ],
+        [
+         "Ridge (alfa = 100)",
+         "10,50",
+         "−0,110"
+        ],
+        [
+         "Lasso (alfa = 0,01)",
+         "9,89",
+         "+0,015"
+        ],
+        [
+         "Lasso (alfa = 0,1)",
+         "10,75",
+         "−0,163"
+        ]
+       ],
+       "pie": null,
+       "nota": "Con Lasso de alfa 0,1 se eliminan AFDP, GTEP, TIT y CDP; con 0,5, seis variables."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Ridge y Lasso son una «multa» por tener coeficientes grandes: cuanto mayor es alfa, más se encogen. Si un modelo estuviera memorizando ruido, encogerlo ayudaría. Aquí empeora en cuanto se encoge: los coeficientes del pasado no estaban de más, el problema es otro."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Escalar antes de regularizar",
+       "x": "Ridge y Lasso penalizan el tamaño de los coeficientes, y este depende de la escala de cada variable. Por eso va un StandardScaler delante: todas las variables compiten en igualdad."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def evalua(nombre, modelo, entren=ent, valida=val):\n    modelo.fit(X[entren], y[entren])\n    p = modelo.predict(X[valida])\n    print(f\"{nombre:<26} RMSE validación {rmse(y[valida], p):6.2f}   R² {r2_score(y[valida], p):+.3f}\")\n    return modelo\n\nlineal = evalua(\"Regresión lineal\", LinearRegression())\nfor alfa in (1, 10, 100, 1000):\n    evalua(f\"Ridge (alfa = {alfa})\", make_pipeline(StandardScaler(), Ridge(alpha=alfa)))\nprint()\nfor alfa in (0.01, 0.1, 0.5, 1.0):\n    mod = evalua(f\"Lasso (alfa = {alfa})\", make_pipeline(StandardScaler(), Lasso(alpha=alfa)))\n    cero = [c for c, w in zip(X.columns, mod[-1].coef_) if abs(w) < 1e-9]\n    print(f\"{'':<26} variables que Lasso elimina: {cero if cero else 'ninguna'}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "Ridge(alpha=a)",
+         "Regresión lineal con multa sobre la suma de cuadrados de los coeficientes."
+        ],
+        [
+         "Lasso(alpha=a)",
+         "Multa sobre la suma de valores absolutos: puede dejar coeficientes en 0."
+        ],
+        [
+         "make_pipeline(StandardScaler(), ...)",
+         "Escala las variables antes de ajustar."
+        ],
+        [
+         "mod[-1].coef_",
+         "Coeficientes del último paso del pipeline."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Regresión lineal           RMSE validación   8.55   R² +0.265\nRidge (alfa = 1)           RMSE validación   8.62   R² +0.253\nRidge (alfa = 10)          RMSE validación   9.18   R² +0.153\nRidge (alfa = 100)         RMSE validación  10.50   R² -0.110\nRidge (alfa = 1000)        RMSE validación  10.75   R² -0.161\n\nLasso (alfa = 0.01)        RMSE validación   9.89   R² +0.015\n                           variables que Lasso elimina: ninguna\nLasso (alfa = 0.1)         RMSE validación  10.75   R² -0.163\n                           variables que Lasso elimina: ['AFDP', 'GTEP', 'TIT', 'CDP']\nLasso (alfa = 0.5)         RMSE validación  10.52   R² -0.113\n                           variables que Lasso elimina: ['AP', 'AFDP', 'TIT', 'TAT', 'TEY', 'CDP']\nLasso (alfa = 1.0)         RMSE validación  10.95   R² -0.207\n                           variables que Lasso elimina: ['AP', 'AFDP', 'TIT', 'TAT', 'TEY', 'CDP']"
+      },
+      {
+       "t": "leer",
+       "ver": "Los R² de validación",
+       "leer": "Mira cómo cambian al subir alfa.",
+       "dice": "Bajan de +0,27 (lineal) a valores negativos con alfa grande.",
+       "ojo": "Regularizar no es siempre buena idea: depende de cuál sea el problema."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "RMSE validación lineal",
+         "8,55 mg/m³"
+        ],
+        [
+         "RMSE Ridge alfa 100",
+         "10,50 mg/m³"
+        ],
+        [
+         "Variables eliminadas por Lasso (alfa 0,1)",
+         "AFDP, GTEP, TIT, CDP"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué RMSE de validación tiene la regresión lineal?",
+      "ok": "8,55 mg/m³",
+      "mal": [
+       "10,50",
+       "13,24",
+       "0"
+      ],
+      "exp": "La mejor de las lineales."
+     },
+     {
+      "q": "¿Qué hace Ridge?",
+      "ok": "Encoge los coeficientes",
+      "mal": [
+       "Los elimina siempre",
+       "Los duplica",
+       "Borra filas"
+      ],
+      "exp": "Multa por tamaño."
+     },
+     {
+      "q": "¿Qué hace Lasso?",
+      "ok": "Puede dejar coeficientes en 0, eligiendo variables",
+      "mal": [
+       "Solo encoge",
+       "Duplica",
+       "Dibuja"
+      ],
+      "exp": "Selección automática."
+     },
+     {
+      "q": "¿Qué le pasa al error al subir alfa en Ridge?",
+      "ok": "Sube",
+      "mal": [
+       "Baja",
+       "Igual",
+       "Desaparece"
+      ],
+      "exp": "8,55 a 10,75."
+     },
+     {
+      "q": "¿Por qué no ayuda regularizar aquí?",
+      "ok": "Porque el problema es el cambio de régimen, no el exceso de flexibilidad",
+      "mal": [
+       "Por falta de datos",
+       "Por un error",
+       "Por la escala"
+      ],
+      "exp": "Deriva."
+     },
+     {
+      "q": "¿Por qué va StandardScaler delante?",
+      "ok": "Para que todas las variables compitan en igualdad",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "La multa depende de la escala."
+     },
+     {
+      "q": "¿Qué R² tiene Ridge con alfa 100?",
+      "ok": "−0,110",
+      "mal": [
+       "+0,9",
+       "+0,5",
+       "0"
+      ],
+      "exp": "Peor que la media."
+     },
+     {
+      "q": "¿Qué variables elimina Lasso con alfa 0,1?",
+      "ok": "AFDP, GTEP, TIT y CDP",
+      "mal": [
+       "Ninguna",
+       "Todas",
+       "AT"
+      ],
+      "exp": "Cuatro de nueve."
+     },
+     {
+      "q": "¿Qué significa alfa?",
+      "ok": "La fuerza de la multa",
+      "mal": [
+       "El año",
+       "El error",
+       "La media"
+      ],
+      "exp": "Mayor alfa, más encogimiento."
+     },
+     {
+      "q": "¿Regularizar mejora siempre un modelo?",
+      "ok": "No: depende del problema",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Nunca"
+      ],
+      "exp": "Aquí empeora."
+     },
+     {
+      "q": "¿Con qué datos se evalúan estos modelos?",
+      "ok": "Con los de validación (2014)",
+      "mal": [
+       "Con el examen final",
+       "Con ninguno",
+       "Con todos"
+      ],
+      "exp": "Para elegir sin hacer trampa."
+     },
+     {
+      "q": "¿Qué es mod[-1]?",
+      "ok": "El último paso del pipeline (el modelo)",
+      "mal": [
+       "El primero",
+       "El gráfico",
+       "Un dato"
+      ],
+      "exp": "Para leer coef_."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Gradient Boosting: árboles en cadena y parámetros elegidos en validación",
+   "fuente": "Cuaderno de Colab · Emisiones de una turbina de gas (UCI nº 551)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Probar Gradient Boosting con ocho combinaciones de profundidad y submuestra y quedarnos con la de menor error en validación (2014)."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "GradientBoostingRegressor con learning_rate=0,05, min_samples_leaf=20 y staged_predict para ver el error con 1, 2, 3… árboles."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Cada árbol corrige los errores de los anteriores. La tasa de aprendizaje baja, las hojas con mínimo de filas y la submuestra son formas de regularizar."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Elegir parámetros con datos que no son el examen final."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Profundidad",
+        "Submuestra",
+        "RMSE entren.",
+        "RMSE valid.",
+        "Mejor nº de árboles"
+       ],
+       "filas": [
+        [
+         "2",
+         "1,0",
+         "5,10",
+         "10,99",
+         "298"
+        ],
+        [
+         "3",
+         "1,0",
+         "4,55",
+         "10,67",
+         "223"
+        ],
+        [
+         "5",
+         "1,0",
+         "3,78",
+         "10,61",
+         "249"
+        ],
+        [
+         "8",
+         "1,0",
+         "2,88",
+         "10,40",
+         "139"
+        ],
+        [
+         "8",
+         "0,5",
+         "3,09",
+         "10,56",
+         "290"
+        ]
+       ],
+       "pie": null,
+       "nota": "Se muestran cinco de las ocho combinaciones. Elegida: profundidad 8, submuestra 1,0 y 139 árboles."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Imagina que adivinas un número y alguien te dice «te has quedado corto en 5». Tu segundo intento corrige esos 5, el tercero corrige lo que queda… Cada árbol es un pequeño ajuste sobre el error del anterior. Con una tasa de aprendizaje baja los ajustes son prudentes."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Las diferencias son pequeñas",
+       "x": "En validación todas las combinaciones están entre 10,4 y 11,1 mg/m³. Y todas están muy por encima del entrenamiento (3 a 5): el modelo aprende bien el pasado y generaliza mal a 2014, la señal más clara de deriva."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(f\"{'Profundidad':>11}{'Submuestra':>12}{'RMSE entren.':>14}{'RMSE valid.':>13}{'Mejor nº árboles':>18}\")\nresultados = []\nfor prof in (2, 3, 5, 8):\n    for sub in (1.0, 0.5):\n        gb = GradientBoostingRegressor(n_estimators=300, learning_rate=0.05, max_depth=prof, subsample=sub,\n                                       min_samples_leaf=20, random_state=42).fit(X[ent], y[ent])\n        err_val = [rmse(y[val], p) for p in gb.staged_predict(X[val])]     # error de validación con 1, 2, 3... árboles\n        resultados.append((min(err_val), prof, sub, int(np.argmin(err_val)) + 1))\n        print(f\"{prof:>11}{sub:>12}{rmse(y[ent], gb.predict(X[ent])):>14.2f}{err_val[-1]:>13.2f}{int(np.argmin(err_val)) + 1:>18}\")\nmejor = min(resultados)\n_, PROF, SUB, NARB = mejor\nprint()\nprint(f\"Elegido (menor error de validación): profundidad {PROF}, submuestra {SUB}, {NARB} árboles\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "learning_rate=0.05",
+         "Cada árbol aporta solo un 5 % de su corrección: avanza con prudencia."
+        ],
+        [
+         "max_depth=prof",
+         "Niveles de cada árbol: más profundo, más flexible."
+        ],
+        [
+         "subsample=sub",
+         "Fracción de filas que ve cada árbol (0,5 = la mitad, al azar)."
+        ],
+        [
+         "staged_predict(X[val])",
+         "Predicción tras 1, 2, 3… árboles, para elegir cuántos."
+        ],
+        [
+         "min_samples_leaf=20",
+         "Cada hoja debe tener al menos 20 filas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Profundidad  Submuestra  RMSE entren.  RMSE valid.  Mejor nº árboles\n          2         1.0          5.10        10.99               298\n          2         0.5          5.07        11.07               299\n          3         1.0          4.55        10.67               223\n          3         0.5          4.57        10.74               286\n          5         1.0          3.78        10.61               249\n          5         0.5          3.82        10.70               254\n          8         1.0          2.88        10.40               139\n          8         0.5          3.09        10.56               290\n\nElegido (menor error de validación): profundidad 8, submuestra 1.0, 139 árboles"
+      },
+      {
+       "t": "leer",
+       "ver": "Entrenamiento frente a validación",
+       "leer": "Compara las dos columnas de RMSE.",
+       "dice": "En entrenamiento baja de 5,1 a 2,9; en validación se queda en 10,4–11,1.",
+       "ojo": "La distancia no se debe a memorizar, sino a que 2014 es distinto de 2011–2013."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Combinación elegida",
+         "profundidad 8, submuestra 1,0, 139 árboles"
+        ],
+        [
+         "RMSE de validación elegido",
+         "10,40 mg/m³"
+        ],
+        [
+         "RMSE de validación de la regresión lineal",
+         "8,55 mg/m³"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es Gradient Boosting?",
+      "ok": "Árboles en cadena, cada uno corrige a los anteriores",
+      "mal": [
+       "Un solo árbol",
+       "Una recta",
+       "Un promedio de árboles iguales"
+      ],
+      "exp": "Corrección sucesiva."
+     },
+     {
+      "q": "¿Qué hace learning_rate?",
+      "ok": "Controla cuánto aporta cada árbol",
+      "mal": [
+       "El número de filas",
+       "La profundidad",
+       "El año"
+      ],
+      "exp": "Más bajo, más prudente."
+     },
+     {
+      "q": "¿Qué es max_depth?",
+      "ok": "Los niveles de cada árbol",
+      "mal": [
+       "Los años",
+       "Las variables",
+       "El error"
+      ],
+      "exp": "Más niveles, más flexibilidad."
+     },
+     {
+      "q": "¿Qué hace subsample=0,5?",
+      "ok": "Cada árbol ve la mitad de las filas al azar",
+      "mal": [
+       "Borra la mitad",
+       "Duplica",
+       "Dibuja"
+      ],
+      "exp": "Regulariza."
+     },
+     {
+      "q": "¿Con qué datos se elige la combinación?",
+      "ok": "Con los de validación (2014)",
+      "mal": [
+       "Con el examen final",
+       "Con ninguno",
+       "Con todos"
+      ],
+      "exp": "Evita hacer trampa."
+     },
+     {
+      "q": "¿Qué combinación se elige?",
+      "ok": "Profundidad 8, submuestra 1,0, 139 árboles",
+      "mal": [
+       "Profundidad 2",
+       "Submuestra 0,5",
+       "Cualquiera"
+      ],
+      "exp": "Menor RMSE de validación."
+     },
+     {
+      "q": "¿Qué RMSE de validación tiene?",
+      "ok": "10,40 mg/m³",
+      "mal": [
+       "8,55",
+       "13,24",
+       "2,88"
+      ],
+      "exp": "Pero la lineal tiene 8,55."
+     },
+     {
+      "q": "¿Qué indica la gran distancia entre entrenamiento y validación?",
+      "ok": "Que 2014 es distinto del entrenamiento (deriva)",
+      "mal": [
+       "Que hay un error",
+       "Que el modelo es perfecto",
+       "Nada"
+      ],
+      "exp": "No solo memorizar."
+     },
+     {
+      "q": "¿Qué hace staged_predict?",
+      "ok": "Da la predicción tras cada árbol añadido",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "Para elegir el número de árboles."
+     },
+     {
+      "q": "¿Qué es min_samples_leaf?",
+      "ok": "El mínimo de filas en cada hoja",
+      "mal": [
+       "El número de hojas",
+       "La profundidad",
+       "El año"
+      ],
+      "exp": "Frena la memorización."
+     },
+     {
+      "q": "¿Son grandes las diferencias entre combinaciones?",
+      "ok": "No: entre 10,4 y 11,1",
+      "mal": [
+       "Sí, enormes",
+       "Son nulas",
+       "No se miden"
+      ],
+      "exp": "Todas parecidas."
+     },
+     {
+      "q": "¿Gana Gradient Boosting a la regresión lineal en validación?",
+      "ok": "No: 10,40 frente a 8,55",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Empatan"
+      ],
+      "exp": "Sorpresa del proyecto."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "El examen final: 2015",
+   "fuente": "Cuaderno de Colab · Emisiones de una turbina de gas (UCI nº 551)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar con 2011–2014 y medir una sola vez con 2015 la media, la regresión lineal, Ridge y el Gradient Boosting elegido."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Cada modelo se ajusta con trv (2011–2014) y se mide con test (2015)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Este es el único examen con datos completamente nuevos: lo que salga aquí es lo que cabe esperar de un año futuro."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Comparar con honestidad: ¿el modelo más sofisticado es también el mejor?"
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "RMSE 2015 (mg/m³)",
+        "MAE 2015",
+        "R² 2015"
+       ],
+       "filas": [
+        [
+         "Siempre la media",
+         "13,02",
+         "11,11",
+         "−0,369"
+        ],
+        [
+         "Regresión lineal",
+         "9,58",
+         "7,64",
+         "0,259"
+        ],
+        [
+         "Ridge (alfa = 100)",
+         "10,08",
+         "8,06",
+         "0,181"
+        ],
+        [
+         "Gradient Boosting regularizado",
+         "11,08",
+         "9,13",
+         "0,010"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El modelo más complejo no es el mejor: la regresión lineal, la más simple, se equivoca menos con 2015. La razón es que el cambio de régimen afecta a todos, y los modelos flexibles aprendieron con más detalle un comportamiento que ya no existe."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La media, con R² negativo",
+       "x": "El R² de «siempre la media» es −0,369 porque la media de 2011–2014 (65 mg/m³) ya no representa a 2015 (59,9). Un R² negativo significa «peor que la media del propio conjunto de prueba»."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "modelos_finales = {\n    \"Siempre la media\": None,\n    \"Regresión lineal\": LinearRegression(),\n    \"Ridge (alfa = 100)\": make_pipeline(StandardScaler(), Ridge(alpha=100)),\n    \"Gradient Boosting regularizado\": GradientBoostingRegressor(n_estimators=NARB, learning_rate=0.05, max_depth=PROF, subsample=SUB,\n                                                                min_samples_leaf=20, random_state=42),\n}\nprint(f\"{'Modelo':<32}{'RMSE 2015':>10}{'MAE 2015':>10}{'R² 2015':>9}\")\npred_test = {}\nfor nombre, mod in modelos_finales.items():\n    if mod is None:\n        p = np.full(test.sum(), y[trv].mean())\n    else:\n        mod.fit(X[trv], y[trv])                          # ahora entrenamos con 2011-2014\n        p = mod.predict(X[test])\n    pred_test[nombre] = p\n    print(f\"{nombre:<32}{rmse(y[test], p):>10.2f}{mean_absolute_error(y[test], p):>10.2f}{r2_score(y[test], p):>9.3f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "modelos_finales = {...}",
+         "Cuatro modelos, incluida la predicción tonta (None)."
+        ],
+        [
+         "mod.fit(X[trv], y[trv])",
+         "Ahora se entrena con 2011–2014."
+        ],
+        [
+         "pred_test[nombre] = p",
+         "Guarda las predicciones de cada modelo para el paso 9."
+        ],
+        [
+         "r2_score(y[test], p)",
+         "R² contra el examen final."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                           RMSE 2015  MAE 2015  R² 2015\nSiempre la media                     13.02     11.11   -0.369\nRegresión lineal                      9.58      7.64    0.259\nRidge (alfa = 100)                   10.08      8.06    0.181\nGradient Boosting regularizado       11.08      9.13    0.010"
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Cada punto es una hora de 2015: NOx predicho por el Gradient Boosting (horizontal) frente al real (vertical)."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla",
+       "leer": "Compara el Gradient Boosting con la regresión lineal.",
+       "dice": "La lineal gana: 9,58 frente a 11,08 mg/m³ de RMSE.",
+       "ojo": "El mejor modelo en validación no siempre es el mejor en el examen final."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "RMSE 2015 de la lineal",
+         "9,58 mg/m³"
+        ],
+        [
+         "RMSE 2015 del Gradient Boosting",
+         "11,08 mg/m³"
+        ],
+        [
+         "RMSE 2015 de la media",
+         "13,02 mg/m³"
+        ],
+        [
+         "R² 2015 del Gradient Boosting",
+         "0,010"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo gana en 2015?",
+      "ok": "La regresión lineal (9,58)",
+      "mal": [
+       "Gradient Boosting",
+       "Ridge",
+       "La media"
+      ],
+      "exp": "El más simple."
+     },
+     {
+      "q": "¿Qué RMSE tiene el Gradient Boosting?",
+      "ok": "11,08 mg/m³",
+      "mal": [
+       "9,58",
+       "13,02",
+       "4,17"
+      ],
+      "exp": "Peor que la lineal."
+     },
+     {
+      "q": "¿Mejora a la media?",
+      "ok": "Sí, un poco (11,08 frente a 13,02)",
+      "mal": [
+       "No",
+       "Igual",
+       "Mucho"
+      ],
+      "exp": "Mejora modesta."
+     },
+     {
+      "q": "¿Con qué años se entrena el modelo final?",
+      "ok": "2011 a 2014",
+      "mal": [
+       "Solo 2015",
+       "Solo 2011",
+       "Ninguno"
+      ],
+      "exp": "Entrenamiento + validación."
+     },
+     {
+      "q": "¿Cuántas veces se mira el examen final?",
+      "ok": "Una",
+      "mal": [
+       "Cien",
+       "Hasta que salga bien",
+       "Ninguna"
+      ],
+      "exp": "Si se repite, deja de medir."
+     },
+     {
+      "q": "¿Por qué falla el modelo más flexible?",
+      "ok": "Aprendió con detalle un comportamiento que ya no existe",
+      "mal": [
+       "Por poco entrenamiento",
+       "Por un error",
+       "Por la escala"
+      ],
+      "exp": "Deriva."
+     },
+     {
+      "q": "¿Qué R² tiene la media en 2015?",
+      "ok": "−0,369",
+      "mal": [
+       "+0,5",
+       "0",
+       "+1"
+      ],
+      "exp": "La media del pasado no sirve."
+     },
+     {
+      "q": "¿Qué significa un R² negativo?",
+      "ok": "Que es peor que la media del propio conjunto",
+      "mal": [
+       "Que es perfecto",
+       "Que hay un error",
+       "Nada"
+      ],
+      "exp": "Mal ajuste."
+     },
+     {
+      "q": "¿Qué MAE tiene la lineal?",
+      "ok": "7,64 mg/m³",
+      "mal": [
+       "11,11",
+       "9,13",
+       "0"
+      ],
+      "exp": "El menor."
+     },
+     {
+      "q": "¿Gana siempre el modelo más sofisticado?",
+      "ok": "No",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Casi siempre"
+      ],
+      "exp": "Aquí, no."
+     },
+     {
+      "q": "¿Por qué se guarda pred_test?",
+      "ok": "Para analizar los errores en el paso 9",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No se guarda"
+      ],
+      "exp": "Diagnóstico."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "Que el mejor en validación puede no serlo con datos nuevos",
+      "mal": [
+       "Que no hay que validar",
+       "Que todo da igual",
+       "Nada"
+      ],
+      "exp": "Evaluación honesta."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Reparto al azar frente a dejar un año entero fuera",
+   "fuente": "Cuaderno de Colab · Emisiones de una turbina de gas (UCI nº 551)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir los mismos modelos de dos formas: con un reparto al azar y dejando un año entero fuera cada vez."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "train_test_split al azar y un bucle de cinco vueltas con una máscara por año."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El reparto al azar es el estándar, pero aquí mezcla horas de todos los años: da la ilusión de que el modelo sabe predecir lo nuevo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver cómo el mismo modelo pasa de R² = 0,87 a 11 mg/m³ de error según cómo se mida."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Evaluación",
+        "Regresión lineal",
+        "Gradient Boosting"
+       ],
+       "filas": [
+        [
+         "Reparto al azar 80/20 (RMSE)",
+         "8,18 (R² 0,495)",
+         "4,17 (R² 0,869)"
+        ],
+        [
+         "Dejando fuera 2011",
+         "7,29",
+         "5,24"
+        ],
+        [
+         "Dejando fuera 2012",
+         "7,61",
+         "5,22"
+        ],
+        [
+         "Dejando fuera 2013",
+         "10,58",
+         "9,50"
+        ],
+        [
+         "Dejando fuera 2014",
+         "9,61",
+         "7,57"
+        ],
+        [
+         "Dejando fuera 2015",
+         "9,58",
+         "11,08"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Con el reparto al azar, para cada hora de prueba hay horas casi idénticas de entrenamiento (la misma semana, el mismo régimen). El modelo flexible las usa y parece un genio. Al dejar un año entero fuera, deja de tener esas horas vecinas y tiene que generalizar de verdad."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una pregunta distinta",
+       "x": "Dejar fuera 2011 o 2012 es interpolar: hay años antes y después. Dejar fuera 2015 es extrapolar, y ahí el boosting pierde. Las dos preguntas son legítimas, pero hay que saber cuál se está haciendo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "gb_cfg = dict(n_estimators=300, learning_rate=0.05, max_depth=PROF, subsample=SUB, min_samples_leaf=20, random_state=42)\n\n# 1) Reparto al azar (lo habitual): mezcla horas de todos los años\nXa, Xb, ya, yb = train_test_split(X, y, test_size=0.20, random_state=42)\nprint(\"Reparto al azar 80/20:\")\nfor nombre, mod in ((\"Regresión lineal\", LinearRegression()), (\"Gradient Boosting\", GradientBoostingRegressor(**gb_cfg))):\n    mod.fit(Xa, ya)\n    print(f\"   {nombre:<20} RMSE {rmse(yb, mod.predict(Xb)):5.2f}   R² {r2_score(yb, mod.predict(Xb)):+.3f}\")\n\n# 2) Dejar un año fuera cada vez (leave-one-year-out): como llegar a un año nuevo\nprint()\nprint(\"Dejando un año entero fuera (RMSE en ese año):\")\nprint(f\"{'Año fuera':<12}\" + \"\".join(f\"{a:>8}\" for a in range(2011, 2016)))\nfor nombre, fab in ((\"Lineal\", lambda: LinearRegression()), (\"Gradient Boosting\", lambda: GradientBoostingRegressor(**gb_cfg))):\n    fila = []\n    for anio in range(2011, 2016):\n        fuera = df[\"year\"] == anio\n        m = fab().fit(X[~fuera], y[~fuera])\n        fila.append(rmse(y[fuera], m.predict(X[fuera])))\n    print(f\"{nombre:<12}\" + \"\".join(f\"{v:>8.2f}\" for v in fila))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "train_test_split(X, y, test_size=0.20)",
+         "Reparto al azar 80/20 (el de siempre)."
+        ],
+        [
+         "fuera = df['year'] == anio",
+         "Máscara del año que se deja fuera."
+        ],
+        [
+         "fab().fit(X[~fuera], y[~fuera])",
+         "Entrena con los otros cuatro años."
+        ],
+        [
+         "rmse(y[fuera], ...)",
+         "Error medido solo en el año excluido."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Reparto al azar 80/20:\n   Regresión lineal     RMSE  8.18   R² +0.495\n   Gradient Boosting    RMSE  4.17   R² +0.869\n\nDejando un año entero fuera (RMSE en ese año):\nAño fuera       2011    2012    2013    2014    2015\nLineal          7.29    7.61   10.58    9.61    9.58\nGradient Boosting    5.24    5.22    9.50    7.57   11.08"
+      },
+      {
+       "t": "leer",
+       "ver": "La primera línea y la última columna",
+       "leer": "Compara el reparto al azar con dejar fuera 2015.",
+       "dice": "Gradient Boosting: 4,17 al azar y 11,08 con 2015 fuera, casi tres veces más.",
+       "ojo": "La misma pieza, medida de dos formas, da conclusiones opuestas."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Reparto al azar: lineal / boosting",
+         "8,18 / 4,17 mg/m³"
+        ],
+        [
+         "2015 fuera: lineal / boosting",
+         "9,58 / 11,08 mg/m³"
+        ],
+        [
+         "2011 fuera: lineal / boosting",
+         "7,29 / 5,24 mg/m³"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué RMSE da el Gradient Boosting con reparto al azar?",
+      "ok": "4,17 mg/m³",
+      "mal": [
+       "11,08",
+       "8,18",
+       "0"
+      ],
+      "exp": "R² de 0,87."
+     },
+     {
+      "q": "¿Y dejando fuera 2015?",
+      "ok": "11,08 mg/m³",
+      "mal": [
+       "4,17",
+       "5,24",
+       "0"
+      ],
+      "exp": "Casi el triple."
+     },
+     {
+      "q": "¿Por qué el azar es optimista?",
+      "ok": "Porque hay horas casi idénticas a ambos lados",
+      "mal": [
+       "Por azar",
+       "Por un error",
+       "No lo es"
+      ],
+      "exp": "Vecinos en el tiempo."
+     },
+     {
+      "q": "¿Qué es interpolar?",
+      "ok": "Predecir entre datos conocidos",
+      "mal": [
+       "Predecir fuera de los datos",
+       "Dibujar",
+       "Borrar"
+      ],
+      "exp": "Dejar fuera 2011–2014."
+     },
+     {
+      "q": "¿Qué es extrapolar?",
+      "ok": "Predecir fuera del rango de los datos conocidos",
+      "mal": [
+       "Predecir entre datos",
+       "Dibujar",
+       "Borrar"
+      ],
+      "exp": "Dejar fuera 2015."
+     },
+     {
+      "q": "¿Qué modelo gana con 2015 fuera?",
+      "ok": "La regresión lineal",
+      "mal": [
+       "Gradient Boosting",
+       "Ninguno",
+       "Los dos"
+      ],
+      "exp": "9,58 frente a 11,08."
+     },
+     {
+      "q": "¿Qué modelo gana con 2011 fuera?",
+      "ok": "Gradient Boosting (5,24 frente a 7,29)",
+      "mal": [
+       "La lineal",
+       "Ninguno",
+       "Los dos"
+      ],
+      "exp": "Interpolación."
+     },
+     {
+      "q": "¿Qué hace ~fuera?",
+      "ok": "Selecciona las filas que no son del año excluido",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Borra"
+      ],
+      "exp": "Negación de la máscara."
+     },
+     {
+      "q": "¿Cuántas vueltas tiene el bucle?",
+      "ok": "Cinco, una por año",
+      "mal": [
+       "Una",
+       "Diez",
+       "Cien"
+      ],
+      "exp": "2011 a 2015."
+     },
+     {
+      "q": "¿Cuál es la conclusión sobre el reparto al azar aquí?",
+      "ok": "Oculta la deriva",
+      "mal": [
+       "Es siempre mejor",
+       "Es más honesto",
+       "Es imposible"
+      ],
+      "exp": "Da una falsa seguridad."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "Que la forma de evaluar puede cambiar la conclusión",
+      "mal": [
+       "Que no hay que evaluar",
+       "Que todo da igual",
+       "Nada"
+      ],
+      "exp": "Evaluación honesta."
+     },
+     {
+      "q": "¿Qué año es más difícil para ambos modelos?",
+      "ok": "2013 y 2015, con RMSE cercano a 10 o más",
+      "mal": [
+       "2011",
+       "2012",
+       "Ninguno"
+      ],
+      "exp": "Regímenes distintos."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Dónde y por qué falla el modelo",
+   "fuente": "Cuaderno de Colab · Emisiones de una turbina de gas (UCI nº 551)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver qué variables usa el modelo, cómo evoluciona el error a lo largo de 2015 y qué pasa con el CO."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "permutation_importance, error con signo por cuartos de año y un modelo para log(CO)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Para entender el fallo antes de decidir qué hacer con el modelo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Concluir que el error es sistemático (se predice de más, y cada vez más) y que el CO pide otro tratamiento."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Error que añade al barajarla en 2015 (mg/m³)"
+       ],
+       "filas": [
+        [
+         "AT (temperatura ambiente)",
+         "5,13"
+        ],
+        [
+         "TAT",
+         "3,04"
+        ],
+        [
+         "TIT",
+         "2,61"
+        ],
+        [
+         "GTEP",
+         "2,59"
+        ],
+        [
+         "AFDP",
+         "1,02"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Parte de 2015",
+        "Error medio con signo (mg/m³)"
+       ],
+       "filas": [
+        [
+         "1er cuarto",
+         "−3,70"
+        ],
+        [
+         "2º cuarto",
+         "−9,42"
+        ],
+        [
+         "3er cuarto",
+         "−5,80"
+        ],
+        [
+         "4º cuarto",
+         "−14,24"
+        ]
+       ],
+       "pie": null,
+       "nota": "Negativo = el modelo predice más NOx del que hubo. Error = real − predicho."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El modelo se equivoca siempre en el mismo sentido: predice más emisión de la real, y la diferencia crece a lo largo de 2015 (de −3,7 a −14,2). No es ruido: es un sesgo que crece, la huella de una deriva que continúa."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "El CO con logaritmo",
+       "x": "Para el CO, que tiene una cola larga, el modelo entrenado con el logaritmo da un RMSE de 1,76 mg/m³ en 2015, frente a 2,73 (mediana) y 2,43 (media). Aquí el modelo sí supera claramente a las referencias."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "gb = modelos_finales[\"Gradient Boosting regularizado\"]\n# 1) ¿Qué variables usa? (importancia por permutación en 2015)\nimp = permutation_importance(gb, X[test], y[test], n_repeats=5, random_state=42, scoring=\"neg_root_mean_squared_error\")\nprint(\"Cuánto sube el error (mg/m³) al barajar cada variable en 2015:\")\nfor i in imp.importances_mean.argsort()[::-1][:5]:\n    print(f\"   {X.columns[i]:<6}{imp.importances_mean[i]:>8.2f}\")\n\n# 2) ¿Dónde se equivoca? Error con signo por mes de 2015 (las filas siguen el orden del tiempo: 7.384 horas)\nerr = pd.Series(y[test].to_numpy() - pred_test[\"Gradient Boosting regularizado\"])\ntramo = pd.cut(np.arange(len(err)), 4, labels=[\"1er cuarto\", \"2º cuarto\", \"3er cuarto\", \"4º cuarto\"])\nprint()\nprint(\"Error medio con signo en cada cuarto de 2015 (positivo = emisión real mayor que la predicha):\")\nprint(err.groupby(tramo, observed=True).mean().round(2).to_string())\n\n# 3) El CO: otro contaminante, con una cola muy larga -> trabajamos con su logaritmo\nyco = np.log(df[\"CO\"] + 0.01)\nmod_co = GradientBoostingRegressor(**{**gb_cfg, \"n_estimators\": 200}).fit(X[trv], yco[trv])\np_co = np.exp(mod_co.predict(X[test])) - 0.01\nprint()\nprint(f\"CO en 2015 con el log: RMSE {rmse(df['CO'][test], p_co):.2f} mg/m³   (siempre la mediana: {rmse(df['CO'][test], np.full(test.sum(), df['CO'][trv].median())):.2f}; la media: {rmse(df['CO'][test], np.full(test.sum(), df['CO'][trv].mean())):.2f})\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "permutation_importance(...)",
+         "Baraja cada variable y mide cuánto empeora el error."
+        ],
+        [
+         "pd.cut(np.arange(len(err)), 4)",
+         "Divide 2015 en cuatro partes iguales (las filas siguen el orden del tiempo)."
+        ],
+        [
+         "np.log(df['CO'] + 0.01)",
+         "Logaritmo del CO (con un pequeño desplazamiento para evitar log 0)."
+        ],
+        [
+         "np.exp(...) - 0.01",
+         "Deshace el logaritmo para volver a mg/m³."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Cuánto sube el error (mg/m³) al barajar cada variable en 2015:\n   AT        5.13\n   TAT       3.04\n   TIT       2.61\n   GTEP      2.59\n   AFDP      1.02\n\nError medio con signo en cada cuarto de 2015 (positivo = emisión real mayor que la predicha):\n1er cuarto    -3.70\n2º cuarto     -9.42\n3er cuarto    -5.80\n4º cuarto    -14.24\n\nCO en 2015 con el log: RMSE 1.76 mg/m³   (siempre la mediana: 2.73; la media: 2.43)"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "r",
+       "titulo": "Errores del modelo en 2015",
+       "x": "Errores (real − predicho) de las 7.384 horas de 2015: la campana está desplazada hacia la izquierda (el modelo predice de más)."
+      },
+      {
+       "t": "leer",
+       "ver": "El error por cuartos",
+       "leer": "Mira cómo evoluciona.",
+       "dice": "Empieza en −3,7 y llega a −14,2 mg/m³.",
+       "ojo": "Un sesgo que crece con el tiempo apunta a deriva: el modelo debería reentrenarse con datos recientes."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Variable más importante",
+         "AT, 5,13 mg/m³"
+        ],
+        [
+         "Error por cuartos",
+         "−3,70 / −9,42 / −5,80 / −14,24"
+        ],
+        [
+         "CO con logaritmo",
+         "RMSE 1,76 (mediana 2,73; media 2,43)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué variable es la más importante?",
+      "ok": "La temperatura ambiente (AT)",
+      "mal": [
+       "La presión",
+       "La humedad",
+       "El filtro"
+      ],
+      "exp": "5,13 mg/m³."
+     },
+     {
+      "q": "¿En qué sentido se equivoca el modelo en 2015?",
+      "ok": "Predice más NOx del real",
+      "mal": [
+       "Predice menos",
+       "Acierta",
+       "No se sabe"
+      ],
+      "exp": "Error medio negativo."
+     },
+     {
+      "q": "¿Cómo evoluciona el error con signo?",
+      "ok": "Crece de −3,7 a −14,2",
+      "mal": [
+       "Baja",
+       "Igual",
+       "Es aleatorio"
+      ],
+      "exp": "Sesgo creciente."
+     },
+     {
+      "q": "¿Qué indica un sesgo creciente?",
+      "ok": "Deriva",
+      "mal": [
+       "Ruido",
+       "Un error de código",
+       "Un buen ajuste"
+      ],
+      "exp": "Cambio que continúa."
+     },
+     {
+      "q": "¿Qué hay que hacer ante la deriva?",
+      "ok": "Reentrenar con datos recientes",
+      "mal": [
+       "Ignorarla",
+       "Borrar el modelo",
+       "Cambiar de año"
+      ],
+      "exp": "Mantener el modelo al día."
+     },
+     {
+      "q": "¿Por qué se usa log(CO)?",
+      "ok": "Porque una cola larga distorsiona la media",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No se usa"
+      ],
+      "exp": "Se vuelve más manejable."
+     },
+     {
+      "q": "¿Qué RMSE tiene el modelo de CO con log?",
+      "ok": "1,76 mg/m³",
+      "mal": [
+       "2,73",
+       "2,43",
+       "10"
+      ],
+      "exp": "Supera a las referencias."
+     },
+     {
+      "q": "¿Qué hace np.exp(...) - 0.01?",
+      "ok": "Deshace el logaritmo",
+      "mal": [
+       "Aplica el logaritmo",
+       "Dibuja",
+       "Borra"
+      ],
+      "exp": "Vuelve a mg/m³."
+     },
+     {
+      "q": "¿Para qué sirve la importancia por permutación?",
+      "ok": "Para ver cuánto depende el modelo de cada variable",
+      "mal": [
+       "Para decorar",
+       "Para entrenar",
+       "Para nada"
+      ],
+      "exp": "Peso de cada una."
+     },
+     {
+      "q": "¿Qué parte del año tiene el mayor error?",
+      "ok": "El último cuarto (−14,24)",
+      "mal": [
+       "El primero",
+       "El segundo",
+       "Igual"
+      ],
+      "exp": "Sesgo acumulado."
+     },
+     {
+      "q": "¿Importancia significa causa?",
+      "ok": "No: es lo que usa el modelo, no la causa física",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "A veces"
+      ],
+      "exp": "Asociación."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "Que el diagnóstico del error orienta qué hacer",
+      "mal": [
+       "Que no hace falta",
+       "Que todo está bien",
+       "Nada"
+      ],
+      "exp": "Entender antes de decidir."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Predecir un caso y contar el resultado en cinco frases",
+   "fuente": "Cuaderno de Colab · Emisiones de una turbina de gas (UCI nº 551)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Estimar el NOx de un caso concreto con su rango del 95 % y resumir el proyecto con una plantilla de cinco frases."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "El modelo predice el caso; el rango sale de los errores en 2015 (percentiles 2,5 y 97,5)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una predicción sin rango da falsa precisión; y un rango asimétrico enseña, además, que el modelo tiene sesgo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un texto listo para el informe o la web."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Frase",
+        "Qué cuenta",
+        "Ejemplo del proyecto"
+       ],
+       "filas": [
+        [
+         "1. Pregunta",
+         "Qué queríamos saber",
+         "¿Cuánto NOx emite una turbina según cómo funciona y el tiempo que hace?"
+        ],
+        [
+         "2. Datos",
+         "Con qué lo estudiamos",
+         "36.733 medidas horarias de una turbina (UCI nº 551), 2011–2015"
+        ],
+        [
+         "3. Resultado",
+         "Qué salió, con números",
+         "En 2015: boosting 11,1 mg/m³, lineal 9,6, media 13,0; al azar parecería 4,2"
+        ],
+        [
+         "4. Limitaciones",
+         "Qué no se puede afirmar",
+         "Una turbina, periodo corto y deriva entre años"
+        ],
+        [
+         "5. Conclusión",
+         "Qué hacer con ello",
+         "Evaluar por años, dar rango y reentrenar con datos recientes"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Frase que no debes escribir",
+       "x": "«El modelo predice el NOx con un error de 4 mg/m³.» Es cierto solo con un reparto al azar. Para un año nuevo, el error es de 10 a 11 mg/m³ y con sesgo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "caso = pd.DataFrame([{\"AT\": 15.0, \"AP\": 1013.0, \"AH\": 75.0, \"AFDP\": 3.9, \"GTEP\": 25.5, \"TIT\": 1085.0, \"TAT\": 546.0, \"TEY\": 133.0, \"CDP\": 12.0}])\nest = float(gb.predict(caso[X.columns])[0])\nres = y[test].to_numpy() - pred_test[\"Gradient Boosting regularizado\"]\nlo, hi = est + np.percentile(res, 2.5), est + np.percentile(res, 97.5)\nprint(\"Caso: 15 °C, 1013 mbar, 75 % de humedad, turbina a carga media-alta\")\nprint(f\"NOx estimado: {est:.1f} mg/m³   (rango del 95 %: {lo:.1f} a {hi:.1f} mg/m³)\")\nprint()\nr_lin = rmse(y[test], pred_test[\"Regresión lineal\"]); r_gb = rmse(y[test], pred_test[\"Gradient Boosting regularizado\"]); r_med = rmse(y[test], pred_test[\"Siempre la media\"])\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿cuántos óxidos de nitrógeno emite una turbina de gas según cómo funciona y el tiempo que hace?\")\nprint(f\"2. Datos: {len(df)} medidas horarias de una turbina de gas (UCI nº 551), de 2011 a 2015.\")\nprint(f\"3. Resultado: en 2015 el Gradient Boosting regularizado da un error de {r_gb:.1f} mg/m³, frente a {r_lin:.1f} de la regresión lineal y {r_med:.1f} de la media; con un reparto al azar parecería mucho mejor.\")\nprint(\"4. Limitaciones: una sola turbina, un periodo corto y un funcionamiento que cambia de año en año (deriva).\")\nprint(\"5. Conclusión: evaluar por años y dar un rango es más honesto que un reparto al azar; para predecir un año nuevo hay que reentrenar con datos recientes.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "gb.predict(caso[X.columns])",
+         "NOx estimado para el caso."
+        ],
+        [
+         "np.percentile(res, [2.5, 97.5])",
+         "Límites que dejan fuera el 5 % de los errores mayores."
+        ],
+        [
+         "print(f'...')",
+         "Escribe cada frase con tus números."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Caso: 15 °C, 1013 mbar, 75 % de humedad, turbina a carga media-alta\nNOx estimado: 65.9 mg/m³   (rango del 95 %: 43.3 a 70.9 mg/m³)\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿cuántos óxidos de nitrógeno emite una turbina de gas según cómo funciona y el tiempo que hace?\n2. Datos: 36733 medidas horarias de una turbina de gas (UCI nº 551), de 2011 a 2015.\n3. Resultado: en 2015 el Gradient Boosting regularizado da un error de 11.1 mg/m³, frente a 9.6 de la regresión lineal y 13.0 de la media; con un reparto al azar parecería mucho mejor.\n4. Limitaciones: una sola turbina, un periodo corto y un funcionamiento que cambia de año en año (deriva).\n5. Conclusión: evaluar por años y dar un rango es más honesto que un reparto al azar; para predecir un año nuevo hay que reentrenar con datos recientes."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Retos para consolidar",
+       "x": "1) Básico: cambia la temperatura ambiente a 5 °C y a 30 °C y compara. 2) Intermedio: reentrena solo con 2014 y mide en 2015. 3) Avanzado: añade como variable el mes del año y comprueba si baja el sesgo."
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Los puntos por debajo de la diagonal son horas en que el modelo predijo más NOx del real."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "NOx estimado",
+         "65,9 mg/m³"
+        ],
+        [
+         "Rango del 95 %",
+         "43,3 a 70,9 mg/m³"
+        ],
+        [
+         "Resultado",
+         "2015: boosting 11,1; lineal 9,6; media 13,0"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué NOx estima el modelo para el caso del cuaderno?",
+      "ok": "65,9 mg/m³",
+      "mal": [
+       "10",
+       "120",
+       "0"
+      ],
+      "exp": "Caso a 15 °C y carga media-alta."
+     },
+     {
+      "q": "¿Entre qué valores queda el 95 %?",
+      "ok": "43,3 y 70,9 mg/m³",
+      "mal": [
+       "65 y 66",
+       "0 y 200",
+       "100 y 120"
+      ],
+      "exp": "Rango de predicción."
+     },
+     {
+      "q": "¿Por qué el rango es asimétrico?",
+      "ok": "Porque el modelo tiene sesgo: predice de más",
+      "mal": [
+       "Por azar",
+       "Por un error",
+       "No lo es"
+      ],
+      "exp": "Errores casi siempre negativos."
+     },
+     {
+      "q": "¿Cuántas frases tiene la plantilla?",
+      "ok": "Cinco",
+      "mal": [
+       "Tres",
+       "Diez",
+       "Una"
+      ],
+      "exp": "Pregunta, datos, resultado, limitaciones, conclusión."
+     },
+     {
+      "q": "¿Qué cuenta la frase 3?",
+      "ok": "El resultado, con números",
+      "mal": [
+       "La pregunta",
+       "La licencia",
+       "El código"
+      ],
+      "exp": "2015: 11,1 frente a 9,6 y 13,0."
+     },
+     {
+      "q": "¿Qué frase NO debes escribir?",
+      "ok": "«El modelo predice con 4 mg/m³ de error» sin aclarar el reparto",
+      "mal": [
+       "«Hay deriva»",
+       "«Se reentrena»",
+       "«Una sola turbina»"
+      ],
+      "exp": "Solo vale con reparto al azar."
+     },
+     {
+      "q": "¿Qué limitación importante se anota?",
+      "ok": "Una turbina, periodo corto y deriva",
+      "mal": [
+       "Ninguna",
+       "Son sintéticos",
+       "Son demasiados"
+      ],
+      "exp": "Alcance."
+     },
+     {
+      "q": "¿Qué hacer ante la deriva?",
+      "ok": "Reentrenar con datos recientes",
+      "mal": [
+       "Ignorarla",
+       "Borrar el modelo",
+       "Cambiar de año"
+      ],
+      "exp": "Mantenimiento del modelo."
+     },
+     {
+      "q": "¿Qué conclusión se saca sobre la complejidad del modelo?",
+      "ok": "Que más sofisticado no es siempre mejor",
+      "mal": [
+       "Que siempre gana",
+       "Que no sirve",
+       "Que da igual"
+      ],
+      "exp": "La lineal gana en 2015."
+     },
+     {
+      "q": "¿Qué proponen los retos?",
+      "ok": "Cambiar la temperatura, reentrenar con 2014 y añadir el mes",
+      "mal": [
+       "Borrar datos",
+       "Cambiar de turbina",
+       "No hay retos"
+      ],
+      "exp": "Para consolidar."
+     },
+     {
+      "q": "¿Qué es una buena conclusión?",
+      "ok": "Decir qué se puede hacer con el resultado y qué no",
+      "mal": [
+       "Esconder límites",
+       "Repetir datos",
+       "No poner números"
+      ],
+      "exp": "Resultado más límites."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "Los proyectos de clasificación",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Termina el bloque de regresión."
+     }
+    ]
+   }
+  }
  }
 }
