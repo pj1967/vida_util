@@ -514,6 +514,22 @@ FAVICON = "data:image/svg+xml," + quote(FAVICON_SVG)
 
 # ----------------------------------------------------------------- interactividad
 PORTADA_CSS = r"""
+.pt-areas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pt-area{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--superficie);border:1px solid var(--linea);border-bottom:4px solid var(--c);color:var(--tinta);text-decoration:none!important;transition:transform .15s,border-color .15s}
+.pt-area:hover{transform:translateY(-3px);border-color:var(--c)}
+.pt-area-img{display:block;aspect-ratio:16/10;background:#0d1628 center/cover}
+.pt-area-t{padding:12px 14px 14px}
+.pt-area-t b{display:block;font-size:.98rem;line-height:1.2;margin-bottom:4px}
+.pt-area-t small{color:var(--suave);font-size:.8rem;line-height:1.35;display:block}
+.pt-mini svg{display:block;width:100%;height:auto}
+.pt-desc-c{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pt-desc{padding:0!important;overflow:hidden}
+.pt-desc dl{margin:0 0 12px;flex:1}
+.pt-desc dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--c);font-weight:700;margin-top:8px}
+.pt-desc dd{margin:1px 0 0;color:var(--suave);font-size:.88rem}
+@media(max-width:1000px){.pt-areas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.pt-areas{grid-template-columns:1fr}}
+
 /* === PORTADA NUEVA === */
 .pt-hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:34px;margin:14px 0 26px;border-radius:22px;overflow:hidden;
  border:1px solid var(--linea);background:radial-gradient(620px 300px at 0% 0%,rgba(56,189,248,.22),transparent 70%),radial-gradient(520px 300px at 100% 100%,rgba(167,139,250,.20),transparent 70%),#0d1628}
@@ -2063,6 +2079,7 @@ class Sitio:
         ruta.write_text(contenido, encoding="utf-8")
 
     def pagina(self, titulo, cuerpo, raiz, activo="", buscador=False, descripcion=""):
+        noticiero = activo in self.temas or activo in ("noticias", "tendencias", "resumenes", "archivo")
         def act(k):
             return ' class="activo"' if k == activo else ""
 
@@ -2104,6 +2121,11 @@ class Sitio:
         autor = f'<p class="autor">por <b>{esc(self.autor)}</b></p>' if self.autor else ""
         ahora_l = self.ahora.astimezone(ZONA)
         actualizado = fecha_corta(ahora_l) + ahora_l.strftime(", %H:%M")
+        pie_txt = (f"Actualizado automáticamente: {actualizado}. Titulares y enlaces a las fuentes originales, cuyo "
+                   "contenido pertenece a cada medio. Los titulares en inglés se traducen automáticamente (el original "
+                   "aparece al pasar el cursor). Los resúmenes semanales son elaboración propia. "
+                   "Contenido divulgativo: no sustituye el consejo médico ni profesional.") if noticiero else \
+                  "Conocimiento técnico, experimentación y tecnología aplicada. Proyecto independiente, gratuito y en castellano."
         autor_pie = f' · <span class="nombre">{esc(self.autor)}</span>' if self.autor else ""
         contacto = (f' · <a href="{esc(self.formulario)}" target="_blank" '
                     f'rel="noopener noreferrer">Enviar comentario</a>') if self.formulario else ""
@@ -2133,10 +2155,7 @@ class Sitio:
 </div></main>
 <footer class="pie"><div class="contenedor">
 {esc(self.titulo)}{autor_pie}{contacto}<br>
-Actualizado automáticamente: {actualizado}. Titulares y enlaces a las fuentes originales, cuyo
-contenido pertenece a cada medio. Los titulares en inglés se traducen automáticamente (el original
-aparece al pasar el cursor). Los resúmenes semanales son elaboración propia.
-Contenido divulgativo: no sustituye el consejo médico ni profesional.
+{pie_txt}
 </div></footer>
 <script src="{raiz}interactivo.js" defer></script>
 {contador}
@@ -2466,12 +2485,15 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
 
     def foto(self, base):
         """Foto opcional de la portada: portada-<base>.jpg/.webp/.png en la raíz del repositorio."""
-        for ext in ("jpg", "jpeg", "webp", "png"):
-            f = RAIZ / f"portada-{base}.{ext}"
+        cand = [RAIZ / f"portada-{base}.{e}" for e in ("jpg", "jpeg", "webp", "png")]
+        if base == "hero":
+            cand += sorted(RAIZ.glob("mente-maquina-portada*.[jpw]*"))
+        for f in cand:
             if f.is_file():
                 (self.salida / "img").mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(f, self.salida / "img" / f.name)
-                return "img/" + f.name
+                destino = f"portada-{base}{f.suffix.lower()}"
+                shutil.copyfile(f, self.salida / "img" / destino)
+                return "img/" + destino
         return None
 
     def svg_hero_arte(self):
@@ -2545,15 +2567,31 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
 
     DESCUBRIMIENTOS = [
         ("demanda-electrica", "#fbbf24", "La temperatura «no influye»… hasta que la miras bien",
-         "La correlación entre demanda eléctrica y temperatura es −0,03. Con grados de frío y de calor, calendario y tendencia, el error baja de 75 a 29 GWh.",
-         "R² de −0,29 a 0,81"),
+         "Predecir la demanda eléctrica de España", "Regresión con grados de frío y calor, calendario y festivos",
+         "Error de 75 a 29 GWh · R² de −0,29 a 0,81"),
         ("emisiones-turbina-gas", "#fb7185", "El modelo más sofisticado perdió el examen final",
-         "Con un reparto al azar, el boosting parecía excelente (4,2 mg/m³). En un año nuevo falló más que una regresión lineal (11,1 frente a 9,6).",
-         "Evaluar por años lo cambia todo"),
+         "Estimar las emisiones de una turbina de gas", "Boosting frente a Ridge y regresión lineal, evaluados por años",
+         "Al azar 4,2 mg/m³; en un año nuevo 11,1, peor que la lineal (9,6)"),
         ("ruido-perfil-aerodinamico", "#38bdf8", "Un buen resultado depende de cómo se mida",
-         "El Random Forest predice el ruido de un ala con 1,8 dB de error… al azar. Con perfiles que no ha visto, 2,7 dB.",
-         "Datos reales de la NASA"),
+         "Predecir el ruido de un perfil de ala (NASA)", "Random Forest con validación por configuración",
+         "1,8 dB al azar; 2,7 dB con perfiles que no ha visto"),
     ]
+
+    def mini_dispersion(self, pid, color):
+        try:
+            d = json.loads((RAIZ / f"datos--{pid}.json").read_text(encoding="utf-8"))
+            pts = [(d["t"][i], d["p"][i]) for i in range(len(d["t"])) if d["e"][i] == 1][:160]
+        except (OSError, ValueError, KeyError):
+            return ""
+        if not pts:
+            return ""
+        lo = min(min(a for a, _ in pts), min(b for _, b in pts)); hi = max(max(a for a, _ in pts), max(b for _, b in pts)); r = (hi - lo) or 1
+        o = ['<svg viewBox="0 0 240 90" aria-hidden="true"><rect width="240" height="90" fill="#0d1628"/>'
+             f'<line x1="8" y1="82" x2="232" y2="8" stroke="{color}" stroke-opacity=".5" stroke-dasharray="4 4"/>']
+        for a_, b_ in pts:
+            o.append(f'<circle cx="{8 + (a_ - lo) / r * 224:.1f}" cy="{82 - (b_ - lo) / r * 74:.1f}" r="2" fill="{color}" fill-opacity=".8"/>')
+        o.append("</svg>")
+        return "".join(o)
 
     def portada(self):
         proyectos = self.proyectos
@@ -2588,6 +2626,26 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
                 f'<article><i>{iconos["libro"]}</i><b>1 · Comprende</b><p>Cada paso empieza con una explicación sencilla, sin jerga, y con un gráfico para tocar.</p></article>'
                 f'<article><i>{iconos["codigo"]}</i><b>2 · Experimenta</b><p>El código está comentado línea a línea y se ejecuta en Google Colab, con datos reales. Comprueba que tu resultado coincide.</p></article>'
                 f'<article><i>{iconos["duelo"]}</i><b>3 · Compárate</b><p>Un test por paso y un juego, «Tú contra la IA», donde apuestas tu predicción y la comparas con el modelo.</p></article></div>')
+        areas_def = [("inteligencia-artificial", "Inteligencia artificial", "Redes neuronales y aprendizaje automático, desde cero.", "proyectos/redes.html", "#c084fc"),
+                     ("ciencia-de-datos", "Ciencia de datos", "Analizar, visualizar y predecir con datos reales.", "proyectos/regresion.html", "#38bdf8"),
+                     ("robotica", "Robótica", "Cómo perciben y se mueven las máquinas.", "noticias.html", "#fbbf24"),
+                     ("ingenieria-electronica", "Ingeniería electrónica", "Sensores, microcontroladores y sistemas embebidos.", "noticias.html", "#4ade80"),
+                     ("aeronautica-mantenimiento", "Aeronáutica y mantenimiento inteligente", "Motores, baterías y fallos: IA aplicada al mantenimiento.", "proyectos/motor-nasa.html", "#fb7185")]
+        tar_a = []
+        for k, (base, nom, txt, href, col) in enumerate(areas_def):
+            ruta_img = None
+            for ext in ("jpg", "jpeg", "png", "webp"):
+                f = RAIZ / f"{base}.{ext}"
+                if f.is_file():
+                    (self.salida / "img").mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(f, self.salida / "img" / f.name)
+                    ruta_img = "img/" + f.name
+                    break
+            fondo = f' style="background-image:url({ruta_img})"' if ruta_img else ""
+            tar_a.append(f'<a class="pt-area" href="{href}" style="--c:{col}"><span class="pt-area-img"{fondo}></span>'
+                         f'<span class="pt-area-t"><b>{esc(nom)}</b><small>{esc(txt)}</small></span></a>')
+        areas = ('<h2 class="pt-h2" style="--c:#c084fc">Áreas de conocimiento<small>una plataforma técnica, no solo ciencia de datos</small></h2>'
+                 f'<div class="pt-areas">{"".join(tar_a)}</div>')
         # la ruta
         cols = []
         for clave, color, nombre, sub in self.BLOQUES:
@@ -2623,15 +2681,15 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
                  '<line x1="24" y1="150" x2="300" y2="70" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>'
                  '<text x="30" y="26" font-size="12" fill="#9aa8bf" font-family="Inter,sans-serif">tu recta · la de la IA</text></svg></div></section>')
         # descubrimientos
-        ed = self.editorial().get("descubrimientos") or self.DESCUBRIMIENTOS
         tarj = []
-        for it in ed:
-            pid, color, tit, txt, pie = (it if isinstance(it, (list, tuple)) else (it["id"], it["color"], it["titulo"], it["texto"], it["pie"]))
+        for pid, color, tit, prob, tec, res in self.DESCUBRIMIENTOS:
             if not any(p["id"] == pid for p in proyectos):
                 continue
-            tarj.append(f'<a class="pt-desc" href="proyectos/{esc(pid)}.html" style="--c:{color}"><span class="pt-pie">{esc(pie)}</span>'
-                        f'<h3>{esc(tit)}</h3><p>{esc(txt)}</p><span class="mas">Ver el proyecto →</span></a>')
-        desc = ('<h2 class="pt-h2" style="--c:#fbbf24">Lo que se aprende de verdad<small>resultados reales, con sus tropiezos</small></h2>'
+            tarj.append(f'<a class="pt-desc" href="proyectos/{esc(pid)}.html" style="--c:{color}"><div class="pt-mini">{self.mini_dispersion(pid, color)}</div>'
+                        f'<div class="pt-desc-c"><h3>{esc(tit)}</h3>'
+                        f'<dl><dt>Problema</dt><dd>{esc(prob)}</dd><dt>Técnica</dt><dd>{esc(tec)}</dd><dt>Resultado</dt><dd>{esc(res)}</dd></dl>'
+                        '<span class="mas">Estudiar el proyecto →</span></div></a>')
+        desc = ('<h2 class="pt-h2" style="--c:#fbbf24">Proyectos con resultados reales<small>con sus aciertos y sus tropiezos</small></h2>'
                 f'<div class="pt-descs">{"".join(tarj)}</div>')
         # cómo trabajamos
         princ = [("🔎", "Datos reales y abiertos", "Siempre indicamos de dónde salen y qué licencia tienen. Nada de datos inventados."),
@@ -2648,7 +2706,7 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
         f = RAIZ / "portada-creditos.txt"
         if f.is_file():
             cred = f'<p class="pt-cred">{esc(f.read_text(encoding="utf-8").strip())}</p>'
-        cuerpo = hero + como + ruta + juego + desc + trab + autor + cred
+        cuerpo = hero + areas + como + ruta + juego + desc + trab + autor + cred
         self.escribir("index.html", self.pagina(
             "Portada", cuerpo, "", "portada",
             descripcion="Aprende ciencia de datos aplicada: proyectos paso a paso con datos reales, código en Colab y un juego para compararte con la IA."))
