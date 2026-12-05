@@ -448,6 +448,22 @@ table.glosa td:first-child{width:42%;font-family:ui-monospace,Menlo,Consolas,mon
  li.item{break-inside:avoid}
 }
 
+.pt-areas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pt-area{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--superficie);border:1px solid var(--linea);border-bottom:4px solid var(--c);color:var(--tinta);text-decoration:none!important;transition:transform .15s,border-color .15s}
+.pt-area:hover{transform:translateY(-3px);border-color:var(--c)}
+.pt-area-img{display:block;aspect-ratio:16/10;background:#0d1628 center/cover}
+.pt-area-t{padding:12px 14px 14px}
+.pt-area-t b{display:block;font-size:.98rem;line-height:1.2;margin-bottom:4px}
+.pt-area-t small{color:var(--suave);font-size:.8rem;line-height:1.35;display:block}
+.pt-mini svg{display:block;width:100%;height:auto}
+.pt-desc-c{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pt-desc{padding:0!important;overflow:hidden}
+.pt-desc dl{margin:0 0 12px;flex:1}
+.pt-desc dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--c);font-weight:700;margin-top:8px}
+.pt-desc dd{margin:1px 0 0;color:var(--suave);font-size:.88rem}
+@media(max-width:1000px){.pt-areas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.pt-areas{grid-template-columns:1fr}}
+
 /* === PORTADA NUEVA === */
 .pt-hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:34px;margin:14px 0 26px;border-radius:22px;overflow:hidden;
  border:1px solid var(--linea);background:radial-gradient(620px 300px at 0% 0%,rgba(56,189,248,.22),transparent 70%),radial-gradient(520px 300px at 100% 100%,rgba(167,139,250,.20),transparent 70%),#0d1628}
