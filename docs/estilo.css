@@ -448,6 +448,22 @@ table.glosa td:first-child{width:42%;font-family:ui-monospace,Menlo,Consolas,mon
  li.item{break-inside:avoid}
 }
 
+.jg-h3{margin:22px 0 10px;font-size:1.15rem}
+.jg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.jg-chip{background:var(--superficie2);color:var(--tinta);border:1px solid var(--linea);border-radius:999px;padding:5px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.jg-chip.on{background:#38bdf8;color:#04121f;border-color:#38bdf8;font-weight:700}
+.jg-tabla{overflow-x:auto;border:1px solid var(--linea);border-radius:14px}
+.jg-tabla table{width:100%;border-collapse:collapse;font-size:.9rem}
+.jg-tabla th{text-align:left;padding:10px 14px;color:var(--suave);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;background:var(--superficie2)}
+.jg-tabla td{padding:10px 14px;border-top:1px solid var(--linea);vertical-align:middle}
+.jg-tabla td small{display:block;color:var(--suave);font-size:.78rem}
+.jg-tabla .num{white-space:nowrap}
+.jg-tabla .bts{white-space:nowrap}
+.jg-b{display:inline-block;margin:2px 4px 2px 0;padding:4px 11px;border-radius:999px;border:1px solid #38bdf8;color:#38bdf8;font-size:.8rem;text-decoration:none!important}
+.jg-b:hover{background:#38bdf822}
+.ar-casos{margin:10px 0 0;padding-left:20px}
+.ar-casos small{color:var(--suave)}
+
 .est{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:999px;vertical-align:middle}
 .est-disponible{background:#4ade8026;color:#4ade80;border:1px solid #4ade8066}
 .est-desarrollo{background:#fbbf2426;color:#fbbf24;border:1px solid #fbbf2466}
