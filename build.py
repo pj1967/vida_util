@@ -531,13 +531,14 @@ PORTADA_CSS = r"""
 @media(max-width:480px){.pt-areas{grid-template-columns:1fr}}
 
 /* === PORTADA NUEVA === */
-.pt-hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:34px;margin:14px 0 26px;border-radius:22px;overflow:hidden;
+.pt-hero{position:relative;display:grid;grid-template-columns:1fr;align-items:center;min-height:380px;padding:48px 44px;margin:14px 0 26px;border-radius:22px;overflow:hidden;
  border:1px solid var(--linea);background:radial-gradient(620px 300px at 0% 0%,rgba(56,189,248,.22),transparent 70%),radial-gradient(520px 300px at 100% 100%,rgba(167,139,250,.20),transparent 70%),#0d1628}
 .pt-hero.con-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.96) 0%,rgba(11,18,32,.80) 48%,rgba(11,18,32,.45) 100%),var(--foto) center/cover;z-index:0}
 .pt-hero>*{position:relative;z-index:1}
 .pt-eyebrow{display:inline-block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#38bdf8;font-weight:700}
 .pt-h1{font-size:2.7rem;line-height:1.08;margin:.3em 0 .35em;letter-spacing:-.025em;font-weight:800;border:0;padding:0}
 .pt-h1 span{background:linear-gradient(90deg,#38bdf8,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pt-txt{max-width:640px}
 .pt-sub{color:#b8c4d8;font-size:1.06rem;margin:0 0 6px;max-width:34em}
 .pt-cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 6px}
 .pt-btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
@@ -2615,8 +2616,7 @@ class Sitio:
                 f'<ul class="pt-cifras"><li><b>{n_guias}</b> proyectos con guía completa</li>'
                 f'<li><b>{n_pasos}</b> pasos explicados</li>'
                 f'<li><b>{n_casos}</b> casos reales en el juego</li>'
-                '<li><b>100 %</b> gratis y en castellano</li></ul></div>'
-                f'<div class="pt-arte">{self.svg_hero_arte()}</div></section>')
+                '<li><b>100 %</b> gratis y en castellano</li></ul></div></section>')
         iconos = {
             "libro": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10c5-2 11-2 16 2v26c-5-4-11-4-16-2z"/><path d="M40 10c-5-2-11-2-16 2v26c5-4 11-4 16-2z"/></svg>',
             "codigo": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="32" rx="5"/><path d="M17 20l-6 5 6 5M31 20l6 5-6 5M26 17l-4 16"/></svg>',
