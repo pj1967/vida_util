@@ -20027,5 +20027,2998 @@
     ]
    }
   }
+ },
+ "motor-nasa": {
+  "1": {
+   "titulo": "Entender qué es la RUL: cuántos ciclos le quedan a un motor",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "Antes de tocar datos, aclara qué queremos predecir, con qué datos y por qué este problema es distinto de los anteriores.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: anticipar el fallo de un motor"
+    },
+    {
+     "t": "p",
+     "x": "En aviación el mantenimiento no espera a la avería: se interviene antes. Para decidir cuándo, hace falta estimar cuántos ciclos de vuelo le quedan a un motor. Esa cifra se llama RUL (Remaining Useful Life, vida útil restante). Si un motor falló en el ciclo 200 y ahora está en el 150, su RUL es 50."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Dato",
+      "Qué es",
+      "Unidad"
+     ],
+     "filas": [
+      [
+       "motor",
+       "Número de identificación del motor",
+       "1 a 100"
+      ],
+      [
+       "ciclo",
+       "Cada vuelo (un ciclo de funcionamiento)",
+       "número"
+      ],
+      [
+       "ajustes (3)",
+       "Condiciones de operación (altitud, Mach, palanca)",
+       "sin unidad en el fichero"
+      ],
+      [
+       "sensores (21)",
+       "Temperaturas, presiones y velocidades medidas en el motor",
+       "varias"
+      ],
+      [
+       "RUL (objetivo)",
+       "Ciclos que le quedan antes de fallar",
+       "ciclos"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Qué tiene de nuevo este proyecto"
+    },
+    {
+     "t": "p",
+     "x": "Aquí no hay una fila por individuo, sino una historia por motor: cada motor aparece en cientos de filas, una por ciclo, y los sensores van cambiando según se degrada. Eso trae tres novedades: la respuesta (RUL) no viene en el fichero y hay que calcularla; hay que mirar la tendencia, no solo la última lectura; y se evalúa con motores que el modelo no ha visto."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Estimar la RUL de 100 motores de prueba a partir de sus sensores, con regresión lineal y Random Forest."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Cálculo de la RUL de entrenamiento, ventanas de tiempo y comparación con la misma métrica."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Una predicción de vida restante es la base del mantenimiento predictivo: intervenir a tiempo, ni antes ni después."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender el recorrido completo de un proyecto de datos con series de tiempo y a evaluar con honestidad."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Datos simulados",
+     "x": "El conjunto C-MAPSS de la NASA es una simulación de motores turbofán, no medidas de motores reales. Sirve para aprender y comparar métodos, pero sus resultados no son aplicables a ningún motor real."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar los ficheros, comprobarlos y mirar qué sensores cambian con la edad."
+      ],
+      [
+       "4 y 5",
+       "Calcular la RUL (con tope), quitar sensores inútiles y escalar sin hacer trampa."
+      ],
+      [
+       "6 y 7",
+       "Crear ventanas de tiempo y entrenar los modelos."
+      ],
+      [
+       "8 y 9",
+       "Evaluar con motores de prueba y estudiar dónde falla."
+      ],
+      [
+       "10",
+       "Predecir un motor y contar el resultado."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Sobre los datos",
+     "x": "NASA C-MAPSS (Saxena y Goebel, 2008), subconjunto FD001: 100 motores de entrenamiento (hasta el fallo) y 100 de prueba (cortados antes del fallo, con su RUL real aparte). Una sola condición de operación y un solo tipo de fallo."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué significa RUL?",
+      "ok": "Vida útil restante: ciclos que le quedan al motor",
+      "mal": [
+       "Rotación por minuto",
+       "Registro único de lectura",
+       "Rango útil de lectura"
+      ],
+      "exp": "Remaining Useful Life."
+     },
+     {
+      "q": "¿En qué unidad se mide la RUL aquí?",
+      "ok": "Ciclos",
+      "mal": [
+       "Horas",
+       "Kilómetros",
+       "Grados"
+      ],
+      "exp": "Un ciclo es un vuelo."
+     },
+     {
+      "q": "Un motor falló en el ciclo 200 y está en el 150: ¿cuál es su RUL?",
+      "ok": "50",
+      "mal": [
+       "150",
+       "200",
+       "350"
+      ],
+      "exp": "200 − 150."
+     },
+     {
+      "q": "¿Cuántos sensores tiene cada motor?",
+      "ok": "21",
+      "mal": [
+       "3",
+       "100",
+       "5"
+      ],
+      "exp": "Más tres ajustes de operación."
+     },
+     {
+      "q": "¿Qué tiene de distinto este proyecto?",
+      "ok": "Cada motor es una historia en el tiempo",
+      "mal": [
+       "Tiene una fila por motor",
+       "No tiene sensores",
+       "No tiene objetivo"
+      ],
+      "exp": "Series de tiempo."
+     },
+     {
+      "q": "¿Los datos son de motores reales?",
+      "ok": "No: son una simulación de la NASA",
+      "mal": [
+       "Sí",
+       "De coches",
+       "De drones"
+      ],
+      "exp": "Limitación importante."
+     },
+     {
+      "q": "¿Cuántos motores de prueba hay?",
+      "ok": "100",
+      "mal": [
+       "10",
+       "1.000",
+       "21"
+      ],
+      "exp": "Cortados antes del fallo."
+     },
+     {
+      "q": "¿Para qué sirve predecir la RUL?",
+      "ok": "Para intervenir a tiempo, ni antes ni después",
+      "mal": [
+       "Para vender motores",
+       "Para decorar",
+       "Para nada"
+      ],
+      "exp": "Mantenimiento predictivo."
+     },
+     {
+      "q": "¿Viene la RUL en el fichero de entrenamiento?",
+      "ok": "No: hay que calcularla",
+      "mal": [
+       "Sí",
+       "Solo en prueba",
+       "En otro idioma"
+      ],
+      "exp": "Paso 4."
+     },
+     {
+      "q": "¿Qué modelos usaremos?",
+      "ok": "Regresión lineal y Random Forest",
+      "mal": [
+       "Solo una red neuronal",
+       "Solo la media",
+       "Ninguno"
+      ],
+      "exp": "Comparados con la misma métrica."
+     },
+     {
+      "q": "¿Cuántas condiciones de operación tiene FD001?",
+      "ok": "Una",
+      "mal": [
+       "Seis",
+       "Diez",
+       "Ninguna"
+      ],
+      "exp": "Nivel del mar."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Descargar y cargar los datos",
+   "fuente": "Cuaderno de Colab · Vida útil de un motor (NASA C-MAPSS, FD001)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Traer los tres ficheros de FD001 a una tabla de pandas, dándole nombre a cada columna."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv con sep=r'\\s+' (separados por espacios), sin cabecera y con names=columnas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los ficheros originales son texto con números sin títulos; sin nombres no se sabe qué es cada columna."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener tablas ordenadas con 100 motores de entrenamiento, 100 de prueba y la RUL real de los de prueba."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Fichero",
+        "Qué contiene",
+        "Forma"
+       ],
+       "filas": [
+        [
+         "train_FD001",
+         "100 motores completos, hasta el fallo",
+         "20.631 filas × 26 columnas"
+        ],
+        [
+         "test_FD001",
+         "100 motores cortados antes del fallo",
+         "13.096 filas × 26 columnas"
+        ],
+        [
+         "RUL_FD001",
+         "La RUL real al final de cada motor de prueba",
+         "100 valores"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Imagina 100 libros de registro, uno por motor, con una línea por vuelo. Los de entrenamiento llegan hasta la avería. Los de prueba se detienen antes y nos darán la respuesta aparte, para comprobar si acertamos."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "De dónde salen los datos",
+       "x": "NASA C-MAPSS (Prognostics Center of Excellence). En el cuaderno se leen de los tres ficheros que subes a la raíz del repositorio (motor-nasa-train_FD001.txt, motor-nasa-test_FD001.txt y motor-nasa-RUL_FD001.txt). Comprueba la licencia en la ficha oficial de la NASA antes de redistribuirlos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "BASE = \"https://raw.githubusercontent.com/pj1967/vida_util/main/motor-nasa-\"\ncolumnas = [\"motor\", \"ciclo\", \"ajuste1\", \"ajuste2\", \"ajuste3\"] + [f\"s{i}\" for i in range(1, 22)]\n\n# Los ficheros no traen cabecera y separan con espacios: se la ponemos nosotros\ntrain = pd.read_csv(BASE + \"train_FD001.txt\", sep=r\"\\s+\", header=None, names=columnas)\ntest = pd.read_csv(BASE + \"test_FD001.txt\", sep=r\"\\s+\", header=None, names=columnas)\nrul_test = pd.read_csv(BASE + \"RUL_FD001.txt\", header=None, names=[\"rul\"])[\"rul\"]   # vida restante real de cada motor de prueba\n\nprint(train.iloc[:3, :8])\nprint()\nprint(\"Entrenamiento:\", train.shape, \"  motores:\", train[\"motor\"].nunique())\nprint(\"Prueba:       \", test.shape, \"  motores:\", test[\"motor\"].nunique())\nprint(\"RUL real de los motores de prueba:\", len(rul_test), \"valores\")\n\n# Comprobaciones: si algo falla, el programa se detiene aquí\nassert train[\"motor\"].nunique() == 100 and test[\"motor\"].nunique() == 100, \"Deben ser 100 motores en cada fichero\"\nassert len(rul_test) == 100, \"Debe haber un RUL por cada motor de prueba\"\nassert not train.isna().any().any(), \"No debe haber valores vacíos\"\nprint(\"Comprobación superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "sep=r'\\s+', header=None",
+         "Separa por espacios y no espera cabecera."
+        ],
+        [
+         "names=columnas",
+         "Nombres: motor, ciclo, tres ajustes y 21 sensores."
+        ],
+        [
+         "rul_test",
+         "La RUL real de cada motor de prueba, en un fichero aparte."
+        ],
+        [
+         "assert ...",
+         "Detiene el programa si las cuentas no cuadran."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "   motor  ciclo  ajuste1  ajuste2  ajuste3      s1      s2       s3\n0      1      1  -0.0007  -0.0004    100.0  518.67  641.82  1589.70\n1      1      2   0.0019  -0.0003    100.0  518.67  642.15  1591.82\n2      1      3  -0.0043   0.0003    100.0  518.67  642.35  1587.99\n\nEntrenamiento: (20631, 26)   motores: 100\nPrueba:        (13096, 26)   motores: 100\nRUL real de los motores de prueba: 100 valores\nComprobación superada"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento",
+         "(20631, 26), 100 motores"
+        ],
+        [
+         "Prueba",
+         "(13096, 26), 100 motores"
+        ],
+        [
+         "RUL real",
+         "100 valores"
+        ],
+        [
+         "Comprobación",
+         "Comprobación superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas tiene el entrenamiento?",
+      "ok": "20.631",
+      "mal": [
+       "100",
+       "13.096",
+       "26"
+      ],
+      "exp": "Una por ciclo y motor."
+     },
+     {
+      "q": "¿Cuántas columnas tiene cada tabla?",
+      "ok": "26",
+      "mal": [
+       "21",
+       "5",
+       "100"
+      ],
+      "exp": "Motor, ciclo, 3 ajustes y 21 sensores."
+     },
+     {
+      "q": "¿Cuántos motores hay en entrenamiento?",
+      "ok": "100",
+      "mal": [
+       "20",
+       "200",
+       "21"
+      ],
+      "exp": "Con su vida completa."
+     },
+     {
+      "q": "¿Cuántos en prueba?",
+      "ok": "100",
+      "mal": [
+       "13",
+       "1.000",
+       "21"
+      ],
+      "exp": "Cortados antes del fallo."
+     },
+     {
+      "q": "¿Qué contiene RUL_FD001?",
+      "ok": "La RUL real de cada motor de prueba",
+      "mal": [
+       "Los sensores",
+       "Los ajustes",
+       "Nada"
+      ],
+      "exp": "Solo para evaluar."
+     },
+     {
+      "q": "¿Por qué hay que dar nombres a las columnas?",
+      "ok": "Porque los ficheros no traen cabecera",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Porque Python no lee"
+      ],
+      "exp": "Sin ellos no sabríamos qué es cada una."
+     },
+     {
+      "q": "¿Qué hace sep=r'\\s+'?",
+      "ok": "Separa las columnas por espacios",
+      "mal": [
+       "Suma",
+       "Dibuja",
+       "Borra"
+      ],
+      "exp": "Formato del fichero."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo no cuadra",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Entrena"
+      ],
+      "exp": "Seguro de calidad."
+     },
+     {
+      "q": "¿Qué es un ciclo?",
+      "ok": "Un vuelo del motor",
+      "mal": [
+       "Un sensor",
+       "Un motor",
+       "Un fichero"
+      ],
+      "exp": "Una fila por ciclo."
+     },
+     {
+      "q": "¿Cuántos sensores hay?",
+      "ok": "21",
+      "mal": [
+       "3",
+       "26",
+       "100"
+      ],
+      "exp": "s1 a s21."
+     },
+     {
+      "q": "¿Los motores de prueba llegan hasta el fallo?",
+      "ok": "No: se cortan antes",
+      "mal": [
+       "Sí",
+       "Solo la mitad",
+       "Nunca se cortan"
+      ],
+      "exp": "Hay que predecir cuánto les queda."
+     },
+     {
+      "q": "¿Dónde deben estar los ficheros para el cuaderno?",
+      "ok": "En la raíz del repositorio",
+      "mal": [
+       "En el móvil",
+       "En un correo",
+       "En ninguna parte"
+      ],
+      "exp": "El cuaderno los lee de GitHub."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Mirar los datos antes de modelar: qué sensores cambian",
+   "fuente": "Cuaderno de Colab · Vida útil de un motor (NASA C-MAPSS, FD001)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver cuánto viven los motores, qué sensores no cambian nunca y cuáles se mueven con la edad."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "groupby para la vida de cada motor, std() para detectar sensores constantes y correlación con el ciclo."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los sensores constantes no aportan nada y los que cambian con la edad son la señal de degradación."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con criterio qué sensores merecen la pena: 15 de 21."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Sensor",
+        "Correlación media con la edad del motor"
+       ],
+       "filas": [
+        [
+         "s11",
+         "+0,81"
+        ],
+        [
+         "s12",
+         "−0,79"
+        ],
+        [
+         "s4",
+         "+0,78"
+        ],
+        [
+         "s7",
+         "−0,76"
+        ],
+        [
+         "s15",
+         "+0,72"
+        ],
+        [
+         "s21",
+         "−0,72"
+        ],
+        [
+         "s9 / s14 / s6",
+         "+0,39 / +0,22 / +0,10"
+        ]
+       ],
+       "pie": null,
+       "nota": "Seis sensores no cambian nunca: s1, s5, s10, s16, s18 y s19."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como mirar los indicadores de un coche: unos no se mueven nunca (no informan de nada), otros suben o bajan según se gasta el motor. Nos quedamos con los que se mueven y, sobre todo, con los que cambian de forma ordenada con la edad."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Correlación no es lo que predice",
+       "x": "Un sensor con correlación baja puede ser útil combinado con otros. Aquí solo descartamos los que no cambian nunca, y dejamos que el modelo decida cuánto pesa cada uno."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "vida = train.groupby(\"motor\")[\"ciclo\"].max()\nprint(f\"Vida de los motores de entrenamiento: mínimo {vida.min()}, media {vida.mean():.0f}, máximo {vida.max()} ciclos\")\nprint()\n\nsensores = [f\"s{i}\" for i in range(1, 22)]\ndesv = train[sensores].std()\nconstantes = desv[desv < 1e-6].index.tolist()\nprint(\"Sensores que no cambian nunca:\", constantes)\n\n# ¿Cuánto cambia cada sensor al envejecer el motor? Correlación con el ciclo, motor a motor, y promedio\ncorr = pd.Series({s: train.groupby(\"motor\").apply(lambda g: g[\"ciclo\"].corr(g[s])).mean()\n                  for s in sensores if s not in constantes}).sort_values(key=abs, ascending=False)\nprint()\nprint(\"Correlación media de cada sensor con la edad del motor (los 6 que más cambian):\")\nprint(corr.head(6).round(2).to_string())\nprint(\"Los que menos cambian:\", corr.tail(3).round(2).to_dict())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "groupby('motor')['ciclo'].max()",
+         "Vida total de cada motor de entrenamiento."
+        ],
+        [
+         "desv < 1e-6",
+         "Detecta los sensores que no cambian nunca."
+        ],
+        [
+         "ciclo.corr(sensor)",
+         "Correlación del sensor con la edad, motor a motor."
+        ],
+        [
+         "sort_values(key=abs)",
+         "Ordena de mayor a menor cambio, ignorando el signo."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Vida de los motores de entrenamiento: mínimo 128, media 206, máximo 362 ciclos\n\nSensores que no cambian nunca: ['s1', 's5', 's10', 's16', 's18', 's19']\n\nCorrelación media de cada sensor con la edad del motor (los 6 que más cambian):\ns11    0.81\ns12   -0.79\ns4     0.78\ns7    -0.76\ns15    0.72\ns21   -0.72\nLos que menos cambian: {'s9': 0.39, 's14': 0.22, 's6': 0.1}"
+      },
+      {
+       "t": "leer",
+       "ver": "La lista de sensores constantes",
+       "leer": "Mira qué sensores no cambian nunca.",
+       "dice": "s1, s5, s10, s16, s18 y s19 valen siempre lo mismo.",
+       "ojo": "Un sensor que no cambia no puede avisar de nada: se descarta."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Vida de los motores",
+         "mínimo 128, media 206, máximo 362 ciclos"
+        ],
+        [
+         "Sensores constantes",
+         "s1, s5, s10, s16, s18, s19"
+        ],
+        [
+         "Sensor que más cambia",
+         "s11 (+0,81)"
+        ],
+        [
+         "Sensor que menos cambia",
+         "s6 (+0,10)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuánto vive de media un motor de entrenamiento?",
+      "ok": "206 ciclos",
+      "mal": [
+       "20",
+       "1.000",
+       "50"
+      ],
+      "exp": "Entre 128 y 362."
+     },
+     {
+      "q": "¿Cuántos sensores no cambian nunca?",
+      "ok": "Seis",
+      "mal": [
+       "Ninguno",
+       "Veintiuno",
+       "Uno"
+      ],
+      "exp": "s1, s5, s10, s16, s18, s19."
+     },
+     {
+      "q": "¿Por qué se descartan?",
+      "ok": "Porque no aportan información",
+      "mal": [
+       "Porque son caros",
+       "Porque fallan",
+       "Por estética"
+      ],
+      "exp": "Siempre valen lo mismo."
+     },
+     {
+      "q": "¿Qué sensor se mueve más con la edad?",
+      "ok": "s11",
+      "mal": [
+       "s6",
+       "s14",
+       "s1"
+      ],
+      "exp": "+0,81."
+     },
+     {
+      "q": "¿Qué signo tiene s12?",
+      "ok": "Negativo: baja al envejecer el motor",
+      "mal": [
+       "Positivo",
+       "Cero",
+       "Ninguno"
+      ],
+      "exp": "−0,79."
+     },
+     {
+      "q": "¿Qué mide la correlación con el ciclo?",
+      "ok": "Cuánto cambia el sensor con la edad",
+      "mal": [
+       "La vida total",
+       "El error",
+       "Nada"
+      ],
+      "exp": "Motor a motor, promediada."
+     },
+     {
+      "q": "¿Cuántos sensores quedan útiles?",
+      "ok": "15 de 21",
+      "mal": [
+       "21",
+       "6",
+       "3"
+      ],
+      "exp": "Quitamos los 6 constantes."
+     },
+     {
+      "q": "¿Cuál cambia menos de los que se mueven?",
+      "ok": "s6 (+0,10)",
+      "mal": [
+       "s11",
+       "s12",
+       "s4"
+      ],
+      "exp": "Casi no se mueve."
+     },
+     {
+      "q": "¿Un sensor con correlación baja es siempre inútil?",
+      "ok": "No: puede ayudar combinado con otros",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Nunca ayuda"
+      ],
+      "exp": "El modelo decide."
+     },
+     {
+      "q": "¿Qué vida mínima tiene un motor de entrenamiento?",
+      "ok": "128 ciclos",
+      "mal": [
+       "10",
+       "362",
+       "206"
+      ],
+      "exp": "El más corto."
+     },
+     {
+      "q": "¿Qué hace std()?",
+      "ok": "Calcula la desviación típica",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "Si es 0, el sensor no cambia."
+     },
+     {
+      "q": "¿Para qué se mira antes de modelar?",
+      "ok": "Para decidir con criterio qué sensores usar",
+      "mal": [
+       "Para decorar",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "Los ojos ven lo que los números esconden."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Calcular la RUL de entrenamiento",
+   "fuente": "Cuaderno de Colab · Vida útil de un motor (NASA C-MAPSS, FD001)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ponerle a cada fila de entrenamiento la respuesta correcta: cuántos ciclos le quedaban a ese motor."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "RUL = vida total del motor − ciclo actual, con un tope de 125."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un modelo aprende de ejemplos con respuesta. El tope evita que se obsesione con distinguir 300 ciclos de 200: con el motor sano da igual."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Crear la columna objetivo y entender por qué el 39 % de las filas valen 125."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Motor",
+        "Ciclo",
+        "Vida total",
+        "RUL (con tope 125)"
+       ],
+       "filas": [
+        [
+         "1",
+         "1",
+         "192",
+         "125"
+        ],
+        [
+         "1",
+         "101",
+         "192",
+         "91"
+        ],
+        [
+         "1",
+         "151",
+         "192",
+         "41"
+        ],
+        [
+         "1",
+         "191",
+         "192",
+         "1"
+        ],
+        [
+         "1",
+         "192",
+         "192",
+         "0"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es una cuenta atrás. Mientras el motor está sano nadie distingue «le quedan 300» de «le quedan 200»; lo importante es detectar cuándo entra en los últimos 125 ciclos. Por eso se limita la cuenta atrás a 125."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El tope es una decisión",
+       "x": "125 es un valor habitual en la literatura, pero es una elección. En el paso 9 veremos qué cambia con 100 o 150, midiendo siempre contra la misma referencia."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "TOPE = 125                                   # a partir de aquí, un motor se considera «sano»\ntrain[\"vida_total\"] = train.groupby(\"motor\")[\"ciclo\"].transform(\"max\")\ntrain[\"rul\"] = (train[\"vida_total\"] - train[\"ciclo\"]).clip(upper=TOPE)   # ciclos que le quedan, con tope\n\nprint(train[[\"motor\", \"ciclo\", \"vida_total\", \"rul\"]].iloc[[0, 1, 100, 150, 190, 191]].to_string(index=False))\nprint()\nprint(f\"Filas con RUL en el tope ({TOPE}): {(train['rul'] == TOPE).mean() * 100:.0f} %\")\nprint(f\"RUL media de entrenamiento: {train['rul'].mean():.1f} ciclos\")\nprint(f\"RUL real de los motores de prueba: mínimo {rul_test.min()}, media {rul_test.mean():.1f}, máximo {rul_test.max()}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "transform('max')",
+         "Pone en cada fila la vida total de su motor."
+        ],
+        [
+         "vida_total - ciclo",
+         "Ciclos que le quedan al motor."
+        ],
+        [
+         ".clip(upper=TOPE)",
+         "Limita la RUL a 125."
+        ],
+        [
+         "(rul == TOPE).mean()",
+         "Proporción de filas con motor aún «sano»."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": " motor  ciclo  vida_total  rul\n     1      1         192  125\n     1      2         192  125\n     1    101         192   91\n     1    151         192   41\n     1    191         192    1\n     1    192         192    0\n\nFilas con RUL en el tope (125): 39 %\nRUL media de entrenamiento: 86.8 ciclos\nRUL real de los motores de prueba: mínimo 7, media 75.5, máximo 145"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "p",
+       "titulo": "RUL real de los motores de prueba",
+       "x": "Cuántos motores de prueba caen en cada tramo de RUL real (con tope 125)."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Motor 1, ciclo 101",
+         "RUL 91"
+        ],
+        [
+         "Filas con RUL en el tope",
+         "39 %"
+        ],
+        [
+         "RUL media de entrenamiento",
+         "86,8 ciclos"
+        ],
+        [
+         "RUL real de prueba",
+         "mínimo 7, media 75,5, máximo 145"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cómo se calcula la RUL de entrenamiento?",
+      "ok": "Vida total del motor menos el ciclo actual",
+      "mal": [
+       "Ciclo por 2",
+       "Media de sensores",
+       "Al azar"
+      ],
+      "exp": "Cuenta atrás."
+     },
+     {
+      "q": "¿Qué RUL tiene el motor 1 en el ciclo 101 (vida 192)?",
+      "ok": "91",
+      "mal": [
+       "101",
+       "192",
+       "125"
+      ],
+      "exp": "192 − 101."
+     },
+     {
+      "q": "¿Qué RUL tiene en su último ciclo?",
+      "ok": "0",
+      "mal": [
+       "192",
+       "1",
+       "125"
+      ],
+      "exp": "Es el fallo."
+     },
+     {
+      "q": "¿Para qué sirve el tope de 125?",
+      "ok": "Para no distinguir entre motores igual de sanos",
+      "mal": [
+       "Para ahorrar",
+       "Por estética",
+       "Para borrar"
+      ],
+      "exp": "Importa la fase final."
+     },
+     {
+      "q": "¿Qué porcentaje de filas vale 125?",
+      "ok": "El 39 %",
+      "mal": [
+       "El 5 %",
+       "El 90 %",
+       "Ninguna"
+      ],
+      "exp": "Motores aún sanos."
+     },
+     {
+      "q": "¿Cuál es la RUL media de entrenamiento?",
+      "ok": "86,8 ciclos",
+      "mal": [
+       "200",
+       "10",
+       "125"
+      ],
+      "exp": "Con tope."
+     },
+     {
+      "q": "¿Cuál es la mayor RUL real de los motores de prueba?",
+      "ok": "145 (antes del tope)",
+      "mal": [
+       "125",
+       "300",
+       "7"
+      ],
+      "exp": "Se limita a 125 para evaluar."
+     },
+     {
+      "q": "¿Y la menor?",
+      "ok": "7 ciclos",
+      "mal": [
+       "0",
+       "125",
+       "50"
+      ],
+      "exp": "Un motor casi en el fallo."
+     },
+     {
+      "q": "¿Es el tope una decisión obligatoria?",
+      "ok": "No: es una elección que se puede cambiar",
+      "mal": [
+       "Sí",
+       "Lo impone Python",
+       "Lo impone la NASA"
+      ],
+      "exp": "Se prueba en el paso 9."
+     },
+     {
+      "q": "¿Qué hace clip(upper=125)?",
+      "ok": "Limita los valores mayores a 125",
+      "mal": [
+       "Suma 125",
+       "Borra",
+       "Dibuja"
+      ],
+      "exp": "Techo."
+     },
+     {
+      "q": "¿Qué hace transform('max')?",
+      "ok": "Pone el máximo de cada motor en cada una de sus filas",
+      "mal": [
+       "Ordena",
+       "Dibuja",
+       "Suma"
+      ],
+      "exp": "Vida total."
+     },
+     {
+      "q": "¿Por qué hay que calcular la RUL?",
+      "ok": "Porque el modelo necesita ejemplos con respuesta",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "No viene en el fichero."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Limpiar y normalizar sin hacer trampa",
+   "fuente": "Cuaderno de Colab · Vida útil de un motor (NASA C-MAPSS, FD001)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Quitar los sensores constantes y poner los demás en la misma escala."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "StandardScaler: se ajusta con los datos de entrenamiento y se aplica igual a prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un sensor que mide miles y otro que mide décimas se estorban. Ajustar la escala con los datos de prueba sería usar información del futuro."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Que el modelo compare los 15 sensores de forma justa."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es pasar todas las medidas a una misma «regla»: cada sensor queda con media 0 y desviación 1 en entrenamiento. Pero esa regla se fabrica solo con los motores de entrenamiento y se usa tal cual con los de prueba. Hacerla con los de prueba sería copiar del examen."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "¿Por qué la media de prueba no es 0?",
+       "x": "Porque la escala se aprendió en entrenamiento. Los motores de prueba están, en promedio, en otro momento de su vida (cortados antes del fallo), y eso se nota en los sensores. Es normal y es justo lo que queremos que el modelo vea."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Los ajustes de operación",
+       "x": "En FD001 hay una sola condición de operación, así que los tres ajustes apenas varían y no se usan. En los subconjuntos con seis condiciones (FD002 y FD004) habría que tratarlos con más cuidado."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "utiles = [s for s in sensores if s not in constantes]          # nos quedamos con los sensores que sí cambian\nprint(f\"Sensores útiles: {len(utiles)} de 21\")\n\nescala = StandardScaler().fit(train[utiles])                   # la escala se aprende SOLO con el entrenamiento\nfor tabla in (train, test):\n    tabla[utiles] = escala.transform(tabla[utiles])            # y se aplica igual a entrenamiento y prueba\n\nprint(\"Media y desviación de los sensores escalados (entrenamiento):\")\nprint(train[utiles].agg([\"mean\", \"std\"]).round(2).iloc[:, :5].to_string())\nprint()\nprint(\"Media de esos mismos sensores en prueba (no tiene por qué ser 0):\")\nprint(test[utiles].mean().round(2).head(5).to_string())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "utiles = [...]",
+         "Los 15 sensores que sí cambian."
+        ],
+        [
+         "StandardScaler().fit(train[utiles])",
+         "Aprende media y desviación solo del entrenamiento."
+        ],
+        [
+         "escala.transform(tabla[utiles])",
+         "Aplica esa misma escala a entrenamiento y a prueba."
+        ],
+        [
+         "agg(['mean','std'])",
+         "Comprueba que quedan con media 0 y desviación 1."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Sensores útiles: 15 de 21\nMedia y desviación de los sensores escalados (entrenamiento):\n       s2   s3   s4   s6   s7\nmean  0.0 -0.0  0.0 -0.0 -0.0\nstd   1.0  1.0  1.0  1.0  1.0\n\nMedia de esos mismos sensores en prueba (no tiene por qué ser 0):\ns2   -0.41\ns3   -0.40\ns4   -0.47\ns6   -0.07\ns7    0.44"
+      },
+      {
+       "t": "leer",
+       "ver": "La segunda tabla",
+       "leer": "Mira la media de los sensores en prueba.",
+       "dice": "No es 0 (−0,41, −0,40, −0,47…): la escala viene del entrenamiento.",
+       "ojo": "Si usáramos la escala de prueba, ocultaríamos justo la diferencia que queremos medir."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Sensores útiles",
+         "15 de 21"
+        ],
+        [
+         "Media y desviación en entrenamiento",
+         "0 y 1"
+        ],
+        [
+         "Media de s2 en prueba",
+         "−0,41"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos sensores se quedan?",
+      "ok": "15",
+      "mal": [
+       "21",
+       "6",
+       "3"
+      ],
+      "exp": "Los que sí cambian."
+     },
+     {
+      "q": "¿Qué hace StandardScaler?",
+      "ok": "Deja cada sensor con media 0 y desviación 1",
+      "mal": [
+       "Borra sensores",
+       "Dibuja",
+       "Suma"
+      ],
+      "exp": "Escala común."
+     },
+     {
+      "q": "¿Con qué datos se ajusta la escala?",
+      "ok": "Solo con los de entrenamiento",
+      "mal": [
+       "Con los de prueba",
+       "Con ambos",
+       "Con ninguno"
+      ],
+      "exp": "Para no hacer trampa."
+     },
+     {
+      "q": "¿Qué pasaría si se ajusta con los de prueba?",
+      "ok": "Se usaría información del examen",
+      "mal": [
+       "Nada",
+       "Iría más rápido",
+       "Mejoraría de verdad"
+      ],
+      "exp": "Fuga de información."
+     },
+     {
+      "q": "¿Por qué la media de prueba no es 0?",
+      "ok": "Porque la escala viene del entrenamiento",
+      "mal": [
+       "Por un error",
+       "Por azar",
+       "Por Python"
+      ],
+      "exp": "Y los motores están en otro momento."
+     },
+     {
+      "q": "¿Por qué se escalan los sensores?",
+      "ok": "Para que ninguno domine por tener números grandes",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "Comparación justa."
+     },
+     {
+      "q": "¿Qué hace fit?",
+      "ok": "Aprende los parámetros de la escala",
+      "mal": [
+       "Aplica la escala",
+       "Dibuja",
+       "Borra"
+      ],
+      "exp": "Media y desviación."
+     },
+     {
+      "q": "¿Qué hace transform?",
+      "ok": "Aplica la escala ya aprendida",
+      "mal": [
+       "Aprende",
+       "Dibuja",
+       "Borra"
+      ],
+      "exp": "A entrenamiento y a prueba."
+     },
+     {
+      "q": "¿Se usan los tres ajustes de operación aquí?",
+      "ok": "No: en FD001 apenas varían",
+      "mal": [
+       "Sí, todos",
+       "Solo uno",
+       "Siempre"
+      ],
+      "exp": "Una sola condición."
+     },
+     {
+      "q": "¿Qué desviación tienen los sensores escalados en entrenamiento?",
+      "ok": "1",
+      "mal": [
+       "0",
+       "10",
+       "100"
+      ],
+      "exp": "Por construcción."
+     },
+     {
+      "q": "¿Qué es una fuga de información?",
+      "ok": "Usar en el entrenamiento datos que no se tendrían en la realidad",
+      "mal": [
+       "Un error de red",
+       "Un sensor roto",
+       "Un fichero perdido"
+      ],
+      "exp": "Hace trampa."
+     },
+     {
+      "q": "¿Qué tabla se usa para aprender la escala?",
+      "ok": "La de entrenamiento",
+      "mal": [
+       "La de prueba",
+       "Ambas",
+       "Ninguna"
+      ],
+      "exp": "Y se aplica a las dos."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Crear ventanas de tiempo: mirar la tendencia, no solo el instante",
+   "fuente": "Cuaderno de Colab · Vida útil de un motor (NASA C-MAPSS, FD001)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dar al modelo, además de la lectura actual de cada sensor, su media de los últimos 10 ciclos y cuánto ha cambiado por ciclo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "rolling(10).mean() y una diferencia con la lectura de hace 9 ciclos, siempre dentro de cada motor."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una lectura aislada puede ser ruido; la tendencia es la señal de degradación."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Pasar de 15 a 45 columnas por fila sin añadir ni un dato nuevo."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Ciclo",
+        "s11 (actual)",
+        "s11 (media 10)",
+        "s11 (cambio por ciclo)"
+       ],
+       "filas": [
+        [
+         "1",
+         "−0,266",
+         "−0,266",
+         "0,000"
+        ],
+        [
+         "2",
+         "−0,192",
+         "−0,229",
+         "0,000"
+        ],
+        [
+         "3",
+         "−1,015",
+         "−0,491",
+         "0,000"
+        ]
+       ],
+       "pie": null,
+       "nota": "El cambio vale 0 en los primeros ciclos porque aún no hay 10 ciclos de historia."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es la diferencia entre mirar el velocímetro en un instante y mirar cómo ha ido la velocidad en el último minuto. La segunda dice mucho más de hacia dónde vas."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Cada motor por separado",
+       "x": "Las ventanas se calculan con groupby('motor'): la media de los últimos ciclos nunca puede mezclar el final de un motor con el principio del siguiente."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def ventanas(tabla, n=10):\n    \"\"\"Para cada sensor: media de los últimos n ciclos y cuánto ha cambiado en ese tiempo.\"\"\"\n    g = tabla.groupby(\"motor\")[utiles]\n    media = g.rolling(n, min_periods=1).mean().reset_index(level=0, drop=True)\n    cambio = (tabla[utiles] - g.shift(n - 1).fillna(tabla[utiles])) / n          # diferencia con hace n-1 ciclos, por ciclo\n    media.columns = [c + \"_media\" for c in utiles]\n    cambio.columns = [c + \"_cambio\" for c in utiles]\n    return pd.concat([tabla[utiles], media, cambio], axis=1)      # lectura actual + media + tendencia\n\nF_train, F_test = ventanas(train), ventanas(test)\nprint(\"Columnas por fila: actual\", len(utiles), \"+ media\", len(utiles), \"+ tendencia\", len(utiles), \"=\", F_train.shape[1])\nprint(\"Filas de entrenamiento:\", F_train.shape[0])\nprint()\nprint(\"Un ejemplo (motor 1, sensor s11, ciclos 1, 2 y 3):\")\nprint(pd.concat([train.loc[:2, [\"ciclo\"]], F_train.loc[:2, [\"s11\", \"s11_media\", \"s11_cambio\"]]], axis=1).round(3).to_string(index=False))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "groupby('motor')[utiles]",
+         "Trata cada motor por separado."
+        ],
+        [
+         "rolling(n, min_periods=1).mean()",
+         "Media móvil de los últimos n ciclos."
+        ],
+        [
+         "g.shift(n - 1)",
+         "Lectura de hace n−1 ciclos."
+        ],
+        [
+         "pd.concat([...], axis=1)",
+         "Une lectura actual, media y tendencia en una sola tabla."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Columnas por fila: actual 15 + media 15 + tendencia 15 = 45\nFilas de entrenamiento: 20631\n\nUn ejemplo (motor 1, sensor s11, ciclos 1, 2 y 3):\n ciclo    s11  s11_media  s11_cambio\n     1 -0.266     -0.266         0.0\n     2 -0.192     -0.229         0.0\n     3 -1.015     -0.491         0.0"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Columnas por fila",
+         "45 (15 + 15 + 15)"
+        ],
+        [
+         "Filas de entrenamiento",
+         "20.631"
+        ],
+        [
+         "Cambio en los primeros ciclos",
+         "0,000"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas columnas tiene cada fila tras las ventanas?",
+      "ok": "45",
+      "mal": [
+       "15",
+       "21",
+       "100"
+      ],
+      "exp": "Actual, media y tendencia de 15 sensores."
+     },
+     {
+      "q": "¿Qué es una ventana de tiempo?",
+      "ok": "Los últimos n ciclos de un motor",
+      "mal": [
+       "Una ventana de Python",
+       "Un tipo de gráfico",
+       "Un sensor"
+      ],
+      "exp": "Memoria corta."
+     },
+     {
+      "q": "¿Por qué mirar la tendencia?",
+      "ok": "Porque la degradación se ve mejor en la evolución que en un instante",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No sirve"
+      ],
+      "exp": "La lectura aislada puede ser ruido."
+     },
+     {
+      "q": "¿Por qué se usa groupby('motor')?",
+      "ok": "Para que las ventanas no mezclen motores distintos",
+      "mal": [
+       "Para ordenar",
+       "Para dibujar",
+       "Por costumbre"
+      ],
+      "exp": "Cada motor es una historia."
+     },
+     {
+      "q": "¿Qué hace rolling(10).mean()?",
+      "ok": "La media de los últimos 10 ciclos",
+      "mal": [
+       "La suma total",
+       "El máximo",
+       "El mínimo"
+      ],
+      "exp": "Media móvil."
+     },
+     {
+      "q": "¿Por qué el cambio vale 0 en los primeros ciclos?",
+      "ok": "Porque aún no hay 10 ciclos de historia",
+      "mal": [
+       "Por un error",
+       "Porque el sensor no cambia",
+       "Por azar"
+      ],
+      "exp": "Se rellena con la lectura actual."
+     },
+     {
+      "q": "¿Se añaden datos nuevos al crear ventanas?",
+      "ok": "No: se calculan de los mismos datos",
+      "mal": [
+       "Sí, de otro motor",
+       "Sí, simulados",
+       "Sí, de la NASA"
+      ],
+      "exp": "Nuevas columnas, mismos datos."
+     },
+     {
+      "q": "¿Cuántas filas de entrenamiento hay?",
+      "ok": "20.631",
+      "mal": [
+       "45",
+       "100",
+       "15"
+      ],
+      "exp": "Las mismas que antes."
+     },
+     {
+      "q": "¿Qué aporta la media de 10 ciclos?",
+      "ok": "Suaviza el ruido de la lectura",
+      "mal": [
+       "Nada",
+       "Más ruido",
+       "Más filas"
+      ],
+      "exp": "Promedia."
+     },
+     {
+      "q": "¿Qué aporta el cambio por ciclo?",
+      "ok": "La pendiente: hacia dónde va el sensor",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El motor"
+      ],
+      "exp": "Tendencia."
+     },
+     {
+      "q": "¿Qué riesgo tendría mezclar motores en una ventana?",
+      "ok": "Que el final de uno contamine el principio de otro",
+      "mal": [
+       "Ninguno",
+       "Mayor velocidad",
+       "Menos columnas"
+      ],
+      "exp": "Datos falsos."
+     },
+     {
+      "q": "¿Se calculan igual las ventanas de prueba?",
+      "ok": "Sí, con la misma función",
+      "mal": [
+       "No",
+       "Solo en entrenamiento",
+       "Con otra distinta"
+      ],
+      "exp": "Misma regla para ambos."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Entrenar los modelos: la referencia y el Random Forest",
+   "fuente": "Cuaderno de Colab · Vida útil de un motor (NASA C-MAPSS, FD001)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar tres modelos con los 100 motores de entrenamiento: regresión lineal con lecturas actuales, regresión lineal con ventanas y Random Forest con ventanas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LinearRegression y RandomForestRegressor de scikit-learn; la predicción se limita a 0–125."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un modelo simple da la referencia mínima. Si uno complejo no la supera, no merece la pena."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener cifras de partida y ver que el bosque ajusta mucho mejor el entrenamiento (8,3 frente a 20 ciclos)."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "RMSE en entrenamiento (ciclos)"
+       ],
+       "filas": [
+        [
+         "Solo lecturas actuales (lineal)",
+         "20,81"
+        ],
+        [
+         "Con ventanas (lineal)",
+         "20,04"
+        ],
+        [
+         "Con ventanas (Random Forest)",
+         "8,33"
+        ],
+        [
+         "Siempre la media (86,8)",
+         "41,67"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El modelo lineal dibuja una regla general: «a más sensor 11, menos vida». El bosque pregunta a 100 árboles, cada uno con sus propias reglas de sí o no, y promedia. Es más flexible y, por eso, ajusta mucho mejor lo que ya conoce."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Ajustar bien el entrenamiento no es predecir bien",
+       "x": "Un error de 8,3 ciclos en entrenamiento no dice nada de lo que pasará con motores nuevos. Eso se mide en el paso 8 con los motores de prueba."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "y_train = train[\"rul\"]\nmodelos = {\n    \"Solo lecturas actuales (lineal)\": (LinearRegression(), utiles),\n    \"Con ventanas (lineal)\": (LinearRegression(), list(F_train.columns)),\n    \"Con ventanas (Random Forest)\": (RandomForestRegressor(n_estimators=100, min_samples_leaf=5, random_state=42, n_jobs=-1), list(F_train.columns)),\n}\nfor nombre, (mod, cols) in modelos.items():\n    mod.fit(F_train[cols], y_train)\n    pred = mod.predict(F_train[cols]).clip(0, TOPE)\n    rmse = mean_squared_error(y_train, pred) ** 0.5\n    print(f\"{nombre:<34} RMSE en entrenamiento: {rmse:6.2f} ciclos\")\nprint()\nrmse_media = (((y_train - y_train.mean()) ** 2).mean()) ** 0.5\nprint(f\"Un modelo que siempre dijera la media ({y_train.mean():.1f}) tendría un RMSE de {rmse_media:.2f} ciclos\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "LinearRegression()",
+         "Una regla lineal: cada sensor suma o resta."
+        ],
+        [
+         "RandomForestRegressor(n_estimators=100, min_samples_leaf=5)",
+         "Un bosque de 100 árboles; las hojas deben tener al menos 5 filas para no memorizar."
+        ],
+        [
+         ".clip(0, TOPE)",
+         "La RUL no puede ser negativa ni pasar del tope."
+        ],
+        [
+         "rmse_media",
+         "El error del modelo tonto: siempre la media."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Solo lecturas actuales (lineal)    RMSE en entrenamiento:  20.81 ciclos\nCon ventanas (lineal)              RMSE en entrenamiento:  20.04 ciclos\nCon ventanas (Random Forest)       RMSE en entrenamiento:   8.33 ciclos\n\nUn modelo que siempre dijera la media (86.8) tendría un RMSE de 41.67 ciclos"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "RMSE entrenamiento (lineal, lecturas)",
+         "20,81 ciclos"
+        ],
+        [
+         "RMSE entrenamiento (lineal, ventanas)",
+         "20,04 ciclos"
+        ],
+        [
+         "RMSE entrenamiento (bosque)",
+         "8,33 ciclos"
+        ],
+        [
+         "RMSE de la media",
+         "41,67 ciclos"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué RMSE de entrenamiento tiene el Random Forest?",
+      "ok": "8,33 ciclos",
+      "mal": [
+       "20,8",
+       "41,7",
+       "0"
+      ],
+      "exp": "Ajusta mucho mejor."
+     },
+     {
+      "q": "¿Qué RMSE tiene la regresión lineal con ventanas?",
+      "ok": "20,04 ciclos",
+      "mal": [
+       "8,33",
+       "41,67",
+       "0"
+      ],
+      "exp": "Mejora poco."
+     },
+     {
+      "q": "¿Qué error tiene predecir siempre la media?",
+      "ok": "41,67 ciclos",
+      "mal": [
+       "8,33",
+       "20",
+       "0"
+      ],
+      "exp": "El suelo."
+     },
+     {
+      "q": "¿Mejoran mucho las ventanas a la regresión lineal?",
+      "ok": "Poco: de 20,81 a 20,04",
+      "mal": [
+       "Mucho",
+       "Nada",
+       "Empeoran"
+      ],
+      "exp": "Una regla lineal las aprovecha mal."
+     },
+     {
+      "q": "¿Por qué ajusta mejor el bosque?",
+      "ok": "Porque es más flexible",
+      "mal": [
+       "Por azar",
+       "Por tener más datos",
+       "Por un error"
+      ],
+      "exp": "Captura relaciones no lineales."
+     },
+     {
+      "q": "¿Qué hace min_samples_leaf=5?",
+      "ok": "Obliga a que cada hoja tenga al menos 5 filas",
+      "mal": [
+       "Pone 5 árboles",
+       "Borra 5 filas",
+       "Dibuja"
+      ],
+      "exp": "Evita que memorice."
+     },
+     {
+      "q": "¿Para qué sirve clip(0, 125)?",
+      "ok": "Para que la RUL predicha no sea negativa ni pase del tope",
+      "mal": [
+       "Para dibujar",
+       "Para sumar",
+       "Para borrar"
+      ],
+      "exp": "Límites físicos."
+     },
+     {
+      "q": "¿Basta mirar el error de entrenamiento?",
+      "ok": "No: hay que medir con motores nuevos",
+      "mal": [
+       "Sí",
+       "Solo con el bosque",
+       "Siempre"
+      ],
+      "exp": "Paso 8."
+     },
+     {
+      "q": "¿Cuántos árboles tiene el bosque?",
+      "ok": "100",
+      "mal": [
+       "10",
+       "1.000",
+       "1"
+      ],
+      "exp": "n_estimators=100."
+     },
+     {
+      "q": "¿Qué es un modelo de referencia?",
+      "ok": "Uno simple contra el que comparar",
+      "mal": [
+       "Uno complejo",
+       "Uno roto",
+       "Uno secreto"
+      ],
+      "exp": "Mínimo a superar."
+     },
+     {
+      "q": "¿Cuántos modelos se entrenan en este paso?",
+      "ok": "Tres",
+      "mal": [
+       "Uno",
+       "Diez",
+       "Ninguno"
+      ],
+      "exp": "Dos lineales y un bosque."
+     },
+     {
+      "q": "¿Con qué motores se entrenan?",
+      "ok": "Con los 100 de entrenamiento",
+      "mal": [
+       "Con los de prueba",
+       "Con 10",
+       "Con ninguno"
+      ],
+      "exp": "Hasta su fallo."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Evaluar con honestidad: motores que el modelo no ha visto",
+   "fuente": "Cuaderno de Colab · Vida útil de un motor (NASA C-MAPSS, FD001)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Predecir la RUL en el último ciclo de cada uno de los 100 motores de prueba y compararla con la real."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "test.groupby('motor').tail(1) y comparación con RUL_FD001 (con el mismo tope); RMSE, MAE y puntuación de la NASA."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Solo vale lo que funciona con datos nuevos, y el último ciclo es el momento en que hay que decidir."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuánto fiarse de verdad: error de unos 20 ciclos frente a 42 de la media."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "RMSE (ciclos)",
+        "MAE (ciclos)",
+        "Puntuación NASA"
+       ],
+       "filas": [
+        [
+         "Solo lecturas actuales (lineal)",
+         "20,58",
+         "16,36",
+         "1.225"
+        ],
+        [
+         "Con ventanas (lineal)",
+         "20,37",
+         "15,91",
+         "1.218"
+        ],
+        [
+         "Con ventanas (Random Forest)",
+         "19,97",
+         "13,56",
+         "1.985"
+        ],
+        [
+         "Siempre la media",
+         "41,94",
+         "—",
+         "—"
+        ]
+       ],
+       "pie": null,
+       "nota": "Menor es mejor en las tres columnas."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El RMSE castiga mucho los errores grandes; el MAE es el error típico; la puntuación de la NASA castiga más predecir tarde que predecir pronto, porque un motor que falla antes de lo previsto es mucho peor que uno que se revisa de más."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El bosque gana en RMSE y MAE, pero no en la puntuación NASA",
+       "x": "Con ventanas de 10 ciclos, el bosque tiene mejor RMSE (19,97) y MAE (13,56) que los modelos lineales, pero peor puntuación NASA (1.985 frente a 1.218), porque se retrasa en más motores. Ningún modelo es mejor en todo: hay que elegir la métrica que corresponde al coste real de equivocarse."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def puntuacion_nasa(real, pred):\n    \"\"\"Penaliza más predecir tarde (d > 0) que predecir pronto (d < 0).\"\"\"\n    d = np.asarray(pred) - np.asarray(real)\n    return float(np.sum(np.where(d < 0, np.exp(-d / 13) - 1, np.exp(d / 10) - 1)))\n\n# Para cada motor de prueba usamos solo su ÚLTIMO ciclo: es el momento en que hay que decidir\nultimo = test.groupby(\"motor\").tail(1).index\nreal = rul_test.clip(upper=TOPE).to_numpy()                      # el mismo tope que en entrenamiento\nprint(f\"{'Modelo':<34}{'RMSE':>8}{'MAE':>8}{'Puntuación NASA':>18}\")\nresultados = {}\nfor nombre, (mod, cols) in modelos.items():\n    pred = mod.predict(F_test.loc[ultimo, cols]).clip(0, TOPE)\n    resultados[nombre] = pred\n    rmse = mean_squared_error(real, pred) ** 0.5\n    print(f\"{nombre:<34}{rmse:>8.2f}{np.abs(pred - real).mean():>8.2f}{puntuacion_nasa(real, pred):>18.0f}\")\nrmse_m = (((real - y_train.mean()) ** 2).mean()) ** 0.5\nprint(f\"{'Siempre la media':<34}{rmse_m:>8.2f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "tail(1)",
+         "Última fila de cada motor: su último ciclo."
+        ],
+        [
+         "rul_test.clip(upper=TOPE)",
+         "La RUL real con el mismo tope que en entrenamiento."
+        ],
+        [
+         "puntuacion_nasa(real, pred)",
+         "Suma de penalizaciones: más fuerte si se predice tarde."
+        ],
+        [
+         "np.abs(pred - real).mean()",
+         "MAE: error típico en ciclos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                                RMSE     MAE   Puntuación NASA\nSolo lecturas actuales (lineal)      20.58   16.36              1225\nCon ventanas (lineal)                20.37   15.91              1218\nCon ventanas (Random Forest)         19.97   13.56              1985\nSiempre la media                     41.94"
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Cada punto es un motor de prueba: RUL predicha (horizontal) frente a real (vertical)."
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres columnas",
+       "leer": "Compara RMSE, MAE y puntuación NASA entre el bosque y el modelo lineal con ventanas.",
+       "dice": "El bosque gana en las dos primeras (19,97 y 13,56) y pierde en la tercera (1.985 frente a 1.218).",
+       "ojo": "La mejor métrica depende del coste de equivocarse: predecir tarde cuesta más."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "RMSE del bosque",
+         "19,97 ciclos"
+        ],
+        [
+         "MAE del bosque",
+         "13,56 ciclos"
+        ],
+        [
+         "Puntuación NASA del bosque",
+         "1.985"
+        ],
+        [
+         "RMSE de la media",
+         "41,94 ciclos"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué RMSE tiene el Random Forest en prueba?",
+      "ok": "19,97 ciclos",
+      "mal": [
+       "8,33",
+       "41,94",
+       "0"
+      ],
+      "exp": "Mejor que los lineales."
+     },
+     {
+      "q": "¿Y el modelo que siempre dice la media?",
+      "ok": "41,94 ciclos",
+      "mal": [
+       "19,97",
+       "8,33",
+       "0"
+      ],
+      "exp": "El suelo."
+     },
+     {
+      "q": "¿Qué ciclo de cada motor de prueba se usa?",
+      "ok": "El último",
+      "mal": [
+       "El primero",
+       "El de en medio",
+       "Todos"
+      ],
+      "exp": "Cuando hay que decidir."
+     },
+     {
+      "q": "¿Qué penaliza más la puntuación NASA?",
+      "ok": "Predecir tarde (el motor falla antes)",
+      "mal": [
+       "Predecir pronto",
+       "Nada",
+       "Los dos igual"
+      ],
+      "exp": "Es más peligroso."
+     },
+     {
+      "q": "¿Qué modelo tiene mejor puntuación NASA?",
+      "ok": "El lineal con ventanas (1.218)",
+      "mal": [
+       "El bosque",
+       "La media",
+       "Ninguno"
+      ],
+      "exp": "El bosque se retrasa más."
+     },
+     {
+      "q": "¿Qué es el MAE?",
+      "ok": "El error absoluto medio",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El mínimo"
+      ],
+      "exp": "13,56 ciclos para el bosque."
+     },
+     {
+      "q": "¿Por qué se usa el mismo tope en la RUL real?",
+      "ok": "Para comparar con la misma regla que en entrenamiento",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No se usa"
+      ],
+      "exp": "Coherencia."
+     },
+     {
+      "q": "¿Por qué evaluar con motores de prueba?",
+      "ok": "Porque solo vale lo que funciona con datos nuevos",
+      "mal": [
+       "Por obligación",
+       "Por rapidez",
+       "Por estética"
+      ],
+      "exp": "Evaluación honesta."
+     },
+     {
+      "q": "¿Gana siempre el bosque en todas las métricas?",
+      "ok": "No: pierde en la puntuación NASA",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Nunca gana"
+      ],
+      "exp": "Hay que elegir la métrica adecuada."
+     },
+     {
+      "q": "¿Cuántos motores de prueba se evalúan?",
+      "ok": "100",
+      "mal": [
+       "10",
+       "1.000",
+       "21"
+      ],
+      "exp": "Uno por fila."
+     },
+     {
+      "q": "¿Cuánto mejora el bosque a la media en RMSE?",
+      "ok": "Más del doble (19,97 frente a 41,94)",
+      "mal": [
+       "Nada",
+       "Un 5 %",
+       "Empeora"
+      ],
+      "exp": "Mejora clara."
+     },
+     {
+      "q": "¿Por qué RUL_FD001 está en un fichero aparte?",
+      "ok": "Porque es la respuesta que solo se usa para evaluar",
+      "mal": [
+       "Por error",
+       "Por tamaño",
+       "Por moda"
+      ],
+      "exp": "No se puede usar para entrenar."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Mejorar y poner límites: dónde falla y qué ajustes importan",
+   "fuente": "Cuaderno de Colab · Vida útil de un motor (NASA C-MAPSS, FD001)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver en cuántos motores el modelo se retrasa, dónde falla más y cómo cambian el tope de la RUL y el tamaño de la ventana."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Errores con signo, error por tramos de RUL real y un bucle con tres topes y dos ventanas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un resultado sin sus límites engaña, aunque sea sin querer."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Descubrir que una ventana de 30 ciclos baja el error de 19,97 a 16,54 y que el modelo tiende a ser optimista."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Tope",
+        "Ventana 10",
+        "Ventana 30"
+       ],
+       "filas": [
+        [
+         "100",
+         "19,72",
+         "18,33"
+        ],
+        [
+         "125",
+         "19,97",
+         "16,54"
+        ],
+        [
+         "150",
+         "21,76",
+         "17,62"
+        ]
+       ],
+       "pie": null,
+       "nota": "RMSE en prueba (ciclos), todos medidos contra la misma RUL real (con tope 125)."
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "RUL real",
+        "Error absoluto medio (ciclos)",
+        "Motores"
+       ],
+       "filas": [
+        [
+         "hasta 30",
+         "11,3",
+         "25"
+        ],
+        [
+         "30 a 70",
+         "19,2",
+         "17"
+        ],
+        [
+         "70 a 124",
+         "12,6",
+         "47"
+        ],
+        [
+         "125 (tope)",
+         "14,1",
+         "11"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El modelo se equivoca más en la zona media de la vida (30 a 70 ciclos), justo cuando el motor empieza a degradarse y los sensores aún no lo dicen con claridad. Y se retrasa en 61 de cada 100 motores: tiende a ser optimista, lo que en mantenimiento es el error caro."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Comparar con la misma regla",
+       "x": "Si cambias el tope y mides contra una RUL real con ese mismo tope, el error bajaría solo porque la tarea es más fácil. Por eso todas las filas de la tabla se miden contra la misma RUL real (tope 125)."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "mejor = resultados[\"Con ventanas (Random Forest)\"]\nd = mejor - real\nprint(f\"Random Forest con ventanas: se adelanta (predice pronto) en {(d < 0).sum()} motores y se retrasa en {(d > 0).sum()}\")\nprint(f\"Error medio con signo: {d.mean():+.1f} ciclos   (positivo = predice demasiada vida)\")\nprint()\nprint(\"Error absoluto medio según la vida que de verdad le queda al motor:\")\ntramos = pd.cut(real, [-1, 30, 70, 124, 125])\nfor t, g in pd.Series(np.abs(d)).groupby(tramos, observed=True):\n    print(f\"   RUL real {str(t):<11} {g.mean():>6.1f} ciclos   ({len(g)} motores)\")\nprint()\nprint(\"Efecto del tope de la RUL y del tamaño de ventana (todos medidos contra la misma RUL real de prueba, con tope 125):\")\nfor tope in (100, 125, 150):\n    for n in (10, 30):\n        yt = train.groupby(\"motor\")[\"ciclo\"].transform(\"max\") - train[\"ciclo\"]\n        Ft, Fe = ventanas(train, n), ventanas(test, n)\n        rf = RandomForestRegressor(n_estimators=100, min_samples_leaf=5, random_state=42, n_jobs=-1).fit(Ft, yt.clip(upper=tope))\n        p = rf.predict(Fe.loc[ultimo]).clip(0, 125)\n        print(f\"   tope {tope}, ventana {n:>2}:  RMSE = {mean_squared_error(real, p) ** 0.5:.2f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "d = mejor - real",
+         "Error con signo: positivo = predice demasiada vida."
+        ],
+        [
+         "pd.cut(real, [-1, 30, 70, 124, 125])",
+         "Agrupa los motores por la vida que les queda."
+        ],
+        [
+         "for tope in (100, 125, 150)",
+         "Reentrena con cada tope."
+        ],
+        [
+         "for n in (10, 30)",
+         "Y con cada tamaño de ventana."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Random Forest con ventanas: se adelanta (predice pronto) en 39 motores y se retrasa en 61\nError medio con signo: +4.8 ciclos   (positivo = predice demasiada vida)\n\nError absoluto medio según la vida que de verdad le queda al motor:\n   RUL real (-1, 30]      11.3 ciclos   (25 motores)\n   RUL real (30, 70]      19.2 ciclos   (17 motores)\n   RUL real (70, 124]     12.6 ciclos   (47 motores)\n   RUL real (124, 125]    14.1 ciclos   (11 motores)\n\nEfecto del tope de la RUL y del tamaño de ventana (todos medidos contra la misma RUL real de prueba, con tope 125):\n   tope 100, ventana 10:  RMSE = 19.72\n   tope 100, ventana 30:  RMSE = 18.33\n   tope 125, ventana 10:  RMSE = 19.97\n   tope 125, ventana 30:  RMSE = 16.54\n   tope 150, ventana 10:  RMSE = 21.76\n   tope 150, ventana 30:  RMSE = 17.62"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "r",
+       "titulo": "Errores del Random Forest",
+       "x": "Errores (real − predicho) de los 100 motores de prueba: si hay más a un lado, el modelo es optimista o pesimista."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de topes y ventanas",
+       "leer": "Compara las filas con ventana 10 y con ventana 30.",
+       "dice": "Con ventana 30 el error baja en los tres topes; el mejor es tope 125 con ventana 30 (16,54).",
+       "ojo": "No se ha ajustado nada más: con otros parámetros podría cambiar."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Se retrasa / se adelanta",
+         "61 / 39 motores; error medio +4,8 ciclos"
+        ],
+        [
+         "Error por tramos",
+         "11,3 / 19,2 / 12,6 / 14,1 ciclos"
+        ],
+        [
+         "Mejor combinación",
+         "tope 125, ventana 30 (16,54 ciclos)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿En cuántos motores se retrasa el modelo?",
+      "ok": "En 61 de 100",
+      "mal": [
+       "En 10",
+       "En 100",
+       "En ninguno"
+      ],
+      "exp": "Predice demasiada vida."
+     },
+     {
+      "q": "¿Por qué es peligroso retrasarse?",
+      "ok": "Porque el motor fallaría antes de lo previsto",
+      "mal": [
+       "Por estética",
+       "Por coste de cálculo",
+       "No es peligroso"
+      ],
+      "exp": "El error caro."
+     },
+     {
+      "q": "¿En qué tramo de RUL real falla más el modelo?",
+      "ok": "De 30 a 70 ciclos (19,2)",
+      "mal": [
+       "Hasta 30",
+       "Más de 70",
+       "Igual en todos"
+      ],
+      "exp": "Cuando empieza a degradarse."
+     },
+     {
+      "q": "¿Qué ventana da el mejor resultado?",
+      "ok": "La de 30 ciclos",
+      "mal": [
+       "La de 10",
+       "Ninguna",
+       "La de 1"
+      ],
+      "exp": "Más historia, mejor tendencia."
+     },
+     {
+      "q": "¿Cuál es el mejor RMSE de la tabla?",
+      "ok": "16,54 (tope 125, ventana 30)",
+      "mal": [
+       "19,97",
+       "21,76",
+       "41,94"
+      ],
+      "exp": "Mejora un 17 %."
+     },
+     {
+      "q": "¿Por qué se miden todos contra la misma RUL real?",
+      "ok": "Para que no baje el error solo por hacer la tarea más fácil",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No se hace"
+      ],
+      "exp": "Comparación justa."
+     },
+     {
+      "q": "¿Qué indica el error medio con signo +4,8?",
+      "ok": "Que el modelo tiende a predecir más vida de la real",
+      "mal": [
+       "Que es perfecto",
+       "Que es pesimista",
+       "Nada"
+      ],
+      "exp": "Optimista."
+     },
+     {
+      "q": "¿Qué hace pd.cut?",
+      "ok": "Agrupa valores en tramos",
+      "mal": [
+       "Borra filas",
+       "Dibuja",
+       "Suma"
+      ],
+      "exp": "Intervalos de RUL."
+     },
+     {
+      "q": "¿Qué límite importante tiene el proyecto?",
+      "ok": "Los datos son simulados, de una sola condición y un solo fallo",
+      "mal": [
+       "Ninguno",
+       "Son demasiados",
+       "Son de coches"
+      ],
+      "exp": "No aplicable a motores reales."
+     },
+     {
+      "q": "¿Se han ajustado todos los parámetros del bosque?",
+      "ok": "No: con más ajuste podría cambiar",
+      "mal": [
+       "Sí",
+       "Todos",
+       "Es imposible"
+      ],
+      "exp": "Una limitación."
+     },
+     {
+      "q": "¿Por qué ayuda una ventana de 30 ciclos?",
+      "ok": "Porque ve una tendencia más larga y filtra más ruido",
+      "mal": [
+       "Por azar",
+       "Por tener más motores",
+       "Por estética"
+      ],
+      "exp": "Más historia."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "Que un resultado sin límites engaña",
+      "mal": [
+       "Que todo va bien",
+       "Que sobran modelos",
+       "Nada"
+      ],
+      "exp": "Honestidad."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Predecir un motor y contar el resultado en cinco frases",
+   "fuente": "Cuaderno de Colab · Vida útil de un motor (NASA C-MAPSS, FD001)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Estimar la RUL de un motor concreto, con un margen de error, y resumir el proyecto con una plantilla de cinco frases."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "El bosque predice la RUL del motor; el margen es aproximadamente ±2 × RMSE; el cuaderno rellena la plantilla con tus números."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una predicción sin margen da falsa sensación de precisión; y saber contar un resultado es parte del trabajo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un texto listo para el informe o la web."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Frase",
+        "Qué cuenta",
+        "Ejemplo del proyecto"
+       ],
+       "filas": [
+        [
+         "1. Pregunta",
+         "Qué queríamos saber",
+         "¿Cuántos ciclos le quedan a un motor antes de fallar?"
+        ],
+        [
+         "2. Datos",
+         "Con qué lo estudiamos",
+         "100 motores simulados de entrenamiento y 100 de prueba (NASA C-MAPSS FD001)"
+        ],
+        [
+         "3. Resultado",
+         "Qué salió, con números",
+         "Random Forest: error de 20 ciclos frente a 42 de la media"
+        ],
+        [
+         "4. Limitaciones",
+         "Qué no se puede afirmar",
+         "Datos simulados, una condición y un fallo, sin ajuste fino"
+        ],
+        [
+         "5. Conclusión",
+         "Qué hacer con ello",
+         "Ventanas largas ayudan; dar un margen y vigilar a los motores con poca vida"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Frase que no debes escribir",
+       "x": "«El modelo predice la vida de un motor con 20 ciclos de error.» Es cierto solo para estos motores simulados. En un motor real no sabemos cuánto valdría el error, y el modelo tiende a ser optimista."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "m = 34                                               # el motor de prueba que quieras mirar\nfila = test.index[test[\"motor\"] == m][-1]\nrf = modelos[\"Con ventanas (Random Forest)\"][0]\nest = float(rf.predict(F_test.loc[[fila]])[0])\nrmse_rf = mean_squared_error(real, resultados[\"Con ventanas (Random Forest)\"]) ** 0.5\nprint(f\"Motor {m}: lleva {int(test.loc[fila, 'ciclo'])} ciclos de prueba\")\nprint(f\"RUL estimada: {est:.0f} ciclos   (real: {int(rul_test[m - 1])}; el modelo se equivoca unos ±{2 * rmse_rf:.0f} ciclos en el 95 % de los casos)\")\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿cuántos ciclos le quedan a un motor turbofán antes de fallar, según sus sensores?\")\nprint(f\"2. Datos: {train['motor'].nunique()} motores simulados de entrenamiento y {test['motor'].nunique()} de prueba (NASA C-MAPSS, subconjunto FD001).\")\nprint(f\"3. Resultado: con ventanas de tiempo y Random Forest el error es de {rmse_rf:.1f} ciclos frente a {rmse_m:.1f} de la media.\")\nprint(\"4. Limitaciones: datos simulados, una sola condición de operación y un solo tipo de fallo; sin hiperparámetros ajustados.\")\nprint(\"5. Conclusión: con ventanas de 10 ciclos el Random Forest mejora poco a la recta; con ventanas de 30 baja a 16,5 ciclos. Conviene dar un margen y vigilar los motores con poca vida restante.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "test.index[test['motor'] == m][-1]",
+         "Última fila del motor elegido."
+        ],
+        [
+         "rf.predict(F_test.loc[[fila]])",
+         "RUL estimada para ese motor."
+        ],
+        [
+         "2 * rmse_rf",
+         "Margen aproximado del 95 % (dos veces el error típico)."
+        ],
+        [
+         "print(f'...')",
+         "Escribe cada frase con tus números."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Motor 34: lleva 203 ciclos de prueba\nRUL estimada: 10 ciclos   (real: 7; el modelo se equivoca unos ±40 ciclos en el 95 % de los casos)\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿cuántos ciclos le quedan a un motor turbofán antes de fallar, según sus sensores?\n2. Datos: 100 motores simulados de entrenamiento y 100 de prueba (NASA C-MAPSS, subconjunto FD001).\n3. Resultado: con ventanas de tiempo y Random Forest el error es de 20.0 ciclos frente a 41.9 de la media.\n4. Limitaciones: datos simulados, una sola condición de operación y un solo tipo de fallo; sin hiperparámetros ajustados.\n5. Conclusión: con ventanas de 10 ciclos el Random Forest mejora poco a la recta; con ventanas de 30 baja a 16,5 ciclos. Conviene dar un margen y vigilar los motores con poca vida restante."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Retos para consolidar",
+       "x": "1) Básico: cambia m para ver otro motor de prueba. 2) Intermedio: prueba una ventana de 50 ciclos. 3) Avanzado: entrena con el tope 125 y la ventana 30 y recalcula la puntuación de la NASA."
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Los puntos más alejados de la diagonal son los motores más difíciles de predecir."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Motor 34",
+         "RUL estimada 10 (real 7)"
+        ],
+        [
+         "Margen",
+         "unos ±40 ciclos"
+        ],
+        [
+         "Resultado",
+         "20 ciclos de error frente a 42 de la media"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué RUL estima el modelo para el motor 34?",
+      "ok": "10 ciclos",
+      "mal": [
+       "100",
+       "125",
+       "0"
+      ],
+      "exp": "El real es 7."
+     },
+     {
+      "q": "¿Cuál es su RUL real?",
+      "ok": "7 ciclos",
+      "mal": [
+       "10",
+       "125",
+       "50"
+      ],
+      "exp": "Un motor casi en el fallo."
+     },
+     {
+      "q": "¿Cuántas frases tiene la plantilla?",
+      "ok": "Cinco",
+      "mal": [
+       "Tres",
+       "Diez",
+       "Una"
+      ],
+      "exp": "Pregunta, datos, resultado, limitaciones, conclusión."
+     },
+     {
+      "q": "¿Qué margen se da?",
+      "ok": "Unos ±40 ciclos (dos veces el RMSE)",
+      "mal": [
+       "Ninguno",
+       "±1",
+       "±1.000"
+      ],
+      "exp": "Aproximado."
+     },
+     {
+      "q": "¿Qué cuenta la frase 3?",
+      "ok": "El resultado con números",
+      "mal": [
+       "La pregunta",
+       "La licencia",
+       "El código"
+      ],
+      "exp": "20 ciclos frente a 42."
+     },
+     {
+      "q": "¿Qué limitación es esencial?",
+      "ok": "Los datos son simulados",
+      "mal": [
+       "Hay demasiados",
+       "Son de motores reales",
+       "Ninguna"
+      ],
+      "exp": "No es aplicable a motores reales."
+     },
+     {
+      "q": "¿Qué se concluye de las ventanas?",
+      "ok": "Las más largas (30 ciclos) ayudan",
+      "mal": [
+       "No sirven",
+       "Solo valen 1 ciclo",
+       "No se usan"
+      ],
+      "exp": "16,54 frente a 19,97."
+     },
+     {
+      "q": "¿Qué frase NO debes escribir?",
+      "ok": "«Predice la vida de un motor con 20 ciclos de error» sin matices",
+      "mal": [
+       "«Datos simulados»",
+       "«Hay margen de error»",
+       "«Tiende a ser optimista»"
+      ],
+      "exp": "Solo vale para estos datos."
+     },
+     {
+      "q": "¿Qué tendencia tiene el modelo?",
+      "ok": "A ser optimista: predice demasiada vida",
+      "mal": [
+       "A ser pesimista",
+       "A acertar",
+       "Ninguna"
+      ],
+      "exp": "Error medio +4,8."
+     },
+     {
+      "q": "¿Para qué sirve el margen?",
+      "ok": "Para no aparentar una precisión que no hay",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No sirve"
+      ],
+      "exp": "Honestidad."
+     },
+     {
+      "q": "¿Qué proponen los retos?",
+      "ok": "Cambiar de motor, probar otra ventana y recalcular la puntuación",
+      "mal": [
+       "Borrar datos",
+       "Cambiar de dataset",
+       "No hay retos"
+      ],
+      "exp": "Para consolidar."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "Más proyectos de regresión y después de clasificación",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Se continúa el curso."
+     }
+    ]
+   }
+  }
  }
 }
