@@ -23020,5 +23020,3040 @@
     ]
    }
   }
+ },
+ "demanda-electrica": {
+  "1": {
+   "titulo": "Cuando la temperatura no basta: calor, frío y calendario",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "Antes de tocar datos, entiende qué determina la demanda eléctrica de un día y por qué una recta con la temperatura no sirve.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: cuánta electricidad se consumirá mañana"
+    },
+    {
+     "t": "p",
+     "x": "El sistema eléctrico tiene que producir en cada momento lo mismo que se consume. Por eso Red Eléctrica de España (REE) estima la demanda de los días siguientes. Aquí intentaremos lo mismo con una pregunta más sencilla: ¿cuánta electricidad se consume en un día de la península (GWh) sabiendo la temperatura y qué día es?"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Dato",
+      "Qué es",
+      "Unidad"
+     ],
+     "filas": [
+      [
+       "fecha",
+       "Día natural (de 2015 a 2024)",
+       "fecha"
+      ],
+      [
+       "temperatura",
+       "Media de cinco ciudades (Madrid, Barcelona, Valencia, Sevilla y Bilbao)",
+       "°C"
+      ],
+      [
+       "demanda (objetivo)",
+       "Electricidad consumida en el día en la península",
+       "GWh"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Dos sorpresas que vas a descubrir"
+    },
+    {
+     "t": "p",
+     "x": "Primera: la correlación lineal entre demanda y temperatura es casi cero (−0,03), pero la temperatura importa mucho. Con frío se enciende la calefacción y con calor el aire acondicionado, así que la demanda dibuja una «U». Una recta no ve las «U». Segunda: el calendario pesa tanto como el clima: un domingo se consume mucho menos que un martes."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Predecir la demanda diaria con regresión múltiple, creando variables a partir de la fecha y de la temperatura."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Grados de frío y de calor, día de la semana, festivos y una tendencia; siempre midiendo en años que el modelo no ha visto (2023 y 2024)."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Un modelo es tan bueno como las variables que le damos. Aquí la ingeniería de variables hace más que cambiar de modelo."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender a crear variables con sentido físico y a comparar con una referencia ingenua: repetir la semana anterior."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "El futuro cambia",
+     "x": "La demanda media bajó de 714 GWh (2015-2022) a 678 GWh (2023-2024). Un modelo que no lo sepa fallará en los años nuevos aunque lo ajustemos bien en los antiguos. Lo veremos con números."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar los datos, comprobar unidades y explorar."
+      ],
+      [
+       "4 y 5",
+       "Separar pasado y futuro, fijar dos referencias y probar la temperatura sola."
+      ],
+      [
+       "6 y 7",
+       "Crear variables de frío y calor, de día de la semana y de festivos."
+      ],
+      [
+       "8 y 9",
+       "Añadir la tendencia, comparar con la semana anterior y ver dónde falla."
+      ],
+      [
+       "10",
+       "Predecir un día con su rango y contar el resultado."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Sobre los datos",
+     "x": "Demanda diaria peninsular de REE (REData) y temperatura media diaria de cinco ciudades de Open-Meteo (CC BY 4.0). Son datos reales; la temperatura es una aproximación simple, no un promedio ponderado por población."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué queremos predecir?",
+      "ok": "La demanda eléctrica diaria (GWh)",
+      "mal": [
+       "La temperatura",
+       "El precio",
+       "La frecuencia"
+      ],
+      "exp": "Objetivo (Y)."
+     },
+     {
+      "q": "¿Qué unidad usamos para la demanda diaria?",
+      "ok": "GWh",
+      "mal": [
+       "°C",
+       "Hz",
+       "km"
+      ],
+      "exp": "Gigavatios-hora al día."
+     },
+     {
+      "q": "¿Por qué una recta con la temperatura no sirve?",
+      "ok": "Porque la demanda sube con el frío y con el calor: forma de U",
+      "mal": [
+       "Porque faltan datos",
+       "Por un error de Python",
+       "Porque la temperatura no importa"
+      ],
+      "exp": "Calefacción y aire acondicionado."
+     },
+     {
+      "q": "¿Qué correlación lineal hay entre demanda y temperatura?",
+      "ok": "Casi cero (−0,03)",
+      "mal": [
+       "+0,95",
+       "−0,95",
+       "+0,50"
+      ],
+      "exp": "Las dos ramas de la U se compensan."
+     },
+     {
+      "q": "¿Qué más influye mucho además del clima?",
+      "ok": "El calendario (días laborables y festivos)",
+      "mal": [
+       "El color",
+       "El nombre",
+       "Nada"
+      ],
+      "exp": "Un domingo se consume mucho menos."
+     },
+     {
+      "q": "¿Qué es REE?",
+      "ok": "Red Eléctrica de España",
+      "mal": [
+       "Radio Española",
+       "Un sensor",
+       "Un dataset de coches"
+      ],
+      "exp": "El operador del sistema."
+     },
+     {
+      "q": "¿Con qué años probaremos el modelo?",
+      "ok": "2023 y 2024",
+      "mal": [
+       "2015",
+       "2020",
+       "Ninguno"
+      ],
+      "exp": "El futuro respecto al entrenamiento."
+     },
+     {
+      "q": "¿Qué referencia ingenua usaremos?",
+      "ok": "Repetir la demanda de la semana anterior",
+      "mal": [
+       "Una red neuronal",
+       "La media del año",
+       "Nada"
+      ],
+      "exp": "Fácil de entender."
+     },
+     {
+      "q": "¿Qué cambió entre entrenamiento y prueba?",
+      "ok": "La demanda media bajó",
+      "mal": [
+       "Subió",
+       "Nada",
+       "Se duplicó"
+      ],
+      "exp": "714 frente a 678 GWh."
+     },
+     {
+      "q": "¿Qué es la ingeniería de variables?",
+      "ok": "Crear variables nuevas con sentido físico a partir de los datos",
+      "mal": [
+       "Cambiar de ordenador",
+       "Borrar datos",
+       "Dibujar"
+      ],
+      "exp": "Frío, calor, día…"
+     },
+     {
+      "q": "¿Cuántas ciudades se promedian para la temperatura?",
+      "ok": "Cinco",
+      "mal": [
+       "Una",
+       "Cien",
+       "Dos"
+      ],
+      "exp": "Madrid, Barcelona, Valencia, Sevilla y Bilbao."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos y comprobar que las unidades tienen sentido",
+   "fuente": "Cuaderno de Colab · Demanda eléctrica según la temperatura (REE y Open-Meteo)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Traer a la tabla los 3.653 días y comprobar que fechas, unidades y rangos son razonables."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv con parse_dates, conversión de MWh a GWh y varios assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La API de REE entrega la demanda en MWh aunque en el archivo la columna se llamara GWh: un error de unidad de mil veces que hay que cazar a tiempo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de una tabla limpia: un día por fila, sin huecos y en las unidades correctas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Columna",
+        "Qué es",
+        "Unidad"
+       ],
+       "filas": [
+        [
+         "fecha",
+         "Día natural",
+         "fecha"
+        ],
+        [
+         "demanda_MWh",
+         "Demanda diaria tal como la entrega REE",
+         "MWh"
+        ],
+        [
+         "temperatura",
+         "Media diaria de cinco ciudades",
+         "°C"
+        ],
+        [
+         "demanda",
+         "Demanda diaria que usaremos (÷ 1.000)",
+         "GWh"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Un día de demanda en España ronda los 700.000 megavatios-hora, es decir, unos 700 gigavatios-hora. Pasar a GWh hace los números manejables y evita errores de lectura."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "De dónde salen los datos",
+       "x": "Demanda: Red Eléctrica de España (REData, API pública). Temperatura: Open-Meteo (archivo histórico, CC BY 4.0). Comprueba las condiciones de uso de REE antes de redistribuir los datos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/demanda-electrica.csv\"\ndf = pd.read_csv(URL, parse_dates=[\"fecha\"])\ndf = df.rename(columns={\"demanda_GWh\": \"demanda_MWh\"})     # la API de REE entrega MWh, aunque la columna se llamara GWh\ndf[\"demanda\"] = df[\"demanda_MWh\"] / 1000                    # pasamos a GWh: es la unidad cómoda para un día entero\n\nprint(df.head())\nprint()\nprint(\"Filas y columnas:\", df.shape, \"  del\", df[\"fecha\"].min().date(), \"al\", df[\"fecha\"].max().date())\n\n# Comprobaciones: si algo falla, el programa se detiene aquí\nassert df[\"fecha\"].diff().dropna().eq(pd.Timedelta(days=1)).all(), \"Faltan días o hay días repetidos\"\nassert df[\"demanda\"].between(400, 900).all(), \"Demanda fuera de lo razonable (GWh por día)\"\nassert df[\"temperatura\"].between(-10, 40).all(), \"Temperatura fuera de lo razonable (°C)\"\nassert not df.isna().any().any(), \"No debe haber valores vacíos\"\nprint(\"Comprobación superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "parse_dates=['fecha']",
+         "Lee la columna fecha como fecha, no como texto."
+        ],
+        [
+         "rename(columns={...})",
+         "Corrige el nombre: son MWh."
+        ],
+        [
+         "/ 1000",
+         "Pasa de MWh a GWh."
+        ],
+        [
+         "diff() == 1 día",
+         "Comprueba que no faltan ni se repiten días."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "       fecha  demanda_MWh  temperatura    demanda\n0 2015-01-01    603961.47         6.32  603.96147\n1 2015-01-02    715038.68         7.08  715.03868\n2 2015-01-03    698648.51         8.18  698.64851\n3 2015-01-04    663533.25         8.92  663.53325\n4 2015-01-05    714784.32         7.96  714.78432\n\nFilas y columnas: (3653, 4)   del 2015-01-01 al 2024-12-31\nComprobación superada"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(3653, 4)"
+        ],
+        [
+         "Periodo",
+         "2015-01-01 a 2024-12-31"
+        ],
+        [
+         "Comprobación",
+         "Comprobación superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos días tiene la tabla?",
+      "ok": "3.653 (diez años)",
+      "mal": [
+       "365",
+       "10",
+       "100"
+      ],
+      "exp": "De 2015 a 2024."
+     },
+     {
+      "q": "¿En qué unidad entrega REE la demanda?",
+      "ok": "MWh",
+      "mal": [
+       "GWh",
+       "°C",
+       "Hz"
+      ],
+      "exp": "Aunque la columna se llamara GWh."
+     },
+     {
+      "q": "¿Cómo se pasa de MWh a GWh?",
+      "ok": "Dividiendo entre 1.000",
+      "mal": [
+       "Multiplicando por 1.000",
+       "Sumando 1.000",
+       "No se puede"
+      ],
+      "exp": "1 GWh = 1.000 MWh."
+     },
+     {
+      "q": "¿Qué comprueba diff() == 1 día?",
+      "ok": "Que no faltan ni se repiten días",
+      "mal": [
+       "Que hay festivos",
+       "Que hay frío",
+       "Nada"
+      ],
+      "exp": "Series completas."
+     },
+     {
+      "q": "¿Qué hace parse_dates?",
+      "ok": "Lee la columna como fecha",
+      "mal": [
+       "Borra fechas",
+       "Suma fechas",
+       "Dibuja"
+      ],
+      "exp": "Permite usar .dt."
+     },
+     {
+      "q": "¿Qué rango de demanda diaria es razonable?",
+      "ok": "400 a 900 GWh",
+      "mal": [
+       "0 a 1",
+       "5.000 a 6.000",
+       "−10 a 10"
+      ],
+      "exp": "Alrededor de 700."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo no cuadra",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Entrena"
+      ],
+      "exp": "Seguro de calidad."
+     },
+     {
+      "q": "¿Por qué importa corregir la unidad?",
+      "ok": "Porque un error de mil veces estropea todo sin avisar",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No importa"
+      ],
+      "exp": "Cazarlo pronto."
+     },
+     {
+      "q": "¿De qué fuente es la temperatura?",
+      "ok": "Open-Meteo",
+      "mal": [
+       "REE",
+       "Una encuesta",
+       "Un sensor propio"
+      ],
+      "exp": "Datos históricos."
+     },
+     {
+      "q": "¿Cuántas ciudades promedia la temperatura?",
+      "ok": "Cinco",
+      "mal": [
+       "Una",
+       "Cien",
+       "Tres"
+      ],
+      "exp": "Madrid, Barcelona, Valencia, Sevilla y Bilbao."
+     },
+     {
+      "q": "¿Hay valores vacíos?",
+      "ok": "No",
+      "mal": [
+       "Muchos",
+       "Algunos",
+       "Todos"
+      ],
+      "exp": "isna() da 0."
+     },
+     {
+      "q": "¿Qué temperatura es razonable?",
+      "ok": "Entre −10 y 40 °C",
+      "mal": [
+       "100 a 200",
+       "−100 a −50",
+       "1.000"
+      ],
+      "exp": "Medias diarias."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: qué hace la demanda según el día, la temperatura y el año",
+   "fuente": "Cuaderno de Colab · Demanda eléctrica según la temperatura (REE y Open-Meteo)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar la demanda por día de la semana, por tramos de temperatura y por año."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "groupby, pd.cut y corr()."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Aquí los datos esconden una U y un salto en 2020. Verlos decide qué variables crear."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Descubrir que la correlación lineal engaña y que el calendario pesa tanto como el clima."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Temperatura del día",
+        "Demanda media (GWh)",
+        "Días"
+       ],
+       "filas": [
+        [
+         "0 a 6 °C",
+         "799,5",
+         "48"
+        ],
+        [
+         "9 a 12 °C",
+         "726,7",
+         "697"
+        ],
+        [
+         "15 a 18 °C",
+         "656,4",
+         "457"
+        ],
+        [
+         "18 a 21 °C",
+         "661,9",
+         "446"
+        ],
+        [
+         "24 a 27 °C",
+         "738,6",
+         "506"
+        ],
+        [
+         "27 a 32 °C",
+         "776,6",
+         "153"
+        ]
+       ],
+       "pie": null,
+       "nota": "Mínimo de consumo en torno a 15–21 °C: la demanda sube con el frío y con el calor."
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Día",
+        "Demanda media (GWh)"
+       ],
+       "filas": [
+        [
+         "lunes",
+         "719,6"
+        ],
+        [
+         "martes",
+         "738,7"
+        ],
+        [
+         "miércoles",
+         "741,1"
+        ],
+        [
+         "jueves",
+         "739,3"
+        ],
+        [
+         "viernes",
+         "730,8"
+        ],
+        [
+         "sábado",
+         "661,5"
+        ],
+        [
+         "domingo",
+         "616,1"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como el gasto de una casa: se dispara en invierno por la calefacción y en verano por el aire acondicionado, y es mínimo con tiempo templado. Y los domingos, con las fábricas paradas, baja mucho."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Mira el año",
+       "x": "La media anual baja de 720–737 GWh (2015–2019) a unos 680 (2020–2024). Un modelo de entrenamiento que no lo tenga en cuenta se equivocará en los años finales."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(df[[\"demanda\", \"temperatura\"]].describe().round(1).T[[\"mean\", \"std\", \"min\", \"max\"]])\nprint()\nprint(f\"Correlación entre demanda y temperatura: {df['demanda'].corr(df['temperatura']):+.3f}\")\nprint()\n\ndias = [\"lunes\", \"martes\", \"miércoles\", \"jueves\", \"viernes\", \"sábado\", \"domingo\"]\nprint(\"Demanda media por día de la semana (GWh):\")\nprint(df.groupby(df[\"fecha\"].dt.dayofweek)[\"demanda\"].mean().round(1).rename(lambda i: dias[i]).to_string())\nprint()\nprint(\"Demanda media según la temperatura del día (GWh):\")\ntramo = pd.cut(df[\"temperatura\"], [0, 6, 9, 12, 15, 18, 21, 24, 27, 32])\nprint(df.groupby(tramo, observed=True)[\"demanda\"].agg([\"mean\", \"count\"]).round(1).to_string())\nprint()\nprint(\"Demanda media por año (GWh):\")\nprint(df.groupby(df[\"fecha\"].dt.year)[\"demanda\"].mean().round(1).to_string())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df['demanda'].corr(df['temperatura'])",
+         "Correlación lineal: sale casi cero."
+        ],
+        [
+         "groupby(fecha.dt.dayofweek)",
+         "Media por día de la semana."
+        ],
+        [
+         "pd.cut(temperatura, [...])",
+         "Agrupa las temperaturas en tramos."
+        ],
+        [
+         "groupby(fecha.dt.year)",
+         "Media por año."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "              mean   std    min    max\ndemanda      706.7  71.9  489.1  888.0\ntemperatura   16.8   6.2    3.3   31.2\n\nCorrelación entre demanda y temperatura: -0.031\n\nDemanda media por día de la semana (GWh):\nfecha\nlunes        719.6\nmartes       738.7\nmiércoles    741.1\njueves       739.3\nviernes      730.8\nsábado       661.5\ndomingo      616.1\n\nDemanda media según la temperatura del día (GWh):\n              mean  count\ntemperatura              \n(0, 6]       799.5     48\n(6, 9]       754.7    295\n(9, 12]      726.7    697\n(12, 15]     687.5    601\n(15, 18]     656.4    457\n(18, 21]     661.9    446\n(21, 24]     696.0    450\n(24, 27]     738.6    506\n(27, 32]     776.6    153\n\nDemanda media por año (GWh):\nfecha\n2015    720.0\n2016    723.1\n2017    733.9\n2018    736.7\n2019    725.1\n2020    683.2\n2021    702.9\n2022    686.2\n2023    675.8\n2024    680.3"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "p",
+       "titulo": "Demanda diaria en los años de prueba",
+       "x": "Cuántos días de 2023 y 2024 caen en cada tramo de demanda."
+      },
+      {
+       "t": "leer",
+       "ver": "La correlación y la tabla por temperatura",
+       "leer": "Compara −0,031 con la tabla por tramos.",
+       "dice": "La correlación es casi cero y, sin embargo, los días fríos y los cálidos consumen mucho más que los templados.",
+       "ojo": "Una correlación baja no significa que no haya relación: puede ser una relación curva."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Correlación",
+         "−0,031"
+        ],
+        [
+         "Domingo frente a martes",
+         "616,1 frente a 738,7 GWh"
+        ],
+        [
+         "Demanda media 2015 y 2024",
+         "720,0 y 680,3 GWh"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué correlación hay entre demanda y temperatura?",
+      "ok": "−0,031",
+      "mal": [
+       "+0,9",
+       "−0,9",
+       "+0,5"
+      ],
+      "exp": "Casi nula."
+     },
+     {
+      "q": "¿Significa que la temperatura no influye?",
+      "ok": "No: la relación es una U y una recta no la ve",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Depende del año"
+      ],
+      "exp": "Calor y frío suben la demanda."
+     },
+     {
+      "q": "¿Con qué temperatura es menor la demanda?",
+      "ok": "Con tiempo templado (15–21 °C)",
+      "mal": [
+       "Con mucho frío",
+       "Con mucho calor",
+       "Siempre igual"
+      ],
+      "exp": "Sin calefacción ni aire."
+     },
+     {
+      "q": "¿Qué día tiene menos demanda?",
+      "ok": "El domingo (616,1)",
+      "mal": [
+       "El martes",
+       "El lunes",
+       "El jueves"
+      ],
+      "exp": "Menos actividad."
+     },
+     {
+      "q": "¿Qué día tiene más?",
+      "ok": "El miércoles (741,1)",
+      "mal": [
+       "El domingo",
+       "El sábado",
+       "El lunes"
+      ],
+      "exp": "Por muy poco."
+     },
+     {
+      "q": "¿Qué pasa en 2020?",
+      "ok": "La demanda media cae (pandemia)",
+      "mal": [
+       "Sube",
+       "Igual",
+       "No hay datos"
+      ],
+      "exp": "683,2 GWh."
+     },
+     {
+      "q": "¿Qué hace pd.cut?",
+      "ok": "Agrupa valores en tramos",
+      "mal": [
+       "Borra filas",
+       "Dibuja",
+       "Suma"
+      ],
+      "exp": "Tramos de temperatura."
+     },
+     {
+      "q": "¿Cuántos días hay entre 15 y 18 °C?",
+      "ok": "457",
+      "mal": [
+       "48",
+       "1.000",
+       "3"
+      ],
+      "exp": "Un tramo templado."
+     },
+     {
+      "q": "¿Por qué importa ver la evolución por años?",
+      "ok": "Porque el nivel de demanda cambia con el tiempo",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No importa"
+      ],
+      "exp": "Hay una tendencia."
+     },
+     {
+      "q": "¿Por qué hay menos demanda en fin de semana?",
+      "ok": "Hay menos actividad industrial y comercial",
+      "mal": [
+       "Hace menos frío",
+       "Por la unidad",
+       "Por azar"
+      ],
+      "exp": "Efecto calendario."
+     },
+     {
+      "q": "¿Cuál es la demanda media por encima de 27 °C?",
+      "ok": "776,6 GWh",
+      "mal": [
+       "400",
+       "900",
+       "656"
+      ],
+      "exp": "Aire acondicionado."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "Que antes de modelar hay que mirar la forma de la relación",
+      "mal": [
+       "Que todo da igual",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Una U oculta."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar pasado y futuro, y fijar dos referencias",
+   "fuente": "Cuaderno de Colab · Demanda eléctrica según la temperatura (REE y Open-Meteo)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar con 2015–2022 (2.922 días) y probar con 2023–2024 (731 días), y fijar dos referencias que superar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Corte por fecha y dos referencias: siempre la media y repetir la demanda de la semana anterior (shift(7))."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Es una serie de tiempo: el examen justo es el futuro, no días mezclados al azar."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener dos suelos: 75,8 GWh de RMSE (la media) y 43,3 (la semana anterior)."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Referencia",
+        "RMSE (GWh)",
+        "MAE (GWh)"
+       ],
+       "filas": [
+        [
+         "Siempre la media",
+         "75,8",
+         "61,0"
+        ],
+        [
+         "Repetir la semana anterior",
+         "43,3",
+         "29,9"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "La referencia «misma semana anterior» es lo que haría cualquiera: «el martes pasado se consumió tanto, mañana martes, parecido». No sabe de temperatura ni de calendario, pero usa un dato valioso: lo que pasó hace siete días."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una comparación desigual",
+       "x": "Nuestro modelo no conocerá la demanda de la semana anterior: solo la temperatura y el calendario. Superar a la referencia con menos información sería un buen resultado."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "corte = pd.Timestamp(\"2023-01-01\")                  # entrenamos con 2015-2022 y probamos con 2023-2024\nent = df[df[\"fecha\"] < corte].copy()\nprueba = df[df[\"fecha\"] >= corte].copy()\nprint(f\"Entrenamiento: {len(ent)} días ({ent['fecha'].min().date()} a {ent['fecha'].max().date()})\")\nprint(f\"Prueba:        {len(prueba)} días ({prueba['fecha'].min().date()} a {prueba['fecha'].max().date()})\")\nprint(f\"Demanda media: {ent['demanda'].mean():.1f} GWh en entrenamiento, {prueba['demanda'].mean():.1f} GWh en prueba\")\nprint()\n\ndef metricas(real, pred):\n    return mean_squared_error(real, pred) ** 0.5, mean_absolute_error(real, pred), r2_score(real, pred)\n\n# Dos referencias que hay que superar\npred_media = np.full(len(prueba), ent[\"demanda\"].mean())\nsemana = df[\"demanda\"].shift(7)[prueba.index]            # la demanda del mismo día de la semana anterior\nprint(f\"{'Referencia':<34}{'RMSE':>8}{'MAE':>8}\")\nprint(f\"{'Siempre la media':<34}{metricas(prueba['demanda'], pred_media)[0]:>8.1f}{metricas(prueba['demanda'], pred_media)[1]:>8.1f}\")\nprint(f\"{'Repetir la semana anterior':<34}{metricas(prueba['demanda'], semana)[0]:>8.1f}{metricas(prueba['demanda'], semana)[1]:>8.1f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df[df['fecha'] < corte]",
+         "Entrenamiento: días anteriores a 2023."
+        ],
+        [
+         "shift(7)",
+         "La demanda de hace siete días."
+        ],
+        [
+         "metricas(real, pred)",
+         "RMSE, MAE y R² con una misma función."
+        ],
+        [
+         "pred_media",
+         "Predecir siempre la media del entrenamiento."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 2922 días (2015-01-01 a 2022-12-31)\nPrueba:        731 días (2023-01-01 a 2024-12-31)\nDemanda media: 713.9 GWh en entrenamiento, 678.1 GWh en prueba\n\nReferencia                            RMSE     MAE\nSiempre la media                      75.8    61.0\nRepetir la semana anterior            43.3    29.9"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento / prueba",
+         "2.922 / 731 días"
+        ],
+        [
+         "Demanda media ent. / prueba",
+         "713,9 / 678,1 GWh"
+        ],
+        [
+         "RMSE de la semana anterior",
+         "43,3 GWh"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos días tiene el entrenamiento?",
+      "ok": "2.922 (2015–2022)",
+      "mal": [
+       "731",
+       "3.653",
+       "365"
+      ],
+      "exp": "Ocho años."
+     },
+     {
+      "q": "¿Y la prueba?",
+      "ok": "731 días (2023–2024)",
+      "mal": [
+       "2.922",
+       "365",
+       "3.653"
+      ],
+      "exp": "Dos años."
+     },
+     {
+      "q": "¿Por qué se separa por fecha?",
+      "ok": "Porque es una serie de tiempo y queremos medir el futuro",
+      "mal": [
+       "Por estética",
+       "Para ahorrar",
+       "Por obligación"
+      ],
+      "exp": "No se mezcla."
+     },
+     {
+      "q": "¿Qué hace shift(7)?",
+      "ok": "Trae el valor de hace siete días",
+      "mal": [
+       "Suma 7",
+       "Borra 7 filas",
+       "Dibuja"
+      ],
+      "exp": "Referencia ingenua."
+     },
+     {
+      "q": "¿Qué RMSE tiene predecir siempre la media?",
+      "ok": "75,8 GWh",
+      "mal": [
+       "43,3",
+       "0",
+       "10"
+      ],
+      "exp": "El suelo más bajo."
+     },
+     {
+      "q": "¿Y repetir la semana anterior?",
+      "ok": "43,3 GWh",
+      "mal": [
+       "75,8",
+       "0",
+       "100"
+      ],
+      "exp": "Una referencia más exigente."
+     },
+     {
+      "q": "¿Por qué es más exigente repetir la semana anterior?",
+      "ok": "Porque usa un dato muy informativo: lo ocurrido hace siete días",
+      "mal": [
+       "Por estética",
+       "Porque es lento",
+       "No lo es"
+      ],
+      "exp": "Capta el calendario."
+     },
+     {
+      "q": "¿Qué información tendrá nuestro modelo?",
+      "ok": "Solo temperatura y calendario",
+      "mal": [
+       "La semana anterior",
+       "El precio",
+       "El futuro"
+      ],
+      "exp": "Más difícil."
+     },
+     {
+      "q": "¿Qué demanda media tiene la prueba?",
+      "ok": "678,1 GWh",
+      "mal": [
+       "713,9",
+       "800",
+       "500"
+      ],
+      "exp": "Menor que el entrenamiento."
+     },
+     {
+      "q": "¿Qué consecuencia tiene esa diferencia?",
+      "ok": "Que un modelo no actualizado se equivocará",
+      "mal": [
+       "Ninguna",
+       "Que irá mejor",
+       "Que no hay prueba"
+      ],
+      "exp": "El nivel cambió."
+     },
+     {
+      "q": "¿Qué es el MAE?",
+      "ok": "El error absoluto medio",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El mínimo"
+      ],
+      "exp": "61,0 GWh para la media."
+     },
+     {
+      "q": "¿Por qué se fijan referencias?",
+      "ok": "Para saber si el modelo aporta algo",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "Mínimos a superar."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Punto de partida: la temperatura sola",
+   "fuente": "Cuaderno de Colab · Demanda eléctrica según la temperatura (REE y Open-Meteo)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ajustar una recta con la temperatura y medirla con 2023–2024."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LinearRegression().fit y la función ajusta(), que usaremos con todos los modelos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Es la intuición de partida («más temperatura, más/menos demanda») y conviene ver con números por qué falla."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver un R² negativo en prueba: peor que predecir la media."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "La recta intenta decir «por cada grado más, la demanda cambia tanto». Pero con frío sube y con calor también sube: la recta se queda plana en el medio y no aporta nada."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "¿Puede un R² ser negativo?",
+       "x": "Sí, cuando el modelo lo hace peor que predecir siempre la media. Aquí ocurre en prueba: la recta (−0,36 GWh por °C) casi no se mueve y, además, la demanda de 2023–2024 es más baja que la de entrenamiento."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def ajusta(cols, nombre):\n    mod = LinearRegression().fit(ent[cols], ent[\"demanda\"])\n    r_e = metricas(ent[\"demanda\"], mod.predict(ent[cols]))\n    r_p = metricas(prueba[\"demanda\"], mod.predict(prueba[cols]))\n    print(f\"{nombre:<30} RMSE ent. {r_e[0]:6.1f}   RMSE prueba {r_p[0]:6.1f}   MAE prueba {r_p[1]:6.1f}   R² prueba {r_p[2]:+.3f}\")\n    return mod\n\nm_temp = ajusta([\"temperatura\"], \"Solo la temperatura\")\nprint(f\"\\nPendiente: {m_temp.coef_[0]:+.2f} GWh por cada °C de más (intercepto {m_temp.intercept_:.1f} GWh)\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "def ajusta(cols, nombre)",
+         "Ajusta, mide en entrenamiento y en prueba, e imprime."
+        ],
+        [
+         "LinearRegression().fit(...)",
+         "Aprende la recta con el entrenamiento."
+        ],
+        [
+         "m_temp.coef_[0]",
+         "Pendiente: GWh por °C."
+        ],
+        [
+         "r2 prueba",
+         "Si es negativo, es peor que la media."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Solo la temperatura            RMSE ent.   71.3   RMSE prueba   75.7   MAE prueba   60.9   R² prueba -0.286\n\nPendiente: -0.36 GWh por cada °C de más (intercepto 719.9 GWh)"
+      },
+      {
+       "t": "leer",
+       "ver": "El R² de prueba",
+       "leer": "Mira el signo.",
+       "dice": "−0,286: peor que predecir siempre la media.",
+       "ojo": "La temperatura sola, como recta, no sirve para esta demanda."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "RMSE entren. / prueba",
+         "71,3 / 75,7 GWh"
+        ],
+        [
+         "MAE prueba",
+         "60,9 GWh"
+        ],
+        [
+         "R² prueba",
+         "−0,286"
+        ],
+        [
+         "Pendiente",
+         "−0,36 GWh por °C"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué R² tiene la temperatura sola en prueba?",
+      "ok": "−0,286",
+      "mal": [
+       "0,95",
+       "0,5",
+       "1,0"
+      ],
+      "exp": "Peor que la media."
+     },
+     {
+      "q": "¿Qué significa un R² negativo?",
+      "ok": "Que el modelo es peor que predecir siempre la media",
+      "mal": [
+       "Que es perfecto",
+       "Que hay un error",
+       "Nada"
+      ],
+      "exp": "Mal ajuste."
+     },
+     {
+      "q": "¿Qué RMSE tiene en prueba?",
+      "ok": "75,7 GWh",
+      "mal": [
+       "43,3",
+       "28,8",
+       "0"
+      ],
+      "exp": "Como la media."
+     },
+     {
+      "q": "¿Por qué falla la recta?",
+      "ok": "Porque la relación es una U",
+      "mal": [
+       "Por falta de datos",
+       "Por un error",
+       "Por la unidad"
+      ],
+      "exp": "Sube con frío y con calor."
+     },
+     {
+      "q": "¿Qué pendiente da?",
+      "ok": "−0,36 GWh por °C",
+      "mal": [
+       "+13",
+       "−100",
+       "0,36 MW"
+      ],
+      "exp": "Casi plana."
+     },
+     {
+      "q": "¿Qué hace la función ajusta()?",
+      "ok": "Ajusta, mide y escribe métricas",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "Comparación justa."
+     },
+     {
+      "q": "¿Supera a la semana anterior?",
+      "ok": "No: 75,7 frente a 43,3 GWh",
+      "mal": [
+       "Sí",
+       "Igual",
+       "Casi"
+      ],
+      "exp": "Mucho peor."
+     },
+     {
+      "q": "¿Qué otra causa agrava el fallo en prueba?",
+      "ok": "Que la demanda media bajó",
+      "mal": [
+       "Que haya más datos",
+       "El color",
+       "Nada"
+      ],
+      "exp": "Cambio de nivel."
+     },
+     {
+      "q": "¿Qué aprendemos de este paso?",
+      "ok": "Que un modelo sencillo mal elegido puede ser inútil",
+      "mal": [
+       "Que la temperatura no importa",
+       "Que hay que borrar datos",
+       "Nada"
+      ],
+      "exp": "Hay que crear mejores variables."
+     },
+     {
+      "q": "¿Qué crearemos a continuación?",
+      "ok": "Grados de frío y de calor",
+      "mal": [
+       "Una red",
+       "Más ruido",
+       "Menos datos"
+      ],
+      "exp": "Paso 6."
+     },
+     {
+      "q": "¿Qué sentido tiene la pendiente negativa?",
+      "ok": "Casi nada: promedia dos efectos opuestos",
+      "mal": [
+       "Que más calor baja la demanda",
+       "Es exacta",
+       "Es imposible"
+      ],
+      "exp": "Se compensan."
+     },
+     {
+      "q": "¿Es la temperatura irrelevante?",
+      "ok": "No: importa, pero de forma curva",
+      "mal": [
+       "Sí",
+       "A veces",
+       "Siempre"
+      ],
+      "exp": "Lo veremos en el paso 6."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Frío y calor: crear variables con la forma de la U",
+   "fuente": "Cuaderno de Colab · Demanda eléctrica según la temperatura (REE y Open-Meteo)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Sustituir la temperatura por dos variables: grados de frío por debajo de 15 °C y grados de calor por encima de 20 °C."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "(15 − temperatura).clip(lower=0) y (temperatura − 20).clip(lower=0); los umbrales se eligen con una pequeña búsqueda sobre el entrenamiento."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una recta no dobla, pero dos rectas pegadas forman una «V» que aproxima la «U»: cada rama tiene su propia pendiente."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Pasar de R² = −0,29 a +0,07 con la misma regresión lineal, solo cambiando las variables."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Efecto (GWh)",
+        "Cómo se lee"
+       ],
+       "filas": [
+        [
+         "Grado de frío (por debajo de 15 °C)",
+         "+13,8",
+         "Cada grado de frío añade 13,8 GWh al día"
+        ],
+        [
+         "Grado de calor (por encima de 20 °C)",
+         "+14,3",
+         "Cada grado de calor añade 14,3 GWh al día"
+        ]
+       ],
+       "pie": null,
+       "nota": "RMSE en prueba: 64,6 GWh; R² = +0,065."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es la idea de los «grados-día» que usan los ingenieros de climatización: no importa la temperatura sin más, importa cuánto se aleja de la zona de confort. Cada grado de frío o de calor fuera de esa zona cuesta energía."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Los umbrales también se aprenden",
+       "x": "Se eligieron mirando solo el entrenamiento. Si se hubieran elegido con los datos de prueba, la mejora sería artificial. El mismo cuidado que con los coeficientes."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# La demanda sube con el frío (calefacción) y con el calor (aire acondicionado): forma de «U».\n# Creamos dos variables: grados de frío por debajo de un umbral y grados de calor por encima de otro.\ndef grados(tabla, frio, calor):\n    return pd.DataFrame({\"frio\": (frio - tabla[\"temperatura\"]).clip(lower=0),\n                         \"calor\": (tabla[\"temperatura\"] - calor).clip(lower=0)})\n\n# Elegimos los umbrales mirando SOLO el entrenamiento\nmejor = None\nfor frio in range(13, 20):\n    for calor in range(19, 26):\n        if calor <= frio: continue\n        g = grados(ent, frio, calor)\n        e = metricas(ent[\"demanda\"], LinearRegression().fit(g, ent[\"demanda\"]).predict(g))[0]\n        if mejor is None or e < mejor[0]: mejor = (e, frio, calor)\n_, FRIO, CALOR = mejor\nprint(f\"Umbrales elegidos con el entrenamiento: frío por debajo de {FRIO} °C, calor por encima de {CALOR} °C\")\n\nfor tabla in (ent, prueba):\n    tabla[[\"frio\", \"calor\"]] = grados(tabla, FRIO, CALOR)\nm_grados = ajusta([\"frio\", \"calor\"], \"Grados de frío y de calor\")\nprint(f\"\\nCada grado de frío añade {m_grados.coef_[0]:+.1f} GWh y cada grado de calor {m_grados.coef_[1]:+.1f} GWh\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "(frio - temperatura).clip(lower=0)",
+         "Grados por debajo del umbral de frío; 0 si hace más calor."
+        ],
+        [
+         "(temperatura - calor).clip(lower=0)",
+         "Grados por encima del umbral de calor; 0 si hace menos."
+        ],
+        [
+         "for frio ... for calor ...",
+         "Prueba parejas de umbrales y se queda con la de menor error en entrenamiento."
+        ],
+        [
+         "ent[['frio','calor']] = ...",
+         "Añade las dos variables nuevas a cada tabla."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Umbrales elegidos con el entrenamiento: frío por debajo de 15 °C, calor por encima de 20 °C\nGrados de frío y de calor      RMSE ent.   60.8   RMSE prueba   64.6   MAE prueba   46.7   R² prueba +0.065\n\nCada grado de frío añade +13.8 GWh y cada grado de calor +14.3 GWh"
+      },
+      {
+       "t": "leer",
+       "ver": "Los dos coeficientes",
+       "leer": "Compara +13,8 y +14,3.",
+       "dice": "Frío y calor cuestan casi lo mismo por grado: la U es casi simétrica.",
+       "ojo": "Aún falta mucho: el R² solo llega a 0,065, porque falta el calendario."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Umbrales",
+         "15 °C (frío) y 20 °C (calor)"
+        ],
+        [
+         "RMSE prueba",
+         "64,6 GWh"
+        ],
+        [
+         "R² prueba",
+         "+0,065"
+        ],
+        [
+         "Efecto por grado",
+         "+13,8 (frío) y +14,3 (calor) GWh"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué umbral de frío se elige?",
+      "ok": "15 °C",
+      "mal": [
+       "5 °C",
+       "25 °C",
+       "0 °C"
+      ],
+      "exp": "Con el entrenamiento."
+     },
+     {
+      "q": "¿Y el de calor?",
+      "ok": "20 °C",
+      "mal": [
+       "10 °C",
+       "30 °C",
+       "40 °C"
+      ],
+      "exp": "Con el entrenamiento."
+     },
+     {
+      "q": "¿Qué es un grado de frío aquí?",
+      "ok": "Un grado por debajo de 15 °C",
+      "mal": [
+       "Un grado bajo cero",
+       "Un grado sobre 20",
+       "Un grado cualquiera"
+      ],
+      "exp": "Distancia a la zona de confort."
+     },
+     {
+      "q": "¿Para qué sirve clip(lower=0)?",
+      "ok": "Para que valga 0 cuando no hace frío (o calor)",
+      "mal": [
+       "Para sumar",
+       "Para dibujar",
+       "Para borrar"
+      ],
+      "exp": "Evita valores negativos."
+     },
+     {
+      "q": "¿Cuánto añade cada grado de frío?",
+      "ok": "13,8 GWh",
+      "mal": [
+       "0,36",
+       "138",
+       "1"
+      ],
+      "exp": "Más calefacción."
+     },
+     {
+      "q": "¿Y cada grado de calor?",
+      "ok": "14,3 GWh",
+      "mal": [
+       "0,36",
+       "143",
+       "1"
+      ],
+      "exp": "Más aire acondicionado."
+     },
+     {
+      "q": "¿Qué R² se alcanza en prueba?",
+      "ok": "+0,065",
+      "mal": [
+       "−0,286",
+       "0,9",
+       "1"
+      ],
+      "exp": "Mejora, pero poco."
+     },
+     {
+      "q": "¿Por qué mejora respecto a la recta?",
+      "ok": "Porque dos variables permiten una forma de V",
+      "mal": [
+       "Por azar",
+       "Por tener más datos",
+       "Por un error"
+      ],
+      "exp": "Aproxima la U."
+     },
+     {
+      "q": "¿Con qué datos se eligen los umbrales?",
+      "ok": "Solo con el entrenamiento",
+      "mal": [
+       "Con la prueba",
+       "Con ambos",
+       "Al azar"
+      ],
+      "exp": "Para no hacer trampa."
+     },
+     {
+      "q": "¿Sigue siendo una regresión lineal?",
+      "ok": "Sí: lineal en las variables nuevas",
+      "mal": [
+       "No",
+       "Una red",
+       "Un árbol"
+      ],
+      "exp": "Se reutiliza LinearRegression."
+     },
+     {
+      "q": "¿Qué idea de ingeniería recuerda?",
+      "ok": "Los grados-día de climatización",
+      "mal": [
+       "La ley de Ohm",
+       "El efecto Doppler",
+       "Nada"
+      ],
+      "exp": "Distancia al confort."
+     },
+     {
+      "q": "¿Qué falta aún?",
+      "ok": "El calendario: días y festivos",
+      "mal": [
+       "Más grados",
+       "Una red",
+       "Nada"
+      ],
+      "exp": "Paso 7."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "El calendario: día de la semana y festivos",
+   "fuente": "Cuaderno de Colab · Demanda eléctrica según la temperatura (REE y Open-Meteo)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Añadir seis variables de día de la semana (el lunes es la referencia) y una de festivo nacional."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Variables 0/1 con (dayofweek == i) y el paquete holidays para los festivos de España."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un domingo se consume 108 GWh menos que un lunes y un festivo, 129 menos. Es un efecto casi tan grande como el clima."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Subir el R² de prueba de 0,07 a 0,58."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Efecto frente a un lunes (GWh)"
+       ],
+       "filas": [
+        [
+         "martes",
+         "+19,4"
+        ],
+        [
+         "miércoles",
+         "+22,5"
+        ],
+        [
+         "jueves",
+         "+19,3"
+        ],
+        [
+         "viernes",
+         "+14,7"
+        ],
+        [
+         "sábado",
+         "−58,6"
+        ],
+        [
+         "domingo",
+         "−107,8"
+        ],
+        [
+         "festivo nacional",
+         "−128,9"
+        ]
+       ],
+       "pie": null,
+       "nota": "RMSE en prueba: 46,6 GWh con los días y 43,1 con los festivos; R² = 0,513 y 0,584."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El modelo aprende un «código de calendario»: de martes a jueves se consume algo más que el lunes; el fin de semana, mucho menos; y un festivo cae aún más que un domingo, porque la actividad se detiene."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Festivos solo nacionales",
+       "x": "El paquete holidays solo conoce los festivos nacionales. Los autonómicos, los puentes y la Navidad (como el 26 de diciembre) no están: ahí el modelo se equivocará más. Lo comprobaremos en el paso 9."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "es = holidays.Spain(years=range(2015, 2025))                  # festivos nacionales de España\nfor tabla in (ent, prueba):\n    tabla[\"festivo\"] = tabla[\"fecha\"].dt.date.map(lambda d: d in es).astype(int)\n    for i, nombre in enumerate([\"lunes\", \"martes\", \"miercoles\", \"jueves\", \"viernes\", \"sabado\", \"domingo\"]):\n        if i > 0:                                              # el lunes es la referencia\n            tabla[nombre] = (tabla[\"fecha\"].dt.dayofweek == i).astype(int)\ndias = [\"martes\", \"miercoles\", \"jueves\", \"viernes\", \"sabado\", \"domingo\"]\n\nprint(\"Festivos nacionales en entrenamiento:\", ent[\"festivo\"].sum(), \"  en prueba:\", prueba[\"festivo\"].sum())\nm_dias = ajusta([\"frio\", \"calor\"] + dias, \"+ día de la semana\")\nm_fest = ajusta([\"frio\", \"calor\"] + dias + [\"festivo\"], \"+ festivos\")\nprint(\"\\nEfecto de cada día frente al lunes y del festivo (GWh):\")\nfor c, v in zip(dias + [\"festivo\"], m_fest.coef_[2:]):\n    print(f\"   {c:<10}{v:>+8.1f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "holidays.Spain(years=...)",
+         "Calendario de festivos nacionales."
+        ],
+        [
+         "fecha.dt.date.map(lambda d: d in es)",
+         "1 si el día es festivo, 0 si no."
+        ],
+        [
+         "(dayofweek == i).astype(int)",
+         "Una columna 0/1 por cada día de la semana."
+        ],
+        [
+         "m_fest.coef_[2:]",
+         "Efecto de cada día y del festivo."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Festivos nacionales en entrenamiento: 68   en prueba: 18\n+ día de la semana             RMSE ent.   40.2   RMSE prueba   46.6   MAE prueba   35.8   R² prueba +0.513\n+ festivos                     RMSE ent.   35.2   RMSE prueba   43.1   MAE prueba   35.6   R² prueba +0.584\n\nEfecto de cada día frente al lunes y del festivo (GWh):\n   martes       +19.4\n   miercoles    +22.5\n   jueves       +19.3\n   viernes      +14.7\n   sabado       -58.6\n   domingo     -107.8\n   festivo     -128.9"
+      },
+      {
+       "t": "leer",
+       "ver": "Los efectos",
+       "leer": "Mira los signos y tamaños.",
+       "dice": "De martes a jueves, +19 a +23 GWh; sábado −59, domingo −108 y festivo −129.",
+       "ojo": "El calendario mueve más demanda que 8 °C de frío: es una variable de primer orden."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Festivos en entrenamiento / prueba",
+         "68 / 18"
+        ],
+        [
+         "R² con días",
+         "+0,513"
+        ],
+        [
+         "R² con festivos",
+         "+0,584"
+        ],
+        [
+         "Efecto del domingo",
+         "−107,8 GWh"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué día es la referencia?",
+      "ok": "El lunes",
+      "mal": [
+       "El domingo",
+       "El martes",
+       "Ninguno"
+      ],
+      "exp": "Los demás se miden frente a él."
+     },
+     {
+      "q": "¿Cuánto baja el domingo frente al lunes?",
+      "ok": "107,8 GWh",
+      "mal": [
+       "10",
+       "1.078",
+       "0"
+      ],
+      "exp": "Menos actividad."
+     },
+     {
+      "q": "¿Y un festivo?",
+      "ok": "128,9 GWh",
+      "mal": [
+       "12",
+       "1.289",
+       "0"
+      ],
+      "exp": "Más que un domingo."
+     },
+     {
+      "q": "¿Qué R² se alcanza con días y festivos?",
+      "ok": "+0,584",
+      "mal": [
+       "−0,29",
+       "0,9",
+       "1"
+      ],
+      "exp": "Gran mejora."
+     },
+     {
+      "q": "¿Qué paquete da los festivos?",
+      "ok": "holidays",
+      "mal": [
+       "pandas",
+       "numpy",
+       "scipy"
+      ],
+      "exp": "Spain(years=...)."
+     },
+     {
+      "q": "¿Qué es una variable 0/1?",
+      "ok": "Una columna que vale 1 si se cumple la condición y 0 si no",
+      "mal": [
+       "Un decimal",
+       "Una fecha",
+       "Un gráfico"
+      ],
+      "exp": "También llamada «dummy»."
+     },
+     {
+      "q": "¿Por qué no hay columna para el lunes?",
+      "ok": "Porque es la referencia: ya queda implícito",
+      "mal": [
+       "Por olvido",
+       "Por un error",
+       "Porque es festivo"
+      ],
+      "exp": "Evita redundancia."
+     },
+     {
+      "q": "¿Qué limitación tiene holidays.Spain?",
+      "ok": "Solo conoce festivos nacionales",
+      "mal": [
+       "Ninguna",
+       "Conoce todos",
+       "No funciona"
+      ],
+      "exp": "Faltan autonómicos y puentes."
+     },
+     {
+      "q": "¿Cuántos festivos nacionales hay en prueba?",
+      "ok": "18",
+      "mal": [
+       "1",
+       "100",
+       "0"
+      ],
+      "exp": "Dos años."
+     },
+     {
+      "q": "¿Qué efecto tiene un martes frente al lunes?",
+      "ok": "+19,4 GWh",
+      "mal": [
+       "−19",
+       "+194",
+       "0"
+      ],
+      "exp": "Algo más de actividad."
+     },
+     {
+      "q": "¿Qué día tiene menos demanda de la semana?",
+      "ok": "El domingo",
+      "mal": [
+       "El lunes",
+       "El jueves",
+       "El martes"
+      ],
+      "exp": "−107,8 frente al lunes."
+     },
+     {
+      "q": "¿Qué falta todavía?",
+      "ok": "La tendencia: el nivel baja con los años",
+      "mal": [
+       "Más grados",
+       "Una red",
+       "Nada"
+      ],
+      "exp": "Paso 8."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Tendencia de los años y comparación con la semana anterior",
+   "fuente": "Cuaderno de Colab · Demanda eléctrica según la temperatura (REE y Open-Meteo)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Añadir una variable de tendencia (años desde 2015) y compararse con la referencia «repetir la semana anterior»."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "anios = días desde el 1 de enero de 2015 ÷ 365,25."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La demanda media baja con los años (eficiencia, autoconsumo, actividad). Sin tendencia, el modelo calcula como si siguiéramos en 2015–2022."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Llegar a R² = 0,815 y a un error de 28,8 GWh, mejor que los 43,3 de la semana anterior sin usar la demanda de la semana anterior."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "RMSE prueba (GWh)",
+        "MAE prueba (GWh)",
+        "R² prueba"
+       ],
+       "filas": [
+        [
+         "Solo la temperatura",
+         "75,7",
+         "60,9",
+         "−0,286"
+        ],
+        [
+         "+ grados de frío y de calor",
+         "64,6",
+         "46,7",
+         "+0,065"
+        ],
+        [
+         "+ día de la semana",
+         "46,6",
+         "35,8",
+         "+0,513"
+        ],
+        [
+         "+ festivos",
+         "43,1",
+         "35,6",
+         "+0,584"
+        ],
+        [
+         "+ tendencia de los años",
+         "28,8",
+         "21,2",
+         "+0,815"
+        ],
+        [
+         "Repetir la semana anterior",
+         "43,3",
+         "29,9",
+         "+0,579"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Cada variable añadida explica una parte de la demanda: el clima, el día, el festivo y el ritmo al que baja el consumo con los años. Juntas llegan más lejos que repetir lo que pasó hace una semana, sin conocer nada de esa semana."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La tendencia es una apuesta",
+       "x": "El modelo supone que el descenso de −5,9 GWh por año continúa en 2023 y 2024. Ha funcionado, pero extrapolar una tendencia es arriesgado: un cambio de política, de economía o de clima la rompería, como pasó en 2020."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "for tabla in (ent, prueba):\n    tabla[\"anios\"] = (tabla[\"fecha\"] - pd.Timestamp(\"2015-01-01\")).dt.days / 365.25   # años desde el inicio\ncols = [\"frio\", \"calor\"] + dias + [\"festivo\", \"anios\"]\nm_final = ajusta(cols, \"+ tendencia de los años\")\nprint(f\"\\nLa tendencia vale {m_final.coef_[-1]:+.1f} GWh al año (en entrenamiento)\")\nprint()\n\npred = m_final.predict(prueba[cols])\nr_f = metricas(prueba[\"demanda\"], pred)\nr_s = metricas(prueba[\"demanda\"], semana)\nprint(f\"{'Modelo':<34}{'RMSE':>8}{'MAE':>8}{'R²':>8}\")\nprint(f\"{'Repetir la semana anterior':<34}{r_s[0]:>8.1f}{r_s[1]:>8.1f}{r_s[2]:>8.3f}\")\nprint(f\"{'Modelo final (sin demanda previa)':<34}{r_f[0]:>8.1f}{r_f[1]:>8.1f}{r_f[2]:>8.3f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "(fecha - 2015-01-01).dt.days / 365,25",
+         "Años transcurridos desde el inicio: la tendencia."
+        ],
+        [
+         "m_final.coef_[-1]",
+         "Cuántos GWh cambia la demanda cada año."
+        ],
+        [
+         "metricas(real, semana)",
+         "El error de la referencia, con la misma función."
+        ],
+        [
+         "pred",
+         "Predicciones del modelo final sobre 2023–2024."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "+ tendencia de los años        RMSE ent.   32.4   RMSE prueba   28.8   MAE prueba   21.2   R² prueba +0.815\n\nLa tendencia vale -5.9 GWh al año (en entrenamiento)\n\nModelo                                RMSE     MAE      R²\nRepetir la semana anterior            43.3    29.9   0.579\nModelo final (sin demanda previa)     28.8    21.2   0.815"
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Cada punto es un día de 2023 o 2024: demanda predicha (horizontal) frente a real (vertical)."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla final",
+       "leer": "Compara el modelo final con la semana anterior.",
+       "dice": "28,8 frente a 43,3 GWh de RMSE, y 21,2 frente a 29,9 de MAE.",
+       "ojo": "Un modelo con temperatura y calendario bate a la referencia sin saber la demanda previa."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Tendencia",
+         "−5,9 GWh al año"
+        ],
+        [
+         "RMSE / MAE / R² del modelo final",
+         "28,8 / 21,2 / 0,815"
+        ],
+        [
+         "RMSE de la semana anterior",
+         "43,3 GWh"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué RMSE tiene el modelo final?",
+      "ok": "28,8 GWh",
+      "mal": [
+       "43,3",
+       "75,7",
+       "0"
+      ],
+      "exp": "El mejor del proyecto."
+     },
+     {
+      "q": "¿Qué R² tiene en prueba?",
+      "ok": "0,815",
+      "mal": [
+       "0,5",
+       "1,0",
+       "−0,29"
+      ],
+      "exp": "Explica el 81,5 %."
+     },
+     {
+      "q": "¿Supera a repetir la semana anterior?",
+      "ok": "Sí: 28,8 frente a 43,3 GWh",
+      "mal": [
+       "No",
+       "Igual",
+       "Casi"
+      ],
+      "exp": "Y sin usar demanda previa."
+     },
+     {
+      "q": "¿Cuánto cambia la demanda cada año según el modelo?",
+      "ok": "−5,9 GWh",
+      "mal": [
+       "+5,9",
+       "−59",
+       "0"
+      ],
+      "exp": "Tendencia descendente."
+     },
+     {
+      "q": "¿Qué variable aporta la mayor mejora?",
+      "ok": "La tendencia (RMSE de 43,1 a 28,8)",
+      "mal": [
+       "Los festivos",
+       "Los grados de calor",
+       "Ninguna"
+      ],
+      "exp": "Corrige el nivel."
+     },
+     {
+      "q": "¿Qué riesgo tiene la tendencia?",
+      "ok": "Que se rompa en el futuro",
+      "mal": [
+       "Ninguno",
+       "Que sea lenta",
+       "Que sea cara"
+      ],
+      "exp": "Extrapolación."
+     },
+     {
+      "q": "¿Qué es la variable anios?",
+      "ok": "Años transcurridos desde el 1 de enero de 2015",
+      "mal": [
+       "El año de la fecha",
+       "La edad",
+       "Un festivo"
+      ],
+      "exp": "Tendencia lineal."
+     },
+     {
+      "q": "¿Por qué baja la demanda con los años?",
+      "ok": "Eficiencia, autoconsumo, actividad…",
+      "mal": [
+       "Por la unidad",
+       "Por azar",
+       "Por Python"
+      ],
+      "exp": "Causas posibles; el modelo solo la mide."
+     },
+     {
+      "q": "¿Qué MAE tiene el modelo final?",
+      "ok": "21,2 GWh",
+      "mal": [
+       "29,9",
+       "60,9",
+       "0"
+      ],
+      "exp": "Error típico."
+     },
+     {
+      "q": "¿Se usó la demanda de la semana anterior en el modelo?",
+      "ok": "No",
+      "mal": [
+       "Sí",
+       "Solo los lunes",
+       "Siempre"
+      ],
+      "exp": "Solo temperatura y calendario."
+     },
+     {
+      "q": "¿Qué pasó en 2020 con la tendencia?",
+      "ok": "Se rompió por la pandemia",
+      "mal": [
+       "Nada",
+       "Subió",
+       "No hay 2020"
+      ],
+      "exp": "Un aviso de los límites."
+     },
+     {
+      "q": "¿Qué enseña la tabla?",
+      "ok": "Que cada variable añadida mejora y que juntas superan a la referencia",
+      "mal": [
+       "Que sobran variables",
+       "Que no hace falta calendario",
+       "Nada"
+      ],
+      "exp": "Ingeniería de variables."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Dónde se equivoca el modelo",
+   "fuente": "Cuaderno de Colab · Demanda eléctrica según la temperatura (REE y Open-Meteo)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver el error por año, por tipo de día y por estación, y los tres días peor predichos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Errores con signo y absolutos con groupby."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un R² alto no basta: hay que saber cuándo falla para no fiarse justo entonces."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Detectar el sesgo de 2023, los festivos mal captados y las fechas especiales."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Agrupación",
+        "Error absoluto medio (GWh)"
+       ],
+       "filas": [
+        [
+         "Año 2023",
+         "23,2 (con signo −12,7)"
+        ],
+        [
+         "Año 2024",
+         "19,1 (con signo +6,0)"
+        ],
+        [
+         "Días laborables",
+         "21,7"
+        ],
+        [
+         "Fines de semana",
+         "17,8"
+        ],
+        [
+         "Festivos nacionales",
+         "44,4"
+        ],
+        [
+         "Invierno",
+         "27,9"
+        ],
+        [
+         "Primavera / verano / otoño",
+         "19,4 / 20,5 / 16,9"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Día",
+        "Demanda real (GWh)",
+        "Error (GWh)",
+        "Por qué"
+       ],
+       "filas": [
+        [
+         "26-12-2023",
+         "654,7",
+         "−140,2",
+         "Navidad: no es festivo nacional en el calendario"
+        ],
+        [
+         "12-10-2024",
+         "589,3",
+         "+126,7",
+         "Fiesta nacional en sábado"
+        ],
+        [
+         "06-04-2023",
+         "564,9",
+         "−123,4",
+         "Jueves Santo: festivo en muchas regiones"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El modelo falla más cuando el calendario es especial y menos cuando es ordinario: festivos, Semana Santa y Navidad. Y en invierno, cuando la temperatura pesa más y el frío no es siempre igual en toda España."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El sesgo de 2023",
+       "x": "Con signo −12,7 en 2023: el modelo predijo demasiada demanda ese año (error = real − predicho, negativo). La tendencia lineal aún no caía lo bastante deprisa. En 2024 el sesgo se corrige."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "prueba[\"error\"] = prueba[\"demanda\"] - pred\nprint(\"Error medio con signo y absoluto por año de prueba (GWh):\")\nfor anio, g in prueba.groupby(prueba[\"fecha\"].dt.year):\n    print(f\"   {anio}: con signo {g['error'].mean():+6.1f}   absoluto {g['error'].abs().mean():6.1f}\")\nprint()\nprint(\"Error absoluto medio según el tipo de día (GWh):\")\ntipo = np.where(prueba[\"festivo\"] == 1, \"festivo\", np.where(prueba[\"fecha\"].dt.dayofweek >= 5, \"fin de semana\", \"laborable\"))\nprint(prueba.groupby(tipo)[\"error\"].apply(lambda e: e.abs().mean()).round(1).to_string())\nprint()\nprint(\"Error absoluto medio por estación (GWh):\")\nest = prueba[\"fecha\"].dt.month.map({12: \"invierno\", 1: \"invierno\", 2: \"invierno\", 3: \"primavera\", 4: \"primavera\", 5: \"primavera\", 6: \"verano\", 7: \"verano\", 8: \"verano\"}).fillna(\"otoño\")\nprint(prueba.groupby(est)[\"error\"].apply(lambda e: e.abs().mean()).round(1).to_string())\nprint()\nprint(\"Los 3 días peor predichos:\")\npeor = prueba.reindex(prueba[\"error\"].abs().sort_values(ascending=False).index).head(3)\nprint(peor[[\"fecha\", \"demanda\", \"temperatura\", \"festivo\", \"error\"]].round(1).to_string(index=False))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "prueba['error'] = real - pred",
+         "Error con signo: negativo = el modelo predijo de más."
+        ],
+        [
+         "groupby(año)",
+         "Error por año de prueba."
+        ],
+        [
+         "np.where(festivo, ..., ...)",
+         "Clasifica cada día: festivo, fin de semana o laborable."
+        ],
+        [
+         "sort_values(abs).head(3)",
+         "Los tres días con mayor error."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Error medio con signo y absoluto por año de prueba (GWh):\n   2023: con signo  -12.7   absoluto   23.2\n   2024: con signo   +6.0   absoluto   19.1\n\nError absoluto medio según el tipo de día (GWh):\nfestivo          44.4\nfin de semana    17.8\nlaborable        21.7\n\nError absoluto medio por estación (GWh):\nfecha\ninvierno     27.9\notoño        16.9\nprimavera    19.4\nverano       20.5\n\nLos 3 días peor predichos:\n     fecha  demanda  temperatura  festivo  error\n2023-12-26    654.7          6.3        0 -140.2\n2024-10-12    589.3         18.9        1  126.7\n2023-04-06    564.9         14.2        0 -123.4"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "r",
+       "titulo": "Errores del modelo final",
+       "x": "Errores (real − predicho) de los 731 días de prueba. Idealmente, una campana centrada en cero."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de los tres peores días",
+       "leer": "Mira las fechas.",
+       "dice": "Son Navidad, una fiesta en sábado y el Jueves Santo.",
+       "ojo": "Faltan festivos autonómicos, puentes y vacaciones en el calendario del modelo."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Error por año",
+         "2023: 23,2 / 2024: 19,1 GWh"
+        ],
+        [
+         "Error en festivos",
+         "44,4 GWh"
+        ],
+        [
+         "Peor día",
+         "26-12-2023 (−140,2 GWh)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿En qué tipo de día falla más el modelo?",
+      "ok": "En festivos nacionales (44,4 GWh)",
+      "mal": [
+       "Fines de semana",
+       "Laborables",
+       "Igual en todos"
+      ],
+      "exp": "Pocos ejemplos y calendario especial."
+     },
+     {
+      "q": "¿Qué estación tiene mayor error?",
+      "ok": "El invierno (27,9 GWh)",
+      "mal": [
+       "El otoño",
+       "El verano",
+       "Igual"
+      ],
+      "exp": "El frío pesa más."
+     },
+     {
+      "q": "¿Qué indica un error con signo negativo?",
+      "ok": "Que el modelo predijo más demanda de la real",
+      "mal": [
+       "Que predijo menos",
+       "Que acertó",
+       "Nada"
+      ],
+      "exp": "Error = real − predicho."
+     },
+     {
+      "q": "¿Qué sesgo se ve en 2023?",
+      "ok": "Predice de más (−12,7 GWh)",
+      "mal": [
+       "Predice de menos",
+       "Ninguno",
+       "Acierta"
+      ],
+      "exp": "La tendencia aún no baja lo bastante."
+     },
+     {
+      "q": "¿Por qué falla el 26 de diciembre de 2023?",
+      "ok": "Porque la Navidad no está en el calendario del modelo como festivo",
+      "mal": [
+       "Por la temperatura",
+       "Por azar",
+       "Por un error de datos"
+      ],
+      "exp": "Calendario incompleto."
+     },
+     {
+      "q": "¿Qué hace falta para mejorar los festivos?",
+      "ok": "Añadir festivos autonómicos, puentes y vacaciones",
+      "mal": [
+       "Más grados",
+       "Menos datos",
+       "Nada"
+      ],
+      "exp": "Ingeniería de variables."
+     },
+     {
+      "q": "¿Por qué no basta un R² alto?",
+      "ok": "Porque no dice cuándo y dónde falla",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Sí basta"
+      ],
+      "exp": "Hay que mirar el error."
+     },
+     {
+      "q": "¿Cuántos días peor predichos se muestran?",
+      "ok": "Tres",
+      "mal": [
+       "Uno",
+       "Diez",
+       "Cien"
+      ],
+      "exp": "Ordenados por error absoluto."
+     },
+     {
+      "q": "¿Qué hace groupby?",
+      "ok": "Agrupa filas por una condición",
+      "mal": [
+       "Borra filas",
+       "Dibuja",
+       "Suma todo"
+      ],
+      "exp": "Error por año, tipo o estación."
+     },
+     {
+      "q": "¿Qué error absoluto medio tienen los fines de semana?",
+      "ok": "17,8 GWh",
+      "mal": [
+       "44,4",
+       "27,9",
+       "0"
+      ],
+      "exp": "Bien predichos."
+     },
+     {
+      "q": "¿Qué día del año es siempre difícil?",
+      "ok": "Los festivos y vísperas",
+      "mal": [
+       "Los martes",
+       "Los lunes",
+       "Ninguno"
+      ],
+      "exp": "El calendario manda."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "Que hay que conocer los puntos débiles del modelo",
+      "mal": [
+       "Que no falla",
+       "Que hay que borrar días",
+       "Nada"
+      ],
+      "exp": "Honestidad."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Predecir un día y contar el resultado en cinco frases",
+   "fuente": "Cuaderno de Colab · Demanda eléctrica según la temperatura (REE y Open-Meteo)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Estimar la demanda de un día concreto con su rango del 95 % y resumir el proyecto en cinco frases."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Se construye la fila del día (frío, calor, día de la semana, festivo y tendencia) y el rango sale de los errores en prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una predicción sin rango da falsa precisión; y saber contar un resultado es parte del trabajo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un texto listo para informe o web."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Frase",
+        "Qué cuenta",
+        "Ejemplo del proyecto"
+       ],
+       "filas": [
+        [
+         "1. Pregunta",
+         "Qué queríamos saber",
+         "¿Cuánta electricidad se consume en un día según temperatura y calendario?"
+        ],
+        [
+         "2. Datos",
+         "Con qué lo estudiamos",
+         "3.653 días de demanda peninsular y temperatura de cinco ciudades"
+        ],
+        [
+         "3. Resultado",
+         "Qué salió, con números",
+         "Temperatura sola: R² −0,29; modelo final: 28,8 GWh y R² 0,81, mejor que la semana anterior (43,3)"
+        ],
+        [
+         "4. Limitaciones",
+         "Qué no se puede afirmar",
+         "Cinco ciudades, festivos nacionales y tendencia lineal extrapolada"
+        ],
+        [
+         "5. Conclusión",
+         "Qué hacer con ello",
+         "Variables de calendario y clima permiten estimar sin la semana anterior, con rango"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Frase que no debes escribir",
+       "x": "«La temperatura no influye en la demanda.» La correlación lineal es casi cero, pero el efecto es grande y en forma de U: la recta no lo ve, y el modelo con grados de frío y de calor sí."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "dia = pd.Timestamp(\"2025-01-14\")                             # un martes laborable de invierno\nt_dia = 4.0                                                  # temperatura media prevista (°C)\ncaso = pd.DataFrame({\"frio\": [max(FRIO - t_dia, 0)], \"calor\": [max(t_dia - CALOR, 0)],\n                     \"martes\": [int(dia.dayofweek == 1)], \"miercoles\": [int(dia.dayofweek == 2)], \"jueves\": [int(dia.dayofweek == 3)],\n                     \"viernes\": [int(dia.dayofweek == 4)], \"sabado\": [int(dia.dayofweek == 5)], \"domingo\": [int(dia.dayofweek == 6)],\n                     \"festivo\": [int(dia.date() in es)], \"anios\": [(dia - pd.Timestamp(\"2015-01-01\")).days / 365.25]})\nest = float(m_final.predict(caso[cols])[0])\nlo, hi = est + np.percentile(prueba[\"error\"], 2.5), est + np.percentile(prueba[\"error\"], 97.5)\nprint(f\"Día: {dia.date()} (martes, laborable), {t_dia} °C\")\nprint(f\"Demanda estimada: {est:.0f} GWh   (rango del 95 %: {lo:.0f} a {hi:.0f} GWh)\")\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿cuánta electricidad se consumirá en un día según la temperatura y el calendario?\")\nprint(f\"2. Datos: {len(df)} días de demanda peninsular (REE) y temperatura media de cinco ciudades (Open-Meteo), de 2015 a 2024.\")\nprint(f\"3. Resultado: la temperatura sola no sirve (R² = {metricas(prueba['demanda'], m_temp.predict(prueba[['temperatura']]))[2]:.2f}); con frío, calor, calendario y tendencia el error es de {r_f[0]:.1f} GWh (R² = {r_f[2]:.2f}), mejor que repetir la semana anterior ({r_s[0]:.1f}).\")\nprint(\"4. Limitaciones: temperatura de cinco ciudades, festivos solo nacionales y una tendencia lineal que se extrapola a 2023-2024.\")\nprint(\"5. Conclusión: conocer cómo actúan la temperatura y el calendario permite estimar la demanda sin saber nada de la semana anterior, siempre con un rango.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "caso = pd.DataFrame({...})",
+         "La fila de un día: frío, calor, día de la semana, festivo y tendencia."
+        ],
+        [
+         "m_final.predict(caso[cols])",
+         "Demanda estimada."
+        ],
+        [
+         "np.percentile(error, [2.5, 97.5])",
+         "Margen que deja fuera el 5 % de los errores mayores."
+        ],
+        [
+         "print(f'...')",
+         "Escribe cada frase con tus números."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Día: 2025-01-14 (martes, laborable), 4.0 °C\nDemanda estimada: 821 GWh   (rango del 95 %: 753 a 870 GWh)\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿cuánta electricidad se consumirá en un día según la temperatura y el calendario?\n2. Datos: 3653 días de demanda peninsular (REE) y temperatura media de cinco ciudades (Open-Meteo), de 2015 a 2024.\n3. Resultado: la temperatura sola no sirve (R² = -0.29); con frío, calor, calendario y tendencia el error es de 28.8 GWh (R² = 0.81), mejor que repetir la semana anterior (43.3).\n4. Limitaciones: temperatura de cinco ciudades, festivos solo nacionales y una tendencia lineal que se extrapola a 2023-2024.\n5. Conclusión: conocer cómo actúan la temperatura y el calendario permite estimar la demanda sin saber nada de la semana anterior, siempre con un rango."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Retos para consolidar",
+       "x": "1) Básico: cambia la temperatura del día a 25 °C y a 10 °C y compara. 2) Intermedio: prueba un día festivo (por ejemplo el 6 de enero de 2025). 3) Avanzado: añade la temperatura del día anterior como variable y mira si baja el error."
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Los puntos más alejados de la diagonal son los días más difíciles: festivos y fechas especiales."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Demanda estimada",
+         "821 GWh"
+        ],
+        [
+         "Rango del 95 %",
+         "753 a 870 GWh"
+        ],
+        [
+         "Resultado",
+         "28,8 GWh de error y R² = 0,81"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué demanda estima el modelo para el martes 14 de enero de 2025 a 4 °C?",
+      "ok": "821 GWh",
+      "mal": [
+       "500 GWh",
+       "300 GWh",
+       "1.000 GWh"
+      ],
+      "exp": "Resultado del cuaderno."
+     },
+     {
+      "q": "¿Entre qué valores queda el 95 %?",
+      "ok": "753 y 870 GWh",
+      "mal": [
+       "800 y 801",
+       "0 y 1.000",
+       "600 y 650"
+      ],
+      "exp": "Rango de predicción."
+     },
+     {
+      "q": "¿Cuántas frases tiene la plantilla?",
+      "ok": "Cinco",
+      "mal": [
+       "Tres",
+       "Diez",
+       "Una"
+      ],
+      "exp": "Pregunta, datos, resultado, limitaciones, conclusión."
+     },
+     {
+      "q": "¿Qué cuenta la frase 3?",
+      "ok": "El resultado con números",
+      "mal": [
+       "La pregunta",
+       "La licencia",
+       "El código"
+      ],
+      "exp": "R² y error."
+     },
+     {
+      "q": "¿Qué frase NO debes escribir?",
+      "ok": "«La temperatura no influye en la demanda»",
+      "mal": [
+       "«La demanda tiene forma de U»",
+       "«El calendario pesa mucho»",
+       "«Hay un rango del 95 %»"
+      ],
+      "exp": "El efecto existe pero es curvo."
+     },
+     {
+      "q": "¿Cómo se obtiene el rango?",
+      "ok": "De los errores del modelo en prueba",
+      "mal": [
+       "De una tabla",
+       "Del azar",
+       "De otro país"
+      ],
+      "exp": "Percentiles 2,5 y 97,5."
+     },
+     {
+      "q": "¿Qué limitación importante se anota?",
+      "ok": "Cinco ciudades, festivos nacionales y tendencia lineal",
+      "mal": [
+       "Ninguna",
+       "Son datos falsos",
+       "Son pocos días"
+      ],
+      "exp": "Alcance."
+     },
+     {
+      "q": "¿Qué mejora respecto a la semana anterior?",
+      "ok": "El RMSE baja de 43,3 a 28,8 GWh",
+      "mal": [
+       "No mejora",
+       "Se duplica",
+       "Cambia el dataset"
+      ],
+      "exp": "Sin usar la demanda previa."
+     },
+     {
+      "q": "¿Qué variable hizo la mayor mejora de todas?",
+      "ok": "La tendencia de los años, junto con el calendario",
+      "mal": [
+       "Los festivos solos",
+       "La temperatura sola",
+       "Ninguna"
+      ],
+      "exp": "Cada una aportó."
+     },
+     {
+      "q": "¿Qué proponen los retos?",
+      "ok": "Cambiar la temperatura, probar un festivo y añadir la temperatura del día anterior",
+      "mal": [
+       "Borrar datos",
+       "Cambiar de país",
+       "No hay retos"
+      ],
+      "exp": "Para consolidar."
+     },
+     {
+      "q": "¿Qué es una buena conclusión?",
+      "ok": "Decir qué se puede hacer con el resultado y qué no",
+      "mal": [
+       "Esconder límites",
+       "Repetir datos",
+       "No poner números"
+      ],
+      "exp": "Resultado más límites."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "El último proyecto de regresión (emisiones de una turbina de gas)",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Nivel avanzado."
+     }
+    ]
+   }
+  }
  }
 }

@@ -1648,25 +1648,27 @@
     {
       "id": "demanda-electrica",
       "titulo": "Demanda eléctrica según la temperatura",
-      "estado": "idea",
+      "estado": "proximo",
       "nivel": "medio",
       "area": "energía",
       "tipo": "Regresión",
       "tecnica": "Regresión múltiple con variables de calendario",
-      "descripcion": "Predecir la demanda eléctrica con datos abiertos de Red Eléctrica y la temperatura de AEMET.",
+      "descripcion": "Predecir la demanda eléctrica diaria de la península con la temperatura y el calendario, descubriendo por qué una recta con la temperatura falla y cómo la ingeniería de variables lo arregla.",
       "dataset": {
-        "nombre": "Red Eléctrica de España, datos abiertos (y AEMET OpenData)",
+        "nombre": "Demanda diaria de Red Eléctrica de España (REData) y temperatura de Open-Meteo, 2015-2024",
         "url": "https://www.ree.es/es/datos",
         "verificado": false
       },
-      "objetivo": "Aprender a descargar datos por API, unirlos y predecir con variables de temperatura y calendario.",
-      "datos": "Demanda horaria peninsular y temperatura de una estación meteorológica.",
+      "objetivo": "Aprender a crear variables con sentido físico (grados de frío y de calor, día de la semana, festivos, tendencia) y a evaluar una serie de tiempo con años que el modelo no ha visto, comparándola con repetir la semana anterior.",
+      "datos": "3.653 días (2015-2024) de demanda eléctrica peninsular (REE, entregada en MWh y pasada a GWh) y temperatura media diaria de cinco ciudades (Madrid, Barcelona, Valencia, Sevilla y Bilbao, de Open-Meteo, CC BY 4.0). Licencia de REE por verificar.",
       "herramientas": [
         "Python",
         "pandas",
-        "scikit-learn"
+        "matplotlib",
+        "scikit-learn",
+        "holidays"
       ],
-      "metrica": "MAE y RMSE frente a repetir la semana anterior.",
+      "metrica": "RMSE, MAE y R² en GWh sobre 2023-2024, frente a «siempre la media» y «repetir la semana anterior».",
       "esquema": [
         "Descargar la demanda y la temperatura.",
         "Unir las dos tablas por fecha y hora.",
@@ -1674,10 +1676,12 @@
         "Ajustar el modelo y compararlo con la referencia ingenua.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Depende de la disponibilidad de las APIs.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Con entrenamiento de 2015 a 2022 y prueba de 2023 y 2024: la temperatura sola da R² = −0,29 (RMSE 75,7 GWh); con grados de frío (<15 °C) y de calor (>20 °C), 0,07; con día de la semana, 0,51; con festivos, 0,58; con la tendencia, RMSE 28,8 GWh, MAE 21,2 y R² 0,815. Repetir la semana anterior da 43,3 GWh de RMSE. El domingo consume 108 GWh menos que el lunes y un festivo 129. El error es mayor en festivos (44,4 GWh). Para un martes de enero a 4 °C estima 821 GWh (753 a 870).",
+      "limitaciones": "La temperatura es la media simple de cinco ciudades. Solo se usan festivos nacionales: faltan los autonómicos, los puentes y la Navidad, que son los días peor predichos. La tendencia lineal (−5,9 GWh al año) se extrapola a 2023-2024 y podría romperse. Hay un efecto de la pandemia en 2020. No se usa la demanda de días anteriores. Asociación no es causalidad.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb"
+      },
       "noticias_palabras": [
         "demanda eléctrica",
         "power grid",
@@ -1687,8 +1691,113 @@
         "smart grid"
       ],
       "bloque": "regresion",
-      "tiempo": "1 h 15 min",
-      "dificultad": 3
+      "tiempo": "1 h 30 min",
+      "dificultad": 3,
+      "flujo": {
+        "entrada": [
+          "📅",
+          "Clima y calendario",
+          "entradas · frío, calor, día"
+        ],
+        "modelo": [
+          "⚙️",
+          "Plano",
+          "y = b + m₁x₁ + … + mₙxₙ"
+        ],
+        "salida": [
+          "⚡",
+          "Demanda",
+          "salida (y) · GWh"
+        ]
+      },
+      "registros": "3.653 días reales · REE y Open-Meteo",
+      "conclusion": "La temperatura sola es inútil como recta (R² −0,29) porque la demanda sube con el frío y con el calor. Creando grados de frío y de calor, día de la semana, festivos y una tendencia, el modelo llega a R² 0,81 y 28,8 GWh de error, mejor que repetir la semana anterior (43,3) sin usar demanda previa. Falla en festivos autonómicos, Navidad y Semana Santa. El siguiente paso lógico es mejorar el calendario y probar modelos flexibles.",
+      "graficos_texto": [
+        [
+          "1 · Histograma de la demanda",
+          "Cuántos días de 2023-2024 caen en cada tramo de demanda."
+        ],
+        [
+          "2 · Real frente a predicho",
+          "Cada punto es un día de prueba. Cuanto más cerca de la diagonal, mejor."
+        ],
+        [
+          "3 · Histograma de los errores",
+          "Los errores se reparten alrededor de cero; las colas son los festivos y fechas especiales."
+        ]
+      ],
+      "pasos": [
+        {
+          "titulo": "Cuando la temperatura no basta: calor, frío y calendario",
+          "que": "Entender por qué la temperatura sola no explica la demanda y qué papel juega el calendario.",
+          "como": "Explicación sin código: la U, el calendario y el plan de diez pasos.",
+          "porque": "Una correlación casi nula puede esconder una relación fuerte y curva.",
+          "para": "Llegar al código sabiendo qué variables crear."
+        },
+        {
+          "titulo": "Cargar los datos y comprobar que las unidades tienen sentido",
+          "que": "Cargar la tabla de 3.653 días y corregir la unidad (MWh a GWh).",
+          "como": "pd.read_csv con parse_dates, división entre 1.000 y assert.",
+          "porque": "Un error de unidad de mil veces estropea todo sin avisar.",
+          "para": "Una tabla limpia, un día por fila."
+        },
+        {
+          "titulo": "Explorar: qué hace la demanda según el día, la temperatura y el año",
+          "que": "Mirar la demanda por día de la semana, temperatura y año.",
+          "como": "groupby, pd.cut y corr().",
+          "porque": "Los datos esconden una U y un salto en 2020.",
+          "para": "Decidir qué variables crear."
+        },
+        {
+          "titulo": "Separar pasado y futuro, y fijar dos referencias",
+          "que": "Entrenar con 2015–2022, probar con 2023–2024 y fijar dos referencias.",
+          "como": "Corte por fecha y shift(7) para repetir la semana anterior.",
+          "porque": "En una serie de tiempo el examen justo es el futuro.",
+          "para": "Tener los suelos de 75,8 y 43,3 GWh de RMSE."
+        },
+        {
+          "titulo": "Punto de partida: la temperatura sola",
+          "que": "Ajustar una recta con la temperatura sola.",
+          "como": "LinearRegression y la función ajusta().",
+          "porque": "Ver con números por qué una recta no sirve.",
+          "para": "Constatar un R² de −0,29."
+        },
+        {
+          "titulo": "Frío y calor: crear variables con la forma de la U",
+          "que": "Crear grados de frío y de calor.",
+          "como": "clip(lower=0) con umbrales elegidos en el entrenamiento.",
+          "porque": "Dos rectas forman una V que aproxima la U.",
+          "para": "Pasar a R² +0,07."
+        },
+        {
+          "titulo": "El calendario: día de la semana y festivos",
+          "que": "Añadir día de la semana y festivos.",
+          "como": "Variables 0/1 y el paquete holidays.",
+          "porque": "El calendario mueve tanto como el clima.",
+          "para": "Subir el R² a 0,58."
+        },
+        {
+          "titulo": "Tendencia de los años y comparación con la semana anterior",
+          "que": "Añadir la tendencia y comparar con la semana anterior.",
+          "como": "Años desde 2015 como variable.",
+          "porque": "La demanda media baja con los años.",
+          "para": "Llegar a R² 0,815 y 28,8 GWh, mejor que 43,3."
+        },
+        {
+          "titulo": "Dónde se equivoca el modelo",
+          "que": "Ver dónde falla: años, tipos de día, estaciones y días peores.",
+          "como": "groupby sobre los errores.",
+          "porque": "Un R² alto no dice cuándo falla.",
+          "para": "Detectar festivos autonómicos, Navidad y Semana Santa."
+        },
+        {
+          "titulo": "Predecir un día y contar el resultado en cinco frases",
+          "que": "Predecir un día con rango y resumir en cinco frases.",
+          "como": "Fila del día y percentiles de los errores.",
+          "porque": "Una predicción sin rango da falsa precisión.",
+          "para": "Texto listo para el informe."
+        }
+      ]
     },
     {
       "id": "ruido-perfil-aerodinamico",
