@@ -514,6 +514,25 @@ FAVICON = "data:image/svg+xml," + quote(FAVICON_SVG)
 
 # ----------------------------------------------------------------- interactividad
 PORTADA_CSS = r"""
+.est{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:999px;vertical-align:middle}
+.est-disponible{background:#4ade8026;color:#4ade80;border:1px solid #4ade8066}
+.est-desarrollo{background:#fbbf2426;color:#fbbf24;border:1px solid #fbbf2466}
+.est-planificado{background:#9aa8bf1f;color:#9aa8bf;border:1px solid #9aa8bf55}
+.ar-ley{font-size:.82rem;color:var(--suave);margin:0 0 6px}
+.ar-lista{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ar-lista li{padding:12px 16px;border-radius:12px;background:var(--superficie);border:1px solid var(--linea)}
+.ar-lista li .est{float:right}
+.ar-rutas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ar-ruta{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;background:var(--superficie);border:1px solid var(--linea);border-top:4px solid var(--c);color:var(--tinta);text-decoration:none!important;align-items:flex-start}
+.ar-ruta small{color:var(--suave)}
+.ar-pw{display:flex;flex-direction:column;gap:6px;align-items:stretch}.ar-pw>.est{align-self:flex-start}
+.ar-vacio{padding:14px 16px;border-radius:12px;background:var(--superficie);border:1px dashed var(--linea);margin:0}
+.ar-otras{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 6px;align-items:center}
+.ar-otras span{color:var(--suave)}
+.ar-otras a{padding:6px 14px;border-radius:999px;border:1px solid var(--c);color:var(--c)}
+.ar-hero{min-height:300px}
+@media(max-width:860px){.ar-rutas{grid-template-columns:1fr}}
+
 .pt-areas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .pt-area{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--superficie);border:1px solid var(--linea);border-bottom:4px solid var(--c);color:var(--tinta);text-decoration:none!important;transition:transform .15s,border-color .15s}
 .pt-area:hover{transform:translateY(-3px);border-color:var(--c)}
@@ -2594,6 +2613,150 @@ class Sitio:
         o.append("</svg>")
         return "".join(o)
 
+    # -- páginas de área (índices inteligentes)
+    AREAS = {
+        "inteligencia-artificial": dict(
+            nombre="Inteligencia artificial", color="#c084fc",
+            lema="Comprende cómo aprenden las máquinas, experimenta con modelos y desarrolla aplicaciones reales.",
+            bloques=["redes"], extra=["ruido-perfil-aerodinamico", "motor-nasa", "asistente-manuales-rag", "vision-en-el-borde", "refuerzo-control", "gemelo-hibrido-motor"],
+            fundamentos=[("Estadística y regresión: de la recta al error", "regresion-basico", "disp"),
+                         ("Programación en Python con Colab", "", "plan"), ("Álgebra y cálculo para redes neuronales", "", "plan")],
+            rutas=[("Aprendizaje automático", "regresion"), ("Clasificación", "clasificacion"), ("Redes neuronales", "redes")],
+            lab=True, proximos=["Fundamentos de modelos y aprendizaje profundo", "Redes recurrentes y convolucionales paso a paso", "Asistentes con documentación técnica (RAG)"]),
+        "ciencia-de-datos": dict(
+            nombre="Ciencia de datos", color="#38bdf8",
+            lema="Analiza, visualiza y predice con datos reales y abiertos, de la regresión simple a la clasificación.",
+            bloques=["regresion", "clasificacion"], extra=["temperatura-series-jena"],
+            fundamentos=[("Qué es una regresión y cómo se mide el error", "regresion-basico", "disp"),
+                         ("Separar entrenamiento y examen sin hacer trampas", "regresion-medio", "disp"),
+                         ("Evaluar por tiempo, no solo al azar", "regresion-avanzado", "disp")],
+            rutas=[("Regresión", "regresion"), ("Clasificación", "clasificacion"), ("Series temporales y redes", "redes")],
+            lab=True, proximos=["Agrupamiento (clustering)", "Detección de anomalías en producción", "Proyectos integradores con sensores propios"]),
+        "robotica": dict(
+            nombre="Robótica", color="#fbbf24",
+            lema="Cómo perciben, deciden y se mueven las máquinas: de los sensores al control.",
+            bloques=[], extra=["refuerzo-control", "vision-en-el-borde"],
+            fundamentos=[("Sensores y señales", "", "plan"), ("Cinemática de un brazo", "", "plan"), ("Control: del PID al aprendizaje por refuerzo", "", "plan")],
+            rutas=[("Percepción", ""), ("Cinemática y control", ""), ("Navegación", "")],
+            lab=False, proximos=["Cinemática directa e inversa", "Control PID con simulación", "Navegación y planificación de rutas"]),
+        "ingenieria-electronica": dict(
+            nombre="Ingeniería y automatización", color="#4ade80",
+            lema="Sensores, microcontroladores y sistemas embebidos para llevar los datos al mundo físico.",
+            bloques=[], extra=["sensor-propio-esp32", "vision-en-el-borde"],
+            fundamentos=[("Electrónica básica y medidas", "", "plan"), ("Microcontroladores: ESP32", "", "plan"), ("Sensores y adquisición de datos", "", "plan")],
+            rutas=[("Electrónica básica", ""), ("Microcontroladores", ""), ("IA en el borde", "")],
+            lab=False, proximos=["Sensor propio con ESP32", "Adquisición de datos y filtrado", "Modelos pequeños en microcontroladores"]),
+        "aeronautica-mantenimiento": dict(
+            nombre="Aeronáutica y mantenimiento inteligente", color="#fb7185",
+            lema="Motores, baterías y fallos hidráulicos: la IA aplicada a la fiabilidad y al diagnóstico.",
+            bloques=[], extra=["bateria-nasa", "motor-nasa", "ruido-perfil-aerodinamico", "emisiones-turbina-gas", "estado-circuito-hidraulico",
+                               "enfriador-hidraulico-binario", "lstm-vida-util", "autoencoder-hidraulico", "linea-base-anomalias",
+                               "cnn-espectrogramas-rodamientos", "gemelo-hibrido-motor"],
+            fundamentos=[("Datos de mantenimiento: qué miden los sensores", "", "plan"), ("Vida útil restante (RUL)", "motor-nasa", "proy"),
+                         ("Fiabilidad y estadística de fallos", "", "plan")],
+            rutas=[("Vida útil y degradación", "bateria-nasa"), ("Diagnóstico de fallos", "estado-circuito-hidraulico"), ("Mantenimiento predictivo integrado", "gemelo-hibrido-motor")],
+            lab=False, proximos=["Fiabilidad: Weibull y curvas de fallo", "Diagnóstico hidráulico con clasificación", "Gemelo híbrido de un motor"]),
+    }
+    ESTADO_TXT = {"disponible": "Disponible", "desarrollo": "En desarrollo", "planificado": "Planificado"}
+
+    def estado_proyecto(self, p):
+        if self._tiene_guia(self.ayudas.get(p["id"])):
+            return "disponible"
+        return "planificado"
+
+    def insignia(self, est):
+        return f'<span class="est est-{est}">{self.ESTADO_TXT[est]}</span>'
+
+    def proyectos_area(self, a):
+        ids, vistos, res = [], set(), []
+        for b in a["bloques"]:
+            ids += [p["id"] for p in self.de_bloque(b)]
+        ids += a["extra"]
+        for i in ids:
+            p = next((q for q in self.proyectos if q["id"] == i), None)
+            if p and i not in vistos:
+                vistos.add(i); res.append(p)
+        return res
+
+    def paginas_areas(self):
+        orden = ["disponible", "desarrollo", "planificado"]
+        for clave, a in self.AREAS.items():
+            pr = self.proyectos_area(a)
+            estados = [self.estado_proyecto(p) for p in pr]
+            nd = estados.count("disponible")
+            img = self.foto_area(clave)
+            fondo = f' style="--foto:url({img})"' if img else ""
+            hero = (f'<section class="pt-hero ar-hero{" con-foto" if img else ""}"{fondo}>'
+                    f'<div class="pt-txt"><span class="pt-eyebrow" style="color:{a["color"]}">Área de conocimiento</span>'
+                    f'<h1 class="pt-h1">{esc(a["nombre"])}</h1><p class="pt-sub">{esc(a["lema"])}</p>'
+                    f'<ul class="pt-cifras"><li><b>{nd}</b> proyectos disponibles</li><li><b>{len(pr) - nd}</b> en el plan</li></ul></div></section>')
+            leyenda = ('<p class="ar-ley"><span class="est est-disponible">Disponible</span> el contenido existe y se puede utilizar · '
+                       '<span class="est est-desarrollo">En desarrollo</span> hay material parcial · '
+                       '<span class="est est-planificado">Planificado</span> está previsto, aún no existe</p>')
+            # 01 fundamentos
+            fl = []
+            for tit, ref, tipo in a["fundamentos"]:
+                if tipo == "plan" or not ref:
+                    fl.append(f'<li>{esc(tit)} {self.insignia("planificado")}</li>')
+                else:
+                    href = f"../proyectos/{ref}.html"
+                    fl.append(f'<li><a href="{href}">{esc(tit)}</a> {self.insignia("disponible")}</li>')
+            sec1 = f'<h2 class="pt-h2" style="--c:{a["color"]}">01 · Fundamentos<small>lo esencial antes de empezar</small></h2><ul class="ar-lista">{"".join(fl)}</ul>'
+            # 02 rutas
+            rl = []
+            for tit, ref in a["rutas"]:
+                if ref in ("regresion", "clasificacion", "redes"):
+                    pn = self.de_bloque(ref)
+                    ng = sum(1 for p in pn if self._tiene_guia(self.ayudas.get(p["id"])))
+                    est = "disponible" if ng == len(pn) and pn else ("desarrollo" if ng else "planificado")
+                    rl.append(f'<a class="ar-ruta" href="../proyectos/{ref}.html" style="--c:{a["color"]}"><b>{esc(tit)}</b>'
+                              f'<small>{ng} de {len(pn)} proyectos con guía</small>{self.insignia(est)}</a>')
+                else:
+                    pj = next((q for q in self.proyectos if q["id"] == ref), None) if ref else None
+                    if pj:
+                        est = self.estado_proyecto(pj)
+                        rl.append(f'<a class="ar-ruta" href="../proyectos/{pj["id"]}.html" style="--c:{a["color"]}"><b>{esc(tit)}</b>'
+                                  f'<small>empieza por: {esc(pj["titulo"])}</small>{self.insignia(est)}</a>')
+                    else:
+                        rl.append(f'<div class="ar-ruta" style="--c:{a["color"]}"><b>{esc(tit)}</b><small>ruta prevista</small>{self.insignia("planificado")}</div>')
+            sec2 = f'<h2 class="pt-h2" style="--c:{a["color"]}">02 · Rutas de aprendizaje<small>el orden recomendado</small></h2><div class="ar-rutas">{"".join(rl)}</div>'
+            # 03 proyectos
+            if pr:
+                prs = sorted(pr, key=lambda p: (orden.index(self.estado_proyecto(p)), p.get("dificultad", 9)))
+                tarj = "".join(f'<div class="ar-pw">{self.insignia(self.estado_proyecto(p))}{self.tarjeta_proyecto(p, "../")}</div>' for p in prs)
+                sec3 = f'<h2 class="pt-h2" style="--c:{a["color"]}">03 · Proyectos prácticos<small>con nivel, duración, código y resultados</small></h2><div class="rejilla">{tarj}</div>'
+            else:
+                sec3 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">03 · Proyectos prácticos</h2><p class="ar-vacio">{self.insignia("planificado")} '
+                        'Aún no hay proyectos propios en esta área.</p>')
+            # 04 laboratorio
+            if a["lab"]:
+                sec4 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">04 · Laboratorio<small>retos y experimentos interactivos</small></h2>'
+                        f'<p class="ar-vacio">{self.insignia("disponible")} <a href="../tu-contra-la-ia.html">Tú contra la IA</a> y <a href="../retos.html">Retos de datos</a>.</p>')
+            else:
+                sec4 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">04 · Laboratorio<small>retos y experimentos interactivos</small></h2>'
+                        f'<p class="ar-vacio">{self.insignia("planificado")} Experimentos interactivos de esta área, aún por construir.</p>')
+            # 05 biblioteca
+            sec5 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">05 · Biblioteca<small>documentación, apuntes, ejercicios y referencias</small></h2>'
+                    + (f'<p class="ar-vacio">{self.insignia("disponible")} <a href="../biblioteca.html">Ir a la biblioteca</a></p>' if self.recursos else
+                       f'<p class="ar-vacio">{self.insignia("planificado")} Biblioteca en preparación.</p>'))
+            # 06 próximos
+            sec6 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">06 · Próximos desarrollos<small>contenidos previstos, claramente identificados</small></h2><ul class="ar-lista">'
+                    + "".join(f"<li>{esc(t)} {self.insignia('planificado')}</li>" for t in a["proximos"]) + "</ul>")
+            # otras áreas
+            otras = "".join(f'<a href="{k}.html" style="--c:{v["color"]}">{esc(v["nombre"])}</a>' for k, v in self.AREAS.items() if k != clave)
+            nav = f'<nav class="ar-otras"><span>Otras áreas:</span>{otras}</nav>'
+            self.escribir(f"areas/{clave}.html", self.pagina(a["nombre"], hero + leyenda + sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + nav, "../", "areas",
+                          descripcion=a["lema"]))
+
+    def foto_area(self, clave):
+        for ext in ("jpg", "jpeg", "png", "webp"):
+            f = RAIZ / f"{clave}.{ext}"
+            if f.is_file():
+                (self.salida / "img").mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, self.salida / "img" / f.name)
+                return "img/" + f.name
+        return None
+
     def portada(self):
         proyectos = self.proyectos
         n_total = len(proyectos)
@@ -2626,11 +2789,11 @@ class Sitio:
                 f'<article><i>{iconos["libro"]}</i><b>1 · Comprende</b><p>Cada paso empieza con una explicación sencilla, sin jerga, y con un gráfico para tocar.</p></article>'
                 f'<article><i>{iconos["codigo"]}</i><b>2 · Experimenta</b><p>El código está comentado línea a línea y se ejecuta en Google Colab, con datos reales. Comprueba que tu resultado coincide.</p></article>'
                 f'<article><i>{iconos["duelo"]}</i><b>3 · Compárate</b><p>Un test por paso y un juego, «Tú contra la IA», donde apuestas tu predicción y la comparas con el modelo.</p></article></div>')
-        areas_def = [("inteligencia-artificial", "Inteligencia artificial", "Redes neuronales y aprendizaje automático, desde cero.", "proyectos/redes.html", "#c084fc"),
-                     ("ciencia-de-datos", "Ciencia de datos", "Analizar, visualizar y predecir con datos reales.", "proyectos/regresion.html", "#38bdf8"),
-                     ("robotica", "Robótica", "Cómo perciben y se mueven las máquinas.", "noticias.html", "#fbbf24"),
-                     ("ingenieria-electronica", "Ingeniería electrónica", "Sensores, microcontroladores y sistemas embebidos.", "noticias.html", "#4ade80"),
-                     ("aeronautica-mantenimiento", "Aeronáutica y mantenimiento inteligente", "Motores, baterías y fallos: IA aplicada al mantenimiento.", "proyectos/motor-nasa.html", "#fb7185")]
+        areas_def = [("inteligencia-artificial", "Inteligencia artificial", "Redes neuronales y aprendizaje automático, desde cero.", "areas/inteligencia-artificial.html", "#c084fc"),
+                     ("ciencia-de-datos", "Ciencia de datos", "Analizar, visualizar y predecir con datos reales.", "areas/ciencia-de-datos.html", "#38bdf8"),
+                     ("robotica", "Robótica", "Cómo perciben y se mueven las máquinas.", "areas/robotica.html", "#fbbf24"),
+                     ("ingenieria-electronica", "Ingeniería y automatización", "Sensores, microcontroladores y sistemas embebidos.", "areas/ingenieria-electronica.html", "#4ade80"),
+                     ("aeronautica-mantenimiento", "Aeronáutica y mantenimiento inteligente", "Motores, baterías y fallos: IA aplicada al mantenimiento.", "areas/aeronautica-mantenimiento.html", "#fb7185")]
         tar_a = []
         for k, (base, nom, txt, href, col) in enumerate(areas_def):
             ruta_img = None
@@ -3850,6 +4013,7 @@ class Sitio:
         self.escribir("interactivo.js", JS.replace("__METADEF__", json.dumps(META_DEF, ensure_ascii=False)))
         self.escribir(".nojekyll", "")
         self.portada()
+        self.paginas_areas()
         self.pagina_noticias()
         self.paginas_tema()
         self.pagina_resumenes()
