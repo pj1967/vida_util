@@ -448,6 +448,15 @@ table.glosa td:first-child{width:42%;font-family:ui-monospace,Menlo,Consolas,mon
  li.item{break-inside:avoid}
 }
 
+.jg-dif{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.jg-dif.jgd1{background:#4ade8026;color:#4ade80}.jg-dif.jgd2{background:#38bdf826;color:#38bdf8}
+.jg-dif.jgd3{background:#fbbf2426;color:#fbbf24}.jg-dif.jgd4{background:#fb718526;color:#fb7185}
+.jg-ley-fila{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.82rem;color:var(--suave);margin:0 0 8px}.jg-ley{display:flex;align-items:center;gap:7px}.jg-ley i{font-style:normal}
+.jg-prog{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:.9rem;color:var(--suave)}
+.jg-prog b{color:var(--tinta)}
+.jg-b.hecho{background:#4ade8022;border-color:#4ade80;color:#4ade80}
+@media(max-width:600px){.jg-b{padding:3px 8px;font-size:.72rem;margin-right:2px}.jg-tabla td,.jg-tabla th{padding:8px 9px}}
+
 .jg-h3{margin:22px 0 10px;font-size:1.15rem}
 .jg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .jg-chip{background:var(--superficie2);color:var(--tinta);border:1px solid var(--linea);border-radius:999px;padding:5px 14px;font:inherit;font-size:.85rem;cursor:pointer}
