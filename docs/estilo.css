@@ -492,6 +492,7 @@ table.glosa td:first-child{width:42%;font-family:ui-monospace,Menlo,Consolas,mon
 .pt-h1{font-size:2.4rem;text-wrap:balance;line-height:1.12;margin:.3em 0 .35em;letter-spacing:-.025em;font-weight:800;border:0;padding:0}
 .pt-h1 span{background:linear-gradient(90deg,#38bdf8,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pt-txt{max-width:760px}
+.pt-areas-l{color:#e6edf7;font-weight:600;font-size:.98rem;margin:0 0 8px;letter-spacing:.01em}
 .pt-sub{color:#b8c4d8;font-size:1.06rem;margin:0 0 6px;max-width:34em}
 .pt-cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 6px}
 .pt-btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
