@@ -514,6 +514,22 @@ FAVICON = "data:image/svg+xml," + quote(FAVICON_SVG)
 
 # ----------------------------------------------------------------- interactividad
 PORTADA_CSS = r"""
+.jg-h3{margin:22px 0 10px;font-size:1.15rem}
+.jg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.jg-chip{background:var(--superficie2);color:var(--tinta);border:1px solid var(--linea);border-radius:999px;padding:5px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.jg-chip.on{background:#38bdf8;color:#04121f;border-color:#38bdf8;font-weight:700}
+.jg-tabla{overflow-x:auto;border:1px solid var(--linea);border-radius:14px}
+.jg-tabla table{width:100%;border-collapse:collapse;font-size:.9rem}
+.jg-tabla th{text-align:left;padding:10px 14px;color:var(--suave);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;background:var(--superficie2)}
+.jg-tabla td{padding:10px 14px;border-top:1px solid var(--linea);vertical-align:middle}
+.jg-tabla td small{display:block;color:var(--suave);font-size:.78rem}
+.jg-tabla .num{white-space:nowrap}
+.jg-tabla .bts{white-space:nowrap}
+.jg-b{display:inline-block;margin:2px 4px 2px 0;padding:4px 11px;border-radius:999px;border:1px solid #38bdf8;color:#38bdf8;font-size:.8rem;text-decoration:none!important}
+.jg-b:hover{background:#38bdf822}
+.ar-casos{margin:10px 0 0;padding-left:20px}
+.ar-casos small{color:var(--suave)}
+
 .est{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:999px;vertical-align:middle}
 .est-disponible{background:#4ade8026;color:#4ade80;border:1px solid #4ade8066}
 .est-desarrollo{background:#fbbf2426;color:#fbbf24;border:1px solid #fbbf2466}
@@ -719,8 +735,10 @@ function sintetico(){
   c.fuente='Generador de Mente Máquina'; c.licencia='Datos sintéticos, sin licencia de terceros.'; return c;
 }
 function nuevaRonda(){
-  var jug=jugados(), libres=CASOS.filter(function(c){return jug.indexOf(c.id)<0;}), c;
-  if(libres.length){ raiz.innerHTML='<p class="jg-carga">Eligiendo un caso real que no hayas jugado…</p>'; c=libres[Math.floor(Math.random()*libres.length)]; c.libres=libres.length; }
+  var jug=jugados(), libres=CASOS.filter(function(c){return jug.indexOf(c.id)<0;}), c, pedido=null;
+  try{var qm=/[?&]caso=([^&]+)/.exec(location.search); if(qm){pedido=CASOS.filter(function(x){return x.id===decodeURIComponent(qm[1]);})[0]||null;}}catch(e){}
+  if(pedido){ raiz.innerHTML='<p class="jg-carga">Cargando el caso elegido…</p>'; c=pedido; c.libres=libres.length; c.elegido=true; }
+  else if(libres.length){ raiz.innerHTML='<p class="jg-carga">Eligiendo un caso real que no hayas jugado…</p>'; c=libres[Math.floor(Math.random()*libres.length)]; c.libres=libres.length; }
   else { raiz.innerHTML='<p class="jg-carga">Has resuelto todos los casos reales de este nivel. Generando un caso nuevo…</p>'; c=sintetico(); }
   c.total=CASOS.length;
   cargar(c).then(function(D){ S=prepara(c,D); pinta_ronda(); }).catch(function(){
@@ -2732,7 +2750,13 @@ class Sitio:
                 sec3 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">03 · Proyectos prácticos</h2><p class="ar-vacio">{self.insignia("planificado")} '
                         'Aún no hay proyectos propios en esta área.</p>')
             # 04 laboratorio
-            if a["lab"]:
+            cj = [c for c in self.casos_juego() if clave in c.get("areas", "").split(",")]
+            if cj:
+                lis = "".join(f'<li><a href="../tu-contra-la-ia/regresion-basico.html?caso={esc(c["id"])}">{esc(c["titulo"])}</a> <small>· {esc(c.get("sector", ""))}</small></li>' for c in cj)
+                sec4 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">04 · Laboratorio<small>retos y experimentos interactivos</small></h2>'
+                        f'<p class="ar-vacio">{self.insignia("disponible")} <a href="../tu-contra-la-ia.html#catalogo">Tú contra la IA</a>: {len(cj)} casos reales de esta área.</p>'
+                        f'<ul class="ar-casos">{lis}</ul>')
+            elif a["lab"]:
                 sec4 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">04 · Laboratorio<small>retos y experimentos interactivos</small></h2>'
                         f'<p class="ar-vacio">{self.insignia("disponible")} <a href="../tu-contra-la-ia.html">Tú contra la IA</a> y <a href="../retos.html">Retos de datos</a>.</p>')
             else:
@@ -3162,7 +3186,7 @@ class Sitio:
             descripcion="Plataformas de retos de datos para aprender inteligencia artificial."))
 
     CASOS_JUEGO = [
-        {"id": "pinguinos-aleta-masa", "titulo": "Pesar pingüinos sin pesarlos",
+        {"id": "pinguinos-aleta-masa", "sector": "Biología", "areas": "ciencia-de-datos", "titulo": "Pesar pingüinos sin pesarlos",
          "contexto": "Eres biólogo en la Estación Palmer, en la Antártida. Capturar y pesar a cada pingüino los estresa, así que quieres estimar su masa a partir de una medida fácil: la longitud de la aleta.",
          "mision": "estimar la masa corporal de tres pingüinos a partir de la longitud de su aleta.",
          "xn": "Longitud de la aleta", "xq": "la longitud de la aleta", "xu": "mm", "xd": 0,
@@ -3170,7 +3194,7 @@ class Sitio:
          "xl": "Longitud de la aleta (mm)", "yl": "Masa corporal (g)",
          "nota": "Son 342 pingüinos de tres especies mezcladas (Adelia, Barbijo y Papúa); la especie también influye en la masa, por eso la nube es más ancha de lo que cabría esperar.",
          "fuente": "Palmer Penguins, Gorman, Williams y Fraser (2014), Palmer Station LTER, paquete palmerpenguins", "licencia": "Dominio público (CC0)."},
-        {"id": "co2-mauna-loa", "titulo": "El CO₂ del observatorio de Mauna Loa",
+        {"id": "co2-mauna-loa", "sector": "Medio ambiente", "areas": "ciencia-de-datos", "titulo": "El CO₂ del observatorio de Mauna Loa",
          "contexto": "Trabajas con la serie de dióxido de carbono atmosférico medida desde 1958 en el observatorio de Mauna Loa (Hawái), la más larga del mundo. Quieres saber a qué ritmo sube y qué valor tenía o tendrá en cada fecha.",
          "mision": "estimar la concentración de CO₂ para tres fechas distintas.",
          "xn": "Fecha (año)", "xq": "la fecha (en años)", "xu": "", "xpor": "año", "xd": 1,
@@ -3178,7 +3202,7 @@ class Sitio:
          "xl": "Fecha (año)", "yl": "CO₂ medio mensual (ppm)",
          "nota": "Son medias mensuales, 1958 a 2026. Los puntos oscilan un poco alrededor de la tendencia por el ciclo anual de la vegetación. En un pronóstico real no se repartirían los meses al azar entre entrenamiento y prueba; aquí lo hacemos para practicar.",
          "fuente": "NOAA Global Monitoring Laboratory, Mauna Loa; copia en Datahub (datasets/co2-ppm)", "licencia": "Dominio público (ODC-PDDL)."},
-        {"id": "temperatura-global-nasa", "titulo": "¿Cuánto se calienta la Tierra?",
+        {"id": "temperatura-global-nasa", "sector": "Medio ambiente", "areas": "ciencia-de-datos", "titulo": "¿Cuánto se calienta la Tierra?",
          "contexto": "Eres analista climático. La NASA publica cada año la anomalía de la temperatura media global: cuántos grados por encima o por debajo está respecto al promedio de 1951 a 1980. Quieres estimar el calentamiento por década.",
          "mision": "estimar la anomalía de temperatura de tres años distintos.",
          "xn": "Año", "xq": "el año", "xu": "", "xpor": "año", "xd": 0,
@@ -3186,7 +3210,7 @@ class Sitio:
          "xl": "Año", "yl": "Anomalía de temperatura global (°C)",
          "nota": "Un dato por año (1880 a 2025). La temperatura varía de un año a otro por causas naturales, por eso los puntos se separan de la tendencia. Con series temporales, el paso del tiempo importa más de lo que enseña una recta simple.",
          "fuente": "NASA GISS, GISTEMP v4 (anomalía anual), copia en Datahub (datasets/global-temp)", "licencia": "Datos públicos de la NASA (ODC-PDDL en la copia)."},
-        {"id": "viviendas-distancia-metro-precio", "titulo": "El precio de una vivienda y el metro",
+        {"id": "viviendas-distancia-metro-precio", "sector": "Economía y vivienda", "areas": "ciencia-de-datos", "titulo": "El precio de una vivienda y el metro",
          "contexto": "Trabajas en una inmobiliaria de Nueva Taipéi, en Taiwán. Los clientes preguntan cuánto se paga por vivir cerca del metro y quieres darles una cifra apoyada en ventas reales.",
          "mision": "estimar el precio por unidad de superficie de tres viviendas a partir de su distancia a la estación de metro más cercana.",
          "xn": "Distancia a la estación de metro", "xq": "la distancia a la estación de metro", "xu": "m", "xd": 0,
@@ -3194,7 +3218,7 @@ class Sitio:
          "xl": "Distancia a la estación de metro (m)", "yl": "Precio (10.000 dólares taiwaneses por ping, 1 ping ≈ 3,3 m²)",
          "nota": "414 compraventas reales. La relación es clara pero no es una recta: el precio baja deprisa en los primeros cientos de metros y se aplana después, así que una recta se equivoca en los extremos. Hay además alguna venta con un precio muy alto que se aparta de todas.",
          "fuente": "UCI Machine Learning Repository, Real Estate Valuation (nº 477), I-Cheng Yeh y Tzu-Hsuan Hsu (2018)", "licencia": "Licencia CC BY 4.0, según la ficha de UCI."},
-        {"id": "estudiantes-nota-g1-g3", "titulo": "La nota final de un estudiante",
+        {"id": "estudiantes-nota-g1-g3", "sector": "Educación", "areas": "ciencia-de-datos", "titulo": "La nota final de un estudiante",
          "contexto": "Eres tutor en un instituto de Portugal. Tras la primera evaluación quieres saber si la nota de ese primer periodo permite anticipar la nota final de la asignatura de Portugués, para avisar a tiempo a quien vaya mal.",
          "mision": "estimar la nota final de tres estudiantes a partir de su nota de la primera evaluación.",
          "xn": "Nota de la 1.ª evaluación", "xq": "la nota de la 1.ª evaluación", "xu": "puntos", "xd": 0,
@@ -3202,7 +3226,7 @@ class Sitio:
          "xl": "Nota de la 1.ª evaluación (0 a 20)", "yl": "Nota final (0 a 20)",
          "nota": "649 estudiantes de dos institutos portugueses, con notas de 0 a 20. La relación es fuerte, pero hay estudiantes con un 0 en la nota final (abandonos) que la recta no puede anticipar. Y la escala tiene tope en 20: una predicción por encima de 20 no tiene sentido, aunque la recta la calcule.",
          "fuente": "UCI Machine Learning Repository, Student Performance (nº 320), P. Cortez y A. Silva (2008)", "licencia": "Licencia CC BY 4.0, según la ficha de UCI."},
-        {"id": "abulon-diametro-anillos", "titulo": "La edad de un abulón",
+        {"id": "abulon-diametro-anillos", "sector": "Biología", "areas": "ciencia-de-datos", "titulo": "La edad de un abulón",
          "contexto": "Trabajas en una piscifactoría de abulones, unos moluscos marinos. Para saber la edad de uno hay que cortar la concha y contar los anillos al microscopio: lento y caro. Te preguntas si bastaría con medir su diámetro.",
          "mision": "estimar el número de anillos (edad aproximada) de tres abulones a partir de su diámetro.",
          "xn": "Diámetro de la concha", "xq": "el diámetro de la concha", "xu": "mm", "xd": 0,
@@ -3210,7 +3234,7 @@ class Sitio:
          "xl": "Diámetro de la concha (mm)", "yl": "Anillos de la concha (edad ≈ anillos + 1,5 años)",
          "nota": "4.177 abulones medidos en Tasmania. La relación es moderada y la dispersión crece con el tamaño: los abulones grandes pueden tener muy distintas edades. Con un solo dato, la predicción tiene un error amplio.",
          "fuente": "UCI Machine Learning Repository, Abalone (nº 1), Nash, Sellers, Talbot, Cawthorn y Ford, DOI 10.24432/C55C7W", "licencia": "Licencia CC BY 4.0."},
-        {"id": "bicicletas-temperatura-alquileres", "titulo": "Bicicletas compartidas y temperatura",
+        {"id": "bicicletas-temperatura-alquileres", "sector": "Transporte", "areas": "ciencia-de-datos", "titulo": "Bicicletas compartidas y temperatura",
          "contexto": "Gestionas un sistema de bicicletas compartidas en Washington D. C. Quieres saber cuántas bicicletas se alquilan cada hora según la temperatura, para decidir cuántas poner en cada estación.",
          "mision": "estimar cuántas bicicletas se alquilan en una hora para tres temperaturas distintas.",
          "xn": "Temperatura", "xq": "la temperatura", "xu": "°C", "xd": 1,
@@ -3218,7 +3242,7 @@ class Sitio:
          "xl": "Temperatura (°C)", "yl": "Alquileres en una hora (bicicletas)",
          "nota": "Muestra de 3.000 horas reales de 2011 y 2012 (de 17.379). Hace falta algo de calor para que se alquile más, pero la nube es muy ancha: a la misma temperatura hay horas con 5 alquileres y horas con 500, porque pesan más la hora del día y si es laborable. Con una sola variable, la recta explica poco y el error es grande.",
          "fuente": "UCI Machine Learning Repository, Bike Sharing Dataset (nº 275), Fanaee-T y Gama (2013), Capital Bikeshare", "licencia": "Licencia CC BY 4.0, según la ficha de UCI."},
-        {"id": "superconductores-elementos-temperatura", "titulo": "Superconductores: ¿más elementos, más temperatura?",
+        {"id": "superconductores-elementos-temperatura", "sector": "Materiales e ingeniería", "areas": "ciencia-de-datos,ingenieria-electronica", "titulo": "Superconductores: ¿más elementos, más temperatura?",
          "contexto": "Eres investigador de materiales. Un superconductor deja pasar la corriente sin resistencia por debajo de una temperatura crítica, y encontrar materiales con una temperatura alta cambiaría la energía. Te preguntas si los materiales con más elementos químicos en su fórmula tienen una temperatura crítica más alta.",
          "mision": "estimar la temperatura crítica de tres materiales a partir del número de elementos de su fórmula.",
          "xn": "Número de elementos", "xq": "el número de elementos", "xu": "", "xpor": "elemento", "xd": 0,
@@ -3226,7 +3250,7 @@ class Sitio:
          "xl": "Número de elementos de la fórmula", "yl": "Temperatura crítica (kelvin)",
          "nota": "Muestra de 3.000 materiales reales de una base de datos de 21.263. El número de elementos solo toma valores del 1 al 9, así que los puntos forman columnas. Más elementos suele ir con temperaturas más altas, pero cada columna es muy ancha: materiales con los mismos elementos tienen temperaturas críticas muy distintas.",
          "fuente": "UCI Machine Learning Repository, Superconductivty Data (nº 464), Hamidieh (2018), base de datos SuperCon", "licencia": "Licencia CC BY 4.0, según la ficha de UCI (comprobada en la ficha antes de publicar)."},
-        {"id": "viviendas-california-ingresos-valor", "titulo": "Ingresos y valor de las viviendas en California",
+        {"id": "viviendas-california-ingresos-valor", "sector": "Economía y vivienda", "areas": "ciencia-de-datos", "titulo": "Ingresos y valor de las viviendas en California",
          "contexto": "Eres analista de un banco en California. Quieres saber si en un barrio con rentas más altas las viviendas valen más, para calcular qué hipoteca es razonable en cada zona.",
          "mision": "estimar el valor medio de las viviendas de tres barrios a partir del ingreso medio de sus hogares.",
          "xn": "Ingreso medio del barrio", "xq": "el ingreso medio del barrio", "xu": "decenas de miles de $", "xd": 1,
@@ -3234,7 +3258,7 @@ class Sitio:
          "xl": "Ingreso medio del hogar (decenas de miles de $)", "yl": "Valor medio de la vivienda ($)",
          "nota": "Muestra de 3.000 barrios del censo de 1990 (de 20.640). Cada punto es un barrio, no una vivienda. Los valores están recortados en 500.000 $, así que hay una fila de puntos arriba a la misma altura. La recta se equivoca en esa zona: nunca estima por encima del tope aunque el ingreso sea muy alto.",
          "fuente": "Censo de EE. UU. de 1990, Pace y Barry (1997), California Housing, copia incluida en scikit-learn", "licencia": "Datos del censo de EE. UU. (de uso público); la licencia de redistribución de la copia no está especificada, por verificar."},
-        {"id": "diabetes-imc-progresion", "titulo": "Índice de masa corporal y evolución de la diabetes",
+        {"id": "diabetes-imc-progresion", "sector": "Salud", "areas": "ciencia-de-datos,inteligencia-artificial", "titulo": "Índice de masa corporal y evolución de la diabetes",
          "contexto": "Trabajas en una unidad de endocrinología. Quieres saber si el índice de masa corporal de un paciente permite anticipar cómo evolucionará su diabetes durante el año siguiente.",
          "mision": "estimar la progresión de la enfermedad de tres pacientes a partir de su índice de masa corporal.",
          "xn": "Índice de masa corporal", "xq": "el índice de masa corporal", "xu": "kg/m²", "xd": 1,
@@ -3247,9 +3271,43 @@ class Sitio:
     def casos_juego(self):
         out = []
         for c in self.CASOS_JUEGO:
-            if (RAIZ / f"juego--{c['id']}.json").exists():
-                out.append(dict(c, src=f"../juego/{c['id']}.json"))
+            f = RAIZ / f"juego--{c['id']}.json"
+            if f.exists():
+                d = json.loads(f.read_text(encoding="utf-8"))
+                t, pp = d["t"], d["p"]
+                n = len(t); mt = sum(t) / n; mp = sum(pp) / n
+                sxy = sum((a - mt) * (b - mp) for a, b in zip(t, pp)); sxx = sum((a - mt) ** 2 for a in t); syy = sum((b - mp) ** 2 for b in pp)
+                r = sxy / (sxx * syy) ** .5 if sxx and syy else 0.0
+                out.append(dict(c, src=f"../juego/{c['id']}.json", n=n, r=round(r, 2)))
         return out
+
+    def catalogo_juego(self):
+        casos = self.casos_juego()
+        sectores = sorted({c.get("sector", "Otros") for c in casos})
+        def fuerza(r):
+            a = abs(r)
+            return "fuerte" if a >= .8 else ("moderada" if a >= .5 else "débil")
+        filas = []
+        for c in sorted(casos, key=lambda c: (c.get("sector", ""), c["titulo"])):
+            bt = "".join(f'<a class="jg-b" href="tu-contra-la-ia/regresion-{nv}.html?caso={esc(c["id"])}">{txt}</a>'
+                         for nv, txt in (("basico", "Básico"), ("medio", "Medio"), ("avanzado", "Avanzado")))
+            filas.append(f'<tr data-sector="{esc(c.get("sector", "Otros"))}"><td><b>{esc(c["titulo"])}</b><small>{esc(c["xn"])} → {esc(c["yn"])}</small></td>'
+                         f'<td>{esc(c.get("sector", "Otros"))}</td><td class="num">' + f'{c["n"]:,}'.replace(",", ".") + '</td>'
+                         f'<td class="num">{c["r"]:+.2f}<small>{fuerza(c["r"])}</small></td><td class="bts">{bt}</td></tr>')
+        chips = ('<button type="button" class="jg-chip on" data-s="">Todos</button>'
+                 + "".join(f'<button type="button" class="jg-chip" data-s="{esc(x)}">{esc(x)}</button>' for x in sectores))
+        pend = ("".join(f'<li><b>{n}</b> <span class="est est-planificado">Planificado</span></li>' for n in ("Clasificación", "Redes neuronales", "Experto")))
+        return ('<h2 id="catalogo" style="margin-top:34px">Catálogo de casos</h2>'
+                '<p class="desc">Todos los casos reales disponibles. Elige uno y el nivel con el que quieres jugarlo, o deja que el juego elija al azar con los botones de arriba. '
+                'Los niveles son formas de jugar el mismo caso: en el básico trazas la recta, en el medio calculas y en el avanzado diagnosticas.</p>'
+                f'<h3 class="jg-h3">Regresión <span class="est est-disponible">{len(casos)} casos</span></h3>'
+                f'<div class="jg-chips">{chips}</div>'
+                '<div class="jg-tabla"><table><thead><tr><th>Caso</th><th>Sector</th><th>Datos</th><th>Relación (r)</th><th>Jugar en</th></tr></thead>'
+                f'<tbody>{"".join(filas)}</tbody></table></div>'
+                f'<h3 class="jg-h3">Otras familias</h3><ul class="ar-lista">{pend}</ul>'
+                '<script>(function(){var c=document.querySelectorAll(".jg-chip"),f=document.querySelectorAll(".jg-tabla tbody tr");'
+                'c.forEach(function(b){b.addEventListener("click",function(){c.forEach(function(x){x.classList.remove("on")});b.classList.add("on");'
+                'var s=b.getAttribute("data-s");f.forEach(function(r){r.style.display=(!s||r.getAttribute("data-sector")===s)?"":"none"})})})})();</script>')
 
     def paginas_juego(self):
         niveles = [("Regresión", "regresion", "Predecir un número con datos reales: la recta, el error y el rango.", True),
@@ -3275,6 +3333,7 @@ class Sitio:
                   '<li><b>La IA responde</b>: la recta de mínimos cuadrados, el mismo método de los proyectos.</li>'
                   '<li><b>Valoración</b>: nota sobre 100, aciertos, fallos y qué paso del curso repasar.</li></ol>'
                   f'<div class="jg-hub">{"".join(tarj)}</div>'
+                  + self.catalogo_juego() +
                   '<p class="desc">De momento juegas en solitario y sin premios: tu progreso se guarda solo en este navegador.</p>')
         self.escribir("tu-contra-la-ia.html", self.pagina("Tú contra la IA", cuerpo, "", "juego",
                       descripcion="Compite contra un modelo de IA con datos reales y recibe una valoración."))
