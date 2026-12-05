@@ -514,6 +514,15 @@ FAVICON = "data:image/svg+xml," + quote(FAVICON_SVG)
 
 # ----------------------------------------------------------------- interactividad
 PORTADA_CSS = r"""
+.jg-dif{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.jg-dif.jgd1{background:#4ade8026;color:#4ade80}.jg-dif.jgd2{background:#38bdf826;color:#38bdf8}
+.jg-dif.jgd3{background:#fbbf2426;color:#fbbf24}.jg-dif.jgd4{background:#fb718526;color:#fb7185}
+.jg-ley-fila{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.82rem;color:var(--suave);margin:0 0 8px}.jg-ley{display:flex;align-items:center;gap:7px}.jg-ley i{font-style:normal}
+.jg-prog{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:.9rem;color:var(--suave)}
+.jg-prog b{color:var(--tinta)}
+.jg-b.hecho{background:#4ade8022;border-color:#4ade80;color:#4ade80}
+@media(max-width:600px){.jg-b{padding:3px 8px;font-size:.72rem;margin-right:2px}.jg-tabla td,.jg-tabla th{padding:8px 9px}}
+
 .jg-h3{margin:22px 0 10px;font-size:1.15rem}
 .jg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .jg-chip{background:var(--superficie2);color:var(--tinta);border:1px solid var(--linea);border-radius:999px;padding:5px 14px;font:inherit;font-size:.85rem;cursor:pointer}
@@ -2606,34 +2615,6 @@ class Sitio:
                  '<text x="44" y="104">Red neuronal</text></g></svg>')
         return "".join(o)
 
-    DESCUBRIMIENTOS = [
-        ("demanda-electrica", "#fbbf24", "La temperatura «no influye»… hasta que la miras bien",
-         "Predecir la demanda eléctrica de España", "Regresión con grados de frío y calor, calendario y festivos",
-         "Error de 75 a 29 GWh · R² de −0,29 a 0,81"),
-        ("emisiones-turbina-gas", "#fb7185", "El modelo más sofisticado perdió el examen final",
-         "Estimar las emisiones de una turbina de gas", "Boosting frente a Ridge y regresión lineal, evaluados por años",
-         "Al azar 4,2 mg/m³; en un año nuevo 11,1, peor que la lineal (9,6)"),
-        ("ruido-perfil-aerodinamico", "#38bdf8", "Un buen resultado depende de cómo se mida",
-         "Predecir el ruido de un perfil de ala (NASA)", "Random Forest con validación por configuración",
-         "1,8 dB al azar; 2,7 dB con perfiles que no ha visto"),
-    ]
-
-    def mini_dispersion(self, pid, color):
-        try:
-            d = json.loads((RAIZ / f"datos--{pid}.json").read_text(encoding="utf-8"))
-            pts = [(d["t"][i], d["p"][i]) for i in range(len(d["t"])) if d["e"][i] == 1][:160]
-        except (OSError, ValueError, KeyError):
-            return ""
-        if not pts:
-            return ""
-        lo = min(min(a for a, _ in pts), min(b for _, b in pts)); hi = max(max(a for a, _ in pts), max(b for _, b in pts)); r = (hi - lo) or 1
-        o = ['<svg viewBox="0 0 240 90" aria-hidden="true"><rect width="240" height="90" fill="#0d1628"/>'
-             f'<line x1="8" y1="82" x2="232" y2="8" stroke="{color}" stroke-opacity=".5" stroke-dasharray="4 4"/>']
-        for a_, b_ in pts:
-            o.append(f'<circle cx="{8 + (a_ - lo) / r * 224:.1f}" cy="{82 - (b_ - lo) / r * 74:.1f}" r="2" fill="{color}" fill-opacity=".8"/>')
-        o.append("</svg>")
-        return "".join(o)
-
     # -- páginas de área (índices inteligentes)
     AREAS = {
         "inteligencia-artificial": dict(
@@ -2714,7 +2695,6 @@ class Sitio:
             leyenda = ('<p class="ar-ley"><span class="est est-disponible">Disponible</span> el contenido existe y se puede utilizar · '
                        '<span class="est est-desarrollo">En desarrollo</span> hay material parcial · '
                        '<span class="est est-planificado">Planificado</span> está previsto, aún no existe</p>')
-            # 01 fundamentos
             fl = []
             for tit, ref, tipo in a["fundamentos"]:
                 if tipo == "plan" or not ref:
@@ -2723,7 +2703,6 @@ class Sitio:
                     href = f"../proyectos/{ref}.html"
                     fl.append(f'<li><a href="{href}">{esc(tit)}</a> {self.insignia("disponible")}</li>')
             sec1 = f'<h2 class="pt-h2" style="--c:{a["color"]}">01 · Fundamentos<small>lo esencial antes de empezar</small></h2><ul class="ar-lista">{"".join(fl)}</ul>'
-            # 02 rutas
             rl = []
             for tit, ref in a["rutas"]:
                 if ref in ("regresion", "clasificacion", "redes"):
@@ -2741,7 +2720,6 @@ class Sitio:
                     else:
                         rl.append(f'<div class="ar-ruta" style="--c:{a["color"]}"><b>{esc(tit)}</b><small>ruta prevista</small>{self.insignia("planificado")}</div>')
             sec2 = f'<h2 class="pt-h2" style="--c:{a["color"]}">02 · Rutas de aprendizaje<small>el orden recomendado</small></h2><div class="ar-rutas">{"".join(rl)}</div>'
-            # 03 proyectos
             if pr:
                 prs = sorted(pr, key=lambda p: (orden.index(self.estado_proyecto(p)), p.get("dificultad", 9)))
                 tarj = "".join(f'<div class="ar-pw">{self.insignia(self.estado_proyecto(p))}{self.tarjeta_proyecto(p, "../")}</div>' for p in prs)
@@ -2749,7 +2727,6 @@ class Sitio:
             else:
                 sec3 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">03 · Proyectos prácticos</h2><p class="ar-vacio">{self.insignia("planificado")} '
                         'Aún no hay proyectos propios en esta área.</p>')
-            # 04 laboratorio
             cj = [c for c in self.casos_juego() if clave in c.get("areas", "").split(",")]
             if cj:
                 lis = "".join(f'<li><a href="../tu-contra-la-ia/regresion-basico.html?caso={esc(c["id"])}">{esc(c["titulo"])}</a> <small>· {esc(c.get("sector", ""))}</small></li>' for c in cj)
@@ -2762,14 +2739,11 @@ class Sitio:
             else:
                 sec4 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">04 · Laboratorio<small>retos y experimentos interactivos</small></h2>'
                         f'<p class="ar-vacio">{self.insignia("planificado")} Experimentos interactivos de esta área, aún por construir.</p>')
-            # 05 biblioteca
             sec5 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">05 · Biblioteca<small>documentación, apuntes, ejercicios y referencias</small></h2>'
                     + (f'<p class="ar-vacio">{self.insignia("disponible")} <a href="../biblioteca.html">Ir a la biblioteca</a></p>' if self.recursos else
                        f'<p class="ar-vacio">{self.insignia("planificado")} Biblioteca en preparación.</p>'))
-            # 06 próximos
             sec6 = (f'<h2 class="pt-h2" style="--c:{a["color"]}">06 · Próximos desarrollos<small>contenidos previstos, claramente identificados</small></h2><ul class="ar-lista">'
                     + "".join(f"<li>{esc(t)} {self.insignia('planificado')}</li>" for t in a["proximos"]) + "</ul>")
-            # otras áreas
             otras = "".join(f'<a href="{k}.html" style="--c:{v["color"]}">{esc(v["nombre"])}</a>' for k, v in self.AREAS.items() if k != clave)
             nav = f'<nav class="ar-otras"><span>Otras áreas:</span>{otras}</nav>'
             self.escribir(f"areas/{clave}.html", self.pagina(a["nombre"], hero + leyenda + sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + nav, "../", "areas",
@@ -2783,6 +2757,34 @@ class Sitio:
                 shutil.copyfile(f, self.salida / "img" / f.name)
                 return "img/" + f.name
         return None
+
+    DESCUBRIMIENTOS = [
+        ("demanda-electrica", "#fbbf24", "La temperatura «no influye»… hasta que la miras bien",
+         "Predecir la demanda eléctrica de España", "Regresión con grados de frío y calor, calendario y festivos",
+         "Error de 75 a 29 GWh · R² de −0,29 a 0,81"),
+        ("emisiones-turbina-gas", "#fb7185", "El modelo más sofisticado perdió el examen final",
+         "Estimar las emisiones de una turbina de gas", "Boosting frente a Ridge y regresión lineal, evaluados por años",
+         "Al azar 4,2 mg/m³; en un año nuevo 11,1, peor que la lineal (9,6)"),
+        ("ruido-perfil-aerodinamico", "#38bdf8", "Un buen resultado depende de cómo se mida",
+         "Predecir el ruido de un perfil de ala (NASA)", "Random Forest con validación por configuración",
+         "1,8 dB al azar; 2,7 dB con perfiles que no ha visto"),
+    ]
+
+    def mini_dispersion(self, pid, color):
+        try:
+            d = json.loads((RAIZ / f"datos--{pid}.json").read_text(encoding="utf-8"))
+            pts = [(d["t"][i], d["p"][i]) for i in range(len(d["t"])) if d["e"][i] == 1][:160]
+        except (OSError, ValueError, KeyError):
+            return ""
+        if not pts:
+            return ""
+        lo = min(min(a for a, _ in pts), min(b for _, b in pts)); hi = max(max(a for a, _ in pts), max(b for _, b in pts)); r = (hi - lo) or 1
+        o = ['<svg viewBox="0 0 240 90" aria-hidden="true"><rect width="240" height="90" fill="#0d1628"/>'
+             f'<line x1="8" y1="82" x2="232" y2="8" stroke="{color}" stroke-opacity=".5" stroke-dasharray="4 4"/>']
+        for a_, b_ in pts:
+            o.append(f'<circle cx="{8 + (a_ - lo) / r * 224:.1f}" cy="{82 - (b_ - lo) / r * 74:.1f}" r="2" fill="{color}" fill-opacity=".8"/>')
+        o.append("</svg>")
+        return "".join(o)
 
     def portada(self):
         proyectos = self.proyectos
@@ -2824,14 +2826,7 @@ class Sitio:
                      ("aeronautica-mantenimiento", "Aeronáutica y mantenimiento inteligente", "Motores, baterías y fallos: IA aplicada al mantenimiento.", "areas/aeronautica-mantenimiento.html", "#fb7185")]
         tar_a = []
         for k, (base, nom, txt, href, col) in enumerate(areas_def):
-            ruta_img = None
-            for ext in ("jpg", "jpeg", "png", "webp"):
-                f = RAIZ / f"{base}.{ext}"
-                if f.is_file():
-                    (self.salida / "img").mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(f, self.salida / "img" / f.name)
-                    ruta_img = "img/" + f.name
-                    break
+            ruta_img = self.foto_area(base)
             fondo = f' style="background-image:url({ruta_img})"' if ruta_img else ""
             tar_a.append(f'<a class="pt-area" href="{href}" style="--c:{col}"><span class="pt-area-img"{fondo}></span>'
                          f'<span class="pt-area-t"><b>{esc(nom)}</b><small>{esc(txt)}</small></span></a>')
@@ -3186,7 +3181,7 @@ class Sitio:
             descripcion="Plataformas de retos de datos para aprender inteligencia artificial."))
 
     CASOS_JUEGO = [
-        {"id": "pinguinos-aleta-masa", "sector": "Biología", "areas": "ciencia-de-datos", "titulo": "Pesar pingüinos sin pesarlos",
+        {"id": "pinguinos-aleta-masa", "sector": "Biología", "areas": "ciencia-de-datos", "dif": 1, "titulo": "Pesar pingüinos sin pesarlos",
          "contexto": "Eres biólogo en la Estación Palmer, en la Antártida. Capturar y pesar a cada pingüino los estresa, así que quieres estimar su masa a partir de una medida fácil: la longitud de la aleta.",
          "mision": "estimar la masa corporal de tres pingüinos a partir de la longitud de su aleta.",
          "xn": "Longitud de la aleta", "xq": "la longitud de la aleta", "xu": "mm", "xd": 0,
@@ -3194,7 +3189,7 @@ class Sitio:
          "xl": "Longitud de la aleta (mm)", "yl": "Masa corporal (g)",
          "nota": "Son 342 pingüinos de tres especies mezcladas (Adelia, Barbijo y Papúa); la especie también influye en la masa, por eso la nube es más ancha de lo que cabría esperar.",
          "fuente": "Palmer Penguins, Gorman, Williams y Fraser (2014), Palmer Station LTER, paquete palmerpenguins", "licencia": "Dominio público (CC0)."},
-        {"id": "co2-mauna-loa", "sector": "Medio ambiente", "areas": "ciencia-de-datos", "titulo": "El CO₂ del observatorio de Mauna Loa",
+        {"id": "co2-mauna-loa", "sector": "Medio ambiente", "areas": "ciencia-de-datos", "dif": 1, "titulo": "El CO₂ del observatorio de Mauna Loa",
          "contexto": "Trabajas con la serie de dióxido de carbono atmosférico medida desde 1958 en el observatorio de Mauna Loa (Hawái), la más larga del mundo. Quieres saber a qué ritmo sube y qué valor tenía o tendrá en cada fecha.",
          "mision": "estimar la concentración de CO₂ para tres fechas distintas.",
          "xn": "Fecha (año)", "xq": "la fecha (en años)", "xu": "", "xpor": "año", "xd": 1,
@@ -3202,7 +3197,7 @@ class Sitio:
          "xl": "Fecha (año)", "yl": "CO₂ medio mensual (ppm)",
          "nota": "Son medias mensuales, 1958 a 2026. Los puntos oscilan un poco alrededor de la tendencia por el ciclo anual de la vegetación. En un pronóstico real no se repartirían los meses al azar entre entrenamiento y prueba; aquí lo hacemos para practicar.",
          "fuente": "NOAA Global Monitoring Laboratory, Mauna Loa; copia en Datahub (datasets/co2-ppm)", "licencia": "Dominio público (ODC-PDDL)."},
-        {"id": "temperatura-global-nasa", "sector": "Medio ambiente", "areas": "ciencia-de-datos", "titulo": "¿Cuánto se calienta la Tierra?",
+        {"id": "temperatura-global-nasa", "sector": "Medio ambiente", "areas": "ciencia-de-datos", "dif": 1, "titulo": "¿Cuánto se calienta la Tierra?",
          "contexto": "Eres analista climático. La NASA publica cada año la anomalía de la temperatura media global: cuántos grados por encima o por debajo está respecto al promedio de 1951 a 1980. Quieres estimar el calentamiento por década.",
          "mision": "estimar la anomalía de temperatura de tres años distintos.",
          "xn": "Año", "xq": "el año", "xu": "", "xpor": "año", "xd": 0,
@@ -3210,7 +3205,7 @@ class Sitio:
          "xl": "Año", "yl": "Anomalía de temperatura global (°C)",
          "nota": "Un dato por año (1880 a 2025). La temperatura varía de un año a otro por causas naturales, por eso los puntos se separan de la tendencia. Con series temporales, el paso del tiempo importa más de lo que enseña una recta simple.",
          "fuente": "NASA GISS, GISTEMP v4 (anomalía anual), copia en Datahub (datasets/global-temp)", "licencia": "Datos públicos de la NASA (ODC-PDDL en la copia)."},
-        {"id": "viviendas-distancia-metro-precio", "sector": "Economía y vivienda", "areas": "ciencia-de-datos", "titulo": "El precio de una vivienda y el metro",
+        {"id": "viviendas-distancia-metro-precio", "sector": "Economía y vivienda", "areas": "ciencia-de-datos", "dif": 3, "titulo": "El precio de una vivienda y el metro",
          "contexto": "Trabajas en una inmobiliaria de Nueva Taipéi, en Taiwán. Los clientes preguntan cuánto se paga por vivir cerca del metro y quieres darles una cifra apoyada en ventas reales.",
          "mision": "estimar el precio por unidad de superficie de tres viviendas a partir de su distancia a la estación de metro más cercana.",
          "xn": "Distancia a la estación de metro", "xq": "la distancia a la estación de metro", "xu": "m", "xd": 0,
@@ -3218,7 +3213,7 @@ class Sitio:
          "xl": "Distancia a la estación de metro (m)", "yl": "Precio (10.000 dólares taiwaneses por ping, 1 ping ≈ 3,3 m²)",
          "nota": "414 compraventas reales. La relación es clara pero no es una recta: el precio baja deprisa en los primeros cientos de metros y se aplana después, así que una recta se equivoca en los extremos. Hay además alguna venta con un precio muy alto que se aparta de todas.",
          "fuente": "UCI Machine Learning Repository, Real Estate Valuation (nº 477), I-Cheng Yeh y Tzu-Hsuan Hsu (2018)", "licencia": "Licencia CC BY 4.0, según la ficha de UCI."},
-        {"id": "estudiantes-nota-g1-g3", "sector": "Educación", "areas": "ciencia-de-datos", "titulo": "La nota final de un estudiante",
+        {"id": "estudiantes-nota-g1-g3", "sector": "Educación", "areas": "ciencia-de-datos", "dif": 3, "titulo": "La nota final de un estudiante",
          "contexto": "Eres tutor en un instituto de Portugal. Tras la primera evaluación quieres saber si la nota de ese primer periodo permite anticipar la nota final de la asignatura de Portugués, para avisar a tiempo a quien vaya mal.",
          "mision": "estimar la nota final de tres estudiantes a partir de su nota de la primera evaluación.",
          "xn": "Nota de la 1.ª evaluación", "xq": "la nota de la 1.ª evaluación", "xu": "puntos", "xd": 0,
@@ -3226,7 +3221,7 @@ class Sitio:
          "xl": "Nota de la 1.ª evaluación (0 a 20)", "yl": "Nota final (0 a 20)",
          "nota": "649 estudiantes de dos institutos portugueses, con notas de 0 a 20. La relación es fuerte, pero hay estudiantes con un 0 en la nota final (abandonos) que la recta no puede anticipar. Y la escala tiene tope en 20: una predicción por encima de 20 no tiene sentido, aunque la recta la calcule.",
          "fuente": "UCI Machine Learning Repository, Student Performance (nº 320), P. Cortez y A. Silva (2008)", "licencia": "Licencia CC BY 4.0, según la ficha de UCI."},
-        {"id": "abulon-diametro-anillos", "sector": "Biología", "areas": "ciencia-de-datos", "titulo": "La edad de un abulón",
+        {"id": "abulon-diametro-anillos", "sector": "Biología", "areas": "ciencia-de-datos", "dif": 2, "titulo": "La edad de un abulón",
          "contexto": "Trabajas en una piscifactoría de abulones, unos moluscos marinos. Para saber la edad de uno hay que cortar la concha y contar los anillos al microscopio: lento y caro. Te preguntas si bastaría con medir su diámetro.",
          "mision": "estimar el número de anillos (edad aproximada) de tres abulones a partir de su diámetro.",
          "xn": "Diámetro de la concha", "xq": "el diámetro de la concha", "xu": "mm", "xd": 0,
@@ -3234,7 +3229,7 @@ class Sitio:
          "xl": "Diámetro de la concha (mm)", "yl": "Anillos de la concha (edad ≈ anillos + 1,5 años)",
          "nota": "4.177 abulones medidos en Tasmania. La relación es moderada y la dispersión crece con el tamaño: los abulones grandes pueden tener muy distintas edades. Con un solo dato, la predicción tiene un error amplio.",
          "fuente": "UCI Machine Learning Repository, Abalone (nº 1), Nash, Sellers, Talbot, Cawthorn y Ford, DOI 10.24432/C55C7W", "licencia": "Licencia CC BY 4.0."},
-        {"id": "bicicletas-temperatura-alquileres", "sector": "Transporte", "areas": "ciencia-de-datos", "titulo": "Bicicletas compartidas y temperatura",
+        {"id": "bicicletas-temperatura-alquileres", "sector": "Transporte", "areas": "ciencia-de-datos", "dif": 4, "titulo": "Bicicletas compartidas y temperatura",
          "contexto": "Gestionas un sistema de bicicletas compartidas en Washington D. C. Quieres saber cuántas bicicletas se alquilan cada hora según la temperatura, para decidir cuántas poner en cada estación.",
          "mision": "estimar cuántas bicicletas se alquilan en una hora para tres temperaturas distintas.",
          "xn": "Temperatura", "xq": "la temperatura", "xu": "°C", "xd": 1,
@@ -3242,7 +3237,7 @@ class Sitio:
          "xl": "Temperatura (°C)", "yl": "Alquileres en una hora (bicicletas)",
          "nota": "Muestra de 3.000 horas reales de 2011 y 2012 (de 17.379). Hace falta algo de calor para que se alquile más, pero la nube es muy ancha: a la misma temperatura hay horas con 5 alquileres y horas con 500, porque pesan más la hora del día y si es laborable. Con una sola variable, la recta explica poco y el error es grande.",
          "fuente": "UCI Machine Learning Repository, Bike Sharing Dataset (nº 275), Fanaee-T y Gama (2013), Capital Bikeshare", "licencia": "Licencia CC BY 4.0, según la ficha de UCI."},
-        {"id": "superconductores-elementos-temperatura", "sector": "Materiales e ingeniería", "areas": "ciencia-de-datos,ingenieria-electronica", "titulo": "Superconductores: ¿más elementos, más temperatura?",
+        {"id": "superconductores-elementos-temperatura", "sector": "Materiales e ingeniería", "areas": "ciencia-de-datos,ingenieria-electronica", "dif": 2, "titulo": "Superconductores: ¿más elementos, más temperatura?",
          "contexto": "Eres investigador de materiales. Un superconductor deja pasar la corriente sin resistencia por debajo de una temperatura crítica, y encontrar materiales con una temperatura alta cambiaría la energía. Te preguntas si los materiales con más elementos químicos en su fórmula tienen una temperatura crítica más alta.",
          "mision": "estimar la temperatura crítica de tres materiales a partir del número de elementos de su fórmula.",
          "xn": "Número de elementos", "xq": "el número de elementos", "xu": "", "xpor": "elemento", "xd": 0,
@@ -3250,7 +3245,7 @@ class Sitio:
          "xl": "Número de elementos de la fórmula", "yl": "Temperatura crítica (kelvin)",
          "nota": "Muestra de 3.000 materiales reales de una base de datos de 21.263. El número de elementos solo toma valores del 1 al 9, así que los puntos forman columnas. Más elementos suele ir con temperaturas más altas, pero cada columna es muy ancha: materiales con los mismos elementos tienen temperaturas críticas muy distintas.",
          "fuente": "UCI Machine Learning Repository, Superconductivty Data (nº 464), Hamidieh (2018), base de datos SuperCon", "licencia": "Licencia CC BY 4.0, según la ficha de UCI (comprobada en la ficha antes de publicar)."},
-        {"id": "viviendas-california-ingresos-valor", "sector": "Economía y vivienda", "areas": "ciencia-de-datos", "titulo": "Ingresos y valor de las viviendas en California",
+        {"id": "viviendas-california-ingresos-valor", "sector": "Economía y vivienda", "areas": "ciencia-de-datos", "dif": 3, "titulo": "Ingresos y valor de las viviendas en California",
          "contexto": "Eres analista de un banco en California. Quieres saber si en un barrio con rentas más altas las viviendas valen más, para calcular qué hipoteca es razonable en cada zona.",
          "mision": "estimar el valor medio de las viviendas de tres barrios a partir del ingreso medio de sus hogares.",
          "xn": "Ingreso medio del barrio", "xq": "el ingreso medio del barrio", "xu": "decenas de miles de $", "xd": 1,
@@ -3258,7 +3253,7 @@ class Sitio:
          "xl": "Ingreso medio del hogar (decenas de miles de $)", "yl": "Valor medio de la vivienda ($)",
          "nota": "Muestra de 3.000 barrios del censo de 1990 (de 20.640). Cada punto es un barrio, no una vivienda. Los valores están recortados en 500.000 $, así que hay una fila de puntos arriba a la misma altura. La recta se equivoca en esa zona: nunca estima por encima del tope aunque el ingreso sea muy alto.",
          "fuente": "Censo de EE. UU. de 1990, Pace y Barry (1997), California Housing, copia incluida en scikit-learn", "licencia": "Datos del censo de EE. UU. (de uso público); la licencia de redistribución de la copia no está especificada, por verificar."},
-        {"id": "diabetes-imc-progresion", "sector": "Salud", "areas": "ciencia-de-datos,inteligencia-artificial", "titulo": "Índice de masa corporal y evolución de la diabetes",
+        {"id": "diabetes-imc-progresion", "sector": "Salud", "areas": "ciencia-de-datos,inteligencia-artificial", "dif": 2, "titulo": "Índice de masa corporal y evolución de la diabetes",
          "contexto": "Trabajas en una unidad de endocrinología. Quieres saber si el índice de masa corporal de un paciente permite anticipar cómo evolucionará su diabetes durante el año siguiente.",
          "mision": "estimar la progresión de la enfermedad de tres pacientes a partir de su índice de masa corporal.",
          "xn": "Índice de masa corporal", "xq": "el índice de masa corporal", "xu": "kg/m²", "xd": 1,
@@ -3281,6 +3276,8 @@ class Sitio:
                 out.append(dict(c, src=f"../juego/{c['id']}.json", n=n, r=round(r, 2)))
         return out
 
+    DIF_TXT = {1: "Para empezar", 2: "Intermedio", 3: "Con trampa", 4: "Difícil"}
+
     def catalogo_juego(self):
         casos = self.casos_juego()
         sectores = sorted({c.get("sector", "Otros") for c in casos})
@@ -3288,26 +3285,39 @@ class Sitio:
             a = abs(r)
             return "fuerte" if a >= .8 else ("moderada" if a >= .5 else "débil")
         filas = []
-        for c in sorted(casos, key=lambda c: (c.get("sector", ""), c["titulo"])):
-            bt = "".join(f'<a class="jg-b" href="tu-contra-la-ia/regresion-{nv}.html?caso={esc(c["id"])}">{txt}</a>'
+        for c in sorted(casos, key=lambda c: (c.get("dif", 2), -abs(c["r"]), c["titulo"])):
+            bt = "".join(f'<a class="jg-b" data-niv="{nv}" data-id="{esc(c["id"])}" href="tu-contra-la-ia/regresion-{nv}.html?caso={esc(c["id"])}">{txt}</a>'
                          for nv, txt in (("basico", "Básico"), ("medio", "Medio"), ("avanzado", "Avanzado")))
+            d = c.get("dif", 2)
             filas.append(f'<tr data-sector="{esc(c.get("sector", "Otros"))}"><td><b>{esc(c["titulo"])}</b><small>{esc(c["xn"])} → {esc(c["yn"])}</small></td>'
-                         f'<td>{esc(c.get("sector", "Otros"))}</td><td class="num">' + f'{c["n"]:,}'.replace(",", ".") + '</td>'
+                         f'<td><span class="jg-dif jgd{d}">{self.DIF_TXT[d]}</span></td><td>{esc(c.get("sector", "Otros"))}</td><td class="num">' + f'{c["n"]:,}'.replace(",", ".") + '</td>'
                          f'<td class="num">{c["r"]:+.2f}<small>{fuerza(c["r"])}</small></td><td class="bts">{bt}</td></tr>')
         chips = ('<button type="button" class="jg-chip on" data-s="">Todos</button>'
                  + "".join(f'<button type="button" class="jg-chip" data-s="{esc(x)}">{esc(x)}</button>' for x in sectores))
         pend = ("".join(f'<li><b>{n}</b> <span class="est est-planificado">Planificado</span></li>' for n in ("Clasificación", "Redes neuronales", "Experto")))
+        js = ('<script>(function(){var N=' + str(len(casos)) + ';var c=document.querySelectorAll(".jg-chip"),f=document.querySelectorAll(".jg-tabla tbody tr");'
+              'c.forEach(function(b){b.addEventListener("click",function(){c.forEach(function(x){x.classList.remove("on")});b.classList.add("on");'
+              'var s=b.getAttribute("data-s");f.forEach(function(r){r.style.display=(!s||r.getAttribute("data-sector")===s)?"":"none"})})});'
+              'var NV=["basico","medio","avanzado"];function leer(n){try{return JSON.parse(localStorage.getItem("mm-juego:regresion-"+n+":jugados")||"[]")}catch(e){return[]}}'
+              'function pinta(){var tot=[];NV.forEach(function(n){var j=leer(n);tot.push(j.length);'
+              'document.querySelectorAll(\'.jg-b[data-niv="\'+n+\'"]\').forEach(function(a){var h=j.indexOf(a.getAttribute("data-id"))>=0;a.classList.toggle("hecho",h);'
+              'a.textContent=(h?"✓ ":"")+({basico:"Básico",medio:"Medio",avanzado:"Avanzado"})[n]})});'
+              'var e=document.getElementById("jg-prog");if(e)e.innerHTML="Has jugado <b>"+tot[0]+"</b> de "+N+" en Básico · <b>"+tot[1]+"</b> en Medio · <b>"+tot[2]+"</b> en Avanzado"}'
+              'pinta();var r=document.getElementById("jg-reset");if(r)r.addEventListener("click",function(){'
+              'if(!confirm("¿Borrar tu progreso en este navegador y volver a jugar todos los casos?"))return;'
+              'NV.forEach(function(n){try{localStorage.removeItem("mm-juego:regresion-"+n+":jugados");localStorage.removeItem("mm-juego:regresion-"+n)}catch(e){}});pinta()})})();</script>')
         return ('<h2 id="catalogo" style="margin-top:34px">Catálogo de casos</h2>'
-                '<p class="desc">Todos los casos reales disponibles. Elige uno y el nivel con el que quieres jugarlo, o deja que el juego elija al azar con los botones de arriba. '
+                '<p class="desc">Todos los casos reales disponibles, de más fácil a más difícil. Elige uno y el nivel con el que quieres jugarlo, o deja que el juego elija al azar con los botones de arriba. '
                 'Los niveles son formas de jugar el mismo caso: en el básico trazas la recta, en el medio calculas y en el avanzado diagnosticas.</p>'
+                '<div class="jg-ley-fila">'
+                + "".join(f'<div class="jg-ley"><b class="jg-dif jgd{k}">{self.DIF_TXT[k]}</b><i>{t}</i></div>' for k, t in
+                          ((1, "relación clara"), (2, "mucha dispersión"), (3, "topes, curvas o valores raros"), (4, "la recta explica poco"))) + '</div>'
                 f'<h3 class="jg-h3">Regresión <span class="est est-disponible">{len(casos)} casos</span></h3>'
+                '<div class="jg-prog"><span id="jg-prog"></span><button type="button" id="jg-reset" class="jg-chip">↺ Empezar de nuevo</button></div>'
                 f'<div class="jg-chips">{chips}</div>'
-                '<div class="jg-tabla"><table><thead><tr><th>Caso</th><th>Sector</th><th>Datos</th><th>Relación (r)</th><th>Jugar en</th></tr></thead>'
+                '<div class="jg-tabla"><table><thead><tr><th>Caso</th><th>Dificultad</th><th>Sector</th><th>Datos</th><th>Relación (r)</th><th>Jugar en</th></tr></thead>'
                 f'<tbody>{"".join(filas)}</tbody></table></div>'
-                f'<h3 class="jg-h3">Otras familias</h3><ul class="ar-lista">{pend}</ul>'
-                '<script>(function(){var c=document.querySelectorAll(".jg-chip"),f=document.querySelectorAll(".jg-tabla tbody tr");'
-                'c.forEach(function(b){b.addEventListener("click",function(){c.forEach(function(x){x.classList.remove("on")});b.classList.add("on");'
-                'var s=b.getAttribute("data-s");f.forEach(function(r){r.style.display=(!s||r.getAttribute("data-sector")===s)?"":"none"})})})})();</script>')
+                f'<h3 class="jg-h3">Otras familias</h3><ul class="ar-lista">{pend}</ul>' + js)
 
     def paginas_juego(self):
         niveles = [("Regresión", "regresion", "Predecir un número con datos reales: la recta, el error y el rango.", True),
