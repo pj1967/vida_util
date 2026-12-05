@@ -558,6 +558,7 @@ PORTADA_CSS = r"""
 .pt-h1{font-size:2.4rem;text-wrap:balance;line-height:1.12;margin:.3em 0 .35em;letter-spacing:-.025em;font-weight:800;border:0;padding:0}
 .pt-h1 span{background:linear-gradient(90deg,#38bdf8,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pt-txt{max-width:760px}
+.pt-areas-l{color:#e6edf7;font-weight:600;font-size:.98rem;margin:0 0 8px;letter-spacing:.01em}
 .pt-sub{color:#b8c4d8;font-size:1.06rem;margin:0 0 6px;max-width:34em}
 .pt-cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 6px}
 .pt-btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
@@ -2775,8 +2776,9 @@ class Sitio:
         cta1 = (f'<a class="pt-btn pt-btn1" href="proyectos/{esc(primero["id"])}.html">Empezar el curso</a>' if primero else "")
         hero = (f'<section class="{cls}"{estilo}><div class="pt-txt"><span class="pt-eyebrow">Mente Máquina · Comprender. Experimentar. Construir.</span>'
                 '<h1 class="pt-h1">Tecnología e ingeniería, desde los fundamentos hasta la <span>aplicación real</span></h1>'
-                '<p class="pt-sub">Inteligencia artificial, ciencia de datos, ingeniería y automatización explicadas desde cero, '
-                'con datos reales y abiertos. De la teoría a la tecnología real.</p>'
+                '<p class="pt-areas-l">Inteligencia artificial · Ciencia de datos · Robótica · Automatización · Aeronáutica</p>'
+                '<p class="pt-sub">Aprende, experimenta y desarrolla soluciones tecnológicas mediante conocimientos científicos, '
+                'proyectos prácticos y datos reales.</p>'
                 f'<div class="pt-cta">{cta1}<a class="pt-btn pt-btn2" href="tu-contra-la-ia.html">Probar contra la IA</a></div>'
                 f'<ul class="pt-cifras"><li><b>{n_guias}</b> proyectos con guía completa</li>'
                 f'<li><b>{n_pasos}</b> pasos explicados</li>'
@@ -3208,6 +3210,38 @@ class Sitio:
          "xl": "Diámetro de la concha (mm)", "yl": "Anillos de la concha (edad ≈ anillos + 1,5 años)",
          "nota": "4.177 abulones medidos en Tasmania. La relación es moderada y la dispersión crece con el tamaño: los abulones grandes pueden tener muy distintas edades. Con un solo dato, la predicción tiene un error amplio.",
          "fuente": "UCI Machine Learning Repository, Abalone (nº 1), Nash, Sellers, Talbot, Cawthorn y Ford, DOI 10.24432/C55C7W", "licencia": "Licencia CC BY 4.0."},
+        {"id": "bicicletas-temperatura-alquileres", "titulo": "Bicicletas compartidas y temperatura",
+         "contexto": "Gestionas un sistema de bicicletas compartidas en Washington D. C. Quieres saber cuántas bicicletas se alquilan cada hora según la temperatura, para decidir cuántas poner en cada estación.",
+         "mision": "estimar cuántas bicicletas se alquilan en una hora para tres temperaturas distintas.",
+         "xn": "Temperatura", "xq": "la temperatura", "xu": "°C", "xd": 1,
+         "yn": "Alquileres por hora", "yq": "los alquileres por hora", "yu": "bicicletas", "yd": 0,
+         "xl": "Temperatura (°C)", "yl": "Alquileres en una hora (bicicletas)",
+         "nota": "Muestra de 3.000 horas reales de 2011 y 2012 (de 17.379). Hace falta algo de calor para que se alquile más, pero la nube es muy ancha: a la misma temperatura hay horas con 5 alquileres y horas con 500, porque pesan más la hora del día y si es laborable. Con una sola variable, la recta explica poco y el error es grande.",
+         "fuente": "UCI Machine Learning Repository, Bike Sharing Dataset (nº 275), Fanaee-T y Gama (2013), Capital Bikeshare", "licencia": "Licencia CC BY 4.0, según la ficha de UCI."},
+        {"id": "superconductores-elementos-temperatura", "titulo": "Superconductores: ¿más elementos, más temperatura?",
+         "contexto": "Eres investigador de materiales. Un superconductor deja pasar la corriente sin resistencia por debajo de una temperatura crítica, y encontrar materiales con una temperatura alta cambiaría la energía. Te preguntas si los materiales con más elementos químicos en su fórmula tienen una temperatura crítica más alta.",
+         "mision": "estimar la temperatura crítica de tres materiales a partir del número de elementos de su fórmula.",
+         "xn": "Número de elementos", "xq": "el número de elementos", "xu": "", "xpor": "elemento", "xd": 0,
+         "yn": "Temperatura crítica", "yq": "la temperatura crítica", "yu": "K", "yd": 0,
+         "xl": "Número de elementos de la fórmula", "yl": "Temperatura crítica (kelvin)",
+         "nota": "Muestra de 3.000 materiales reales de una base de datos de 21.263. El número de elementos solo toma valores del 1 al 9, así que los puntos forman columnas. Más elementos suele ir con temperaturas más altas, pero cada columna es muy ancha: materiales con los mismos elementos tienen temperaturas críticas muy distintas.",
+         "fuente": "UCI Machine Learning Repository, Superconductivty Data (nº 464), Hamidieh (2018), base de datos SuperCon", "licencia": "Licencia CC BY 4.0, según la ficha de UCI (comprobada en la ficha antes de publicar)."},
+        {"id": "viviendas-california-ingresos-valor", "titulo": "Ingresos y valor de las viviendas en California",
+         "contexto": "Eres analista de un banco en California. Quieres saber si en un barrio con rentas más altas las viviendas valen más, para calcular qué hipoteca es razonable en cada zona.",
+         "mision": "estimar el valor medio de las viviendas de tres barrios a partir del ingreso medio de sus hogares.",
+         "xn": "Ingreso medio del barrio", "xq": "el ingreso medio del barrio", "xu": "decenas de miles de $", "xd": 1,
+         "yn": "Valor medio de la vivienda", "yq": "el valor medio de la vivienda", "yu": "$", "yd": 0,
+         "xl": "Ingreso medio del hogar (decenas de miles de $)", "yl": "Valor medio de la vivienda ($)",
+         "nota": "Muestra de 3.000 barrios del censo de 1990 (de 20.640). Cada punto es un barrio, no una vivienda. Los valores están recortados en 500.000 $, así que hay una fila de puntos arriba a la misma altura. La recta se equivoca en esa zona: nunca estima por encima del tope aunque el ingreso sea muy alto.",
+         "fuente": "Censo de EE. UU. de 1990, Pace y Barry (1997), California Housing, copia incluida en scikit-learn", "licencia": "Datos del censo de EE. UU. (de uso público); la licencia de redistribución de la copia no está especificada, por verificar."},
+        {"id": "diabetes-imc-progresion", "titulo": "Índice de masa corporal y evolución de la diabetes",
+         "contexto": "Trabajas en una unidad de endocrinología. Quieres saber si el índice de masa corporal de un paciente permite anticipar cómo evolucionará su diabetes durante el año siguiente.",
+         "mision": "estimar la progresión de la enfermedad de tres pacientes a partir de su índice de masa corporal.",
+         "xn": "Índice de masa corporal", "xq": "el índice de masa corporal", "xu": "kg/m²", "xd": 1,
+         "yn": "Progresión de la enfermedad", "yq": "la progresión de la enfermedad", "yu": "puntos", "yd": 0,
+         "xl": "Índice de masa corporal (kg/m²)", "yl": "Progresión de la enfermedad a un año (puntos)",
+         "nota": "442 pacientes con diabetes. La progresión es una medida cuantitativa de cómo avanzó la enfermedad un año después de la primera consulta. A mayor IMC suele haber más progresión, pero la dispersión es muy grande: con un solo dato la predicción tiene un error amplio. Es un ejemplo de lo poco que puede decir una variable sola.",
+         "fuente": "Efron, Hastie, Johnstone y Tibshirani (2004), Least Angle Regression, Annals of Statistics; copia incluida en scikit-learn", "licencia": "Origen académico; la licencia de redistribución de la copia no está especificada, por verificar."},
     ]
 
     def casos_juego(self):
