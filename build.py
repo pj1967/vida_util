@@ -513,6 +513,76 @@ FAVICON_SVG = '<svg viewBox="4 4 58 58" xmlns="http://www.w3.org/2000/svg" role=
 FAVICON = "data:image/svg+xml," + quote(FAVICON_SVG)
 
 # ----------------------------------------------------------------- interactividad
+PORTADA_CSS = r"""
+/* === PORTADA NUEVA === */
+.pt-hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:34px;margin:14px 0 26px;border-radius:22px;overflow:hidden;
+ border:1px solid var(--linea);background:radial-gradient(620px 300px at 0% 0%,rgba(56,189,248,.22),transparent 70%),radial-gradient(520px 300px at 100% 100%,rgba(167,139,250,.20),transparent 70%),#0d1628}
+.pt-hero.con-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.96) 0%,rgba(11,18,32,.80) 48%,rgba(11,18,32,.45) 100%),var(--foto) center/cover;z-index:0}
+.pt-hero>*{position:relative;z-index:1}
+.pt-eyebrow{display:inline-block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#38bdf8;font-weight:700}
+.pt-h1{font-size:2.7rem;line-height:1.08;margin:.3em 0 .35em;letter-spacing:-.025em;font-weight:800;border:0;padding:0}
+.pt-h1 span{background:linear-gradient(90deg,#38bdf8,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pt-sub{color:#b8c4d8;font-size:1.06rem;margin:0 0 6px;max-width:34em}
+.pt-cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 6px}
+.pt-btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
+.pt-btn:hover{transform:translateY(-2px)}
+.pt-btn1{background:#4ade80;color:#04121f;box-shadow:0 6px 22px rgba(74,222,128,.25)}
+.pt-btn2{border:1.5px solid #38bdf8;color:#38bdf8;background:rgba(56,189,248,.06)}
+.pt-cifras{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;padding:0;margin:18px 0 0;font-size:.84rem;color:var(--suave)}
+.pt-cifras b{color:var(--tinta);font-size:1.15rem;margin-right:4px}
+.pt-arte svg{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.pt-h2{margin:36px 0 14px;font-size:1.45rem;border-left:4px solid var(--c,#38bdf8);padding-left:12px;line-height:1.2}
+.pt-h2 small{display:block;font-size:.85rem;font-weight:400;color:var(--suave);margin-top:3px}
+.pt-como{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pt-como article{padding:20px;border-radius:16px;background:var(--superficie);border:1px solid var(--linea)}
+.pt-como i{display:block;width:44px;height:44px;color:#38bdf8;margin-bottom:10px}
+.pt-como i svg{width:100%;height:100%}
+.pt-como b{display:block;font-size:1.05rem;margin-bottom:4px}
+.pt-como p{margin:0;color:var(--suave);font-size:.92rem}
+.pt-ruta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pt-col{position:relative;padding:20px;border-radius:16px;background:var(--superficie);border:1px solid var(--linea);border-top:4px solid var(--c);overflow:hidden}
+.pt-col h3{margin:0 0 2px;font-size:1.2rem}
+.pt-col h3 a{color:var(--tinta)}
+.pt-col>p{margin:0 0 14px;color:var(--suave);font-size:.9rem}
+.pt-fotob{height:110px;margin:-20px -20px 14px;background-size:cover;background-position:center}
+.pt-nvs{display:flex;flex-direction:column;gap:8px}
+.pt-nv{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--superficie2);color:var(--tinta);text-decoration:none!important;transition:background .15s,transform .15s}
+.pt-nv:hover{background:#1b2a47;transform:translateX(3px)}
+.pt-pto{width:10px;height:10px;border-radius:50%;background:var(--n)}
+.pt-nv b{flex:1}
+.pt-nv em{font-style:normal;font-size:.78rem;color:var(--suave)}
+.pt-nv em.ok{color:#4ade80}
+.pt-exp{margin:12px 0 0;text-align:center}
+.pt-juego{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center;margin:40px 0 6px;padding:28px;border-radius:20px;border:1px solid #4ade8044;
+ background:radial-gradient(400px 220px at 100% 0%,rgba(74,222,128,.14),transparent 70%),var(--superficie)}
+.pt-juego h2{margin:.2em 0 .3em;font-size:1.8rem;border:0;padding:0}
+.pt-juego p{color:#b8c4d8;margin:0 0 14px}
+.pt-niveles{display:flex;flex-wrap:wrap;gap:10px}
+.pt-juego-v{border-radius:16px;background-size:cover;background-position:center}
+.pt-juego-v svg{width:100%;height:auto;display:block;border-radius:14px}
+.pt-descs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pt-desc{display:flex;flex-direction:column;padding:20px;border-radius:16px;background:var(--superficie);border:1px solid var(--linea);border-bottom:4px solid var(--c);color:var(--tinta);text-decoration:none!important;transition:transform .15s,border-color .15s}
+.pt-desc:hover{transform:translateY(-3px);border-color:var(--c)}
+.pt-pie{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--c);font-weight:700}
+.pt-desc h3{margin:6px 0 8px;font-size:1.12rem;line-height:1.25}
+.pt-desc p{margin:0 0 12px;color:var(--suave);font-size:.9rem;flex:1}
+.pt-desc .mas{color:var(--c);font-weight:700;font-size:.9rem}
+.pt-prin{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pt-prin div{padding:18px;border-radius:14px;background:var(--superficie);border:1px solid var(--linea)}
+.pt-prin i{font-style:normal;font-size:1.5rem;display:block;margin-bottom:6px}
+.pt-prin b{display:block;margin-bottom:4px}
+.pt-prin p{margin:0;color:var(--suave);font-size:.88rem}
+.pt-autor{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;margin:34px 0 8px;padding:22px 26px;border-radius:16px;background:var(--superficie2);border:1px solid var(--linea)}
+.pt-autor p{margin:4px 0 0;color:var(--suave);max-width:40em;font-size:.92rem}
+.pt-links{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.pt-cred{font-size:.74rem;color:var(--suave);text-align:right;margin:4px 0 0}
+@media(max-width:860px){
+ .pt-hero{grid-template-columns:1fr;padding:22px}.pt-h1{font-size:2.1rem}
+ .pt-como,.pt-ruta,.pt-descs{grid-template-columns:1fr}.pt-prin{grid-template-columns:1fr 1fr}.pt-juego{grid-template-columns:1fr}
+}
+@media(max-width:480px){.pt-prin{grid-template-columns:1fr}.pt-h1{font-size:1.8rem}}
+"""
+
 JUEGO_CSS = r"""
 .jg{max-width:860px}
 .jg-card{background:var(--superficie);border:1px solid var(--linea);border-radius:14px;padding:18px 20px;margin:16px 0}
@@ -2028,8 +2098,7 @@ class Sitio:
         stats = ('<p class="stats-cab">'
                  f'<span><b>{len(self.proyectos)}</b> proyectos</span>'
                  f'<span><b>{n_guias}</b> con guía completa</span>'
-                 f'<span><b>{len(self.articulos)}</b> noticias analizadas</span>'
-                 f'<span><b>{len(self.resumenes)}</b> resúmenes semanales</span></p>')
+                 f'<span><b>{len(self.casos_juego()) if hasattr(self, "casos_juego") else 0}</b> casos reales en el juego</span></p>')
         lema = f'<p class="lema">{esc(self.lema)}</p>' if self.lema else ""
         sub = f'<p class="subtitulo">{esc(self.subtitulo)}</p>' if self.subtitulo else ""
         autor = f'<p class="autor">por <b>{esc(self.autor)}</b></p>' if self.autor else ""
@@ -2390,42 +2459,199 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
         self.escribir("tendencias.html", self.pagina("Tendencias", "".join(partes), "", "tendencias",
                       descripcion="Empresas, modelos y tecnologías más mencionados en los titulares de IA, robótica y aeronáutica."))
 
+    # -- portada nueva: plataforma de conocimiento
+    @staticmethod
+    def _tiene_guia(ayuda):
+        return any(a.get("secciones") for a in (ayuda or {}).values() if isinstance(a, dict))
+
+    def foto(self, base):
+        """Foto opcional de la portada: portada-<base>.jpg/.webp/.png en la raíz del repositorio."""
+        for ext in ("jpg", "jpeg", "webp", "png"):
+            f = RAIZ / f"portada-{base}.{ext}"
+            if f.is_file():
+                (self.salida / "img").mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, self.salida / "img" / f.name)
+                return "img/" + f.name
+        return None
+
+    def svg_hero_arte(self):
+        """Ilustración de la portada hecha con datos reales de los proyectos (sin fotos de terceros)."""
+        W, H = 640, 440
+        pts, curva = [], []
+        f1 = RAIZ / "datos--ruido-perfil-aerodinamico.json"
+        f2 = RAIZ / "datos--bateria-nasa.json"
+        try:
+            d1 = json.loads(f1.read_text(encoding="utf-8"))
+            pts = [(d1["t"][i], d1["p"][i]) for i in range(len(d1["t"])) if d1["e"][i] == 1]
+        except (OSError, ValueError, KeyError):
+            pass
+        try:
+            d2 = json.loads(f2.read_text(encoding="utf-8"))
+            paso_c = max(1, len(d2["p"]) // 70)
+            curva = d2["p"][::paso_c]
+        except (OSError, ValueError, KeyError):
+            pass
+        o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Ilustración con datos reales: nube de puntos de real frente a predicho, '
+             f'una red neuronal y la curva de degradación de una batería" xmlns="http://www.w3.org/2000/svg">',
+             '<defs><radialGradient id="pg1" cx="62%" cy="42%" r="65%"><stop offset="0" stop-color="#38bdf8" stop-opacity=".30"/>'
+             '<stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>'
+             '<linearGradient id="pg2" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#4ade80"/></linearGradient>'
+             '<filter id="pgl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>',
+             f'<rect width="{W}" height="{H}" rx="18" fill="#0d1628"/><rect width="{W}" height="{H}" rx="18" fill="url(#pg1)"/>']
+        for g in range(1, 12):
+            o.append(f'<line x1="{g * 54}" y1="0" x2="{g * 54}" y2="{H}" stroke="#22304a" stroke-opacity=".45"/>')
+        for g in range(1, 9):
+            o.append(f'<line x1="0" y1="{g * 50}" x2="{W}" y2="{g * 50}" stroke="#22304a" stroke-opacity=".45"/>')
+        # nube de puntos real frente a predicho
+        x0, y0, x1, y1 = 262, 44, 604, 340
+        if pts:
+            lo = min(min(a for a, _ in pts), min(b for _, b in pts))
+            hi = max(max(a for a, _ in pts), max(b for _, b in pts))
+            esc_ = (hi - lo) or 1
+            o.append(f'<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y0}" stroke="#4ade80" stroke-opacity=".55" stroke-dasharray="5 6"/>')
+            for i, (a, b) in enumerate(pts):
+                cx = x0 + (a - lo) / esc_ * (x1 - x0)
+                cy = y1 - (b - lo) / esc_ * (y1 - y0)
+                err = min(abs(a - b) / 6.0, 1.0)
+                col = "#4ade80" if err < .33 else ("#38bdf8" if err < .66 else "#a78bfa")
+                anim = (f'<animate attributeName="opacity" values=".45;1;.45" dur="{3 + (i % 5)}s" begin="-{(i * 37) % 9}s" repeatCount="indefinite"/>'
+                        if i % 4 == 0 else "")
+                o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="{col}" fill-opacity=".85">{anim}</circle>')
+        # red neuronal (capas 2-4-4-1)
+        capas = [(52, [150, 230]), (112, [110, 170, 230, 290]), (172, [110, 170, 230, 290]), (232, [190])]
+        for (xa, ya), (xb, yb) in zip(capas, capas[1:]):
+            for a in ya:
+                for b in yb:
+                    o.append(f'<line x1="{xa}" y1="{a}" x2="{xb}" y2="{b}" stroke="#38bdf8" stroke-opacity=".28"/>')
+        o.append(f'<line x1="232" y1="190" x2="{x0 + 20}" y2="{(y0 + y1) // 2}" stroke="#4ade80" stroke-opacity=".6" stroke-width="1.6"/>')
+        for k, (xx, ys) in enumerate(capas):
+            for j, yy in enumerate(ys):
+                col = "#4ade80" if k == len(capas) - 1 else "#38bdf8"
+                o.append(f'<circle cx="{xx}" cy="{yy}" r="7" fill="#0d1628" stroke="{col}" stroke-width="2">'
+                         f'<animate attributeName="r" values="7;8.6;7" dur="{3 + (j + k) % 3}s" begin="-{(j * 5 + k) % 4}s" repeatCount="indefinite"/></circle>')
+        # curva de degradación de una batería
+        if curva:
+            lo, hi = min(curva), max(curva)
+            rng = (hi - lo) or 1
+            cx0, cx1, cy0, cy1 = 44, 600, 372, 424
+            ps = " ".join(f"{cx0 + i * (cx1 - cx0) / (len(curva) - 1):.1f},{cy0 + (hi - v) / rng * (cy1 - cy0):.1f}" for i, v in enumerate(curva))
+            o.append(f'<polyline points="{ps}" fill="none" stroke="#a78bfa" stroke-width="5" opacity=".45" filter="url(#pgl)"/>')
+            o.append(f'<polyline points="{ps}" fill="none" stroke="url(#pg2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
+        o.append('<g font-family="Inter,Segoe UI,sans-serif" font-size="11" fill="#9aa8bf">'
+                 f'<text x="{x0}" y="{y0 - 12}">Real frente a predicho · {len(pts)} casos reales (NASA)</text>'
+                 '<text x="44" y="364">Degradación de una batería · 821 ciclos reales</text>'
+                 '<text x="44" y="104">Red neuronal</text></g></svg>')
+        return "".join(o)
+
+    DESCUBRIMIENTOS = [
+        ("demanda-electrica", "#fbbf24", "La temperatura «no influye»… hasta que la miras bien",
+         "La correlación entre demanda eléctrica y temperatura es −0,03. Con grados de frío y de calor, calendario y tendencia, el error baja de 75 a 29 GWh.",
+         "R² de −0,29 a 0,81"),
+        ("emisiones-turbina-gas", "#fb7185", "El modelo más sofisticado perdió el examen final",
+         "Con un reparto al azar, el boosting parecía excelente (4,2 mg/m³). En un año nuevo falló más que una regresión lineal (11,1 frente a 9,6).",
+         "Evaluar por años lo cambia todo"),
+        ("ruido-perfil-aerodinamico", "#38bdf8", "Un buen resultado depende de cómo se mida",
+         "El Random Forest predice el ruido de un ala con 1,8 dB de error… al azar. Con perfiles que no ha visto, 2,7 dB.",
+         "Datos reales de la NASA"),
+    ]
+
     def portada(self):
-        sitio = self.cfg["sitio"]
-        dias = sitio.get("dias_portada", 7)
-        tarjetas = "".join(self.tarjeta_tema(k, n, dias) for k, n in self.temas.items())
-        if self.ultimo:
-            semana = f'Semana del {rango_semana(self.ultimo["desde"], self.ultimo["hasta"])}'
-        else:
-            semana = "Resumen semanal"
-        p1 = self.proyectos[0] if self.proyectos else None
-        hero = ""
-        if p1:
-            hero = ('<section class="hero"><div><span class="etq">Aprende haciendo</span>'
-                    '<h2 class="hero-t">Aprende ciencia de datos aplicada</h2>'
-                    '<p class="sub">Inteligencia artificial, robótica y automatización explicadas desde cero, con datos reales y abiertos. '
-                    'Cada proyecto es una secuencia de pasos pequeños: explicación, código en Colab, gráficos y un test.</p>'
-                    '<div class="chips2"><span class="chip2" style="color:#4ade80;border-color:#4ade8077">32 proyectos</span>'
-                    '<span class="chip2" style="color:#38bdf8;border-color:#38bdf877">Regresión · Clasificación · Redes</span>'
-                    '<span class="chip2" style="color:#fbbf24;border-color:#fbbf2477">Gratis y en castellano</span></div>'
-                    f'<a class="cta" href="proyectos/{esc(p1["id"])}.html">Empieza aquí: {esc(p1["titulo"])} · ⏱ {esc(p1.get("tiempo", ""))} →</a></div>'
-                    f'<div class="flujo-h">{self.svg_flujo_hero(p1.get("flujo"))}</div></section>')
-        mision = self.cfg["sitio"].get("mision", "")
-        cuerpo = (
-            (f'<p class="mision">{esc(mision)}</p>' if mision else "")
-            + self.franja_revista()
-            + hero +
-            '<h2 id="aprende" style="--c:#4ade80">Aprende haciendo'
-            '<small>de la regresión simple a las redes convolucionales, con datos reales y abiertos. Elige una familia</small></h2>'
-            + self.categorias_html("proyectos/")
-            + self.sectores_html()
-            + f'<h2 id="resumen" style="--c:#818cf8">Noticias de la semana<small>{esc(semana)}. '
-            'Pulsa un tema para ver sus noticias</small></h2>'
-            f'<div class="rejilla">{tarjetas}</div>'
-            '<p><a class="ver-todos" href="noticias.html">Todas las noticias, con buscador y filtros →</a></p>')
+        proyectos = self.proyectos
+        n_total = len(proyectos)
+        n_guias = sum(1 for p in proyectos if self._tiene_guia(self.ayudas.get(p["id"])))
+        n_pasos = sum(len(p.get("pasos", [])) for p in proyectos if self._tiene_guia(self.ayudas.get(p["id"])))
+        try:
+            n_casos = len(self.casos_juego())
+        except Exception:
+            n_casos = 0
+        primero = next((p for p in proyectos if self._tiene_guia(self.ayudas.get(p["id"]))), proyectos[0] if proyectos else None)
+        foto = self.foto("hero")
+        cls = "pt-hero con-foto" if foto else "pt-hero"
+        estilo = f' style="--foto:url({foto})"' if foto else ""
+        cta1 = (f'<a class="pt-btn pt-btn1" href="proyectos/{esc(primero["id"])}.html">Empezar el curso</a>' if primero else "")
+        hero = (f'<section class="{cls}"{estilo}><div class="pt-txt"><span class="pt-eyebrow">Mente Máquina · Comprender. Experimentar. Construir.</span>'
+                '<h1 class="pt-h1">Aprende ciencia de datos <span>aplicada</span></h1>'
+                '<p class="pt-sub">Inteligencia artificial, ciencia de datos, ingeniería y automatización explicadas desde cero, '
+                'con datos reales y abiertos. De la teoría a la tecnología real.</p>'
+                f'<div class="pt-cta">{cta1}<a class="pt-btn pt-btn2" href="tu-contra-la-ia.html">Probar contra la IA</a></div>'
+                f'<ul class="pt-cifras"><li><b>{n_guias}</b> proyectos con guía completa</li>'
+                f'<li><b>{n_pasos}</b> pasos explicados</li>'
+                f'<li><b>{n_casos}</b> casos reales en el juego</li>'
+                '<li><b>100 %</b> gratis y en castellano</li></ul></div>'
+                f'<div class="pt-arte">{self.svg_hero_arte()}</div></section>')
+        iconos = {
+            "libro": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10c5-2 11-2 16 2v26c-5-4-11-4-16-2z"/><path d="M40 10c-5-2-11-2-16 2v26c5-4 11-4 16-2z"/></svg>',
+            "codigo": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="32" rx="5"/><path d="M17 20l-6 5 6 5M31 20l6 5-6 5M26 17l-4 16"/></svg>',
+            "duelo": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="16" r="6"/><path d="M4 38c0-6 4-10 10-10s10 4 10 10"/><rect x="28" y="12" width="14" height="14" rx="3"/><path d="M32 18h2M36 18h2M31 31h8M35 26v5"/></svg>',
+        }
+        como = ('<h2 class="pt-h2" style="--c:#38bdf8">Cómo se aprende aquí<small>tres movimientos en cada proyecto</small></h2><div class="pt-como">'
+                f'<article><i>{iconos["libro"]}</i><b>1 · Comprende</b><p>Cada paso empieza con una explicación sencilla, sin jerga, y con un gráfico para tocar.</p></article>'
+                f'<article><i>{iconos["codigo"]}</i><b>2 · Experimenta</b><p>El código está comentado línea a línea y se ejecuta en Google Colab, con datos reales. Comprueba que tu resultado coincide.</p></article>'
+                f'<article><i>{iconos["duelo"]}</i><b>3 · Compárate</b><p>Un test por paso y un juego, «Tú contra la IA», donde apuestas tu predicción y la comparas con el modelo.</p></article></div>')
+        # la ruta
+        cols = []
+        for clave, color, nombre, sub in self.BLOQUES:
+            filas = []
+            for nv in ("basico", "medio", "avanzado"):
+                pn = self.de_bloque(clave, nv)
+                if not pn:
+                    continue
+                ng = sum(1 for p in pn if self._tiene_guia(self.ayudas.get(p["id"])))
+                est = (f'<em class="ok">{ng} de {len(pn)} con guía</em>' if ng else '<em>próximamente</em>')
+                filas.append(f'<a class="pt-nv" href="proyectos/{clave}-{nv}.html" style="--n:{self.NIVEL_COLOR[nv]}">'
+                             f'<span class="pt-pto"></span><b>{self.NIVEL_TXT[nv].capitalize()}</b>{est}</a>')
+            img = self.foto(clave)
+            cab = f'<div class="pt-fotob" style="background-image:url({img})"></div>' if img else ""
+            cols.append(f'<section class="pt-col" style="--c:{color}">{cab}<h3><a href="proyectos/{clave}.html">{esc(nombre)}</a></h3>'
+                        f'<p>{esc(sub[:1].upper() + sub[1:])}</p><div class="pt-nvs">{"".join(filas)}</div></section>')
+        n_exp = len(self.de_bloque("experto"))
+        ruta = ('<h2 class="pt-h2" style="--c:#4ade80">La ruta<small>de la regresión simple a las redes neuronales: tres familias, tres niveles</small></h2>'
+                f'<div class="pt-ruta">{"".join(cols)}</div>'
+                f'<p class="pt-exp"><a href="proyectos/experto.html">Nivel experto · {n_exp} proyectos de toda índole, para cuando domines lo anterior →</a></p>')
+        # juego
+        img_j = self.foto("juego")
+        juego = ('<section class="pt-juego"><div><span class="pt-eyebrow">Laboratorio</span><h2>Tú contra la IA</h2>'
+                 '<p>Recibe un caso real, traza tu recta o calcula tus coeficientes y compáralos con los del modelo. '
+                 'Cada visita te da un caso distinto, con datos abiertos de la NASA, UCI y otras fuentes, y puedes rectificar y volver a intentarlo.</p>'
+                 '<div class="pt-niveles"><a class="pt-btn pt-btn1" href="tu-contra-la-ia/regresion-basico.html">Básico</a>'
+                 '<a class="pt-btn pt-btn2" href="tu-contra-la-ia/regresion-medio.html">Medio</a>'
+                 '<a class="pt-btn pt-btn2" href="tu-contra-la-ia/regresion-avanzado.html">Avanzado</a></div></div>'
+                 '<div class="pt-juego-v"' + (f' style="background-image:url({img_j})"' if img_j else "") + '>'
+                 '<svg viewBox="0 0 320 200" role="img" aria-label="Ejemplo de recta ajustable sobre una nube de puntos"><rect width="320" height="200" rx="14" fill="#0d1628"/>'
+                 + "".join(f'<circle cx="{30 + i * 13}" cy="{150 - i * 5 - ((i * 37) % 23) + 8}" r="3.4" fill="#38bdf8" fill-opacity=".85"/>' for i in range(21))
+                 + '<line x1="24" y1="160" x2="300" y2="38" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round"/>'
+                 '<line x1="24" y1="150" x2="300" y2="70" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>'
+                 '<text x="30" y="26" font-size="12" fill="#9aa8bf" font-family="Inter,sans-serif">tu recta · la de la IA</text></svg></div></section>')
+        # descubrimientos
+        ed = self.editorial().get("descubrimientos") or self.DESCUBRIMIENTOS
+        tarj = []
+        for it in ed:
+            pid, color, tit, txt, pie = (it if isinstance(it, (list, tuple)) else (it["id"], it["color"], it["titulo"], it["texto"], it["pie"]))
+            if not any(p["id"] == pid for p in proyectos):
+                continue
+            tarj.append(f'<a class="pt-desc" href="proyectos/{esc(pid)}.html" style="--c:{color}"><span class="pt-pie">{esc(pie)}</span>'
+                        f'<h3>{esc(tit)}</h3><p>{esc(txt)}</p><span class="mas">Ver el proyecto →</span></a>')
+        desc = ('<h2 class="pt-h2" style="--c:#fbbf24">Lo que se aprende de verdad<small>resultados reales, con sus tropiezos</small></h2>'
+                f'<div class="pt-descs">{"".join(tarj)}</div>')
+        # cómo trabajamos
+        princ = [("🔎", "Datos reales y abiertos", "Siempre indicamos de dónde salen y qué licencia tienen. Nada de datos inventados."),
+                 ("⚖️", "Resultados con sus límites", "Cada proyecto termina con lo que el modelo no sabe hacer y una conclusión honesta."),
+                 ("🧪", "Código que se ejecuta", "Todo está en cuadernos de Colab: ejecutas, compruebas y cambias."),
+                 ("🌍", "Gratis y en castellano", "Una afición compartida, sin suscripciones ni publicidad.")]
+        trab = ('<h2 class="pt-h2" style="--c:#a78bfa">Cómo trabajamos<small>rigor técnico, sin humo</small></h2><div class="pt-prin">'
+                + "".join(f'<div><i>{a}</i><b>{esc(b)}</b><p>{esc(c)}</p></div>' for a, b, c in princ) + '</div>')
+        autor = (f'<section class="pt-autor"><div><b>{esc(self.autor)}</b><p>Técnico aeronáutico. Aprendo y comparto, en castellano, '
+                 'cómo se aplican los datos y la inteligencia artificial a la ingeniería y al mantenimiento.</p></div>'
+                 '<div class="pt-links"><a href="sobre.html">Sobre el proyecto →</a>'
+                 '<a href="noticias.html">Noticias de IA, robótica y automatización →</a></div></section>') if self.autor else ""
+        cred = ""
+        f = RAIZ / "portada-creditos.txt"
+        if f.is_file():
+            cred = f'<p class="pt-cred">{esc(f.read_text(encoding="utf-8").strip())}</p>'
+        cuerpo = hero + como + ruta + juego + desc + trab + autor + cred
         self.escribir("index.html", self.pagina(
             "Portada", cuerpo, "", "portada",
-            descripcion="Proyectos paso a paso y noticias de inteligencia artificial, robótica y automatización, en castellano."))
+            descripcion="Aprende ciencia de datos aplicada: proyectos paso a paso con datos reales, código en Colab y un juego para compararte con la IA."))
 
     def pagina_noticias(self):
         sitio = self.cfg["sitio"]
@@ -2444,7 +2670,13 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
                      + "".join(self.item(a, con_tema=True) for a in flujo) + "</ul>")
         else:
             lista = '<p class="vacio">Aún no hay noticias. Aparecerán tras la primera actualización.</p>'
-        cuerpo = ('<h2 id="ultimas" style="--c:#38bdf8">Noticias<small>de todos los temas, de más nueva a más antigua</small></h2>'
+        dias = sitio.get("dias_portada", 7)
+        tarjetas = "".join(self.tarjeta_tema(k, n, dias) for k, n in self.temas.items())
+        semana = (f'Semana del {rango_semana(self.ultimo["desde"], self.ultimo["hasta"])}' if self.ultimo else "Resumen semanal")
+        previo = (self.franja_revista() + self.sectores_html()
+                  + f'<h2 id="resumen" style="--c:#818cf8">Noticias de la semana<small>{esc(semana)}. Pulsa un tema para ver sus noticias</small></h2>'
+                  f'<div class="rejilla">{tarjetas}</div>')
+        cuerpo = (previo + '<h2 id="ultimas" style="--c:#38bdf8">Últimas noticias<small>de todos los temas, de más nueva a más antigua</small></h2>'
                   '<div class="buscador"><input id="buscar" type="search" autocomplete="off" '
                   'placeholder="Buscar en las noticias… (pulsa / para buscar)"></div>'
                   f'<div class="chips">{chips}</div>{tiempo}{lista}'
@@ -3556,7 +3788,7 @@ Contenido divulgativo: no sustituye el consejo médico ni profesional.
         if self.salida.exists():
             shutil.rmtree(self.salida)
         self.salida.mkdir(parents=True)
-        self.escribir("estilo.css", CSS + JUEGO_CSS)
+        self.escribir("estilo.css", CSS + PORTADA_CSS + JUEGO_CSS)
         self.escribir("interactivo.js", JS.replace("__METADEF__", json.dumps(META_DEF, ensure_ascii=False)))
         self.escribir(".nojekyll", "")
         self.portada()
