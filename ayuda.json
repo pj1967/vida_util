@@ -17023,5 +17023,3009 @@
     ]
    }
   }
+ },
+ "ruido-perfil-aerodinamico": {
+  "1": {
+   "titulo": "Comparar modelos de forma justa: del ruido de un ala al Random Forest",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "Antes de tocar datos, entiende qué problema resolvemos, por qué un solo modelo no basta y qué significa comparar con justicia.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: el ruido de un perfil de ala"
+    },
+    {
+     "t": "p",
+     "x": "Cuando el aire pasa por un perfil de ala, el flujo se desprende en el borde de salida y genera ruido. Ese ruido importa en aviones, helicópteros, turbinas eólicas y ventiladores. La NASA lo midió en un túnel de viento con perfiles NACA 0012 de distintos tamaños, a varias velocidades y ángulos de ataque. Nosotros queremos predecir el nivel de presión sonora a partir de cinco datos."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Dato",
+      "Qué es",
+      "Unidad"
+     ],
+     "filas": [
+      [
+       "frecuencia",
+       "Tono del ruido que se mide",
+       "Hz"
+      ],
+      [
+       "angulo",
+       "Ángulo de ataque del perfil frente al aire",
+       "grados"
+      ],
+      [
+       "cuerda",
+       "Longitud del perfil, del borde de ataque al de salida",
+       "m"
+      ],
+      [
+       "velocidad",
+       "Velocidad del aire en el túnel",
+       "m/s"
+      ],
+      [
+       "espesor",
+       "Grosor de la capa de aire junto a la cara de succión",
+       "m"
+      ],
+      [
+       "ruido (objetivo)",
+       "Nivel de presión sonora medido",
+       "dB"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Por qué un solo modelo no basta"
+    },
+    {
+     "t": "p",
+     "x": "En los proyectos anteriores la relación era casi una recta o una curva suave. Aquí el ruido depende de varias variables a la vez y de formas distintas: no hay una ecuación sencilla que lo describa. Por eso vamos a probar una escalera de modelos, de más sencillo a más flexible, y a medir con honestidad cuál sirve."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Predecir el ruido con regresión múltiple, polinomios, un árbol, Random Forest y Gradient Boosting, y compararlos."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "El mismo patrón en cada modelo: ajustar con entrenamiento y medir con datos que no ha visto."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Un modelo flexible puede memorizar los datos; solo una evaluación bien hecha dice si de verdad generaliza."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender a elegir un modelo con criterio y a saber cuánto fiarse de su error."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Comparar con justicia",
+     "x": "Si dos modelos se miden con datos distintos o con un reparto que favorece a uno, la comparación no vale. En este proyecto usaremos el mismo reparto para todos y, en el paso 8, dos formas de validación cruzada para ver cuánto cambia la conclusión."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar los datos, comprobar unidades y explorarlos."
+      ],
+      [
+       "4 y 5",
+       "Separar entrenamiento y prueba y fijar el punto de partida: la regresión múltiple."
+      ],
+      [
+       "6 y 7",
+       "Polinomios, árbol, Random Forest y Gradient Boosting."
+      ],
+      [
+       "8 y 9",
+       "Validación cruzada, importancia de variables y dónde falla el mejor modelo."
+      ],
+      [
+       "10",
+       "Predecir un caso con su rango y contar el resultado."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Sobre los datos",
+     "x": "1.503 medidas de túnel de viento de la NASA (Brooks, Pope y Marcolini, 1989), publicadas en el repositorio UCI (nº 291). Son medidas de laboratorio, no de vuelo real."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué variable queremos predecir?",
+      "ok": "El nivel de ruido (dB)",
+      "mal": [
+       "La velocidad",
+       "La frecuencia",
+       "El ángulo"
+      ],
+      "exp": "Es el objetivo (Y)."
+     },
+     {
+      "q": "¿Cuántas variables de entrada hay?",
+      "ok": "Cinco",
+      "mal": [
+       "Una",
+       "Dos",
+       "Veinte"
+      ],
+      "exp": "Frecuencia, ángulo, cuerda, velocidad y espesor."
+     },
+     {
+      "q": "¿En qué unidad se mide el ruido?",
+      "ok": "Decibelios (dB)",
+      "mal": [
+       "Hertz",
+       "Metros",
+       "Grados"
+      ],
+      "exp": "Nivel de presión sonora."
+     },
+     {
+      "q": "¿Qué es la frecuencia?",
+      "ok": "El tono del ruido medido, en Hz",
+      "mal": [
+       "La velocidad",
+       "El tamaño",
+       "El ángulo"
+      ],
+      "exp": "Hertz."
+     },
+     {
+      "q": "¿Dónde se midieron los datos?",
+      "ok": "En un túnel de viento",
+      "mal": [
+       "En vuelo real",
+       "En un coche",
+       "En un simulador de datos inventados"
+      ],
+      "exp": "Medidas reales de la NASA."
+     },
+     {
+      "q": "¿Por qué probamos varios modelos?",
+      "ok": "Porque la relación es compleja y queremos ver cuál generaliza mejor",
+      "mal": [
+       "Por entretenimiento",
+       "Porque Python lo exige",
+       "Porque uno solo no se puede"
+      ],
+      "exp": "Escalera de modelos."
+     },
+     {
+      "q": "¿Qué es comparar con justicia?",
+      "ok": "Medir todos los modelos con los mismos datos de prueba",
+      "mal": [
+       "Elegir el que más gusta",
+       "Medir solo en entrenamiento",
+       "Usar datos distintos"
+      ],
+      "exp": "Mismo reparto para todos."
+     },
+     {
+      "q": "¿Qué riesgo tiene un modelo muy flexible?",
+      "ok": "Memorizar los datos de entrenamiento",
+      "mal": [
+       "Ser lento",
+       "Ser caro",
+       "Ninguno"
+      ],
+      "exp": "Sobreajuste."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     },
+     {
+      "q": "¿Cuál es el punto de partida?",
+      "ok": "La regresión múltiple",
+      "mal": [
+       "Random Forest",
+       "Una red neuronal",
+       "Ninguno"
+      ],
+      "exp": "Referencia contra la que comparar."
+     },
+     {
+      "q": "¿Los datos son de vuelo real?",
+      "ok": "No: son de túnel de viento",
+      "mal": [
+       "Sí",
+       "De satélite",
+       "De un móvil"
+      ],
+      "exp": "Limitación importante."
+     },
+     {
+      "q": "¿Quién publicó el conjunto?",
+      "ok": "La NASA, en el repositorio UCI",
+      "mal": [
+       "Una empresa",
+       "Un periódico",
+       "Una encuesta"
+      ],
+      "exp": "Brooks, Pope y Marcolini (1989)."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos y comprobar que las unidades tienen sentido",
+   "fuente": "Cuaderno de Colab · Ruido de un perfil aerodinámico (NASA, Airfoil Self-Noise, UCI nº 291)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Traer a la tabla las 1.503 medidas y comprobar que todo es razonable."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv sobre el archivo del proyecto; renombramos las columnas con nombres cortos y assert detiene el programa si algo no cuadra."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una unidad mal puesta (metros por milímetros, grados por radianes) estropea todo lo posterior sin avisar."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de una tabla limpia y comprobada."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Columna",
+        "Qué es",
+        "Rango esperado"
+       ],
+       "filas": [
+        [
+         "frecuencia",
+         "Tono medido (Hz)",
+         "200 a 20.000"
+        ],
+        [
+         "angulo",
+         "Ángulo de ataque (°)",
+         "0 a 25"
+        ],
+        [
+         "cuerda",
+         "Longitud del perfil (m)",
+         "0,02 a 0,31"
+        ],
+        [
+         "velocidad",
+         "Velocidad del aire (m/s)",
+         "30 a 75"
+        ],
+        [
+         "espesor",
+         "Capa de aire en la cara de succión (m)",
+         "muy pequeño (milésimas)"
+        ],
+        [
+         "ruido",
+         "Presión sonora (dB)",
+         "100 a 150"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como revisar una hoja de medidas antes de calcular nada: si alguien apuntó la cuerda en centímetros en vez de metros, el resultado saldrá absurdo aunque el cálculo sea perfecto."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "De dónde salen los datos",
+       "x": "Airfoil Self-Noise, UCI nº 291 (Brooks, Pope y Marcolini, NASA, 1989). Comprueba siempre la licencia de la ficha antes de redistribuir datos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/ruido-perfil-aerodinamico.csv\"\ndf = pd.read_csv(URL)\ndf.columns = [\"frecuencia\", \"angulo\", \"cuerda\", \"velocidad\", \"espesor\", \"ruido\"]   # nombres cortos\n\nprint(df.head())\nprint()\nprint(\"Filas y columnas:\", df.shape)\n\n# Comprobación de unidades: si algo está mal, el programa se detiene aquí\nassert df[\"frecuencia\"].between(200, 20000).all(), \"Frecuencia fuera de rango (Hz)\"\nassert df[\"angulo\"].between(0, 25).all(), \"Ángulo fuera de rango (grados)\"\nassert df[\"cuerda\"].between(0.02, 0.31).all(), \"Cuerda fuera de rango (m)\"\nassert df[\"velocidad\"].between(30, 75).all(), \"Velocidad fuera de rango (m/s)\"\nassert df[\"ruido\"].between(100, 150).all(), \"Ruido fuera de rango (dB)\"\nprint(\"Comprobación de unidades superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "pd.read_csv(URL)",
+         "Lee la tabla desde el repositorio del proyecto."
+        ],
+        [
+         "df.columns = [...]",
+         "Pone nombres cortos a las seis columnas."
+        ],
+        [
+         "assert ... between(a, b).all()",
+         "Detiene el programa si algún valor sale de su rango."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "   frecuencia  angulo  cuerda  velocidad   espesor    ruido\n0         800     0.0  0.3048       71.3  0.002663  126.201\n1        1000     0.0  0.3048       71.3  0.002663  125.201\n2        1250     0.0  0.3048       71.3  0.002663  125.951\n3        1600     0.0  0.3048       71.3  0.002663  127.591\n4        2000     0.0  0.3048       71.3  0.002663  127.461\n\nFilas y columnas: (1503, 6)\nComprobación de unidades superada"
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Si falla un assert",
+       "x": "Una unidad está mal o el archivo no es el correcto. Comprueba que has subido ruido-perfil-aerodinamico.csv a la raíz del repositorio."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(1503, 6)"
+        ],
+        [
+         "Comprobación",
+         "Comprobación de unidades superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas tiene la tabla?",
+      "ok": "1.503",
+      "mal": [
+       "150",
+       "15.030",
+       "6"
+      ],
+      "exp": "Medidas del túnel."
+     },
+     {
+      "q": "¿Cuántas columnas?",
+      "ok": "6 (cinco entradas y el ruido)",
+      "mal": [
+       "5",
+       "1",
+       "15"
+      ],
+      "exp": "Frecuencia, ángulo, cuerda, velocidad, espesor y ruido."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si la condición es falsa",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Borra filas"
+      ],
+      "exp": "Seguro contra datos absurdos."
+     },
+     {
+      "q": "¿Por qué se comprueban las unidades?",
+      "ok": "Porque una unidad mal puesta estropea todo sin avisar",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No es necesario"
+      ],
+      "exp": "Metros frente a milímetros."
+     },
+     {
+      "q": "¿Qué rango de ruido se espera?",
+      "ok": "100 a 150 dB",
+      "mal": [
+       "0 a 1",
+       "1.000 a 2.000",
+       "−10 a 10"
+      ],
+      "exp": "Presión sonora en el túnel."
+     },
+     {
+      "q": "¿En qué unidad está la cuerda?",
+      "ok": "Metros",
+      "mal": [
+       "Milímetros",
+       "Grados",
+       "Hertz"
+      ],
+      "exp": "Entre 0,025 y 0,305."
+     },
+     {
+      "q": "¿Qué hace df.columns = [...]?",
+      "ok": "Renombra las columnas",
+      "mal": [
+       "Borra columnas",
+       "Ordena filas",
+       "Suma"
+      ],
+      "exp": "Nombres cortos."
+     },
+     {
+      "q": "¿Qué hace pd.read_csv?",
+      "ok": "Lee un archivo CSV y lo convierte en tabla",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Guarda"
+      ],
+      "exp": "La carga inicial."
+     },
+     {
+      "q": "¿Qué fuente tienen los datos?",
+      "ok": "NASA, publicados en UCI",
+      "mal": [
+       "Una red social",
+       "Un sensor propio",
+       "Una encuesta"
+      ],
+      "exp": "Brooks, Pope y Marcolini."
+     },
+     {
+      "q": "¿Dónde debe estar el CSV?",
+      "ok": "En la raíz del repositorio del proyecto",
+      "mal": [
+       "En el móvil",
+       "En un correo",
+       "En ninguna parte"
+      ],
+      "exp": "El cuaderno lo lee de GitHub."
+     },
+     {
+      "q": "¿Qué ángulo máximo se mide?",
+      "ok": "Unos 22 grados",
+      "mal": [
+       "220",
+       "2,2",
+       "0"
+      ],
+      "exp": "Hasta 22,2."
+     },
+     {
+      "q": "¿Qué indica «Comprobación de unidades superada»?",
+      "ok": "Que todos los valores están en rangos razonables",
+      "mal": [
+       "Que el modelo es bueno",
+       "Que hay errores",
+       "Nada"
+      ],
+      "exp": "Primer filtro de calidad."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar los datos: qué hay, qué se relaciona con qué",
+   "fuente": "Cuaderno de Colab · Ruido de un perfil aerodinámico (NASA, Airfoil Self-Noise, UCI nº 291)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar los resúmenes, buscar repeticiones o vacíos y medir cuánto se relaciona cada variable con el ruido."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "describe(), duplicated(), isna(), corr() y un agrupado por configuración."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Hay que conocer los datos antes de modelar. Y aquí hay un detalle importante: las filas no son independientes."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Descubrir que las 1.503 filas salen de solo 106 configuraciones del ensayo."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Correlación con el ruido"
+       ],
+       "filas": [
+        [
+         "frecuencia",
+         "−0,391"
+        ],
+        [
+         "espesor",
+         "−0,313"
+        ],
+        [
+         "cuerda",
+         "−0,236"
+        ],
+        [
+         "angulo",
+         "−0,156"
+        ],
+        [
+         "velocidad",
+         "+0,125"
+        ]
+       ],
+       "pie": null,
+       "nota": "Ninguna supera 0,4 en valor absoluto: ninguna variable explica sola el ruido."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Cada configuración del ensayo (un ángulo, una cuerda, una velocidad y un espesor) se midió a unas 14 frecuencias distintas. Son 14 filas parecidas entre sí, como 14 fotos del mismo objeto. Si repartimos las fotos al azar entre entrenar y probar, el modelo ya habrá visto «gemelas» de lo que se le pregunta."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Ojo con el logaritmo",
+       "x": "La frecuencia sube por factores (200, 250, 315…), así que a veces se usa su logaritmo. Aquí la correlación lineal con el log (−0,355) es incluso algo menor que con la frecuencia (−0,391); en el paso 6 veremos que aun así ayuda a los polinomios."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(df.describe().round(3).T[[\"mean\", \"std\", \"min\", \"max\"]])\nprint()\nprint(\"Filas repetidas:\", df.duplicated().sum(), \"   Valores vacíos:\", int(df.isna().sum().sum()))\nprint()\n\n# Correlación de cada variable con el ruido (+1 sube con ella, -1 baja con ella, 0 ninguna)\nprint(\"Correlación con el ruido:\")\nprint(df.corr()[\"ruido\"].drop(\"ruido\").round(3).to_string())\n\n# La frecuencia se mueve por factores (200, 250, 315...), no por sumas: probamos su logaritmo\nprint(f\"\\nCorrelación con el logaritmo de la frecuencia: {np.corrcoef(np.log10(df['frecuencia']), df['ruido'])[0, 1]:.3f}\")\n\n# Configuraciones distintas del ensayo (cada una se mide a 13-24 frecuencias)\nconfig = df.groupby([\"angulo\", \"cuerda\", \"velocidad\", \"espesor\"]).ngroups\nprint(f\"Configuraciones distintas del ensayo: {config}  ({len(df) / config:.1f} filas por configuración)\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df.describe()",
+         "Media, desviación, mínimo y máximo de cada columna."
+        ],
+        [
+         "df.duplicated().sum()",
+         "Cuenta filas repetidas."
+        ],
+        [
+         "df.corr()['ruido']",
+         "Correlación de cada variable con el ruido."
+        ],
+        [
+         "groupby([...]).ngroups",
+         "Cuenta cuántas configuraciones distintas hay."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "                mean       std      min        max\nfrecuencia  2886.381  3152.573  200.000  20000.000\nangulo         6.782     5.918    0.000     22.200\ncuerda         0.137     0.094    0.025      0.305\nvelocidad     50.861    15.573   31.700     71.300\nespesor        0.011     0.013    0.000      0.058\nruido        124.836     6.899  103.380    140.987\n\nFilas repetidas: 0    Valores vacíos: 0\n\nCorrelación con el ruido:\nfrecuencia   -0.391\nangulo       -0.156\ncuerda       -0.236\nvelocidad     0.125\nespesor      -0.313\n\nCorrelación con el logaritmo de la frecuencia: -0.355\nConfiguraciones distintas del ensayo: 106  (14.2 filas por configuración)"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "p",
+       "titulo": "Histograma del ruido",
+       "x": "Cuántas medidas caen en cada tramo de ruido: la variable que queremos predecir."
+      },
+      {
+       "t": "leer",
+       "ver": "La última línea",
+       "leer": "Mira cuántas configuraciones distintas hay.",
+       "dice": "106 configuraciones para 1.503 filas: unas 14 filas por configuración.",
+       "ojo": "Las filas de una misma configuración se parecen mucho: lo tendremos en cuenta en el paso 8."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas repetidas / vacíos",
+         "0 / 0"
+        ],
+        [
+         "Correlación más fuerte",
+         "frecuencia, −0,391"
+        ],
+        [
+         "Configuraciones distintas",
+         "106 (14,2 filas por configuración)"
+        ],
+        [
+         "Ruido medio",
+         "124,84 dB (de 103,4 a 141,0)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas configuraciones distintas hay?",
+      "ok": "106",
+      "mal": [
+       "1.503",
+       "14",
+       "5"
+      ],
+      "exp": "Combinaciones de ángulo, cuerda, velocidad y espesor."
+     },
+     {
+      "q": "¿Cuántas filas hay por configuración?",
+      "ok": "Unas 14",
+      "mal": [
+       "1",
+       "100",
+       "1.503"
+      ],
+      "exp": "Cada una se midió a varias frecuencias."
+     },
+     {
+      "q": "¿Qué variable se relaciona más con el ruido?",
+      "ok": "La frecuencia (−0,391)",
+      "mal": [
+       "La velocidad",
+       "El ángulo",
+       "La cuerda"
+      ],
+      "exp": "Correlación negativa más fuerte."
+     },
+     {
+      "q": "¿Qué signo tiene la correlación de la velocidad?",
+      "ok": "Positivo: a más velocidad, más ruido",
+      "mal": [
+       "Negativo",
+       "Cero",
+       "No existe"
+      ],
+      "exp": "+0,125."
+     },
+     {
+      "q": "¿Hay filas repetidas?",
+      "ok": "No",
+      "mal": [
+       "Sí, muchas",
+       "Una",
+       "Cien"
+      ],
+      "exp": "duplicated().sum() da 0."
+     },
+     {
+      "q": "¿Hay valores vacíos?",
+      "ok": "No",
+      "mal": [
+       "Sí",
+       "Unos pocos",
+       "Todos"
+      ],
+      "exp": "isna() da 0."
+     },
+     {
+      "q": "¿Cuál es el ruido medio?",
+      "ok": "124,84 dB",
+      "mal": [
+       "50 dB",
+       "200 dB",
+       "0 dB"
+      ],
+      "exp": "Entre 103 y 141."
+     },
+     {
+      "q": "¿Ninguna variable sola explica bien el ruido, por qué?",
+      "ok": "Porque ninguna correlación supera 0,4",
+      "mal": [
+       "Porque son pocas",
+       "Porque hay vacíos",
+       "Porque son enormes"
+      ],
+      "exp": "Hace falta combinarlas."
+     },
+     {
+      "q": "¿Qué problema tienen las filas de una misma configuración?",
+      "ok": "Se parecen mucho entre sí",
+      "mal": [
+       "Son distintas",
+       "Están vacías",
+       "No existen"
+      ],
+      "exp": "No son independientes."
+     },
+     {
+      "q": "¿Qué mide una correlación de −0,39?",
+      "ok": "Una relación negativa moderada",
+      "mal": [
+       "Una relación perfecta",
+       "Ninguna relación",
+       "Un error"
+      ],
+      "exp": "Sube una, baja la otra."
+     },
+     {
+      "q": "¿Para qué sirve df.describe()?",
+      "ok": "Para resumir cada columna",
+      "mal": [
+       "Para dibujar",
+       "Para entrenar",
+       "Para borrar"
+      ],
+      "exp": "Media, mínimo, máximo…"
+     },
+     {
+      "q": "¿Por qué se menciona el logaritmo de la frecuencia?",
+      "ok": "Porque la frecuencia sube por factores",
+      "mal": [
+       "Por estética",
+       "Porque es obligatorio",
+       "Porque es más rápido"
+      ],
+      "exp": "200, 250, 315…"
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar entrenamiento y prueba, y fijar el modelo «tonto»",
+   "fuente": "Cuaderno de Colab · Ruido de un perfil aerodinámico (NASA, Airfoil Self-Noise, UCI nº 291)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Reservar el 20 % de las filas (301) para el examen final y calcular el error del modelo más tonto: predecir siempre la media."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "train_test_split con random_state=42 y un cálculo de RMSE con la media del entrenamiento."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un modelo se mide con datos que no ha visto, y se compara con una referencia mínima: si no mejora a la media, no sirve."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener el suelo (7,08 dB) contra el que se mide todo lo demás."
+        }
+       ]
+      },
+      {
+       "t": "graf",
+       "modo": "reparto",
+       "x": "Cada cuadradito es una muestra de filas. Azul: entrenamiento. Ámbar: prueba."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es el examen de un alumno: estudia con unos ejercicios (entrenamiento) y se le examina con otros (prueba). El «alumno tonto» contesta siempre lo mismo, la media; cualquier modelo decente debe hacerlo mejor."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una trampa que dejamos para el paso 8",
+       "x": "Un reparto al azar pone filas «gemelas» (de la misma configuración) a ambos lados. Es el reparto estándar y lo usamos aquí, pero el paso 8 comprueba qué pasa si separamos por configuración completa."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = df[[\"frecuencia\", \"angulo\", \"cuerda\", \"velocidad\", \"espesor\"]]\ny = df[\"ruido\"]\n\nX_ent, X_prueba, y_ent, y_prueba = train_test_split(X, y, test_size=0.20, random_state=42)\nprint(f\"Entrenamiento: {len(X_ent)} filas   Prueba: {len(X_prueba)} filas\")\nprint(f\"Ruido medio en entrenamiento: {y_ent.mean():.2f} dB   en prueba: {y_prueba.mean():.2f} dB\")\n\n# El modelo más tonto: predecir siempre la media\nrmse_media = (((y_prueba - y_ent.mean()) ** 2).mean()) ** 0.5\nprint(f\"RMSE de predecir siempre la media: {rmse_media:.3f} dB\")\n\n# Grupo de cada fila (misma configuración = mismo grupo): lo usaremos en el paso 8\ngrupos = df.groupby([\"angulo\", \"cuerda\", \"velocidad\", \"espesor\"]).ngroup()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "train_test_split(..., test_size=0.20, random_state=42)",
+         "Reparte el 80 % para entrenar y el 20 % para probar, con una semilla fija para repetir."
+        ],
+        [
+         "y_ent.mean()",
+         "Media del entrenamiento: lo que diría el modelo tonto."
+        ],
+        [
+         "rmse_media",
+         "Error de predecir siempre la media."
+        ],
+        [
+         "groupby(...).ngroup()",
+         "Número de configuración de cada fila, para usarlo en el paso 8."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 1202 filas   Prueba: 301 filas\nRuido medio en entrenamiento: 124.88 dB   en prueba: 124.67 dB\nRMSE de predecir siempre la media: 7.081 dB"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento / prueba",
+         "1.202 / 301 filas"
+        ],
+        [
+         "RMSE de la media",
+         "7,081 dB"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas se usan para entrenar?",
+      "ok": "1.202 (el 80 %)",
+      "mal": [
+       "301",
+       "1.503",
+       "100"
+      ],
+      "exp": "El resto, a prueba."
+     },
+     {
+      "q": "¿Y para probar?",
+      "ok": "301 (el 20 %)",
+      "mal": [
+       "1.202",
+       "1.503",
+       "50"
+      ],
+      "exp": "El examen final."
+     },
+     {
+      "q": "¿Qué hace random_state=42?",
+      "ok": "Fija el azar para repetir el mismo reparto",
+      "mal": [
+       "Elige 42 filas",
+       "Borra datos",
+       "Dibuja"
+      ],
+      "exp": "Reproducibilidad."
+     },
+     {
+      "q": "¿Qué error tiene predecir siempre la media?",
+      "ok": "7,081 dB",
+      "mal": [
+       "0 dB",
+       "124 dB",
+       "1 dB"
+      ],
+      "exp": "El suelo."
+     },
+     {
+      "q": "¿Para qué sirve ese modelo tonto?",
+      "ok": "Como referencia mínima para comparar",
+      "mal": [
+       "Para entrenar",
+       "Para dibujar",
+       "No sirve"
+      ],
+      "exp": "Si no lo mejora, el modelo no vale."
+     },
+     {
+      "q": "¿Por qué se mide con datos de prueba?",
+      "ok": "Para ver si el modelo funciona con datos que no ha visto",
+      "mal": [
+       "Por estética",
+       "Para ahorrar",
+       "Por obligación"
+      ],
+      "exp": "Evaluación honesta."
+     },
+     {
+      "q": "¿Qué variable es la y?",
+      "ok": "El ruido",
+      "mal": [
+       "La frecuencia",
+       "El ángulo",
+       "La cuerda"
+      ],
+      "exp": "Lo que se predice."
+     },
+     {
+      "q": "¿Cuántas columnas tiene X?",
+      "ok": "Cinco",
+      "mal": [
+       "Una",
+       "Seis",
+       "Dos"
+      ],
+      "exp": "Todas menos el ruido."
+     },
+     {
+      "q": "¿Cuál es el ruido medio en entrenamiento?",
+      "ok": "124,88 dB",
+      "mal": [
+       "50",
+       "200",
+       "7"
+      ],
+      "exp": "Similar al de prueba (124,67)."
+     },
+     {
+      "q": "¿Por qué importa que las medias de entrenamiento y prueba se parezcan?",
+      "ok": "Porque indica un reparto equilibrado",
+      "mal": [
+       "Porque es obligatorio",
+       "Por casualidad",
+       "No importa"
+      ],
+      "exp": "124,88 y 124,67 dB."
+     },
+     {
+      "q": "¿Qué puede fallar en un reparto al azar con estos datos?",
+      "ok": "Que filas de la misma configuración queden a ambos lados",
+      "mal": [
+       "Nada",
+       "Que falten filas",
+       "Que sobre memoria"
+      ],
+      "exp": "Se estudia en el paso 8."
+     },
+     {
+      "q": "¿Para qué sirve el número de grupo?",
+      "ok": "Para el paso 8: separar por configuración",
+      "mal": [
+       "Para dibujar",
+       "Para sumar",
+       "Para nada"
+      ],
+      "exp": "GroupKFold."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Punto de partida: la regresión múltiple",
+   "fuente": "Cuaderno de Colab · Ruido de un perfil aerodinámico (NASA, Airfoil Self-Noise, UCI nº 291)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ajustar una regresión lineal con las cinco variables y medir su error con los datos de prueba."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LinearRegression().fit(X_ent, y_ent) y una función evalua() que usaremos con todos los modelos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Es el modelo del proyecto 4: sencillo, interpretable y un buen punto de partida."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que explica solo el 56 % del ruido y que hace falta algo más flexible."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "La regresión múltiple supone que cada variable empuja el ruido hacia arriba o hacia abajo siempre en la misma cantidad, sin importar el valor de las demás. Aquí no es así: el efecto de la velocidad depende de la frecuencia, de la cuerda…"
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Una función para todos",
+       "x": "evalua(nombre, modelo) ajusta, predice y devuelve R² y RMSE de entrenamiento y de prueba. Usar la misma función en todos los modelos garantiza que se comparan igual."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def evalua(nombre, modelo):\n    \"\"\"Ajusta con entrenamiento y mide con prueba. Devuelve las métricas.\"\"\"\n    modelo.fit(X_ent, y_ent)\n    p_e, p_p = modelo.predict(X_ent), modelo.predict(X_prueba)\n    r = dict(nombre=nombre, r2_e=r2_score(y_ent, p_e), rmse_e=mean_squared_error(y_ent, p_e) ** 0.5,\n             r2_p=r2_score(y_prueba, p_p), rmse_p=mean_squared_error(y_prueba, p_p) ** 0.5,\n             mae_p=mean_absolute_error(y_prueba, p_p))\n    return r\n\nlineal = LinearRegression()\nr_lin = evalua(\"Regresión múltiple\", lineal)\nprint(\"Regresión múltiple con las 5 variables\")\nprint(f\"ruido = {lineal.intercept_:.2f}\", \" \".join(f\"{c:+.5g}·{n}\" for c, n in zip(lineal.coef_, X.columns)))\nprint(f\"R² entrenamiento: {r_lin['r2_e']:.3f}   RMSE entrenamiento: {r_lin['rmse_e']:.3f} dB\")\nprint(f\"R² prueba:        {r_lin['r2_p']:.3f}   RMSE prueba:        {r_lin['rmse_p']:.3f} dB   MAE prueba: {r_lin['mae_p']:.3f} dB\")\nprint(f\"RMSE de la media:  {rmse_media:.3f} dB\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "def evalua(nombre, modelo)",
+         "Ajusta, predice y mide: la misma regla para todos los modelos."
+        ],
+        [
+         "modelo.fit(X_ent, y_ent)",
+         "Aprende con el entrenamiento."
+        ],
+        [
+         "r2_score / mean_squared_error",
+         "R² y RMSE, en entrenamiento y en prueba."
+        ],
+        [
+         "lineal.coef_",
+         "Cuánto cambia el ruido por cada unidad de cada variable."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Regresión múltiple con las 5 variables\nruido = 132.53 -0.0012717·frecuencia -0.40566·angulo -34.469·cuerda +0.098021·velocidad -139.46·espesor\nR² entrenamiento: 0.503   RMSE entrenamiento: 4.827 dB\nR² prueba:        0.558   RMSE prueba:        4.704 dB   MAE prueba: 3.672 dB\nRMSE de la media:  7.081 dB"
+      },
+      {
+       "t": "leer",
+       "ver": "R² y RMSE",
+       "leer": "Compara entrenamiento y prueba.",
+       "dice": "Explica el 56 % del ruido y se equivoca 4,70 dB; la media se equivocaría 7,08 dB.",
+       "ojo": "Mejora al modelo tonto, pero un error de casi 5 dB es grande para este problema."
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "p",
+       "titulo": "Histograma del ruido",
+       "x": "Recuerda el rango del ruido (103 a 141 dB) para valorar un error de 4,7 dB."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "R² entrenamiento / prueba",
+         "0,503 / 0,558"
+        ],
+        [
+         "RMSE entrenamiento / prueba",
+         "4,827 / 4,704 dB"
+        ],
+        [
+         "MAE prueba",
+         "3,672 dB"
+        ],
+        [
+         "RMSE de la media",
+         "7,081 dB"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué R² tiene en prueba?",
+      "ok": "0,558",
+      "mal": [
+       "0,95",
+       "0,10",
+       "1,00"
+      ],
+      "exp": "Explica el 56 %."
+     },
+     {
+      "q": "¿Qué RMSE tiene en prueba?",
+      "ok": "4,704 dB",
+      "mal": [
+       "0,5 dB",
+       "7,08 dB",
+       "47 dB"
+      ],
+      "exp": "Mejor que la media."
+     },
+     {
+      "q": "¿Mejora al modelo tonto?",
+      "ok": "Sí: 4,70 frente a 7,08 dB",
+      "mal": [
+       "No",
+       "Igual",
+       "Empeora"
+      ],
+      "exp": "Pero poco."
+     },
+     {
+      "q": "¿Por qué falla una regresión múltiple aquí?",
+      "ok": "Porque supone efectos lineales e independientes",
+      "mal": [
+       "Por falta de datos",
+       "Por un error de Python",
+       "Por la memoria"
+      ],
+      "exp": "El efecto de cada variable depende de las demás."
+     },
+     {
+      "q": "¿Qué hace evalua()?",
+      "ok": "Ajusta, predice y mide el modelo con la misma regla",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "Comparación justa."
+     },
+     {
+      "q": "¿Qué indica que el RMSE de prueba sea parecido al de entrenamiento?",
+      "ok": "Que el modelo no está sobreajustado",
+      "mal": [
+       "Que hay un error",
+       "Que es perfecto",
+       "Nada"
+      ],
+      "exp": "4,70 y 4,83."
+     },
+     {
+      "q": "¿Qué es el MAE?",
+      "ok": "El error absoluto medio",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El mínimo"
+      ],
+      "exp": "3,67 dB."
+     },
+     {
+      "q": "¿Qué signo tiene el coeficiente de la velocidad?",
+      "ok": "Positivo: a más velocidad, más ruido",
+      "mal": [
+       "Negativo",
+       "Cero",
+       "Ninguno"
+      ],
+      "exp": "+0,098 dB por m/s."
+     },
+     {
+      "q": "¿Y el del espesor?",
+      "ok": "Muy negativo: capas más gruesas, menos ruido",
+      "mal": [
+       "Positivo",
+       "Cero",
+       "Ninguno"
+      ],
+      "exp": "−139 dB por metro."
+     },
+     {
+      "q": "¿Qué significa R² = 0,558?",
+      "ok": "Explica el 55,8 % de la variación del ruido",
+      "mal": [
+       "Acierta el 55 % de las veces",
+       "Falla el 44 %",
+       "Nada"
+      ],
+      "exp": "El resto queda sin explicar."
+     },
+     {
+      "q": "¿Qué suelo hay que superar?",
+      "ok": "7,08 dB, el de la media",
+      "mal": [
+       "0 dB",
+       "4,7 dB",
+       "124 dB"
+      ],
+      "exp": "El modelo tonto."
+     },
+     {
+      "q": "¿Qué haremos a continuación?",
+      "ok": "Probar modelos más flexibles",
+      "mal": [
+       "Parar",
+       "Borrar datos",
+       "Cambiar de dataset"
+      ],
+      "exp": "Polinomios y árboles."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Curvas: polinomios de grado 2 y 3",
+   "fuente": "Cuaderno de Colab · Ruido de un perfil aerodinámico (NASA, Airfoil Self-Noise, UCI nº 291)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Añadir como columnas nuevas los cuadrados y productos de las variables (grado 2) y sus cubos (grado 3)."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "make_pipeline(StandardScaler(), PolynomialFeatures(grado), LinearRegression())."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Así el modelo puede captar que el efecto de una variable depende de otra (por ejemplo, velocidad × frecuencia)."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Bajar el error de 4,70 a 3,47 dB y ver el precio: de 5 a 56 columnas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "Columnas",
+        "RMSE entren. (dB)",
+        "RMSE prueba (dB)",
+        "R² prueba"
+       ],
+       "filas": [
+        [
+         "Regresión múltiple",
+         "5",
+         "4,827",
+         "4,704",
+         "0,558"
+        ],
+        [
+         "Polinomio grado 2",
+         "21",
+         "4,151",
+         "3,978",
+         "0,684"
+        ],
+        [
+         "Polinomio grado 3",
+         "56",
+         "3,385",
+         "3,472",
+         "0,759"
+        ]
+       ],
+       "pie": null,
+       "nota": "Grado 2 con el logaritmo de la frecuencia: RMSE de prueba 3,665 dB."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Una regresión múltiple solo sabe sumar efectos. Un polinomio también sabe multiplicarlos: «el ruido sube con la velocidad, pero más cuando el perfil es grande». Se logra sin cambiar el modelo, solo añadiendo columnas."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "¿Por qué StandardScaler?",
+       "x": "Con potencias, las variables de tamaños muy distintos (frecuencia en miles, espesor en milésimas) dan números descompensados. StandardScaler las deja a una escala común antes de multiplicar."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "resultados = [r_lin]\nmodelos = {\"Regresión múltiple\": lineal}\nfor grado in (2, 3):\n    mod = make_pipeline(StandardScaler(), PolynomialFeatures(grado), LinearRegression())\n    nombre = f\"Polinomio grado {grado}\"\n    resultados.append(evalua(nombre, mod))\n    modelos[nombre] = mod\n    print(f\"{nombre}: {mod[1].n_output_features_} columnas\")\n\n# Con la frecuencia en logaritmo (la frecuencia sube por factores, no por sumas)\nXl = X.assign(frecuencia=np.log10(X[\"frecuencia\"]))\nmod_log = make_pipeline(StandardScaler(), PolynomialFeatures(2), LinearRegression())\nmod_log.fit(Xl.loc[X_ent.index], y_ent)\np = mod_log.predict(Xl.loc[X_prueba.index])\nprint(f\"Grado 2 con log(frecuencia): RMSE prueba = {mean_squared_error(y_prueba, p) ** 0.5:.3f} dB\")\nprint()\nprint(f\"{'Modelo':<22}{'RMSE entren.':>14}{'RMSE prueba':>13}{'R² prueba':>11}\")\nfor r in resultados:\n    print(f\"{r['nombre']:<22}{r['rmse_e']:>14.3f}{r['rmse_p']:>13.3f}{r['r2_p']:>11.3f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StandardScaler()",
+         "Pone todas las variables a una escala común."
+        ],
+        [
+         "PolynomialFeatures(grado)",
+         "Crea las potencias y los productos entre variables."
+        ],
+        [
+         "n_output_features_",
+         "Cuántas columnas crea: 21 con grado 2 y 56 con grado 3."
+        ],
+        [
+         "np.log10(frecuencia)",
+         "Variante: la frecuencia en logaritmo."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Polinomio grado 2: 21 columnas\nPolinomio grado 3: 56 columnas\nGrado 2 con log(frecuencia): RMSE prueba = 3.665 dB\n\nModelo                  RMSE entren.  RMSE prueba  R² prueba\nRegresión múltiple             4.827        4.704      0.558\nPolinomio grado 2              4.151        3.978      0.684\nPolinomio grado 3              3.385        3.472      0.759"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla",
+       "leer": "Compara las columnas de RMSE entre entrenamiento y prueba.",
+       "dice": "Cada grado mejora ambos errores y la distancia entre ellos es pequeña (3,39 frente a 3,47 en grado 3).",
+       "ojo": "Aún no hay sobreajuste, pero se acerca: con más grados llegaría."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Columnas grado 2 / 3",
+         "21 / 56"
+        ],
+        [
+         "RMSE prueba grado 2 / 3",
+         "3,978 / 3,472 dB"
+        ],
+        [
+         "R² prueba grado 3",
+         "0,759"
+        ],
+        [
+         "Grado 2 con log(frecuencia)",
+         "3,665 dB"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas columnas crea el grado 2 con cinco variables?",
+      "ok": "21",
+      "mal": [
+       "5",
+       "10",
+       "56"
+      ],
+      "exp": "Incluye 1, las 5, sus cuadrados y productos."
+     },
+     {
+      "q": "¿Y el grado 3?",
+      "ok": "56",
+      "mal": [
+       "21",
+       "5",
+       "100"
+      ],
+      "exp": "Más flexibilidad."
+     },
+     {
+      "q": "¿Qué RMSE de prueba tiene el grado 3?",
+      "ok": "3,472 dB",
+      "mal": [
+       "4,704",
+       "1,808",
+       "7,08"
+      ],
+      "exp": "Mejor que el grado 2."
+     },
+     {
+      "q": "¿Qué RMSE de prueba tiene el grado 2?",
+      "ok": "3,978 dB",
+      "mal": [
+       "3,472",
+       "4,704",
+       "1,808"
+      ],
+      "exp": "Mejor que la regresión múltiple."
+     },
+     {
+      "q": "¿Qué aportan los productos entre variables?",
+      "ok": "Que el efecto de una dependa de otra",
+      "mal": [
+       "Nada",
+       "Más datos",
+       "Menos error siempre"
+      ],
+      "exp": "Interacciones."
+     },
+     {
+      "q": "¿Para qué sirve StandardScaler?",
+      "ok": "Para poner las variables a una escala común",
+      "mal": [
+       "Para dibujar",
+       "Para borrar",
+       "Para predecir"
+      ],
+      "exp": "Evita números descompensados."
+     },
+     {
+      "q": "¿Qué R² tiene el grado 3 en prueba?",
+      "ok": "0,759",
+      "mal": [
+       "0,558",
+       "0,935",
+       "1,0"
+      ],
+      "exp": "Explica el 76 %."
+     },
+     {
+      "q": "¿El grado 3 está sobreajustado?",
+      "ok": "No claramente: sus errores de entrenamiento y prueba son parecidos",
+      "mal": [
+       "Sí, mucho",
+       "No se sabe",
+       "Es perfecto"
+      ],
+      "exp": "3,385 frente a 3,472."
+     },
+     {
+      "q": "¿Qué mejora el logaritmo de la frecuencia?",
+      "ok": "El grado 2 pasa de 3,978 a 3,665 dB",
+      "mal": [
+       "Nada",
+       "Lo empeora",
+       "Lo duplica"
+      ],
+      "exp": "Ayuda a los polinomios."
+     },
+     {
+      "q": "¿Es un polinomio una regresión nueva?",
+      "ok": "No: la misma con columnas nuevas",
+      "mal": [
+       "Sí, totalmente",
+       "No es regresión",
+       "Un gráfico"
+      ],
+      "exp": "LinearRegression."
+     },
+     {
+      "q": "¿Qué precio tiene subir de grado?",
+      "ok": "Más columnas y más riesgo de sobreajuste",
+      "mal": [
+       "Ninguno",
+       "Menos columnas",
+       "Menos datos"
+      ],
+      "exp": "56 columnas con grado 3."
+     },
+     {
+      "q": "¿Qué es make_pipeline?",
+      "ok": "Una cadena de pasos que se ejecutan seguidos",
+      "mal": [
+       "Un dato",
+       "Un gráfico",
+       "Un error"
+      ],
+      "exp": "Escalar, crear columnas, ajustar."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Árbol, Random Forest y Gradient Boosting",
+   "fuente": "Cuaderno de Colab · Ruido de un perfil aerodinámico (NASA, Airfoil Self-Noise, UCI nº 291)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Probar tres modelos que no suponen ninguna fórmula: un árbol de decisiones, un bosque de 300 árboles y un conjunto que corrige errores paso a paso."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "DecisionTreeRegressor, RandomForestRegressor y GradientBoostingRegressor, todos con evalua()."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un árbol divide los datos con preguntas del tipo «¿frecuencia menor que 1.000?» y no necesita adivinar la forma de la relación."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Comprobar que el Random Forest baja el error a 1,81 dB y entender por qué un solo árbol memoriza."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "RMSE entren. (dB)",
+        "RMSE prueba (dB)",
+        "R² prueba",
+        "MAE prueba (dB)"
+       ],
+       "filas": [
+        [
+         "Regresión múltiple",
+         "4,827",
+         "4,704",
+         "0,558",
+         "3,672"
+        ],
+        [
+         "Polinomio grado 2",
+         "4,151",
+         "3,978",
+         "0,684",
+         "3,048"
+        ],
+        [
+         "Polinomio grado 3",
+         "3,385",
+         "3,472",
+         "0,759",
+         "2,699"
+        ],
+        [
+         "Árbol sin límite",
+         "0,000",
+         "2,312",
+         "0,893",
+         "1,700"
+        ],
+        [
+         "Random Forest",
+         "0,655",
+         "1,808",
+         "0,935",
+         "1,303"
+        ],
+        [
+         "Gradient Boosting",
+         "2,369",
+         "2,861",
+         "0,837",
+         "2,169"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Un árbol hace preguntas de sí o no hasta llegar a una hoja que da la respuesta. Un bosque pregunta a 300 árboles, cada uno entrenado con una muestra distinta, y promedia: los errores de cada árbol se compensan. Es como pedir opinión a muchos expertos en lugar de a uno."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El árbol sin límite memoriza",
+       "x": "Tiene 18 niveles y 1.201 hojas para 1.202 filas: casi una hoja por dato. Por eso su error en entrenamiento es 0 y en prueba 2,31. El bosque promedia muchos árboles y se equivoca menos con datos nuevos (1,81 dB)."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "arbol = DecisionTreeRegressor(random_state=42)\nbosque = RandomForestRegressor(n_estimators=300, random_state=42, n_jobs=-1)\ngb = GradientBoostingRegressor(random_state=42)\nfor nombre, mod in ((\"Árbol sin límite\", arbol), (\"Random Forest\", bosque), (\"Gradient Boosting\", gb)):\n    resultados.append(evalua(nombre, mod))\n    modelos[nombre] = mod\n\nprint(f\"{'Modelo':<22}{'RMSE entren.':>14}{'RMSE prueba':>13}{'R² prueba':>11}{'MAE prueba':>12}\")\nfor r in resultados:\n    print(f\"{r['nombre']:<22}{r['rmse_e']:>14.3f}{r['rmse_p']:>13.3f}{r['r2_p']:>11.3f}{r['mae_p']:>12.3f}\")\nprint()\nprint(f\"Profundidad del árbol sin límite: {arbol.get_depth()} niveles, {arbol.get_n_leaves()} hojas (para {len(X_ent)} filas)\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "DecisionTreeRegressor()",
+         "Un árbol de decisiones sin límite de profundidad."
+        ],
+        [
+         "RandomForestRegressor(n_estimators=300)",
+         "Un bosque de 300 árboles con muestras distintas."
+        ],
+        [
+         "GradientBoostingRegressor()",
+         "Árboles pequeños en cadena, cada uno corrige a los anteriores."
+        ],
+        [
+         "get_depth() / get_n_leaves()",
+         "Tamaño del árbol: niveles y hojas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                  RMSE entren.  RMSE prueba  R² prueba  MAE prueba\nRegresión múltiple             4.827        4.704      0.558       3.672\nPolinomio grado 2              4.151        3.978      0.684       3.048\nPolinomio grado 3              3.385        3.472      0.759       2.699\nÁrbol sin límite               0.000        2.312      0.893       1.700\nRandom Forest                  0.655        1.808      0.935       1.303\nGradient Boosting              2.369        2.861      0.837       2.169\n\nProfundidad del árbol sin límite: 18 niveles, 1201 hojas (para 1202 filas)"
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Real frente a predicho con el Random Forest. Cuanto más cerca de la diagonal, mejor."
+      },
+      {
+       "t": "leer",
+       "ver": "Árbol y bosque",
+       "leer": "Compara el RMSE de entrenamiento y el de prueba del árbol y del bosque.",
+       "dice": "El árbol pasa de 0 a 2,31 dB; el bosque, de 0,66 a 1,81 dB.",
+       "ojo": "Ambos memorizan algo el entrenamiento, pero el bosque generaliza mucho mejor."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "RMSE prueba Random Forest",
+         "1,808 dB"
+        ],
+        [
+         "R² prueba Random Forest",
+         "0,935"
+        ],
+        [
+         "Árbol: profundidad / hojas",
+         "18 / 1.201"
+        ],
+        [
+         "RMSE prueba Gradient Boosting",
+         "2,861 dB"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo tiene el menor RMSE de prueba?",
+      "ok": "Random Forest (1,808 dB)",
+      "mal": [
+       "Árbol",
+       "Regresión múltiple",
+       "Gradient Boosting"
+      ],
+      "exp": "El mejor del paso."
+     },
+     {
+      "q": "¿Qué R² tiene el Random Forest en prueba?",
+      "ok": "0,935",
+      "mal": [
+       "0,558",
+       "0,76",
+       "0,5"
+      ],
+      "exp": "Explica el 93,5 %."
+     },
+     {
+      "q": "¿Qué error de entrenamiento tiene el árbol sin límite?",
+      "ok": "0: memoriza el entrenamiento",
+      "mal": [
+       "4,8",
+       "1,8",
+       "7"
+      ],
+      "exp": "Una hoja por dato."
+     },
+     {
+      "q": "¿Cuántas hojas tiene el árbol?",
+      "ok": "1.201",
+      "mal": [
+       "18",
+       "300",
+       "5"
+      ],
+      "exp": "Casi una por fila."
+     },
+     {
+      "q": "¿Qué es un Random Forest?",
+      "ok": "Un conjunto de árboles que se promedian",
+      "mal": [
+       "Un solo árbol",
+       "Una recta",
+       "Un gráfico"
+      ],
+      "exp": "300 árboles."
+     },
+     {
+      "q": "¿Por qué promediar árboles ayuda?",
+      "ok": "Porque los errores de cada uno se compensan",
+      "mal": [
+       "Por azar",
+       "Por estética",
+       "No ayuda"
+      ],
+      "exp": "Reduce la variación."
+     },
+     {
+      "q": "¿Qué hace Gradient Boosting?",
+      "ok": "Encadena árboles pequeños que corrigen a los anteriores",
+      "mal": [
+       "Promedia árboles independientes",
+       "Dibuja",
+       "Borra datos"
+      ],
+      "exp": "Idea distinta."
+     },
+     {
+      "q": "¿Mejora siempre Gradient Boosting al bosque?",
+      "ok": "No: aquí tiene más error (2,861 frente a 1,808 dB)",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Es igual"
+      ],
+      "exp": "Con ajuste de parámetros podría cambiar."
+     },
+     {
+      "q": "¿Qué mide la diferencia entre RMSE de entrenamiento y de prueba?",
+      "ok": "Cuánto memoriza el modelo",
+      "mal": [
+       "La velocidad",
+       "El tamaño",
+       "Nada"
+      ],
+      "exp": "Sobreajuste."
+     },
+     {
+      "q": "¿Qué significa n_estimators=300?",
+      "ok": "300 árboles en el bosque",
+      "mal": [
+       "300 filas",
+       "300 variables",
+       "300 segundos"
+      ],
+      "exp": "Parámetro del bosque."
+     },
+     {
+      "q": "¿Un árbol necesita adivinar la forma de la relación?",
+      "ok": "No: divide los datos con preguntas",
+      "mal": [
+       "Sí",
+       "Solo si es recta",
+       "Siempre"
+      ],
+      "exp": "Ventaja de los árboles."
+     },
+     {
+      "q": "¿Cuánto baja el error del bosque respecto de la regresión múltiple?",
+      "ok": "De 4,70 a 1,81 dB (un 62 %)",
+      "mal": [
+       "Nada",
+       "Un 5 %",
+       "Se duplica"
+      ],
+      "exp": "Mejora enorme."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Validación cruzada: ¿y si separamos por configuración?",
+   "fuente": "Cuaderno de Colab · Ruido de un perfil aerodinámico (NASA, Airfoil Self-Noise, UCI nº 291)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir cada modelo cinco veces con trozos distintos de datos, de dos formas: al azar y separando por configuración."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "cross_val_score con KFold (al azar) y con GroupKFold (por configuración)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un solo reparto puede dar suerte o mala suerte. Y el reparto al azar deja filas «gemelas» a ambos lados."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir con honestidad lo que pasaría con un perfil nuevo, no visto en el ensayo."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "Al azar (dB)",
+        "Por configuración (dB)"
+       ],
+       "filas": [
+        [
+         "Regresión múltiple",
+         "4,831 ± 0,147",
+         "4,896 ± 0,346"
+        ],
+        [
+         "Polinomio grado 3",
+         "3,564 ± 0,221",
+         "4,381 ± 0,897"
+        ],
+        [
+         "Random Forest",
+         "1,806 ± 0,134",
+         "2,722 ± 0,616"
+        ],
+        [
+         "Gradient Boosting",
+         "2,684 ± 0,173",
+         "3,207 ± 0,555"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Al azar es como examinar a un alumno con preguntas casi iguales a las que ya vio. Por configuración es como preguntarle por un tema que no ha estudiado. La segunda nota es la que dice cuánto sabe de verdad."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué cambia y qué no",
+       "x": "El orden de los modelos se mantiene: el Random Forest sigue ganando. Pero su error pasa de 1,81 a 2,72 dB y la variación entre trozos se cuadruplica (±0,62). Los modelos flexibles pierden más que la regresión múltiple al enfrentarse a algo nuevo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "kf = KFold(5, shuffle=True, random_state=42)\ngkf = GroupKFold(5)\nprint(\"Validación cruzada de 5 trozos: RMSE medio ± variación entre trozos (dB)\")\nprint(f\"{'Modelo':<22}{'Al azar':>16}{'Por configuración':>22}\")\ncv = {}\nfor nombre in (\"Regresión múltiple\", \"Polinomio grado 3\", \"Random Forest\", \"Gradient Boosting\"):\n    mod = modelos[nombre]\n    a = -cross_val_score(mod, X, y, cv=kf, scoring=\"neg_root_mean_squared_error\")\n    g = -cross_val_score(mod, X, y, cv=gkf, groups=grupos, scoring=\"neg_root_mean_squared_error\")\n    cv[nombre] = (a.mean(), g.mean())\n    print(f\"{nombre:<22}{f'{a.mean():.3f} ± {a.std():.3f}':>16}{f'{g.mean():.3f} ± {g.std():.3f}':>22}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "KFold(5, shuffle=True)",
+         "Cinco trozos, barajando las filas."
+        ],
+        [
+         "GroupKFold(5)",
+         "Cinco trozos sin romper ninguna configuración."
+        ],
+        [
+         "cross_val_score(..., scoring='neg_root_mean_squared_error')",
+         "RMSE de cada trozo (con signo negativo; por eso el signo «−» delante)."
+        ],
+        [
+         "a.mean() ± a.std()",
+         "Error medio y su variación entre trozos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Validación cruzada de 5 trozos: RMSE medio ± variación entre trozos (dB)\nModelo                         Al azar     Por configuración\nRegresión múltiple       4.831 ± 0.147         4.896 ± 0.346\nPolinomio grado 3        3.564 ± 0.221         4.381 ± 0.897\nRandom Forest            1.806 ± 0.134         2.722 ± 0.616\nGradient Boosting        2.684 ± 0.173         3.207 ± 0.555"
+      },
+      {
+       "t": "leer",
+       "ver": "Las dos columnas",
+       "leer": "Compara «Al azar» y «Por configuración» en el Random Forest.",
+       "dice": "1,806 frente a 2,722 dB: un 51 % más de error cuando el perfil es nuevo.",
+       "ojo": "La cifra honesta para un perfil no visto es la de la derecha."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Random Forest: al azar",
+         "1,806 ± 0,134 dB"
+        ],
+        [
+         "Random Forest: por configuración",
+         "2,722 ± 0,616 dB"
+        ],
+        [
+         "Regresión múltiple: por configuración",
+         "4,896 ± 0,346 dB"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuál es el error del Random Forest por configuración?",
+      "ok": "2,722 dB",
+      "mal": [
+       "1,806",
+       "4,896",
+       "0,5"
+      ],
+      "exp": "Más alto que al azar."
+     },
+     {
+      "q": "¿Y al azar?",
+      "ok": "1,806 dB",
+      "mal": [
+       "2,722",
+       "4,8",
+       "7"
+      ],
+      "exp": "Reparto optimista."
+     },
+     {
+      "q": "¿Por qué da más error por configuración?",
+      "ok": "Porque el perfil que se prueba es realmente nuevo",
+      "mal": [
+       "Por azar",
+       "Por un error",
+       "No da más"
+      ],
+      "exp": "No hay gemelas en el entrenamiento."
+     },
+     {
+      "q": "¿Qué hace GroupKFold?",
+      "ok": "Separa sin romper los grupos (configuraciones)",
+      "mal": [
+       "Mezcla todo",
+       "Borra filas",
+       "Dibuja"
+      ],
+      "exp": "Un grupo entero va a un lado."
+     },
+     {
+      "q": "¿Qué indica el «±»?",
+      "ok": "La variación del error entre los trozos",
+      "mal": [
+       "Un error de código",
+       "Un signo",
+       "Nada"
+      ],
+      "exp": "Desviación típica."
+     },
+     {
+      "q": "¿Qué modelo sigue ganando por configuración?",
+      "ok": "El Random Forest",
+      "mal": [
+       "La regresión múltiple",
+       "El grado 3",
+       "Ninguno"
+      ],
+      "exp": "2,72 dB."
+     },
+     {
+      "q": "¿Qué modelo pierde menos al cambiar de forma de evaluar?",
+      "ok": "La regresión múltiple (4,83 a 4,90)",
+      "mal": [
+       "El bosque",
+       "El grado 3",
+       "Todos igual"
+      ],
+      "exp": "Poco flexible, poco que memorizar."
+     },
+     {
+      "q": "¿Qué le pasa al grado 3 por configuración?",
+      "ok": "Sube a 4,381 dB y varía mucho (±0,897)",
+      "mal": [
+       "Mejora",
+       "Queda igual",
+       "Desaparece"
+      ],
+      "exp": "Se vuelve inestable."
+     },
+     {
+      "q": "¿Por qué se usan cinco trozos y no uno?",
+      "ok": "Para no depender de un reparto con suerte",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hay motivo"
+      ],
+      "exp": "Más fiable."
+     },
+     {
+      "q": "¿Qué cifra darías como error esperado para un perfil nuevo?",
+      "ok": "Unos 2,7 dB, con margen",
+      "mal": [
+       "1,8 dB exactos",
+       "0 dB",
+       "7 dB"
+      ],
+      "exp": "La de la validación por configuración."
+     },
+     {
+      "q": "¿Por qué neg_root_mean_squared_error lleva signo negativo?",
+      "ok": "Porque scikit-learn maximiza las puntuaciones; se cambia de signo",
+      "mal": [
+       "Por un fallo",
+       "Para confundir",
+       "No lleva"
+      ],
+      "exp": "Y por eso se pone un «−» delante."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "Que la forma de evaluar cambia la conclusión",
+      "mal": [
+       "Que el bosque es malo",
+       "Que no hace falta evaluar",
+       "Que todo da igual"
+      ],
+      "exp": "Evaluación honesta."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Qué variables usa el bosque y dónde se equivoca",
+   "fuente": "Cuaderno de Colab · Ruido de un perfil aerodinámico (NASA, Airfoil Self-Noise, UCI nº 291)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir cuánto empeora el bosque al barajar cada variable y dónde (por tramos de frecuencia) comete más error."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "permutation_importance con los datos de prueba y pd.cut para agrupar frecuencias."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un modelo flexible no tiene coeficientes que leer. Barajar una variable y ver cuánto sube el error es una forma honesta de medir su peso."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber qué medir con más cuidado y en qué zona fiarse menos del modelo."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Error que añade al barajarla (dB)"
+       ],
+       "filas": [
+        [
+         "frecuencia",
+         "6,435"
+        ],
+        [
+         "espesor",
+         "5,481"
+        ],
+        [
+         "cuerda",
+         "2,160"
+        ],
+        [
+         "velocidad",
+         "0,825"
+        ],
+        [
+         "angulo",
+         "0,732"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Tramo de frecuencia",
+        "Error absoluto medio (dB)",
+        "Filas de prueba"
+       ],
+       "filas": [
+        [
+         "hasta 1.000 Hz",
+         "1,352",
+         "113"
+        ],
+        [
+         "1.000 a 2.500 Hz",
+         "1,145",
+         "75"
+        ],
+        [
+         "2.500 a 6.300 Hz",
+         "1,283",
+         "83"
+        ],
+        [
+         "más de 6.300 Hz",
+         "1,567",
+         "30"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como quitar una pieza de un motor y ver cuánto falla: si al barajar la frecuencia el error sube 6,4 dB, el modelo depende mucho de ella; si al barajar el ángulo solo sube 0,7 dB, casi no la necesita."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Importancia no es causa",
+       "x": "Que el espesor pese mucho no prueba que cambiarlo cambie el ruido: el espesor de la capa límite depende de la cuerda, la velocidad y el ángulo, así que lleva parte de su información. Es una medida de lo que usa el modelo, no de lo que ocurre en el ala."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# 1) ¿Qué variables usa el bosque? (importancia por permutación: cuánto empeora al barajar cada una)\nimp = permutation_importance(bosque, X_prueba, y_prueba, n_repeats=10, random_state=42, scoring=\"neg_root_mean_squared_error\")\nprint(\"Cuánto sube el error (dB) al barajar cada variable, con los datos de prueba:\")\nfor i in imp.importances_mean.argsort()[::-1]:\n    print(f\"   {X.columns[i]:<12}{imp.importances_mean[i]:>8.3f} dB\")\nprint()\n\n# 2) ¿Dónde se equivoca el bosque? (error absoluto medio por tramos de frecuencia)\nerr = (y_prueba - bosque.predict(X_prueba)).abs()\ntramos = pd.cut(X_prueba[\"frecuencia\"], [0, 1000, 2500, 6300, 20000])\nprint(\"Error absoluto medio del bosque por tramos de frecuencia:\")\nfor tramo, g in err.groupby(tramos, observed=True):\n    print(f\"   {str(tramo):<18}{g.mean():.3f} dB   ({len(g)} filas)\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "permutation_importance(...)",
+         "Baraja cada variable varias veces y mide cuánto empeora el error."
+        ],
+        [
+         "argsort()[::-1]",
+         "Ordena de la más a la menos importante."
+        ],
+        [
+         "pd.cut(frecuencia, [...])",
+         "Agrupa las filas en tramos de frecuencia."
+        ],
+        [
+         "err.groupby(tramos).mean()",
+         "Error medio en cada tramo."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Cuánto sube el error (dB) al barajar cada variable, con los datos de prueba:\n   frecuencia     6.435 dB\n   espesor        5.481 dB\n   cuerda         2.160 dB\n   velocidad      0.825 dB\n   angulo         0.732 dB\n\nError absoluto medio del bosque por tramos de frecuencia:\n   (0, 1000]         1.352 dB   (113 filas)\n   (1000, 2500]      1.145 dB   (75 filas)\n   (2500, 6300]      1.283 dB   (83 filas)\n   (6300, 20000]     1.567 dB   (30 filas)"
+      },
+      {
+       "t": "graf",
+       "modo": "hist",
+       "var": "r",
+       "titulo": "Errores del Random Forest",
+       "x": "Los errores del bosque deberían repartirse alrededor de cero."
+      },
+      {
+       "t": "leer",
+       "ver": "Los dos bloques",
+       "leer": "Primero la importancia de cada variable y después el error por tramos.",
+       "dice": "La frecuencia y el espesor dominan; el error por tramos es bastante parejo (1,1 a 1,6 dB).",
+       "ojo": "Más error en frecuencias muy altas, donde hay pocas filas (30)."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Variable más importante",
+         "frecuencia (6,435 dB)"
+        ],
+        [
+         "Segunda",
+         "espesor (5,481 dB)"
+        ],
+        [
+         "Menos importantes",
+         "velocidad y ángulo (menos de 1 dB)"
+        ],
+        [
+         "Error por tramos",
+         "1,145 a 1,567 dB"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué variable es la más importante para el bosque?",
+      "ok": "La frecuencia",
+      "mal": [
+       "El ángulo",
+       "La velocidad",
+       "La cuerda"
+      ],
+      "exp": "6,435 dB."
+     },
+     {
+      "q": "¿Cuál es la segunda?",
+      "ok": "El espesor",
+      "mal": [
+       "La cuerda",
+       "El ángulo",
+       "Ninguna"
+      ],
+      "exp": "5,481 dB."
+     },
+     {
+      "q": "¿Qué variable pesa menos?",
+      "ok": "El ángulo (0,732 dB)",
+      "mal": [
+       "La frecuencia",
+       "El espesor",
+       "La cuerda"
+      ],
+      "exp": "Casi no se necesita."
+     },
+     {
+      "q": "¿Qué hace permutation_importance?",
+      "ok": "Baraja una variable y mide cuánto sube el error",
+      "mal": [
+       "Dibuja",
+       "Borra filas",
+       "Suma"
+      ],
+      "exp": "Peso de cada variable."
+     },
+     {
+      "q": "¿Qué indica un valor alto?",
+      "ok": "Que el modelo depende mucho de esa variable",
+      "mal": [
+       "Que es mala",
+       "Que es causa",
+       "Nada"
+      ],
+      "exp": "Más error al barajarla."
+     },
+     {
+      "q": "¿Importancia significa causa?",
+      "ok": "No: es lo que usa el modelo, no lo que ocurre en el ala",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "A veces"
+      ],
+      "exp": "Asociación, no causa."
+     },
+     {
+      "q": "¿En qué tramo es mayor el error?",
+      "ok": "Por encima de 6.300 Hz (1,567 dB)",
+      "mal": [
+       "Hasta 1.000 Hz",
+       "1.000 a 2.500 Hz",
+       "Igual en todos"
+      ],
+      "exp": "Y es donde hay menos filas."
+     },
+     {
+      "q": "¿En qué tramo es menor?",
+      "ok": "De 1.000 a 2.500 Hz (1,145 dB)",
+      "mal": [
+       "Más de 6.300",
+       "Hasta 1.000",
+       "Ninguno"
+      ],
+      "exp": "El mejor."
+     },
+     {
+      "q": "¿Por qué el espesor lleva parte de la información de otras variables?",
+      "ok": "Porque depende de la cuerda, la velocidad y el ángulo",
+      "mal": [
+       "Por azar",
+       "Por un error",
+       "No lo hace"
+      ],
+      "exp": "Variables solapadas."
+     },
+     {
+      "q": "¿Qué utilidad práctica tiene este paso?",
+      "ok": "Saber qué medir con más cuidado",
+      "mal": [
+       "Dibujar más",
+       "Quitar datos",
+       "Cambiar de modelo"
+      ],
+      "exp": "Prioridades."
+     },
+     {
+      "q": "¿Con qué datos se calcula la importancia?",
+      "ok": "Con los de prueba",
+      "mal": [
+       "Con los de entrenamiento",
+       "Con ninguno",
+       "Con todos"
+      ],
+      "exp": "Más honesto."
+     },
+     {
+      "q": "¿Cuántos tramos de frecuencia se usan?",
+      "ok": "Cuatro",
+      "mal": [
+       "Dos",
+       "Diez",
+       "Uno"
+      ],
+      "exp": "Hasta 1.000, 2.500, 6.300 y más."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Predecir un caso nuevo y contar el resultado en cinco frases",
+   "fuente": "Cuaderno de Colab · Ruido de un perfil aerodinámico (NASA, Airfoil Self-Noise, UCI nº 291)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Predecir el ruido de un caso concreto con su rango del 95 % y resumir el proyecto en cinco frases."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "El bosque predice el caso; el rango sale de los errores que cometió en la prueba (percentiles 2,5 y 97,5)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una predicción sin rango da falsa sensación de precisión; y saber contar un resultado es parte del trabajo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un texto listo para el informe o la web."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Frase",
+        "Qué cuenta",
+        "Ejemplo del proyecto"
+       ],
+       "filas": [
+        [
+         "1. Pregunta",
+         "Qué queríamos saber",
+         "¿Cuánto ruido genera un perfil según forma, velocidad, ángulo y frecuencia?"
+        ],
+        [
+         "2. Datos",
+         "Con qué lo estudiamos",
+         "1.503 medidas de túnel de viento de la NASA (106 configuraciones)"
+        ],
+        [
+         "3. Resultado",
+         "Qué salió, con números",
+         "Random Forest: 1,81 dB y R² = 0,935, frente a 4,70 dB de la regresión múltiple"
+        ],
+        [
+         "4. Limitaciones",
+         "Qué no se puede afirmar",
+         "Túnel, no vuelo; por configuración el error sube a 2,7 dB"
+        ],
+        [
+         "5. Conclusión",
+         "Qué hacer con ello",
+         "Modelo flexible, evaluado por configuración y con rango"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Frase que no debes escribir",
+       "x": "«El Random Forest predice el ruido con 1,8 dB de error.» Es cierto solo con un reparto al azar. Para un perfil nuevo, la cifra honesta es de unos 2,7 dB con bastante variación."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "caso = pd.DataFrame({\"frecuencia\": [2000], \"angulo\": [5.0], \"cuerda\": [0.1524], \"velocidad\": [39.6], \"espesor\": [0.0050]})\nestim = bosque.predict(caso)[0]\n# Rango aproximado: los errores del bosque en prueba dejan fuera el 5 % mayor\nresid = (y_prueba - bosque.predict(X_prueba))\nlo, hi = estim + np.percentile(resid, 2.5), estim + np.percentile(resid, 97.5)\nprint(f\"Caso: 2000 Hz, 5°, cuerda 0,1524 m, 39,6 m/s, espesor 0,005 m\")\nprint(f\"Ruido estimado: {estim:.1f} dB   (rango del 95 %: {lo:.1f} a {hi:.1f} dB)\")\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿cuánto ruido genera un perfil de ala según su forma, velocidad, ángulo y frecuencia?\")\nprint(f\"2. Datos: {len(df)} medidas de túnel de viento de la NASA ({config} configuraciones).\")\nprint(f\"3. Resultado: Random Forest baja el error a {resultados[4]['rmse_p']:.2f} dB (R² = {resultados[4]['r2_p']:.3f}), frente a {r_lin['rmse_p']:.2f} dB de la regresión múltiple.\")\nprint(\"4. Limitaciones: túnel de viento, no vuelo real; pocas configuraciones, y al evaluar por configuración el error es mayor que al azar.\")\nprint(\"5. Conclusión: un modelo flexible gana, pero conviene evaluarlo por configuración y dar un rango, no un solo número.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "bosque.predict(caso)",
+         "Predicción del ruido para el caso."
+        ],
+        [
+         "np.percentile(resid, [2.5, 97.5])",
+         "Límites que dejan fuera el 5 % de los errores mayores."
+        ],
+        [
+         "print(f'...')",
+         "Escribe cada frase insertando tus números."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Caso: 2000 Hz, 5°, cuerda 0,1524 m, 39,6 m/s, espesor 0,005 m\nRuido estimado: 123.6 dB   (rango del 95 %: 118.9 a 126.9 dB)\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿cuánto ruido genera un perfil de ala según su forma, velocidad, ángulo y frecuencia?\n2. Datos: 1503 medidas de túnel de viento de la NASA (106 configuraciones).\n3. Resultado: Random Forest baja el error a 1.81 dB (R² = 0.935), frente a 4.70 dB de la regresión múltiple.\n4. Limitaciones: túnel de viento, no vuelo real; pocas configuraciones, y al evaluar por configuración el error es mayor que al azar.\n5. Conclusión: un modelo flexible gana, pero conviene evaluarlo por configuración y dar un rango, no un solo número."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Retos para consolidar",
+       "x": "1) Básico: cambia el caso (otra frecuencia, otro ángulo) y mira cómo cambia el rango. 2) Intermedio: prueba RandomForestRegressor con max_depth=8 y compara. 3) Avanzado: calcula el error por configuración solo con el bosque y estudia en qué configuraciones falla más."
+      },
+      {
+       "t": "graf",
+       "modo": "realpred",
+       "x": "Los puntos más alejados de la diagonal son los casos más difíciles para el modelo."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ruido estimado",
+         "123,6 dB"
+        ],
+        [
+         "Rango del 95 %",
+         "118,9 a 126,9 dB"
+        ],
+        [
+         "Resultado",
+         "Random Forest: 1,81 dB y R² = 0,935"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué ruido estima el modelo para el caso del cuaderno?",
+      "ok": "123,6 dB",
+      "mal": [
+       "100 dB",
+       "140 dB",
+       "50 dB"
+      ],
+      "exp": "2000 Hz, 5°, cuerda 0,1524, 39,6 m/s."
+     },
+     {
+      "q": "¿Entre qué valores queda el 95 %?",
+      "ok": "118,9 y 126,9 dB",
+      "mal": [
+       "100 y 150",
+       "123 y 124",
+       "0 y 200"
+      ],
+      "exp": "Rango de predicción."
+     },
+     {
+      "q": "¿Cuántas frases tiene la plantilla?",
+      "ok": "Cinco",
+      "mal": [
+       "Tres",
+       "Diez",
+       "Una"
+      ],
+      "exp": "Pregunta, datos, resultado, limitaciones, conclusión."
+     },
+     {
+      "q": "¿Qué cuenta la frase 3?",
+      "ok": "El resultado, con números",
+      "mal": [
+       "La pregunta",
+       "La licencia",
+       "El código"
+      ],
+      "exp": "1,81 dB y R² = 0,935."
+     },
+     {
+      "q": "¿Qué cifra es más honesta para un perfil nuevo?",
+      "ok": "Unos 2,7 dB (validación por configuración)",
+      "mal": [
+       "0 dB",
+       "1,8 dB exactos",
+       "7 dB"
+      ],
+      "exp": "La del paso 8."
+     },
+     {
+      "q": "¿De dónde sale el rango del 95 %?",
+      "ok": "De los errores del bosque en la prueba",
+      "mal": [
+       "De una tabla",
+       "Del azar",
+       "De otro dataset"
+      ],
+      "exp": "Percentiles 2,5 y 97,5."
+     },
+     {
+      "q": "¿Qué limitación importante se anota?",
+      "ok": "Son datos de túnel de viento, no de vuelo real",
+      "mal": [
+       "Ninguna",
+       "Son sintéticos",
+       "Son pocos modelos"
+      ],
+      "exp": "Alcance."
+     },
+     {
+      "q": "¿Qué mejora respecto a la regresión múltiple?",
+      "ok": "El error baja de 4,70 a 1,81 dB",
+      "mal": [
+       "No mejora",
+       "Se duplica",
+       "Cambia el dataset"
+      ],
+      "exp": "Un 62 % menos."
+     },
+     {
+      "q": "¿Qué frase NO debes escribir?",
+      "ok": "«Predice con 1,8 dB de error» sin aclarar cómo se midió",
+      "mal": [
+       "«Hay un rango del 95 %»",
+       "«Son datos de túnel»",
+       "«Se evaluó por configuración»"
+      ],
+      "exp": "Solo vale con reparto al azar."
+     },
+     {
+      "q": "¿Qué proponen los retos?",
+      "ok": "Cambiar el caso, limitar la profundidad y estudiar las configuraciones difíciles",
+      "mal": [
+       "Borrar datos",
+       "Cambiar de central",
+       "No hay retos"
+      ],
+      "exp": "Para consolidar."
+     },
+     {
+      "q": "¿Qué es una buena conclusión?",
+      "ok": "Decir qué se puede hacer con el resultado y qué no",
+      "mal": [
+       "Esconder límites",
+       "Repetir datos",
+       "No poner números"
+      ],
+      "exp": "Resultado más límites."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "Otro proyecto de regresión (demanda eléctrica o motor de la NASA)",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Se continúa el curso."
+     }
+    ]
+   }
+  }
  }
 }

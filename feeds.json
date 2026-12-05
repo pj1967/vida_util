@@ -1693,25 +1693,26 @@
     {
       "id": "ruido-perfil-aerodinamico",
       "titulo": "Ruido de un perfil aerodinámico",
-      "estado": "idea",
+      "estado": "proximo",
       "nivel": "avanzado",
       "area": "aeronáutica",
       "tipo": "Regresión",
       "tecnica": "Random Forest y comparación de modelos",
-      "descripcion": "Predecir el ruido que genera un perfil de ala en un túnel de viento y comparar varios modelos.",
+      "descripcion": "Predecir el ruido que genera un perfil de ala en un túnel de viento y comparar regresión múltiple, polinomios, Random Forest y Gradient Boosting, evaluándolos con validación cruzada al azar y por configuración.",
       "dataset": {
-        "nombre": "NASA Airfoil Self-Noise (UCI)",
+        "nombre": "NASA Airfoil Self-Noise (UCI nº 291), Brooks, Pope y Marcolini (1989)",
         "url": "https://archive.ics.uci.edu/dataset/291/airfoil+self+noise",
-        "verificado": false
+        "verificado": true
       },
-      "objetivo": "Aprender a comparar modelos de forma justa con datos reales de aeronáutica.",
-      "datos": "Medidas de túnel de viento de la NASA con distintos perfiles, velocidades y ángulos.",
+      "objetivo": "Aprender a comparar modelos de forma justa con datos reales de aeronáutica: de la regresión múltiple al Random Forest, con validación cruzada y con una evaluación que separa configuraciones completas.",
+      "datos": "1.503 medidas de túnel de viento de la NASA con perfiles NACA 0012: frecuencia (Hz), ángulo de ataque (°), cuerda (m), velocidad del aire (m/s) y espesor de la capa límite (m) como entradas, y nivel de presión sonora (dB) como salida. 106 configuraciones distintas, unas 14 filas cada una.",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "RMSE y R² de cada modelo.",
+      "metrica": "RMSE, R² y MAE en dB, con validación cruzada de 5 trozos (al azar y por configuración).",
       "esquema": [
         "Cargar y revisar los datos.",
         "Modelo de referencia: regresión múltiple.",
@@ -1719,10 +1720,12 @@
         "Comparar con validación cruzada.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Datos de túnel de viento, no de vuelo.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Con un reparto 80/20: regresión múltiple RMSE 4,70 dB (R² 0,558), polinomio de grado 3 3,47 dB (0,759), Random Forest 1,81 dB (0,935) y Gradient Boosting 2,86 dB (0,837); predecir siempre la media da 7,08 dB. Con validación cruzada por configuración el Random Forest sube de 1,81 a 2,72 dB (±0,62), el grado 3 de 3,56 a 4,38 y la regresión múltiple apenas cambia (4,83 a 4,90). Las variables más usadas son la frecuencia y el espesor. Para 2.000 Hz, 5°, cuerda 0,1524 m y 39,6 m/s estima 123,6 dB, con rango del 95 % de 118,9 a 126,9 dB.",
+      "limitaciones": "Son medidas de túnel de viento con un solo tipo de perfil, no de vuelo real. Solo hay 106 configuraciones: con un perfil realmente nuevo el error es mayor (unos 2,7 dB) y más variable que con un reparto al azar. Las importancias miden lo que usa el modelo, no causas físicas. No se han ajustado los hiperparámetros, así que la comparación entre bosque y boosting podría cambiar.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb"
+      },
       "noticias_palabras": [
         "airfoil",
         "aerodynamic",
@@ -1731,8 +1734,113 @@
         "ruido"
       ],
       "bloque": "regresion",
-      "tiempo": "1 h 30 min",
-      "dificultad": 1
+      "tiempo": "1 h 45 min",
+      "dificultad": 3,
+      "flujo": {
+        "entrada": [
+          "✈️",
+          "5 variables",
+          "entradas · forma, aire y tono"
+        ],
+        "modelo": [
+          "🌲",
+          "Bosque",
+          "300 árboles promediados"
+        ],
+        "salida": [
+          "🔊",
+          "Ruido",
+          "salida (y) · dB"
+        ]
+      },
+      "registros": "1.503 medidas reales · NASA / UCI",
+      "conclusion": "Un modelo flexible gana con claridad: el Random Forest reduce el error de la regresión múltiple de 4,70 a 1,81 dB. Pero la cifra depende de cómo se evalúe: con perfiles nuevos sube a unos 2,7 dB. Lo honesto es comparar con la misma regla, evaluar por configuración y dar un rango. El siguiente reto es trabajar con series de tiempo y datos de motores (proyecto de la NASA con ventanas de tiempo).",
+      "graficos_texto": [
+        [
+          "1 · Histograma del ruido",
+          "Cuántas medidas caen en cada tramo de ruido: lo que queremos predecir."
+        ],
+        [
+          "2 · Entrenamiento y prueba",
+          "El reparto 80/20 de las filas."
+        ],
+        [
+          "3 · Real frente a predicho",
+          "Con el Random Forest los puntos se pegan a la diagonal; con la regresión múltiple formaban una nube ancha."
+        ]
+      ],
+      "pasos": [
+        {
+          "titulo": "Comparar modelos de forma justa: del ruido de un ala al Random Forest",
+          "que": "Entender el problema del ruido de un ala y por qué hay que comparar varios modelos con justicia.",
+          "como": "Con una explicación sin código: las cinco variables, la escalera de modelos y el plan de los diez pasos.",
+          "porque": "Un solo modelo no basta y una mala evaluación engaña.",
+          "para": "Llegar al código sabiendo qué se compara y cómo."
+        },
+        {
+          "titulo": "Cargar los datos y comprobar que las unidades tienen sentido",
+          "que": "Traer la tabla de 1.503 medidas y comprobar rangos y unidades.",
+          "como": "pd.read_csv, nombres cortos y assert.",
+          "porque": "Una unidad mal puesta estropea todo sin avisar.",
+          "para": "Partir de una tabla comprobada."
+        },
+        {
+          "titulo": "Explorar los datos: qué hay, qué se relaciona con qué",
+          "que": "Explorar los datos y medir la relación de cada variable con el ruido.",
+          "como": "describe, duplicated, corr y un agrupado por configuración.",
+          "porque": "Hay que conocer los datos antes de modelar.",
+          "para": "Descubrir que las 1.503 filas salen de solo 106 configuraciones."
+        },
+        {
+          "titulo": "Separar entrenamiento y prueba, y fijar el modelo «tonto»",
+          "que": "Reservar el 20 % para prueba y calcular el error del modelo que siempre predice la media.",
+          "como": "train_test_split con random_state=42.",
+          "porque": "Un modelo se mide con datos no vistos y frente a una referencia mínima.",
+          "para": "Fijar el suelo: 7,08 dB."
+        },
+        {
+          "titulo": "Punto de partida: la regresión múltiple",
+          "que": "Ajustar la regresión múltiple con las cinco variables.",
+          "como": "LinearRegression y una función evalua() reutilizable.",
+          "porque": "Es el punto de partida contra el que comparar.",
+          "para": "Ver que explica el 56 % y falla 4,7 dB."
+        },
+        {
+          "titulo": "Curvas: polinomios de grado 2 y 3",
+          "que": "Probar polinomios de grado 2 y 3.",
+          "como": "make_pipeline con StandardScaler, PolynomialFeatures y LinearRegression.",
+          "porque": "Permiten que el efecto de una variable dependa de otra.",
+          "para": "Bajar el error a 3,47 dB."
+        },
+        {
+          "titulo": "Árbol, Random Forest y Gradient Boosting",
+          "que": "Probar un árbol, un Random Forest y Gradient Boosting.",
+          "como": "Tres modelos de scikit-learn evaluados con la misma función.",
+          "porque": "No suponen ninguna fórmula y captan relaciones complejas.",
+          "para": "Llegar a 1,81 dB y entender por qué un árbol solo memoriza."
+        },
+        {
+          "titulo": "Validación cruzada: ¿y si separamos por configuración?",
+          "que": "Medir cada modelo con validación cruzada, al azar y por configuración.",
+          "como": "KFold y GroupKFold con cross_val_score.",
+          "porque": "El reparto al azar deja filas gemelas a ambos lados.",
+          "para": "Ver que el error del bosque sube a 2,72 dB con un perfil nuevo."
+        },
+        {
+          "titulo": "Qué variables usa el bosque y dónde se equivoca",
+          "que": "Medir qué variables usa el bosque y dónde falla.",
+          "como": "permutation_importance y errores por tramos de frecuencia.",
+          "porque": "Un modelo flexible no tiene coeficientes que leer.",
+          "para": "Saber qué medir con cuidado y dónde fiarse menos."
+        },
+        {
+          "titulo": "Predecir un caso nuevo y contar el resultado en cinco frases",
+          "que": "Predecir un caso con rango y resumir el proyecto en cinco frases.",
+          "como": "El bosque predice; el rango sale de sus errores en prueba.",
+          "porque": "Una predicción sin rango da falsa precisión.",
+          "para": "Tener un texto listo para informe o web."
+        }
+      ]
     },
     {
       "id": "motor-nasa",
