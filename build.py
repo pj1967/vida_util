@@ -3115,7 +3115,7 @@ class Sitio:
                             f'enlace oficial ↗</a>')
             if ds.get("verificado") is False:
                 dataset += ' <span class="nota-dato">(conjunto y enlace por confirmar antes de empezar)</span>'
-            for nom in (f"{p['id']}.csv", f"{p['id']}-capacidad.csv"):
+            for nom in (p.get("csv") or f"{p['id']}.csv", f"{p['id']}-capacidad.csv"):
                 f = RAIZ / nom
                 if f.is_file():
                     (self.salida / "datos").mkdir(parents=True, exist_ok=True)
