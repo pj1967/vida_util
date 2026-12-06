@@ -779,7 +779,10 @@ function pinta_ronda(){
   '<p class="jg-tarea"><b>Tu misión:</b> '+esc(c.mision)+'</p>'+
   '<p class="jg-datos">Tienes <b>'+NP+'</b> registros reales (de '+fmt(S.N,0)+' que tiene la tabla completa). <b>'+esc(c.xn)+'</b>'+un(c.xu)+' es la entrada (x) y <b>'+esc(c.yn)+'</b>'+un(c.yu)+', lo que hay que predecir (y).</p></section>'+
   '<section class="jg-card"><h3>Los datos</h3><div class="jg-cv"><canvas id="jg-cv"></canvas></div>'+
-  '<p class="jg-leyenda"><span class="p1"></span> registros reales · <span class="p2"></span> tu recta · líneas ámbar: los tres valores de x que tendrás que predecir (A, B y C)</p></section>'+
+  '<p class="jg-leyenda"><span class="p1"></span> registros reales · <span class="p2"></span> tu recta · líneas ámbar: los tres valores de x que tendrás que predecir (A, B y C)</p>'+
+  '<p><button class="jg-btn" id="jg-csv" type="button">⬇ Descargar los '+NP+' registros (CSV)</button></p>'+
+  '<details class="jg-det"><summary>Ver la tabla de datos</summary><div class="jg-sc"><table class="jg-tb"><thead><tr><th>#</th><th>'+esc(c.xl)+'</th><th>'+esc(c.yl)+'</th></tr></thead><tbody>'+
+  S.x.map(function(v,i){return '<tr><td>'+(i+1)+'</td><td>'+fmt(v,c.xd)+'</td><td>'+fmt(S.y[i],c.yd+1)+'</td></tr>';}).join('')+'</tbody></table></div></details></section>'+
   '<section class="jg-card"><h3>Las preguntas</h3>'+
   q_radio(1,'¿Qué tipo de relación ves entre '+esc(c.xq)+' y '+esc(c.yq)+'?',[['pos','Positiva: si x sube, y tiende a subir'],['neg','Negativa: si x sube, y tiende a bajar'],['nula','No hay relación clara']])+
   q_radio(2,'¿Qué fuerza tiene esa relación?',[['debil','Débil (la nube es casi redonda)'],['mod','Moderada (sube o baja, pero muy abierta)'],['fuerte','Fuerte (los puntos siguen una línea)']])+
@@ -797,6 +800,7 @@ function pinta_ronda(){
   $('#jg-m').addEventListener('input',actualiza); $('#jg-b').addEventListener('input',actualiza);
   $$('#jg input[type=radio]').forEach(function(e){e.addEventListener('change',valida);});
   $$('.jg-p').forEach(function(e){e.addEventListener('input',valida);});
+  if($('#jg-csv')) $('#jg-csv').addEventListener('click',csvDescarga);
   $('#jg-comp').addEventListener('click',comparar);
   actualiza(); valida(); dibuja();
 }
@@ -3068,6 +3072,13 @@ class Sitio:
                             f'enlace oficial ↗</a>')
             if ds.get("verificado") is False:
                 dataset += ' <span class="nota-dato">(conjunto y enlace por confirmar antes de empezar)</span>'
+            for nom in (f"{p['id']}.csv", f"{p['id']}-capacidad.csv"):
+                f = RAIZ / nom
+                if f.is_file():
+                    (self.salida / "datos").mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(f, self.salida / "datos" / nom)
+                    dataset += f' · <a href="../datos/{esc(nom)}" download>⬇ descargar los datos (CSV)</a>'
+                    break
         herr = "".join(f'<span class="tag">{esc(h)}</span> ' for h in p.get("herramientas", []))
         est = p.get("estado", "idea")
         ficha = ('<dl class="ficha-tec">'
