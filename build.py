@@ -2180,6 +2180,7 @@ class Sitio:
                    "aparece al pasar el cursor). Los resúmenes semanales son elaboración propia. "
                    "Contenido divulgativo: no sustituye el consejo médico ni profesional.") if noticiero else \
                   "Conocimiento técnico, experimentación y tecnología aplicada. Proyecto independiente, gratuito y en castellano."
+        pie_txt += f' · <a href="{raiz}datos-y-licencias.html">Datos y licencias</a>'
         autor_pie = f' · <span class="nombre">{esc(self.autor)}</span>' if self.autor else ""
         contacto = (f' · <a href="{esc(self.formulario)}" target="_blank" '
                     f'rel="noopener noreferrer">Enviar comentario</a>') if self.formulario else ""
@@ -2683,6 +2684,48 @@ class Sitio:
             if p and i not in vistos:
                 vistos.add(i); res.append(p)
         return res
+
+    def pagina_licencias(self):
+        """Datos y licencias: tabla de todas las fuentes de datos, con el estado de verificación (licencias.json)."""
+        try:
+            lic = json.loads((RAIZ / "licencias.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            lic = {}
+        def fila(clave, nombre, uso, url, texto_lic):
+            e = lic.get(clave, {}) if isinstance(lic.get(clave, {}), dict) else {}
+            licencia = e.get("licencia") or texto_lic or "Por determinar"
+            ok = bool(e.get("comprobada"))
+            fecha = f' <small>({esc(e["fecha"])})</small>' if ok and e.get("fecha") else ""
+            est = (f'<span class="est est-disponible">Comprobada</span>{fecha}' if ok else '<span class="est est-planificado">Por comprobar</span>')
+            u = enlace_seguro(url)
+            fu = f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer">ficha de la fuente ↗</a>' if u.startswith("http") else "—"
+            return (f'<tr><td><b>{esc(nombre)}</b></td><td>{uso}</td><td>{fu}</td><td>{esc(licencia)}</td><td>{est}</td></tr>')
+        fp = []
+        vistos = {}
+        for p in self.proyectos:
+            ds = p.get("dataset") or {}
+            if not ds.get("nombre"):
+                continue
+            vistos.setdefault(ds["nombre"], {"url": ds.get("url"), "ids": [], "tit": [], "clave": p["id"]})
+            vistos[ds["nombre"]]["ids"].append(p["id"]); vistos[ds["nombre"]]["tit"].append(p)
+        for nombre, d in vistos.items():
+            uso = "<br>".join(f'<a href="proyectos/{esc(p["id"])}.html">{esc(p["titulo"])}</a>' for p in d["tit"][:3]) + (f'<br><small>y {len(d["tit"]) - 3} más</small>' if len(d["tit"]) > 3 else "")
+            fp.append(fila(d["clave"], nombre, uso, d["url"], ""))
+        fc = []
+        for c in sorted(self.casos_juego(), key=lambda c: c["titulo"]):
+            fc.append(fila(c["id"], c["fuente"], f'<a href="tu-contra-la-ia.html#catalogo">{esc(c["titulo"])}</a>', "", c.get("licencia", "")))
+        cab = "<thead><tr><th>Conjunto de datos</th><th>Se usa en</th><th>Fuente</th><th>Licencia</th><th>Estado</th></tr></thead>"
+        n_ok = sum(1 for k, v in lic.items() if isinstance(v, dict) and v.get("comprobada"))
+        total = len(fp) + len(fc)
+        cuerpo = ('<h1>Datos y licencias</h1>'
+                  '<p class="desc">Mente Máquina solo usa datos reales y abiertos. Aquí está cada fuente, quién la publica, con qué licencia y si esa licencia ya está comprobada '
+                  'en la ficha original. Donde pone <b>Por comprobar</b>, la licencia indicada es la que anuncia la fuente y aún no está confirmada a mano.</p>'
+                  f'<p class="desc"><b>{n_ok}</b> licencias comprobadas de {total} filas.</p>'
+                  '<h2 style="--c:#38bdf8">Proyectos del curso</h2><div class="jg-tabla"><table>' + cab + f'<tbody>{"".join(fp)}</tbody></table></div>'
+                  '<h2 style="--c:#4ade80">Casos de «Tú contra la IA»</h2><div class="jg-tabla"><table>' + cab + f'<tbody>{"".join(fc)}</tbody></table></div>'
+                  '<p class="desc">Si encuentras un error o un dato mal atribuido, escríbeme desde la página «Sobre el proyecto».</p>')
+        self.escribir("datos-y-licencias.html", self.pagina("Datos y licencias", cuerpo, "", "sobre",
+                      descripcion="Fuentes, licencias y verificación de todos los conjuntos de datos usados en Mente Máquina."))
 
     def paginas_areas(self):
         orden = ["disponible", "desarrollo", "planificado"]
@@ -4142,6 +4185,7 @@ class Sitio:
         self.escribir(".nojekyll", "")
         self.portada()
         self.paginas_areas()
+        self.pagina_licencias()
         self.pagina_noticias()
         self.paginas_tema()
         self.pagina_resumenes()
