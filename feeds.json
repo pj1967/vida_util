@@ -2258,24 +2258,25 @@
     {
       "id": "iris-clasificacion",
       "titulo": "Reconocer tres especies de flor",
-      "estado": "idea",
+      "estado": "proximo",
       "area": "IA",
       "tipo": "Clasificación",
       "tecnica": "K vecinos más cercanos",
-      "descripcion": "El ejemplo clásico para entender qué es clasificar.",
+      "descripcion": "El ejemplo clásico para entender qué es clasificar: reconocer la especie de una flor iris a partir de cuatro medidas, con una regla a mano y con k vecinos.",
       "dataset": {
-        "nombre": "Iris (UCI)",
+        "nombre": "Iris (UCI nº 53), Fisher (1936)",
         "url": "https://archive.ics.uci.edu/dataset/53/iris",
-        "verificado": false
+        "verificado": true
       },
-      "objetivo": "Entender la idea de clasificar: clases, entrenamiento, prueba y acierto.",
-      "datos": "150 flores medidas por un botánico, con tres especies.",
+      "objetivo": "Entender la idea de clasificar: clases, entrenamiento, prueba, línea base, exactitud y matriz de confusión; y comprobar que con pocos datos un solo reparto puede engañar.",
+      "datos": "150 flores iris medidas por un botánico (largo y ancho del sépalo y del pétalo, en cm), 50 de cada una de tres especies: setosa, versicolor y virginica.",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "Exactitud y matriz de confusión.",
+      "metrica": "Exactitud y matriz de confusión, frente a la línea base de decir siempre la misma especie (33,3 %).",
       "esquema": [
         "Cargar y dibujar los datos.",
         "Separar entrenamiento y prueba.",
@@ -2283,10 +2284,12 @@
         "Evaluar con matriz de confusión.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Conjunto muy pequeño y muy fácil: sirve para aprender, no para sacar conclusiones.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Con 120 flores de entrenamiento y 30 de prueba: la regla de dos umbrales acierta el 93,3 %, k vecinos (k = 5) el 93,3 % y k = 3 (elegido por validación cruzada) también el 93,3 %. Setosa nunca falla; los errores son virginica clasificada como versicolor. Con 200 repartos distintos el acierto medio es 94,1 %, entre el 80 % y el 100 %.",
+      "limitaciones": "Solo 150 flores, tres especies muy conocidas y una sola fuente: sirve para aprender, no para sacar conclusiones sobre otros problemas. Con 30 flores de prueba cada una pesa un 3,3 % y el resultado depende del reparto; las diferencias entre valores de k o entre escalar o no son de una o dos flores.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb"
+      },
       "noticias_palabras": [
         "clasificación",
         "classification"
@@ -2294,29 +2297,123 @@
       "bloque": "clasificacion",
       "nivel": "basico",
       "tiempo": "30 min",
-      "dificultad": 1
+      "dificultad": 1,
+      "metodo": "Regla a mano con dos umbrales y k vecinos más cercanos con medidas escaladas; k elegido con validación cruzada estratificada sobre el entrenamiento; 200 repartos distintos para medir la variación.",
+      "flujo": {
+        "entrada": [
+          "🌸",
+          "4 medidas",
+          "entradas · sépalo y pétalo"
+        ],
+        "modelo": [
+          "👥",
+          "K vecinos",
+          "vota entre los más parecidos"
+        ],
+        "salida": [
+          "🏷️",
+          "Especie",
+          "salida · una de tres clases"
+        ]
+      },
+      "registros": "150 flores reales · UCI",
+      "conclusion": "Con cuatro medidas se reconoce la especie de una flor iris en torno al 94 % de las veces, frente al 33 % de decir siempre la misma. Setosa se separa sola; versicolor y virginica se confunden. Con solo 150 flores, el resultado de un único reparto puede variar del 80 % al 100 %: conviene repetirlo antes de fiarse.",
+      "graficos_texto": [],
+      "pasos": [
+        {
+          "titulo": "Qué es clasificar: reconocer la especie de una flor",
+          "que": "Entender qué es clasificar, la exactitud y la línea base.",
+          "como": "Explicación sin código: clases, matriz de confusión, k vecinos y el plan de diez pasos.",
+          "porque": "Clasificar es poner nombre, no medir una cantidad.",
+          "para": "Llegar al código sabiendo qué esperar."
+        },
+        {
+          "titulo": "Cargar los datos y comprobar",
+          "que": "Cargar las 150 flores y comprobar las medidas.",
+          "como": "pd.read_csv, value_counts y assert.",
+          "porque": "Una medida en unidades equivocadas estropea el modelo sin avisar.",
+          "para": "Una tabla limpia: 50 flores de cada especie."
+        },
+        {
+          "titulo": "Explorar: qué mide cada especie",
+          "que": "Comparar las medidas de las tres especies.",
+          "como": "groupby('especie') con media, mínimo y máximo.",
+          "porque": "Si una medida separa las clases, el modelo lo tendrá fácil.",
+          "para": "Ver que setosa está aparte y versicolor y virginica se pisan."
+        },
+        {
+          "titulo": "Separar entrenamiento y prueba, y fijar la línea base",
+          "que": "Separar 120 flores de entrenamiento y 30 de prueba.",
+          "como": "train_test_split con stratify.",
+          "porque": "Evaluar con flores no vistas.",
+          "para": "Fijar la línea base: 33,3 %."
+        },
+        {
+          "titulo": "Una regla hecha a mano",
+          "que": "Escribir una regla de dos umbrales.",
+          "como": "Punto medio para setosa y mejor umbral para las otras dos.",
+          "porque": "Una regla legible es el modelo más honesto.",
+          "para": "93,3 % de acierto con dos umbrales."
+        },
+        {
+          "titulo": "K vecinos más cercanos",
+          "que": "Clasificar con k vecinos (k = 5).",
+          "como": "KNeighborsClassifier con StandardScaler.",
+          "porque": "Es el método más intuitivo.",
+          "para": "Ver cómo votan los vecinos y por qué importa la escala."
+        },
+        {
+          "titulo": "Exactitud y matriz de confusión",
+          "que": "Medir exactitud y matriz de confusión.",
+          "como": "accuracy_score y confusion_matrix.",
+          "porque": "Un porcentaje no dice dónde falla el modelo.",
+          "para": "Dos virginica confundidas con versicolor."
+        },
+        {
+          "titulo": "Elegir k sin tocar la prueba",
+          "que": "Elegir k con validación cruzada.",
+          "como": "StratifiedKFold de 5 trozos dentro del entrenamiento.",
+          "porque": "La prueba no se toca para ajustar.",
+          "para": "k = 3, con diferencias pequeñas entre valores."
+        },
+        {
+          "titulo": "¿Fue suerte este reparto?",
+          "que": "Comprobar si el reparto fue suerte.",
+          "como": "200 repartos distintos y validación cruzada con las 150 flores.",
+          "porque": "Con 30 flores, cada una pesa un 3,3 %.",
+          "para": "Acierto medio del 94 %, entre el 80 % y el 100 %."
+        },
+        {
+          "titulo": "Clasificar una flor nueva y resumir en cinco frases",
+          "que": "Clasificar una flor nueva y resumir en cinco frases.",
+          "como": "predict y predict_proba con el modelo final.",
+          "porque": "Un resultado útil indica también su confianza.",
+          "para": "Texto listo para el informe."
+        }
+      ]
     },
     {
       "id": "calidad-vino",
       "titulo": "Calidad de un vino según su química",
-      "estado": "idea",
+      "estado": "proximo",
       "area": "IA",
       "tipo": "Clasificación",
       "tecnica": "Regresión logística",
-      "descripcion": "Decidir si un vino es bueno o no a partir de análisis químicos.",
+      "descripcion": "Decidir si un vino tendrá nota 7 o más a partir de su análisis químico, y descubrir por qué en clasificación con clases desequilibradas la exactitud engaña.",
       "dataset": {
-        "nombre": "Wine Quality (UCI)",
+        "nombre": "Wine Quality (UCI nº 186), Cortez et al. (2009)",
         "url": "https://archive.ics.uci.edu/dataset/186/wine+quality",
-        "verificado": false
+        "verificado": true
       },
-      "objetivo": "Aprender la regresión logística y qué es un umbral de decisión.",
-      "datos": "Análisis físico-químicos reales de vinos y notas de catadores.",
+      "objetivo": "Aprender la regresión logística, el umbral de decisión, y a elegir entre exactitud, precisión, recall y AUC cuando una clase es mucho menos frecuente que la otra.",
+      "datos": "6.497 vinos «vinho verde» portugueses (1.599 tintos y 4.898 blancos), 5.320 distintos tras quitar filas repetidas, con 11 análisis físico-químicos y la nota de catadores; «bueno» es nota 7 o más (19,0 %).",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "Exactitud, precisión y recall.",
+      "metrica": "Precisión, recall, F1, especificidad y AUC, frente a la línea base de decir siempre «no bueno» (exactitud 81,0 %, recall 0 %).",
       "esquema": [
         "Cargar y convertir la nota en bueno o no bueno.",
         "Revisar las variables.",
@@ -2324,10 +2421,12 @@
         "Evaluar y ajustar el umbral.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Las notas de los catadores son subjetivas.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Decir siempre «no bueno» acierta el 81,0 % de la prueba pero no encuentra ningún bueno. La regresión logística (umbral 0,5) acierta también el 81,0 %, con precisión 50,0 % y recall 29,2 %. Con el umbral 0,25 elegido por validación cruzada, el recall sube a 64,4 % y la precisión baja a 41,5 % (exactitud 76,0 %). El Random Forest ordena mejor los vinos (AUC 0,872 frente a 0,817) y gana en 100 de 100 repartos con F1 medio 0,47 frente a 0,39.",
+      "limitaciones": "La nota de catadores es subjetiva y el corte en 7 es una decisión nuestra. Solo hay vinos de una región y un periodo, con muy pocos de nota 8 o 9. Con una precisión del 42 % al umbral elegido, más de la mitad de los avisos serían falsos. La diferencia entre tintos y blancos se apoya en pocos casos y no es concluyente.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb"
+      },
       "noticias_palabras": [
         "calidad",
         "quality"
@@ -2335,7 +2434,100 @@
       "bloque": "clasificacion",
       "nivel": "basico",
       "tiempo": "45 min",
-      "dificultad": 2
+      "dificultad": 2,
+      "metodo": "Regresión logística con umbral elegido por validación cruzada, comparada con regresión logística con pesos de clase y con Random Forest; 100 repartos distintos y evaluación por color.",
+      "flujo": {
+        "entrada": [
+          "🍷",
+          "11 análisis",
+          "entradas · química del vino"
+        ],
+        "modelo": [
+          "📈",
+          "Logística",
+          "probabilidad de ser bueno"
+        ],
+        "salida": [
+          "🏷️",
+          "Bueno o no",
+          "salida · nota 7 o más"
+        ]
+      },
+      "registros": "5.320 vinos reales · UCI",
+      "conclusion": "La química permite orientar, no decidir: con un umbral bien elegido se encuentran dos de cada tres vinos buenos, pero más de la mitad de los avisos son falsos. Con clases desequilibradas la exactitud engaña (81 % sin saber nada), así que hay que mirar precisión, recall y elegir el umbral según lo que cueste cada error.",
+      "graficos_texto": [],
+      "pasos": [
+        {
+          "titulo": "Cuando acertar el 81 % no sirve de nada: clases desequilibradas",
+          "que": "Entender las clases desequilibradas, la precisión, el recall y el umbral.",
+          "como": "Explicación sin código: por qué la exactitud engaña y el plan de diez pasos.",
+          "porque": "Un modelo que dice siempre «no bueno» acierta el 81 %.",
+          "para": "Llegar al código sabiendo qué esperar."
+        },
+        {
+          "titulo": "Cargar los datos, quitar repetidas y definir «bueno»",
+          "que": "Cargar los vinos, quitar repetidas y definir «bueno».",
+          "como": "duplicated, drop_duplicates y nota ≥ 7.",
+          "porque": "Una fila repetida en entrenamiento y prueba deja al modelo ver el examen.",
+          "para": "5.320 vinos distintos, 19,0 % buenos."
+        },
+        {
+          "titulo": "Explorar: qué se parece a un vino bueno",
+          "que": "Explorar qué distingue a un vino bueno.",
+          "como": "groupby y corrwith.",
+          "porque": "Anticipa qué pesará en el modelo.",
+          "para": "Alcohol, la pista más clara (+0,42); ninguna separa sola."
+        },
+        {
+          "titulo": "Separar entrenamiento y prueba, y la línea base que engaña",
+          "que": "Separar entrenamiento y prueba y fijar la línea base.",
+          "como": "get_dummies y train_test_split con stratify.",
+          "porque": "Con un 19 % de buenos, el suelo de la exactitud es 81,0 %.",
+          "para": "Recall del modelo tonto: 0 %."
+        },
+        {
+          "titulo": "Regresión logística: una probabilidad, no una nota",
+          "que": "Ajustar una regresión logística.",
+          "como": "LogisticRegression con StandardScaler y matriz de confusión.",
+          "porque": "Da una probabilidad que se puede cortar donde se quiera.",
+          "para": "Exactitud idéntica a la línea base, pero encuentra 59 de 202 buenos."
+        },
+        {
+          "titulo": "Precisión, recall y especificidad",
+          "que": "Calcular precisión, recall, especificidad y AUC.",
+          "como": "precision_score, recall_score, roc_auc_score.",
+          "porque": "Cada métrica responde a una pregunta distinta.",
+          "para": "Precisión 50,0 %, recall 29,2 %, AUC 0,817."
+        },
+        {
+          "titulo": "Elegir el umbral sin tocar la prueba",
+          "que": "Elegir el umbral con validación cruzada.",
+          "como": "cross_val_predict con probabilidades sobre el entrenamiento.",
+          "porque": "El 0,5 es solo el valor por defecto.",
+          "para": "Umbral 0,25: recall 64,4 % y exactitud 76,0 %."
+        },
+        {
+          "titulo": "Pesos de clase y un modelo más flexible",
+          "que": "Probar pesos de clase y un Random Forest.",
+          "como": "class_weight='balanced' y RandomForestClassifier.",
+          "porque": "Comparar modelos exige el mismo umbral o una métrica que no dependa de él.",
+          "para": "AUC 0,872 del bosque frente a 0,817."
+        },
+        {
+          "titulo": "¿Fue suerte este reparto? Repetir 100 veces",
+          "que": "Repetir 100 repartos y mirar por color.",
+          "como": "Bucle con train_test_split y subgrupos por color.",
+          "porque": "Un solo reparto puede favorecer a un modelo.",
+          "para": "El bosque gana en 100 de 100; los tintos se detectan peor."
+        },
+        {
+          "titulo": "Un vino nuevo y resumen en cinco frases",
+          "que": "Clasificar un vino nuevo y resumir en cinco frases.",
+          "como": "predict_proba y umbral elegido.",
+          "porque": "Una predicción útil indica su probabilidad.",
+          "para": "Texto listo para el informe."
+        }
+      ]
     },
     {
       "id": "enfriador-hidraulico-binario",

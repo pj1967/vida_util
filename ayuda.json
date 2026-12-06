@@ -29152,5 +29152,6124 @@
     ]
    }
   }
+ },
+ "iris-clasificacion": {
+  "1": {
+   "titulo": "Qué es clasificar: reconocer la especie de una flor",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "Antes de tocar datos, entiende en qué se diferencia clasificar de predecir un número y qué vamos a construir.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: ponerle nombre a algo que se ha medido"
+    },
+    {
+     "t": "p",
+     "x": "Hasta ahora hemos predicho números (un consumo, una potencia). Clasificar es distinto: la respuesta no es una cantidad sino una etiqueta, una clase. ¿Esta flor es setosa, versicolor o virginica? ¿Esta pieza es buena o defectuosa? ¿Este correo es spam? El método es el mismo de siempre: aprender de ejemplos cuya respuesta ya conocemos y aplicarlo a casos nuevos."
+    },
+    {
+     "t": "p",
+     "x": "Usaremos el conjunto más famoso de la estadística: 150 flores iris que midió el botánico Edgar Anderson y que Ronald Fisher analizó en 1936. De cada flor se conocen cuatro medidas (largo y ancho del sépalo y del pétalo, en centímetros) y su especie."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Dato",
+      "Qué es",
+      "Unidad"
+     ],
+     "filas": [
+      [
+       "sepalo_largo_cm, sepalo_ancho_cm",
+       "Medidas del sépalo (la hoja verde que protege la flor)",
+       "cm"
+      ],
+      [
+       "petalo_largo_cm, petalo_ancho_cm",
+       "Medidas del pétalo",
+       "cm"
+      ],
+      [
+       "especie",
+       "Lo que queremos adivinar: setosa, versicolor o virginica",
+       "clase"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Tres ideas nuevas"
+    },
+    {
+     "t": "p",
+     "x": "Primera: la métrica. En clasificación se mide la exactitud (el porcentaje de aciertos) y se mira la matriz de confusión, que dice qué clases se confunden entre sí. Segunda: la línea base. Si las tres especies están igual de repartidas, decir siempre la misma acierta el 33 %; todo modelo debe superar eso. Tercera: k vecinos, un método muy intuitivo: para una flor nueva se buscan las k flores conocidas más parecidas y se vota."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Reconocer la especie de una flor a partir de cuatro medidas."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Una regla a mano, k vecinos más cercanos y validación cruzada."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Con 150 flores, cada una pesa mucho: un solo reparto puede engañar."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender el ciclo completo de la clasificación con un caso pequeño y limpio."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Un ejemplo fácil, a propósito",
+     "x": "Iris es un conjunto muy sencillo: sirve para aprender, no para sacar conclusiones sobre otros problemas. En los siguientes proyectos de clasificación los datos serán mucho más difíciles."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar, comprobar y explorar qué mide cada especie."
+      ],
+      [
+       "4 y 5",
+       "Separar entrenamiento y prueba, fijar la línea base y probar una regla hecha a mano."
+      ],
+      [
+       "6 y 7",
+       "K vecinos, exactitud y matriz de confusión."
+      ],
+      [
+       "8 y 9",
+       "Elegir k sin tocar la prueba y comprobar si el resultado fue suerte."
+      ],
+      [
+       "10",
+       "Clasificar una flor nueva y resumir en cinco frases."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Sobre los datos",
+     "x": "Iris (Fisher, 1936), UCI nº 53: 150 flores, 50 de cada especie, 4 medidas. Contiene una fila repetida, que conservamos."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué diferencia clasificar de regresión?",
+      "ok": "La respuesta es una clase, no un número",
+      "mal": [
+       "No hay diferencia",
+       "Usa menos datos",
+       "Solo cambia el color"
+      ],
+      "exp": "Etiqueta frente a cantidad."
+     },
+     {
+      "q": "¿Cuántas flores tiene el conjunto?",
+      "ok": "150",
+      "mal": [
+       "15",
+       "1.500",
+       "50"
+      ],
+      "exp": "50 de cada especie."
+     },
+     {
+      "q": "¿Cuántas especies hay?",
+      "ok": "Tres",
+      "mal": [
+       "Dos",
+       "Cinco",
+       "Cuatro"
+      ],
+      "exp": "Setosa, versicolor y virginica."
+     },
+     {
+      "q": "¿Cuántas medidas tiene cada flor?",
+      "ok": "Cuatro",
+      "mal": [
+       "Una",
+       "Diez",
+       "Dos"
+      ],
+      "exp": "Sépalo y pétalo, largo y ancho."
+     },
+     {
+      "q": "¿Qué es la exactitud?",
+      "ok": "El porcentaje de aciertos",
+      "mal": [
+       "La media",
+       "El error en cm",
+       "La correlación"
+      ],
+      "exp": "Aciertos entre total."
+     },
+     {
+      "q": "¿Qué muestra una matriz de confusión?",
+      "ok": "Qué clases se confunden entre sí",
+      "mal": [
+       "La media",
+       "El tiempo",
+       "Los datos vacíos"
+      ],
+      "exp": "Filas reales, columnas predichas."
+     },
+     {
+      "q": "¿Qué acierto da decir siempre la misma especie?",
+      "ok": "Un 33 %",
+      "mal": [
+       "Un 100 %",
+       "Un 0 %",
+       "Un 90 %"
+      ],
+      "exp": "Tres clases iguales."
+     },
+     {
+      "q": "¿Cómo funciona k vecinos?",
+      "ok": "Busca los k casos más parecidos y vota",
+      "mal": [
+       "Traza una recta",
+       "Borra datos",
+       "Suma valores"
+      ],
+      "exp": "Votación de vecinos."
+     },
+     {
+      "q": "¿Quién analizó estos datos en 1936?",
+      "ok": "Fisher",
+      "mal": [
+       "Einstein",
+       "Turing",
+       "Gauss"
+      ],
+      "exp": "Edgar Anderson los midió."
+     },
+     {
+      "q": "¿Por qué es un ejemplo «fácil»?",
+      "ok": "Las especies casi se separan solas",
+      "mal": [
+       "Tiene millones de filas",
+       "Tiene mucho ruido",
+       "No tiene etiquetas"
+      ],
+      "exp": "Sirve para aprender."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     },
+     {
+      "q": "¿Qué se mide en centímetros?",
+      "ok": "Las medidas de sépalo y pétalo",
+      "mal": [
+       "La especie",
+       "La exactitud",
+       "El número de flores"
+      ],
+      "exp": "Las cuatro variables."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos y comprobar",
+   "fuente": "Cuaderno de Colab · Reconocer tres especies de flor (Iris)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Traer a una tabla las 150 flores y comprobar que las medidas son razonables."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, value_counts y varios assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una medida en milímetros en vez de centímetros pasaría desapercibida y estropearía el modelo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de una tabla limpia: 150 filas, tres especies de 50, sin vacíos."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Especie",
+        "Flores"
+       ],
+       "filas": [
+        [
+         "setosa",
+         "50"
+        ],
+        [
+         "versicolor",
+         "50"
+        ],
+        [
+         "virginica",
+         "50"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como contar las piezas de una caja antes de usarlas: ¿están todas?, ¿hay alguna rota? Aquí hay una fila repetida (dos flores con exactamente las mismas medidas, algo plausible al medir con una décima de precisión) y la dejamos."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "De dónde salen los datos",
+       "x": "Iris, UCI nº 53 (Fisher, 1936). Comprueba la licencia en la ficha de UCI antes de redistribuirlo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/iris-clasificacion.csv\"\ndf = pd.read_csv(URL)\nprint(df.head(3).to_string(index=False))\nprint()\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Flores de cada especie:\", df[\"especie\"].value_counts().to_dict())\nprint(\"Filas repetidas:\", df.duplicated().sum(), \"   Valores vacíos:\", int(df.isna().sum().sum()))\n\n# Comprobaciones de rangos (en centímetros); si algo falla, el programa se detiene aquí\nassert df[\"sepalo_largo_cm\"].between(4, 8.5).all() and df[\"sepalo_ancho_cm\"].between(1.5, 5).all()\nassert df[\"petalo_largo_cm\"].between(0.5, 7.5).all() and df[\"petalo_ancho_cm\"].between(0, 3).all()\nprint(\"Comprobación superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "pd.read_csv(URL)",
+         "Lee el CSV del repositorio."
+        ],
+        [
+         "value_counts()",
+         "Cuenta flores de cada especie."
+        ],
+        [
+         "duplicated().sum()",
+         "Cuenta filas repetidas: 1."
+        ],
+        [
+         "assert ... between(a, b).all()",
+         "Detiene el programa si una medida sale de su rango."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": " sepalo_largo_cm  sepalo_ancho_cm  petalo_largo_cm  petalo_ancho_cm especie\n             5.1              3.5              1.4              0.2  setosa\n             4.9              3.0              1.4              0.2  setosa\n             4.7              3.2              1.3              0.2  setosa\n\nFilas y columnas: (150, 5)\nFlores de cada especie: {'setosa': 50, 'versicolor': 50, 'virginica': 50}\nFilas repetidas: 1    Valores vacíos: 0\nComprobación superada"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(150, 5)"
+        ],
+        [
+         "Flores por especie",
+         "50, 50, 50"
+        ],
+        [
+         "Repetidas / vacíos",
+         "1 / 0"
+        ],
+        [
+         "Comprobación",
+         "Comprobación superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas tiene la tabla?",
+      "ok": "150",
+      "mal": [
+       "15",
+       "5",
+       "1.500"
+      ],
+      "exp": "Una por flor."
+     },
+     {
+      "q": "¿Cuántas columnas?",
+      "ok": "Cinco",
+      "mal": [
+       "Cuatro",
+       "Tres",
+       "Diez"
+      ],
+      "exp": "Cuatro medidas y la especie."
+     },
+     {
+      "q": "¿Cuántas flores hay de cada especie?",
+      "ok": "50",
+      "mal": [
+       "10",
+       "150",
+       "25"
+      ],
+      "exp": "Reparto equilibrado."
+     },
+     {
+      "q": "¿Cuántos vacíos hay?",
+      "ok": "Ninguno",
+      "mal": [
+       "Muchos",
+       "Cinco",
+       "Todos"
+      ],
+      "exp": "isna() da 0."
+     },
+     {
+      "q": "¿Cuántas filas repetidas hay?",
+      "ok": "Una",
+      "mal": [
+       "Ninguna",
+       "Cincuenta",
+       "Todas"
+      ],
+      "exp": "La conservamos."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo no cuadra",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Entrena"
+      ],
+      "exp": "Control de calidad."
+     },
+     {
+      "q": "¿Qué es la columna «especie»?",
+      "ok": "Lo que queremos adivinar",
+      "mal": [
+       "Una medida",
+       "Un error",
+       "Un número"
+      ],
+      "exp": "La clase."
+     },
+     {
+      "q": "¿En qué unidad están las medidas?",
+      "ok": "Centímetros",
+      "mal": [
+       "Metros",
+       "Milímetros",
+       "Kilos"
+      ],
+      "exp": "cm."
+     },
+     {
+      "q": "¿Qué hace value_counts?",
+      "ok": "Cuenta cuántas veces aparece cada valor",
+      "mal": [
+       "Suma",
+       "Dibuja",
+       "Borra"
+      ],
+      "exp": "Flores por especie."
+     },
+     {
+      "q": "¿Por qué es bueno que haya 50 de cada?",
+      "ok": "Porque las clases están equilibradas",
+      "mal": [
+       "Porque hay pocas",
+       "Porque son medidas",
+       "Por nada"
+      ],
+      "exp": "Ninguna domina."
+     },
+     {
+      "q": "¿Qué significa df.shape?",
+      "ok": "Filas y columnas",
+      "mal": [
+       "La forma de la flor",
+       "La media",
+       "El nombre"
+      ],
+      "exp": "(150, 5)."
+     },
+     {
+      "q": "¿Por qué comprobar rangos?",
+      "ok": "Para detectar medidas erróneas",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "Antes de modelar."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: qué mide cada especie",
+   "fuente": "Cuaderno de Colab · Reconocer tres especies de flor (Iris)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Comparar las medidas medias de las tres especies y ver cuánto se solapan."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "groupby('especie') con mean, min y max."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si una medida separa bien las especies, un modelo lo tendrá fácil."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que setosa se distingue sola y que versicolor y virginica se parecen."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Especie",
+        "Pétalo largo (cm)",
+        "Pétalo ancho (cm)",
+        "Sépalo largo (cm)",
+        "Sépalo ancho (cm)"
+       ],
+       "filas": [
+        [
+         "setosa",
+         "1,46",
+         "0,25",
+         "5,01",
+         "3,43"
+        ],
+        [
+         "versicolor",
+         "4,26",
+         "1,33",
+         "5,94",
+         "2,77"
+        ],
+        [
+         "virginica",
+         "5,55",
+         "2,03",
+         "6,59",
+         "2,97"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Especie",
+        "Pétalo largo mínimo",
+        "Pétalo largo máximo"
+       ],
+       "filas": [
+        [
+         "setosa",
+         "1,0",
+         "1,9"
+        ],
+        [
+         "versicolor",
+         "3,0",
+         "5,1"
+        ],
+        [
+         "virginica",
+         "4,5",
+         "6,9"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Los pétalos de setosa miden como máximo 1,9 cm; los de las otras dos, al menos 3,0. Basta una medida para separarla. Versicolor (3,0 a 5,1) y virginica (4,5 a 6,9) se pisan entre 4,5 y 5,1 cm: ahí estará el reto."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Mirar antes de modelar",
+       "x": "Esta tabla ya anticipa el resultado: setosa no fallará y los errores serán entre las otras dos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "medidas = [\"sepalo_largo_cm\", \"sepalo_ancho_cm\", \"petalo_largo_cm\", \"petalo_ancho_cm\"]\nprint(\"Media de cada medida por especie (cm):\")\nprint(df.groupby(\"especie\")[medidas].mean().round(2).to_string())\nprint()\nprint(\"Pétalo largo: mínimo y máximo de cada especie (cm):\")\nprint(df.groupby(\"especie\")[\"petalo_largo_cm\"].agg([\"min\", \"max\"]).to_string())\nprint()\n# ¿Cuánto se solapan las especies en cada medida? (rango de una especie que cae dentro del rango de otra)\nprint(\"Medidas en las que versicolor y virginica se solapan:\")\nfor m in medidas:\n    v = df[df[\"especie\"] == \"versicolor\"][m]; g = df[df[\"especie\"] == \"virginica\"][m]\n    solape = max(0.0, min(v.max(), g.max()) - max(v.min(), g.min()))\n    print(f\"   {m:<18} solape de {solape:.1f} cm\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "groupby('especie')[medidas].mean()",
+         "Media de cada medida por especie."
+        ],
+        [
+         "agg(['min','max'])",
+         "Mínimo y máximo del pétalo largo."
+        ],
+        [
+         "min(v.max(), g.max()) - max(v.min(), g.min())",
+         "Longitud del tramo en que se pisan los rangos de dos especies."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Media de cada medida por especie (cm):\n            sepalo_largo_cm  sepalo_ancho_cm  petalo_largo_cm  petalo_ancho_cm\nespecie                                                                       \nsetosa                 5.01             3.43             1.46             0.25\nversicolor             5.94             2.77             4.26             1.33\nvirginica              6.59             2.97             5.55             2.03\n\nPétalo largo: mínimo y máximo de cada especie (cm):\n            min  max\nespecie             \nsetosa      1.0  1.9\nversicolor  3.0  5.1\nvirginica   4.5  6.9\n\nMedidas en las que versicolor y virginica se solapan:\n   sepalo_largo_cm    solape de 2.1 cm\n   sepalo_ancho_cm    solape de 1.2 cm\n   petalo_largo_cm    solape de 0.6 cm\n   petalo_ancho_cm    solape de 0.4 cm"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de mínimos y máximos",
+       "leer": "Compara el máximo de setosa con el mínimo de versicolor.",
+       "dice": "1,9 frente a 3,0: no hay ningún solape.",
+       "ojo": "Con los pétalos, setosa se separa con una sola regla."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Pétalo largo medio de setosa",
+         "1,46 cm"
+        ],
+        [
+         "Solape versicolor/virginica en pétalo largo",
+         "0,6 cm"
+        ],
+        [
+         "Solape en pétalo ancho",
+         "0,4 cm"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué especie tiene los pétalos más pequeños?",
+      "ok": "Setosa",
+      "mal": [
+       "Versicolor",
+       "Virginica",
+       "Todas igual"
+      ],
+      "exp": "1,46 cm de media."
+     },
+     {
+      "q": "¿Qué especies se parecen más?",
+      "ok": "Versicolor y virginica",
+      "mal": [
+       "Setosa y versicolor",
+       "Setosa y virginica",
+       "Ninguna"
+      ],
+      "exp": "Sus rangos se pisan."
+     },
+     {
+      "q": "¿Cuánto mide como máximo el pétalo de setosa?",
+      "ok": "1,9 cm",
+      "mal": [
+       "5,1 cm",
+       "3,0 cm",
+       "6,9 cm"
+      ],
+      "exp": "Muy por debajo de las otras."
+     },
+     {
+      "q": "¿Cuál es el mínimo del pétalo largo de versicolor?",
+      "ok": "3,0 cm",
+      "mal": [
+       "1,0 cm",
+       "4,5 cm",
+       "5,1 cm"
+      ],
+      "exp": "Mayor que el máximo de setosa."
+     },
+     {
+      "q": "¿Qué medida solapa menos entre versicolor y virginica?",
+      "ok": "El pétalo ancho (0,4 cm)",
+      "mal": [
+       "El sépalo largo",
+       "El sépalo ancho",
+       "Todas igual"
+      ],
+      "exp": "La más útil para separarlas."
+     },
+     {
+      "q": "¿Qué es un solape?",
+      "ok": "El tramo de valores compartido por dos clases",
+      "mal": [
+       "Un error",
+       "Un promedio",
+       "Un gráfico"
+      ],
+      "exp": "Zona difícil."
+     },
+     {
+      "q": "¿Qué hace groupby('especie')?",
+      "ok": "Agrupa las filas por especie",
+      "mal": [
+       "Borra",
+       "Dibuja",
+       "Suma todo"
+      ],
+      "exp": "Medias por especie."
+     },
+     {
+      "q": "¿Qué medida separa mejor setosa de las demás?",
+      "ok": "El pétalo largo",
+      "mal": [
+       "Ninguna",
+       "Solo el sépalo",
+       "El nombre"
+      ],
+      "exp": "Sin solape."
+     },
+     {
+      "q": "¿Qué media de pétalo ancho tiene virginica?",
+      "ok": "2,03 cm",
+      "mal": [
+       "0,25 cm",
+       "1,33 cm",
+       "5,55 cm"
+      ],
+      "exp": "La mayor."
+     },
+     {
+      "q": "¿Dónde se esperan los errores del modelo?",
+      "ok": "Entre versicolor y virginica",
+      "mal": [
+       "En setosa",
+       "En ninguna parte",
+       "En todas"
+      ],
+      "exp": "Donde las clases se pisan."
+     },
+     {
+      "q": "¿Qué sépalo es más ancho de media?",
+      "ok": "El de setosa (3,43 cm)",
+      "mal": [
+       "El de virginica",
+       "El de versicolor",
+       "Ninguno"
+      ],
+      "exp": "Al revés que el pétalo."
+     },
+     {
+      "q": "¿Por qué explorar antes de modelar?",
+      "ok": "Para anticipar dónde estará la dificultad",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No sirve"
+      ],
+      "exp": "Y detectar problemas."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar entrenamiento y prueba, y fijar la línea base",
+   "fuente": "Cuaderno de Colab · Reconocer tres especies de flor (Iris)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Reservar 30 flores para el examen y calcular cuánto acertaría un modelo que no sabe nada."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "train_test_split con stratify y random_state."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un modelo evaluado con las flores con las que aprendió podría estar memorizando."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener una prueba honesta y un suelo (33,3 %) que todo modelo debe superar."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Flores",
+        "Por especie"
+       ],
+       "filas": [
+        [
+         "Entrenamiento",
+         "120",
+         "40, 40, 40"
+        ],
+        [
+         "Prueba",
+         "30",
+         "10, 10, 10"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como estudiar con unos problemas y examinarse con otros distintos. «stratify» garantiza que cada especie esté en la misma proporción en los dos grupos; sin él, por azar, la prueba podría tener casi solo setosa."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Solo 30 flores de prueba",
+       "x": "Cada flor pesa un 3,3 % del resultado. Fallar dos flores baja del 100 % al 93,3 %. Lo veremos en el paso 9."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = df[medidas]                       # las cuatro medidas de cada flor\ny = df[\"especie\"]                     # lo que queremos adivinar: la especie\n\n# stratify=y: cada especie aparece en la misma proporción en entrenamiento y prueba\nX_ent, X_test, y_ent, y_test = train_test_split(X, y, test_size=0.20, stratify=y, random_state=42)\nprint(\"Entrenamiento:\", len(X_ent), \"flores ->\", y_ent.value_counts().to_dict())\nprint(\"Prueba:       \", len(X_test), \"flores ->\", y_test.value_counts().to_dict())\n\n# El suelo: decir siempre la especie más frecuente del entrenamiento\nmas_frecuente = y_ent.value_counts().index[0]\nsuelo = (y_test == mas_frecuente).mean()\nprint()\nprint(f\"Si decimos siempre «{mas_frecuente}», acertamos el {suelo:.1%} de la prueba\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "test_size=0.20",
+         "Un 20 % de las flores va a la prueba."
+        ],
+        [
+         "stratify=y",
+         "Mantiene la proporción de cada especie."
+        ],
+        [
+         "random_state=42",
+         "Fija el azar para repetir el reparto."
+        ],
+        [
+         "(y_test == mas_frecuente).mean()",
+         "Aciertos de decir siempre la misma especie."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 120 flores -> {'setosa': 40, 'virginica': 40, 'versicolor': 40}\nPrueba:        30 flores -> {'setosa': 10, 'virginica': 10, 'versicolor': 10}\n\nSi decimos siempre «setosa», acertamos el 33.3% de la prueba"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento / prueba",
+         "120 / 30"
+        ],
+        [
+         "Especies en la prueba",
+         "10, 10, 10"
+        ],
+        [
+         "Línea base",
+         "33,3 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas flores van a la prueba?",
+      "ok": "30",
+      "mal": [
+       "120",
+       "150",
+       "10"
+      ],
+      "exp": "Un 20 %."
+     },
+     {
+      "q": "¿Cuántas flores se usan para entrenar?",
+      "ok": "120",
+      "mal": [
+       "30",
+       "150",
+       "40"
+      ],
+      "exp": "Un 80 %."
+     },
+     {
+      "q": "¿Qué hace stratify?",
+      "ok": "Mantiene la proporción de cada clase",
+      "mal": [
+       "Borra clases",
+       "Mezcla todo",
+       "Ordena"
+      ],
+      "exp": "Reparto equilibrado."
+     },
+     {
+      "q": "¿Cuánto acierta decir siempre la misma especie?",
+      "ok": "33,3 %",
+      "mal": [
+       "100 %",
+       "0 %",
+       "66 %"
+      ],
+      "exp": "Una de tres."
+     },
+     {
+      "q": "¿Para qué sirve la línea base?",
+      "ok": "Para tener un mínimo que superar",
+      "mal": [
+       "Para entrenar",
+       "Para dibujar",
+       "Para nada"
+      ],
+      "exp": "El suelo."
+     },
+     {
+      "q": "¿Qué hace random_state=42?",
+      "ok": "Fija el azar para que el reparto se repita",
+      "mal": [
+       "Cambia el azar",
+       "Borra datos",
+       "Dibuja"
+      ],
+      "exp": "Reproducibilidad."
+     },
+     {
+      "q": "¿Por qué se separa una prueba?",
+      "ok": "Para examinar con flores que el modelo no ha visto",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "Evaluación honesta."
+     },
+     {
+      "q": "¿Cuánto pesa cada flor de la prueba?",
+      "ok": "Un 3,3 %",
+      "mal": [
+       "Un 1 %",
+       "Un 10 %",
+       "Un 50 %"
+      ],
+      "exp": "Una de 30."
+     },
+     {
+      "q": "¿Cuántas flores de cada especie tiene la prueba?",
+      "ok": "10",
+      "mal": [
+       "30",
+       "50",
+       "1"
+      ],
+      "exp": "Estratificado."
+     },
+     {
+      "q": "¿Qué es X?",
+      "ok": "Las cuatro medidas",
+      "mal": [
+       "La especie",
+       "El error",
+       "El nombre"
+      ],
+      "exp": "Entradas."
+     },
+     {
+      "q": "¿Qué es y?",
+      "ok": "La especie",
+      "mal": [
+       "Las medidas",
+       "El error",
+       "La media"
+      ],
+      "exp": "Lo que predecimos."
+     },
+     {
+      "q": "¿Qué riesgo tiene una prueba pequeña?",
+      "ok": "Que un reparto afortunado engañe",
+      "mal": [
+       "Ninguno",
+       "Es lenta",
+       "Usa pocos datos siempre"
+      ],
+      "exp": "Mucha varianza."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Una regla hecha a mano",
+   "fuente": "Cuaderno de Colab · Reconocer tres especies de flor (Iris)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Escribir a mano una regla de dos umbrales mirando solo el entrenamiento."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un punto medio para setosa y la búsqueda del mejor umbral entre las otras dos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una regla legible es el modelo más honesto: se puede leer y discutir."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que con dos umbrales ya se acierta el 93,3 %, y que un modelo complejo tendrá que ganarle."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Regla",
+        "Resultado"
+       ],
+       "filas": [
+        [
+         "Pétalo largo < 2,45 cm",
+         "setosa"
+        ],
+        [
+         "Si no, pétalo ancho < 1,70 cm",
+         "versicolor"
+        ],
+        [
+         "Si no",
+         "virginica"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Aciertos"
+       ],
+       "filas": [
+        [
+         "Entrenamiento",
+         "96,7 %"
+        ],
+        [
+         "Prueba",
+         "93,3 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es lo que haría una persona con una tabla en la mano: «si el pétalo es pequeñito, es setosa; si es mediano de ancho, versicolor; si no, virginica». Los umbrales salen del entrenamiento, nunca de la prueba."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Bajar del entrenamiento a la prueba es normal",
+       "x": "96,7 % frente a 93,3 %: la regla se ajustó a las flores de entrenamiento, y con flores nuevas acierta algo menos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Una regla hecha a mano con dos umbrales, elegidos mirando SOLO el entrenamiento\ndef regla(petalo_largo, petalo_ancho, umbral1, umbral2):\n    if petalo_largo < umbral1:\n        return \"setosa\"\n    return \"versicolor\" if petalo_ancho < umbral2 else \"virginica\"\n\n# umbral 1: el punto medio entre el pétalo más largo de setosa y el más corto de las otras dos\nset_max = X_ent.loc[y_ent == \"setosa\", \"petalo_largo_cm\"].max()\nresto_min = X_ent.loc[y_ent != \"setosa\", \"petalo_largo_cm\"].min()\nu1 = (set_max + resto_min) / 2\n# umbral 2: el que más aciertos da entre versicolor y virginica en el entrenamiento\nmejor = max(((np.mean([regla(l, a, u1, u) == e for l, a, e in zip(X_ent[\"petalo_largo_cm\"], X_ent[\"petalo_ancho_cm\"], y_ent)]), u)\n             for u in np.unique(X_ent[\"petalo_ancho_cm\"])), key=lambda t: t[0])\nacc_ent, u2 = mejor\npred = [regla(l, a, u1, u2) for l, a in zip(X_test[\"petalo_largo_cm\"], X_test[\"petalo_ancho_cm\"])]\nprint(f\"Regla: si el pétalo largo mide menos de {u1:.2f} cm -> setosa\")\nprint(f\"       si no, si el pétalo ancho mide menos de {u2:.2f} cm -> versicolor; si no -> virginica\")\nprint(f\"Aciertos en el entrenamiento: {acc_ent:.1%}\")\nprint(f\"Aciertos en la prueba:        {accuracy_score(y_test, pred):.1%}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "def regla(...)",
+         "La regla escrita como función."
+        ],
+        [
+         "(set_max + resto_min) / 2",
+         "Punto medio entre setosa y el resto."
+        ],
+        [
+         "np.unique(...)",
+         "Cada valor posible del pétalo ancho se prueba como umbral."
+        ],
+        [
+         "accuracy_score(y_test, pred)",
+         "Porcentaje de aciertos en la prueba."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Regla: si el pétalo largo mide menos de 2.45 cm -> setosa\n       si no, si el pétalo ancho mide menos de 1.70 cm -> versicolor; si no -> virginica\nAciertos en el entrenamiento: 96.7%\nAciertos en la prueba:        93.3%"
+      },
+      {
+       "t": "leer",
+       "ver": "Las dos líneas de aciertos",
+       "leer": "Compara entrenamiento y prueba.",
+       "dice": "96,7 % y 93,3 %.",
+       "ojo": "Con 30 flores de prueba, la diferencia es de una sola flor."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Umbral de setosa",
+         "2,45 cm"
+        ],
+        [
+         "Umbral versicolor/virginica",
+         "1,70 cm"
+        ],
+        [
+         "Aciertos en la prueba",
+         "93,3 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué umbral separa setosa del resto?",
+      "ok": "Pétalo largo menor de 2,45 cm",
+      "mal": [
+       "Pétalo ancho menor de 1",
+       "Sépalo largo",
+       "Ninguno"
+      ],
+      "exp": "Punto medio entre 1,9 y 3,0."
+     },
+     {
+      "q": "¿Con qué datos se eligen los umbrales?",
+      "ok": "Solo con el entrenamiento",
+      "mal": [
+       "Con la prueba",
+       "Con todos",
+       "Al azar"
+      ],
+      "exp": "La prueba no se toca."
+     },
+     {
+      "q": "¿Qué acierto tiene la regla en la prueba?",
+      "ok": "93,3 %",
+      "mal": [
+       "100 %",
+       "33 %",
+       "60 %"
+      ],
+      "exp": "28 de 30."
+     },
+     {
+      "q": "¿Y en el entrenamiento?",
+      "ok": "96,7 %",
+      "mal": [
+       "93,3 %",
+       "100 %",
+       "50 %"
+      ],
+      "exp": "Con el que se ajusta."
+     },
+     {
+      "q": "¿Por qué el entrenamiento suele acertar más?",
+      "ok": "Porque la regla se ajustó a esas flores",
+      "mal": [
+       "Por suerte siempre",
+       "Por error",
+       "Por el color"
+      ],
+      "exp": "Las ha visto."
+     },
+     {
+      "q": "¿Qué especie reconoce la primera condición?",
+      "ok": "Setosa",
+      "mal": [
+       "Versicolor",
+       "Virginica",
+       "Ninguna"
+      ],
+      "exp": "Pétalo pequeño."
+     },
+     {
+      "q": "¿Qué ventaja tiene una regla escrita a mano?",
+      "ok": "Se puede leer y discutir",
+      "mal": [
+       "Es más rápida",
+       "Acierta siempre",
+       "No necesita datos"
+      ],
+      "exp": "Transparencia."
+     },
+     {
+      "q": "¿Cuántas flores falla en la prueba?",
+      "ok": "Dos",
+      "mal": [
+       "Ninguna",
+       "Diez",
+       "Treinta"
+      ],
+      "exp": "28 de 30."
+     },
+     {
+      "q": "¿Cuánto supera a la línea base?",
+      "ok": "Unos 60 puntos",
+      "mal": [
+       "Nada",
+       "10 puntos",
+       "1 punto"
+      ],
+      "exp": "93,3 frente a 33,3."
+     },
+     {
+      "q": "¿Qué es un umbral?",
+      "ok": "Un valor que separa dos decisiones",
+      "mal": [
+       "Un gráfico",
+       "Un error",
+       "Una clase"
+      ],
+      "exp": "Menos de, más de."
+     },
+     {
+      "q": "¿Qué hace np.unique?",
+      "ok": "Da los valores distintos",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Borra"
+      ],
+      "exp": "Candidatos a umbral."
+     },
+     {
+      "q": "¿Qué conclusión se saca de la regla?",
+      "ok": "Que un problema fácil se resuelve con muy poco",
+      "mal": [
+       "Que no sirve",
+       "Que hace falta IA",
+       "Que da igual"
+      ],
+      "exp": "Punto de partida."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "K vecinos más cercanos",
+   "fuente": "Cuaderno de Colab · Reconocer tres especies de flor (Iris)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Clasificar cada flor de la prueba votando entre las 5 flores de entrenamiento más parecidas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "KNeighborsClassifier(n_neighbors=5) con StandardScaler."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Es el método más intuitivo: «dime con quién andas y te diré quién eres»."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver cómo decide el modelo y por qué importa la escala de las medidas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "Aciertos en la prueba"
+       ],
+       "filas": [
+        [
+         "k = 5, medidas escaladas",
+         "93,3 %"
+        ],
+        [
+         "k = 5, sin escalar",
+         "100,0 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Para una flor nueva se calcula su distancia a las 120 flores de entrenamiento y se miran las 5 más cercanas; la especie más repetida gana. Escalar significa poner todas las medidas en la misma «unidad» para que ninguna pese más solo por tener números mayores."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Sin escalar sale mejor… y no significa nada",
+       "x": "Aquí las cuatro medidas están ya en cm y son parecidas, así que escalar no es necesario y, por azar, sin escalar cae una flor más a favor en esta prueba. Con 30 flores, una diferencia de una flor (3,3 puntos) no demuestra que un método sea mejor: es justo lo que revisaremos en el paso 9. En otros problemas, no escalar sí causa errores graves."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# k vecinos: para una flor nueva, mira las k flores del entrenamiento más parecidas y vota\n# Las medidas van en cm, pero conviene que todas pesen igual en la distancia: StandardScaler\nknn = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))\nknn.fit(X_ent, y_ent)\npred = knn.predict(X_test)\nprint(f\"k = 5, con medidas escaladas: {accuracy_score(y_test, pred):.1%} de acierto en la prueba\")\n\nsin = KNeighborsClassifier(n_neighbors=5).fit(X_ent, y_ent)\nprint(f\"k = 5, sin escalar:            {accuracy_score(y_test, sin.predict(X_test)):.1%}\")\n\n# Los vecinos de la primera flor de la prueba\nflor = X_test.iloc[[0]]\ndist, idx = knn[-1].kneighbors(knn[0].transform(flor))\nprint()\nprint(\"Primera flor de la prueba:\", flor.iloc[0].round(1).to_dict(), \"-> especie real:\", y_test.iloc[0])\nfor d, i in zip(dist[0], idx[0]):\n    print(f\"   vecino a distancia {d:.2f}: {y_ent.iloc[i]}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StandardScaler()",
+         "Pone cada medida con media 0 y desviación 1."
+        ],
+        [
+         "KNeighborsClassifier(n_neighbors=5)",
+         "Vota entre las 5 flores más cercanas."
+        ],
+        [
+         "kneighbors(...)",
+         "Devuelve las distancias y las posiciones de los vecinos."
+        ],
+        [
+         "make_pipeline(...)",
+         "Encadena escalado y modelo en un solo objeto."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "k = 5, con medidas escaladas: 93.3% de acierto en la prueba\nk = 5, sin escalar:            100.0%\n\nPrimera flor de la prueba: {'sepalo_largo_cm': 4.4, 'sepalo_ancho_cm': 3.0, 'petalo_largo_cm': 1.3, 'petalo_ancho_cm': 0.2} -> especie real: setosa\n   vecino a distancia 0.21: setosa\n   vecino a distancia 0.23: setosa\n   vecino a distancia 0.35: setosa\n   vecino a distancia 0.50: setosa\n   vecino a distancia 0.50: setosa"
+      },
+      {
+       "t": "leer",
+       "ver": "Los cinco vecinos de la primera flor",
+       "leer": "Mira las distancias y las especies.",
+       "dice": "Los cinco son setosa, a distancias de 0,21 a 0,50.",
+       "ojo": "Cuando todos los vecinos coinciden, el voto es unánime y la decisión es fiable."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Acierto k = 5 escalado",
+         "93,3 %"
+        ],
+        [
+         "Acierto k = 5 sin escalar",
+         "100,0 %"
+        ],
+        [
+         "Vecinos de la primera flor",
+         "5 setosa"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué hace k vecinos?",
+      "ok": "Vota entre los k casos más parecidos",
+      "mal": [
+       "Traza una recta",
+       "Borra datos",
+       "Suma valores"
+      ],
+      "exp": "Votación."
+     },
+     {
+      "q": "¿Qué significa k = 5?",
+      "ok": "Se miran los 5 vecinos más cercanos",
+      "mal": [
+       "5 clases",
+       "5 flores en total",
+       "5 medidas"
+      ],
+      "exp": "El número de vecinos."
+     },
+     {
+      "q": "¿Para qué sirve StandardScaler?",
+      "ok": "Para que todas las medidas pesen igual en la distancia",
+      "mal": [
+       "Para dibujar",
+       "Para borrar",
+       "Para nada"
+      ],
+      "exp": "Escalado."
+     },
+     {
+      "q": "¿Qué acierto da k = 5 escalado en la prueba?",
+      "ok": "93,3 %",
+      "mal": [
+       "100 %",
+       "66 %",
+       "50 %"
+      ],
+      "exp": "28 de 30."
+     },
+     {
+      "q": "¿Demuestra el 100 % sin escalar que es mejor no escalar?",
+      "ok": "No, es una diferencia de una flor",
+      "mal": [
+       "Sí, siempre",
+       "Sí, en todo",
+       "Es un error"
+      ],
+      "exp": "Mucha varianza."
+     },
+     {
+      "q": "¿Cuántas flores de diferencia hay entre ambos?",
+      "ok": "Dos (93,3 % frente a 100 %)",
+      "mal": [
+       "Ninguna",
+       "Veinte",
+       "Treinta"
+      ],
+      "exp": "Dos de 30."
+     },
+     {
+      "q": "¿Qué especie tenían los vecinos de la primera flor?",
+      "ok": "Setosa",
+      "mal": [
+       "Versicolor",
+       "Virginica",
+       "Mezcla"
+      ],
+      "exp": "Unánime."
+     },
+     {
+      "q": "¿Qué es una distancia pequeña?",
+      "ok": "Una flor muy parecida",
+      "mal": [
+       "Una flor distinta",
+       "Un error",
+       "Una clase"
+      ],
+      "exp": "Cercanía = parecido."
+     },
+     {
+      "q": "¿Qué hace make_pipeline?",
+      "ok": "Encadena pasos en un solo objeto",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Borra"
+      ],
+      "exp": "Escalado y modelo."
+     },
+     {
+      "q": "¿Cuándo importa más escalar?",
+      "ok": "Cuando las medidas tienen escalas muy distintas",
+      "mal": [
+       "Nunca",
+       "Siempre igual",
+       "Solo con flores"
+      ],
+      "exp": "Metros y kilos, por ejemplo."
+     },
+     {
+      "q": "¿Con qué datos se entrena el modelo?",
+      "ok": "Con las 120 del entrenamiento",
+      "mal": [
+       "Con las 30 de prueba",
+       "Con ninguna",
+       "Con las 150"
+      ],
+      "exp": "La prueba no se toca."
+     },
+     {
+      "q": "¿Qué ventaja tiene k vecinos?",
+      "ok": "Es muy fácil de entender",
+      "mal": [
+       "Es el más potente",
+       "No necesita datos",
+       "Es el más rápido siempre"
+      ],
+      "exp": "Intuición."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Exactitud y matriz de confusión",
+   "fuente": "Cuaderno de Colab · Reconocer tres especies de flor (Iris)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar no solo cuántas flores acierta el modelo, sino cuáles confunde."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "accuracy_score y confusion_matrix."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un porcentaje no dice dónde falla; la matriz sí."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Comprobar la sospecha del paso 3: los errores son entre versicolor y virginica."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "",
+        "dice setosa",
+        "dice versicolor",
+        "dice virginica"
+       ],
+       "filas": [
+        [
+         "real setosa",
+         "10",
+         "0",
+         "0"
+        ],
+        [
+         "real versicolor",
+         "0",
+         "10",
+         "0"
+        ],
+        [
+         "real virginica",
+         "0",
+         "2",
+         "8"
+        ]
+       ],
+       "pie": "Filas = especie real. Columnas = lo que dice el modelo. La diagonal son los aciertos.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "La diagonal (10, 10, 8) son los aciertos: 28 de 30, un 93,3 %. Los dos números fuera de la diagonal son los errores: dos virginica a las que el modelo llamó versicolor. Setosa y versicolor no se confunden con nada."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "No todos los errores cuestan lo mismo",
+       "x": "Aquí da igual, es botánica. En una pieza defectuosa que se da por buena, o en un diagnóstico, cada tipo de error tiene un coste distinto, y por eso se mira la matriz y no solo el porcentaje."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "pred = knn.predict(X_test)\nprint(f\"Exactitud en la prueba: {accuracy_score(y_test, pred):.1%}  ({int((pred == y_test).sum())} de {len(y_test)} flores)\")\nclases = [\"setosa\", \"versicolor\", \"virginica\"]\ncm = pd.DataFrame(confusion_matrix(y_test, pred, labels=clases),\n                  index=[f\"real {c}\" for c in clases], columns=[f\"dice {c}\" for c in clases])\nprint()\nprint(\"Matriz de confusión (filas = especie real, columnas = lo que dice el modelo):\")\nprint(cm.to_string())\nprint()\nerrores = X_test[pred != y_test].copy()\nerrores[\"real\"] = y_test[pred != y_test]; errores[\"dice\"] = pred[pred != y_test]\nprint(\"Flores que el modelo confunde:\" if len(errores) else \"Ninguna flor mal clasificada\")\nif len(errores):\n    print(errores.round(1).to_string())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "accuracy_score(y_test, pred)",
+         "Aciertos entre total."
+        ],
+        [
+         "confusion_matrix(y_test, pred, labels=clases)",
+         "Cuenta cada pareja real/predicha."
+        ],
+        [
+         "pred != y_test",
+         "Selecciona las flores mal clasificadas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Exactitud en la prueba: 93.3%  (28 de 30 flores)\n\nMatriz de confusión (filas = especie real, columnas = lo que dice el modelo):\n                 dice setosa  dice versicolor  dice virginica\nreal setosa               10                0               0\nreal versicolor            0               10               0\nreal virginica             0                2               8\n\nFlores que el modelo confunde:\n     sepalo_largo_cm  sepalo_ancho_cm  petalo_largo_cm  petalo_ancho_cm       real        dice\n138              6.0              3.0              4.8              1.8  virginica  versicolor\n134              6.1              2.6              5.6              1.4  virginica  versicolor"
+      },
+      {
+       "t": "leer",
+       "ver": "La fila de virginica",
+       "leer": "Mira las tres columnas.",
+       "dice": "8 bien y 2 clasificadas como versicolor.",
+       "ojo": "El modelo no inventa errores al azar: se equivoca donde las especies se parecen."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Exactitud",
+         "93,3 % (28 de 30)"
+        ],
+        [
+         "Errores",
+         "2 virginica clasificadas como versicolor"
+        ],
+        [
+         "Errores con setosa",
+         "0"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué exactitud tiene el modelo en la prueba?",
+      "ok": "93,3 %",
+      "mal": [
+       "100 %",
+       "80 %",
+       "50 %"
+      ],
+      "exp": "28 de 30."
+     },
+     {
+      "q": "¿Qué son los números de la diagonal?",
+      "ok": "Los aciertos",
+      "mal": [
+       "Los errores",
+       "Las medias",
+       "Las medidas"
+      ],
+      "exp": "Real = predicho."
+     },
+     {
+      "q": "¿Qué especie se clasifica mal?",
+      "ok": "Virginica, como versicolor",
+      "mal": [
+       "Setosa",
+       "Versicolor como setosa",
+       "Ninguna"
+      ],
+      "exp": "Dos casos."
+     },
+     {
+      "q": "¿Cuántas flores falla?",
+      "ok": "Dos",
+      "mal": [
+       "Ninguna",
+       "Diez",
+       "Cuatro"
+      ],
+      "exp": "Fuera de la diagonal."
+     },
+     {
+      "q": "¿Se confunde setosa con alguna?",
+      "ok": "No",
+      "mal": [
+       "Sí, con versicolor",
+       "Sí, con virginica",
+       "Siempre"
+      ],
+      "exp": "Está muy separada."
+     },
+     {
+      "q": "¿Por qué mirar la matriz y no solo la exactitud?",
+      "ok": "Porque dice dónde falla el modelo",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Por nada"
+      ],
+      "exp": "Tipo de error."
+     },
+     {
+      "q": "¿Qué indican las filas?",
+      "ok": "La especie real",
+      "mal": [
+       "Lo que dice el modelo",
+       "El error",
+       "La media"
+      ],
+      "exp": "Columnas = predicho."
+     },
+     {
+      "q": "¿Qué indican las columnas?",
+      "ok": "Lo que dice el modelo",
+      "mal": [
+       "La especie real",
+       "El número de flores",
+       "El azar"
+      ],
+      "exp": "Filas = real."
+     },
+     {
+      "q": "¿Todos los errores cuestan igual siempre?",
+      "ok": "No, depende del problema",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Nunca cuestan"
+      ],
+      "exp": "Un fallo médico no es un fallo botánico."
+     },
+     {
+      "q": "¿Qué confirma la matriz?",
+      "ok": "Que los errores son donde las especies se solapan",
+      "mal": [
+       "Que todo es azar",
+       "Que setosa falla",
+       "Que sobran datos"
+      ],
+      "exp": "Paso 3."
+     },
+     {
+      "q": "¿Qué hace pred != y_test?",
+      "ok": "Marca las flores mal clasificadas",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Borra"
+      ],
+      "exp": "Comparación elemento a elemento."
+     },
+     {
+      "q": "¿Cuántas flores se prueban?",
+      "ok": "30",
+      "mal": [
+       "150",
+       "120",
+       "10"
+      ],
+      "exp": "Un 20 %."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Elegir k sin tocar la prueba",
+   "fuente": "Cuaderno de Colab · Reconocer tres especies de flor (Iris)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Probar varios valores de k y elegir el mejor usando solo el entrenamiento."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Validación cruzada estratificada de 5 trozos dentro de las 120 flores."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si eligiéramos k mirando la prueba, ya no sería un examen limpio."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Aprender a ajustar un parámetro sin hacer trampa."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "k",
+        "Acierto medio",
+        "Desviación"
+       ],
+       "filas": [
+        [
+         "1",
+         "94,2 %",
+         "0,020"
+        ],
+        [
+         "3",
+         "96,7 %",
+         "0,017"
+        ],
+        [
+         "5",
+         "95,8 %",
+         "0,026"
+        ],
+        [
+         "7",
+         "93,3 %",
+         "0,020"
+        ],
+        [
+         "9",
+         "95,8 %",
+         "0,026"
+        ],
+        [
+         "11",
+         "95,0 %",
+         "0,041"
+        ],
+        [
+         "15",
+         "92,5 %",
+         "0,017"
+        ],
+        [
+         "21",
+         "91,7 %",
+         "0,053"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "La validación cruzada parte las 120 flores en 5 trozos: entrena con 4 y examina con el que queda, y repite 5 veces. Así cada flor se examina una vez y obtenemos un acierto medio por cada k sin gastar la prueba."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La diferencia entre valores de k es pequeña",
+       "x": "3 es el mejor (96,7 %), pero 5 y 9 dan 95,8 %: con tan pocas flores no se puede distinguir con claridad. Elegimos k = 3 por ser el más alto, no porque sea seguro que sea mejor. En la prueba da el mismo 93,3 %."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Elegir k con validación cruzada SOLO sobre el entrenamiento (la prueba no se toca)\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nprint(f\"{'k':>3}{'Acierto medio':>15}{'Desviación':>12}\")\nmedias = {}\nfor k in (1, 3, 5, 7, 9, 11, 15, 21):\n    mod = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))\n    pts = cross_val_score(mod, X_ent, y_ent, cv=cv)\n    medias[k] = pts.mean()\n    print(f\"{k:>3}{pts.mean():>15.1%}{pts.std():>12.3f}\")\nK = max(medias, key=lambda k: (round(medias[k], 4), -k))     # el mejor; a igualdad, el k más pequeño\nprint()\nprint(f\"k elegido: {K}\")\nfinal = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=K)).fit(X_ent, y_ent)\nprint(f\"Acierto en la prueba con k = {K}: {accuracy_score(y_test, final.predict(X_test)):.1%}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StratifiedKFold(n_splits=5, ...)",
+         "Parte los datos en 5 trozos con la misma proporción de especies."
+        ],
+        [
+         "cross_val_score(modelo, X_ent, y_ent, cv=cv)",
+         "Acierto en cada uno de los 5 trozos."
+        ],
+        [
+         "max(medias, key=...)",
+         "El k con más acierto; a igualdad, el más pequeño."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "  k  Acierto medio  Desviación\n  1          94.2%       0.020\n  3          96.7%       0.017\n  5          95.8%       0.026\n  7          93.3%       0.020\n  9          95.8%       0.026\n 11          95.0%       0.041\n 15          92.5%       0.017\n 21          91.7%       0.053\n\nk elegido: 3\nAcierto en la prueba con k = 3: 93.3%"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Mejor k",
+         "3"
+        ],
+        [
+         "Acierto medio con k = 3",
+         "96,7 %"
+        ],
+        [
+         "Acierto en la prueba con k = 3",
+         "93,3 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué k sale elegido?",
+      "ok": "3",
+      "mal": [
+       "1",
+       "21",
+       "5"
+      ],
+      "exp": "El de mayor acierto medio."
+     },
+     {
+      "q": "¿Con qué datos se elige k?",
+      "ok": "Solo con el entrenamiento",
+      "mal": [
+       "Con la prueba",
+       "Con todo",
+       "Al azar"
+      ],
+      "exp": "La prueba se reserva."
+     },
+     {
+      "q": "¿Qué es la validación cruzada?",
+      "ok": "Entrenar y examinar varias veces con trozos distintos",
+      "mal": [
+       "Dibujar",
+       "Borrar",
+       "Sumar"
+      ],
+      "exp": "5 trozos."
+     },
+     {
+      "q": "¿Cuántos trozos usamos?",
+      "ok": "Cinco",
+      "mal": [
+       "Dos",
+       "Cien",
+       "Uno"
+      ],
+      "exp": "n_splits=5."
+     },
+     {
+      "q": "¿Qué acierto medio tiene k = 3?",
+      "ok": "96,7 %",
+      "mal": [
+       "91,7 %",
+       "100 %",
+       "50 %"
+      ],
+      "exp": "El mejor."
+     },
+     {
+      "q": "¿Qué k es el peor de los probados?",
+      "ok": "21",
+      "mal": [
+       "3",
+       "5",
+       "1"
+      ],
+      "exp": "91,7 %."
+     },
+     {
+      "q": "¿Por qué no se elige k mirando la prueba?",
+      "ok": "Porque dejaría de ser un examen limpio",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Por nada"
+      ],
+      "exp": "Trampa."
+     },
+     {
+      "q": "¿Es seguro que k = 3 sea mejor que k = 5?",
+      "ok": "No, la diferencia es pequeña",
+      "mal": [
+       "Sí, siempre",
+       "Es obvio",
+       "Es un error"
+      ],
+      "exp": "96,7 frente a 95,8."
+     },
+     {
+      "q": "¿Qué mide la desviación?",
+      "ok": "Cuánto varía el acierto entre trozos",
+      "mal": [
+       "La media",
+       "El error",
+       "El tiempo"
+      ],
+      "exp": "Estabilidad."
+     },
+     {
+      "q": "¿Qué le pasa al acierto con k muy grande?",
+      "ok": "Baja",
+      "mal": [
+       "Sube siempre",
+       "Igual",
+       "Es 100 %"
+      ],
+      "exp": "Vota demasiada gente lejana."
+     },
+     {
+      "q": "¿Qué hace stratify en la validación?",
+      "ok": "Mantiene la proporción de especies",
+      "mal": [
+       "Borra",
+       "Mezcla",
+       "Ordena"
+      ],
+      "exp": "Trozos equilibrados."
+     },
+     {
+      "q": "¿Qué acierto da k = 3 en la prueba?",
+      "ok": "93,3 %",
+      "mal": [
+       "100 %",
+       "80 %",
+       "50 %"
+      ],
+      "exp": "Igual que k = 5."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "¿Fue suerte este reparto?",
+   "fuente": "Cuaderno de Colab · Reconocer tres especies de flor (Iris)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Repetir el examen 200 veces con repartos distintos y mirar cuánto varía el acierto."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle con train_test_split y distintas semillas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un solo número con 30 flores puede ser casualidad."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Dar el resultado como un rango honesto, no como una cifra única."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "200 repartos distintos",
+        "Acierto"
+       ],
+       "filas": [
+        [
+         "Media",
+         "94,1 %"
+        ],
+        [
+         "Mínimo",
+         "80,0 %"
+        ],
+        [
+         "Máximo",
+         "100,0 %"
+        ],
+        [
+         "Repartos con 100 %",
+         "30 de 200"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Validación cruzada con las 150 flores",
+        "Acierto"
+       ],
+       "filas": [
+        [
+         "Cinco trozos",
+         "90,0 %, 100 %, 93,3 %, 96,7 %, 90,0 %"
+        ],
+        [
+         "Media",
+         "94,0 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Según qué 30 flores caigan en el examen, el acierto va del 80 % al 100 %. Nuestro 93,3 % era un reparto más. Lo razonable es decir «alrededor del 94 %, con repartos entre el 80 % y el 100 %»."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Con pocos datos, la prudencia",
+       "x": "Si alguien presenta un 100 % con 30 flores de prueba, 30 de 200 repartos lo logran: puede ser suerte. Pedir siempre cuántos casos hay en la prueba."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Fue suerte este reparto? Repetimos 200 veces con repartos distintos\nrng = np.random.RandomState(0)\naciertos = []\nfor _ in range(200):\n    a, b, c, d = train_test_split(X, y, test_size=0.20, stratify=y, random_state=rng.randint(10**6))\n    m = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=K)).fit(a, c)\n    aciertos.append(accuracy_score(d, m.predict(b)))\naciertos = np.array(aciertos)\nprint(f\"200 repartos distintos con k = {K}:\")\nprint(f\"   media {aciertos.mean():.1%}   mínimo {aciertos.min():.1%}   máximo {aciertos.max():.1%}\")\nprint(f\"   repartos con el 100 % de acierto: {int((aciertos == 1).sum())} de 200\")\nprint(f\"   cada flor de la prueba pesa {1 / len(y_test):.1%} del resultado\")\nprint()\n# El mismo cálculo, de forma más ordenada: 5 trozos, cada flor se prueba una vez\ntodo = cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=K)), X, y,\n                       cv=StratifiedKFold(5, shuffle=True, random_state=1))\nprint(\"Validación cruzada de 5 trozos con las 150 flores:\", todo.round(3), \"-> media\", f\"{todo.mean():.1%}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "rng.randint(10**6)",
+         "Una semilla distinta en cada vuelta."
+        ],
+        [
+         "aciertos.mean(), min(), max()",
+         "Resumen de los 200 resultados."
+        ],
+        [
+         "1 / len(y_test)",
+         "Lo que pesa una flor en el resultado."
+        ],
+        [
+         "cross_val_score(..., cv=5)",
+         "El mismo cálculo, ordenado en 5 trozos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "200 repartos distintos con k = 3:\n   media 94.1%   mínimo 80.0%   máximo 100.0%\n   repartos con el 100 % de acierto: 30 de 200\n   cada flor de la prueba pesa 3.3% del resultado\n\nValidación cruzada de 5 trozos con las 150 flores: [0.9   1.    0.933 0.967 0.9  ] -> media 94.0%"
+      },
+      {
+       "t": "leer",
+       "ver": "Mínimo y máximo",
+       "leer": "Compara 80 % y 100 %.",
+       "dice": "Veinte puntos de diferencia según el reparto.",
+       "ojo": "Con 150 flores, un solo número no basta para describir el rendimiento."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Acierto medio en 200 repartos",
+         "94,1 %"
+        ],
+        [
+         "Rango",
+         "80,0 % a 100,0 %"
+        ],
+        [
+         "Validación cruzada de 5 trozos",
+         "94,0 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas veces repetimos el examen?",
+      "ok": "200",
+      "mal": [
+       "2",
+       "20",
+       "2.000"
+      ],
+      "exp": "Con repartos distintos."
+     },
+     {
+      "q": "¿Qué acierto medio sale?",
+      "ok": "94,1 %",
+      "mal": [
+       "100 %",
+       "80 %",
+       "50 %"
+      ],
+      "exp": "Casi igual al 93,3 % de la prueba."
+     },
+     {
+      "q": "¿Cuál es el acierto mínimo?",
+      "ok": "80,0 %",
+      "mal": [
+       "94 %",
+       "100 %",
+       "50 %"
+      ],
+      "exp": "Un mal reparto."
+     },
+     {
+      "q": "¿En cuántos repartos se acierta el 100 %?",
+      "ok": "30 de 200",
+      "mal": [
+       "Ninguno",
+       "Todos",
+       "1 de 200"
+      ],
+      "exp": "Un 15 %."
+     },
+     {
+      "q": "¿Cuánto pesa una flor en la prueba?",
+      "ok": "3,3 %",
+      "mal": [
+       "1 %",
+       "10 %",
+       "33 %"
+      ],
+      "exp": "Una de 30."
+     },
+     {
+      "q": "¿Por qué no basta un solo reparto?",
+      "ok": "Porque el resultado depende de qué flores caigan en la prueba",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Basta siempre"
+      ],
+      "exp": "Varianza."
+     },
+     {
+      "q": "¿Cómo se debería dar el resultado?",
+      "ok": "Como un rango, alrededor del 94 %",
+      "mal": [
+       "Como 100 %",
+       "Como 80 %",
+       "Sin números"
+      ],
+      "exp": "Honestidad."
+     },
+     {
+      "q": "¿Qué es la validación cruzada de 5 trozos?",
+      "ok": "Examinar cada flor una vez rotando los trozos",
+      "mal": [
+       "Dibujar 5 gráficos",
+       "Borrar 5 flores",
+       "Una receta"
+      ],
+      "exp": "Menos dependiente del azar."
+     },
+     {
+      "q": "¿Qué media da con las 150 flores?",
+      "ok": "94,0 %",
+      "mal": [
+       "100 %",
+       "50 %",
+       "80 %"
+      ],
+      "exp": "Casi igual."
+     },
+     {
+      "q": "¿Qué sospechar de un 100 % con 30 flores?",
+      "ok": "Que puede ser suerte",
+      "mal": [
+       "Que es perfecto",
+       "Que hay error de código",
+       "Nada"
+      ],
+      "exp": "30 de 200 lo logran."
+     },
+     {
+      "q": "¿Qué hace la semilla aleatoria?",
+      "ok": "Cambia el reparto en cada vuelta",
+      "mal": [
+       "Borra datos",
+       "Dibuja",
+       "Nada"
+      ],
+      "exp": "random_state."
+     },
+     {
+      "q": "¿Qué dice el mínimo del 80 %?",
+      "ok": "Que un mal reparto puede dar mucho peor resultado",
+      "mal": [
+       "Que el modelo falla",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Seis flores falladas."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Clasificar una flor nueva y resumir en cinco frases",
+   "fuente": "Cuaderno de Colab · Reconocer tres especies de flor (Iris)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Usar el modelo con una flor que no está en los datos y escribir las conclusiones."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "predict y predict_proba con el modelo final (k = 3)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una clasificación útil devuelve también cuánta confianza tiene."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Cerrar el proyecto con un texto listo para un informe."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Flor nueva",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Sépalo largo × ancho",
+         "6,1 × 2,8 cm"
+        ],
+        [
+         "Pétalo largo × ancho",
+         "4,7 × 1,3 cm"
+        ],
+        [
+         "Especie predicha",
+         "versicolor (100 %)"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Los tres vecinos más cercanos son versicolor, así que la probabilidad sale 100 %. Con k = 3 solo hay probabilidades de 0, 33, 67 y 100 %: no es una confianza real, es el reparto de votos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una flor con medidas de la zona de solape",
+       "x": "Si las medidas cayeran entre 4,5 y 5,1 cm de pétalo, lo normal sería ver votos repartidos (67 % / 33 %). Esa es la señal de que conviene dudar."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "flor = pd.DataFrame([{\"sepalo_largo_cm\": 6.1, \"sepalo_ancho_cm\": 2.8, \"petalo_largo_cm\": 4.7, \"petalo_ancho_cm\": 1.3}])\nprob = final.predict_proba(flor[medidas])[0]\nprint(\"Flor nueva: sépalo 6,1 × 2,8 cm, pétalo 4,7 × 1,3 cm\")\nprint(\"Especie predicha:\", final.predict(flor[medidas])[0])\nfor c, p in zip(final.classes_, prob):\n    print(f\"   probabilidad de {c}: {p:.0%}\")\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿se puede reconocer la especie de una flor iris con cuatro medidas de sus pétalos y sépalos?\")\nprint(f\"2. Datos: {len(df)} flores medidas por un botánico, 50 de cada una de tres especies.\")\nprint(f\"3. Resultado: k vecinos (k = {K}) acierta el {accuracy_score(y_test, final.predict(X_test)):.0%} de la prueba y, repitiendo el reparto 200 veces, el {aciertos.mean():.0%} de media; decir siempre la misma especie acertaría el 33 %.\")\nprint(\"4. Limitaciones: 150 flores, tres especies muy conocidas y una sola fuente; versicolor y virginica son las que se confunden.\")\nprint(\"5. Conclusión: con pocas flores cada una pesa mucho, así que conviene repetir el reparto antes de fiarse de un solo número.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "final.predict(flor)",
+         "Especie predicha."
+        ],
+        [
+         "final.predict_proba(flor)",
+         "Reparto de votos entre las tres especies."
+        ],
+        [
+         "print(...)",
+         "El resumen en cinco frases."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Flor nueva: sépalo 6,1 × 2,8 cm, pétalo 4,7 × 1,3 cm\nEspecie predicha: versicolor\n   probabilidad de setosa: 0%\n   probabilidad de versicolor: 100%\n   probabilidad de virginica: 0%\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿se puede reconocer la especie de una flor iris con cuatro medidas de sus pétalos y sépalos?\n2. Datos: 150 flores medidas por un botánico, 50 de cada una de tres especies.\n3. Resultado: k vecinos (k = 3) acierta el 93% de la prueba y, repitiendo el reparto 200 veces, el 94% de media; decir siempre la misma especie acertaría el 33 %.\n4. Limitaciones: 150 flores, tres especies muy conocidas y una sola fuente; versicolor y virginica son las que se confunden.\n5. Conclusión: con pocas flores cada una pesa mucho, así que conviene repetir el reparto antes de fiarse de un solo número."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Especie predicha",
+         "versicolor"
+        ],
+        [
+         "Probabilidad",
+         "100 %"
+        ],
+        [
+         "Acierto con 200 repartos",
+         "94 % de media"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué especie predice para la flor nueva?",
+      "ok": "Versicolor",
+      "mal": [
+       "Setosa",
+       "Virginica",
+       "Ninguna"
+      ],
+      "exp": "Pétalo de 4,7 × 1,3."
+     },
+     {
+      "q": "¿Qué es predict_proba?",
+      "ok": "El reparto de votos entre clases",
+      "mal": [
+       "Un error",
+       "Un gráfico",
+       "La media"
+      ],
+      "exp": "Probabilidades."
+     },
+     {
+      "q": "¿Por qué la probabilidad es 100 %?",
+      "ok": "Los tres vecinos votan lo mismo",
+      "mal": [
+       "Por un error",
+       "Porque es perfecta",
+       "Por azar"
+      ],
+      "exp": "Con k = 3."
+     },
+     {
+      "q": "¿Qué valores puede dar con k = 3?",
+      "ok": "0, 33, 67 o 100 %",
+      "mal": [
+       "Cualquiera",
+       "Solo 50 %",
+       "Solo 100 %"
+      ],
+      "exp": "Tres votos."
+     },
+     {
+      "q": "¿Qué indica un voto repartido?",
+      "ok": "Que la flor es dudosa",
+      "mal": [
+       "Que es setosa",
+       "Que es un error",
+       "Nada"
+      ],
+      "exp": "Zona de solape."
+     },
+     {
+      "q": "¿Cuánto acierta decir siempre la misma especie?",
+      "ok": "33 %",
+      "mal": [
+       "94 %",
+       "100 %",
+       "0 %"
+      ],
+      "exp": "Línea base."
+     },
+     {
+      "q": "¿Cuánto acierta el modelo de media?",
+      "ok": "Un 94 %",
+      "mal": [
+       "100 %",
+       "50 %",
+       "33 %"
+      ],
+      "exp": "200 repartos."
+     },
+     {
+      "q": "¿Qué especies se confunden?",
+      "ok": "Versicolor y virginica",
+      "mal": [
+       "Setosa y versicolor",
+       "Setosa y virginica",
+       "Ninguna"
+      ],
+      "exp": "Se solapan."
+     },
+     {
+      "q": "¿Qué limitación tiene el estudio?",
+      "ok": "Solo 150 flores y tres especies conocidas",
+      "mal": [
+       "Demasiados datos",
+       "Ninguna",
+       "Es difícil"
+      ],
+      "exp": "Un solo caso."
+     },
+     {
+      "q": "¿Qué conclusión principal se saca?",
+      "ok": "Con pocos datos hay que repetir el reparto",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que no sirve",
+       "Que sobran datos"
+      ],
+      "exp": "Prudencia."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "Un problema de clasificación más difícil (calidad del vino)",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Clases desequilibradas."
+     },
+     {
+      "q": "¿Qué es un buen resumen?",
+      "ok": "Pregunta, datos, resultado, límites y conclusión",
+      "mal": [
+       "Solo números",
+       "Solo gráficos",
+       "Un solo número"
+      ],
+      "exp": "Cinco frases."
+     }
+    ]
+   }
+  }
+ },
+ "calidad-vino": {
+  "1": {
+   "titulo": "Cuando acertar el 81 % no sirve de nada: clases desequilibradas",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "Antes de tocar datos, entiende por qué en clasificación el porcentaje de aciertos puede engañar y qué miden la precisión y el recall.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: ¿se puede saber si un vino es bueno con un análisis químico?"
+    },
+    {
+     "t": "p",
+     "x": "Los catadores puntúan los vinos de 0 a 10. Un laboratorio, en cambio, puede medir la acidez, el alcohol, la densidad o los sulfitos de cualquier botella en minutos. Si la química permitiera anticipar la nota, se podría hacer un primer filtro barato y objetivo. Aquí la pregunta es sí o no: ¿este vino sacará 7 o más?"
+    },
+    {
+     "t": "p",
+     "x": "Usaremos el conjunto Wine Quality (Cortez y colaboradores, 2009): análisis de vinos «vinho verde» portugueses, tintos y blancos, con la nota media de al menos tres catadores."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Dato",
+      "Qué es",
+      "Unidad"
+     ],
+     "filas": [
+      [
+       "fixed_acidity, volatile_acidity, citric_acid",
+       "Acideces (fija, volátil, cítrica)",
+       "g/L"
+      ],
+      [
+       "residual_sugar, chlorides, sulphates",
+       "Azúcar residual, sal y sulfatos",
+       "g/L"
+      ],
+      [
+       "free_sulfur_dioxide, total_sulfur_dioxide",
+       "Dióxido de azufre libre y total",
+       "mg/L"
+      ],
+      [
+       "density, pH, alcohol",
+       "Densidad, acidez y grado alcohólico",
+       "g/cm³, pH, % vol"
+      ],
+      [
+       "quality",
+       "Nota de los catadores (de 3 a 9 en estos datos)",
+       "puntos"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Tres ideas nuevas"
+    },
+    {
+     "t": "p",
+     "x": "Primera: las clases desequilibradas. Solo uno de cada cinco vinos es «bueno». Un modelo que dijera siempre «no bueno» acertaría el 81 %, y no serviría para nada, porque no encuentra ningún vino bueno. Segunda: precisión y recall. La precisión dice cuántos de los que el modelo marca como buenos lo son; el recall, cuántos de los buenos de verdad encuentra. Tercera: el umbral. El modelo da una probabilidad y nosotros decidimos desde qué probabilidad decimos «bueno»; moverlo cambia el equilibrio entre falsas alarmas y vinos buenos que se escapan."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Detectar vinos de nota 7 o más con regresión logística, comparada con un Random Forest."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Quitar filas repetidas, separar con stratify, mirar precisión, recall y F1, y mover el umbral."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "La exactitud sola esconde que no encontramos los vinos que buscamos."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender a elegir una métrica y un umbral según lo que cueste cada tipo de error."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Un problema difícil, a propósito",
+     "x": "Aquí no saldrá un 99 %. La nota depende de gustos y la química solo da una pista. Aprender a contar un resultado modesto con honestidad es parte del trabajo."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar, quitar repetidas, definir «bueno» y explorar."
+      ],
+      [
+       "4 y 5",
+       "Separar, fijar la línea base y ajustar la regresión logística."
+      ],
+      [
+       "6 y 7",
+       "Precisión, recall, especificidad y elección del umbral."
+      ],
+      [
+       "8 y 9",
+       "Pesos de clase, Random Forest y repetir el examen 100 veces."
+      ],
+      [
+       "10",
+       "Un vino nuevo y el resumen en cinco frases."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Sobre los datos",
+     "x": "Wine Quality, UCI nº 186 (Cortez et al., 2009): 6.497 vinos (1.599 tintos y 4.898 blancos) con 11 análisis y la nota. Un 18 % de las filas están repetidas; las quitaremos para que no pasen del entrenamiento a la prueba."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué queremos predecir?",
+      "ok": "Si un vino tendrá nota 7 o más",
+      "mal": [
+       "Su precio",
+       "Su año",
+       "Su color"
+      ],
+      "exp": "Clasificación sí/no."
+     },
+     {
+      "q": "¿Qué es una clase desequilibrada?",
+      "ok": "Una que aparece mucho menos que la otra",
+      "mal": [
+       "Una clase sin datos",
+       "Una clase con errores",
+       "Una clase repetida"
+      ],
+      "exp": "Solo el 19 % son buenos."
+     },
+     {
+      "q": "¿Cuánto acierta decir siempre «no bueno»?",
+      "ok": "Alrededor del 81 %",
+      "mal": [
+       "0 %",
+       "50 %",
+       "19 %"
+      ],
+      "exp": "Y no encuentra ningún bueno."
+     },
+     {
+      "q": "¿Qué mide la precisión?",
+      "ok": "De los marcados como buenos, cuántos lo son",
+      "mal": [
+       "De los buenos, cuántos encuentra",
+       "El total de aciertos",
+       "El error en puntos"
+      ],
+      "exp": "Evita falsas alarmas."
+     },
+     {
+      "q": "¿Qué mide el recall?",
+      "ok": "De los buenos de verdad, cuántos encuentra",
+      "mal": [
+       "De los marcados, cuántos lo son",
+       "El total de aciertos",
+       "La media"
+      ],
+      "exp": "Evita que se escapen."
+     },
+     {
+      "q": "¿Qué es el umbral?",
+      "ok": "La probabilidad desde la que decimos «bueno»",
+      "mal": [
+       "La nota mínima",
+       "El tamaño de la prueba",
+       "Un tipo de gráfico"
+      ],
+      "exp": "Se puede mover."
+     },
+     {
+      "q": "¿Por qué se quitan las filas repetidas?",
+      "ok": "Para que no pasen del entrenamiento a la prueba",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Porque son errores"
+      ],
+      "exp": "Fuga de información."
+     },
+     {
+      "q": "¿De dónde vienen los datos?",
+      "ok": "UCI nº 186 (Cortez et al., 2009)",
+      "mal": [
+       "De un coche",
+       "De una web",
+       "De una encuesta"
+      ],
+      "exp": "Vinos portugueses."
+     },
+     {
+      "q": "¿Cuántas variables químicas hay?",
+      "ok": "Once",
+      "mal": [
+       "Dos",
+       "Cien",
+       "Cinco"
+      ],
+      "exp": "Más el color y la nota."
+     },
+     {
+      "q": "¿Qué modelo usaremos primero?",
+      "ok": "Regresión logística",
+      "mal": [
+       "Regresión lineal",
+       "Una recta a mano",
+       "Ninguno"
+      ],
+      "exp": "Da una probabilidad."
+     },
+     {
+      "q": "¿Esperamos un 99 % de acierto?",
+      "ok": "No, es un problema difícil",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "No hay límite"
+      ],
+      "exp": "La nota es subjetiva."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos, quitar repetidas y definir «bueno»",
+   "fuente": "Cuaderno de Colab · Calidad de un vino según su química (UCI nº 186)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cargar los 6.497 vinos, eliminar las filas repetidas y crear la etiqueta «bueno» (nota 7 o más)."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, duplicated, drop_duplicates y una comparación sobre la nota."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una fila repetida en entrenamiento y en prueba deja al modelo «ver» el examen."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de 5.320 vinos distintos, de los que 1.009 son buenos (19,0 %)."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Nota",
+        "Vinos"
+       ],
+       "filas": [
+        [
+         "3",
+         "30"
+        ],
+        [
+         "4",
+         "216"
+        ],
+        [
+         "5",
+         "2.138"
+        ],
+        [
+         "6",
+         "2.836"
+        ],
+        [
+         "7",
+         "1.079"
+        ],
+        [
+         "8",
+         "193"
+        ],
+        [
+         "9",
+         "5"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Hay 1.177 filas idénticas a otra. Si una cae en el entrenamiento y su gemela en la prueba, el modelo acierta por haberla memorizado, no por haber aprendido. Quitándolas, el resultado es más honesto. La etiqueta «bueno» es una decisión nuestra: nota 7 o más."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Cortar en 7 es una elección",
+       "x": "Con otro corte (6 o más) la clase sería casi la mitad y el problema, distinto. Lo importante es decidirlo antes de mirar los resultados y decirlo en el informe."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "De dónde salen los datos",
+       "x": "Wine Quality, UCI nº 186 (Cortez et al., 2009). Comprueba la licencia en la ficha de UCI antes de redistribuirlos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/calidad-vino.csv\"\ndf = pd.read_csv(URL)\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Valores vacíos:\", int(df.isna().sum().sum()))\nprint(\"Filas repetidas:\", df.duplicated().sum())\nprint(\"Vinos por color:\", df[\"color\"].value_counts().to_dict())\nprint(\"Notas:\", df[\"quality\"].value_counts().sort_index().to_dict())\n\n# Las filas repetidas pueden caer una en entrenamiento y otra en prueba: el modelo \"vería\" el examen.\ndf = df.drop_duplicates().reset_index(drop=True)\nprint()\nprint(\"Tras quitar repetidas:\", df.shape)\n\n# Objetivo: vino \"bueno\" si la nota es 7 o más\ndf[\"bueno\"] = (df[\"quality\"] >= 7).astype(int)\nprint(\"Vinos buenos:\", int(df[\"bueno\"].sum()), f\"({df['bueno'].mean():.1%})   no buenos:\", int((df['bueno'] == 0).sum()))\nassert df[\"alcohol\"].between(7, 16).all() and df[\"pH\"].between(2.5, 4.2).all()\nprint(\"Comprobación superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "duplicated().sum()",
+         "Cuenta las filas repetidas: 1.177."
+        ],
+        [
+         "drop_duplicates()",
+         "Deja solo una copia de cada fila."
+        ],
+        [
+         "(df['quality'] >= 7).astype(int)",
+         "1 si la nota es 7 o más, 0 si no."
+        ],
+        [
+         "assert ... between(a, b).all()",
+         "Detiene el programa si el alcohol o el pH salen de su rango."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Filas y columnas: (6497, 13)\nValores vacíos: 0\nFilas repetidas: 1177\nVinos por color: {'white': 4898, 'red': 1599}\nNotas: {3: 30, 4: 216, 5: 2138, 6: 2836, 7: 1079, 8: 193, 9: 5}\n\nTras quitar repetidas: (5320, 13)\nVinos buenos: 1009 (19.0%)   no buenos: 4311\nComprobación superada"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas iniciales",
+         "(6497, 13)"
+        ],
+        [
+         "Filas repetidas",
+         "1.177"
+        ],
+        [
+         "Tras quitarlas",
+         "(5320, 13)"
+        ],
+        [
+         "Vinos buenos",
+         "1.009 (19,0 %)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos vinos hay al principio?",
+      "ok": "6.497",
+      "mal": [
+       "5.320",
+       "1.009",
+       "4.311"
+      ],
+      "exp": "Tintos y blancos."
+     },
+     {
+      "q": "¿Cuántos quedan tras quitar repetidas?",
+      "ok": "5.320",
+      "mal": [
+       "6.497",
+       "1.177",
+       "1.009"
+      ],
+      "exp": "Vinos distintos."
+     },
+     {
+      "q": "¿Cuántas filas estaban repetidas?",
+      "ok": "1.177",
+      "mal": [
+       "Ninguna",
+       "12",
+       "6.497"
+      ],
+      "exp": "Un 18 %."
+     },
+     {
+      "q": "¿Por qué importan las repetidas?",
+      "ok": "Porque pueden estar en entrenamiento y prueba a la vez",
+      "mal": [
+       "Por estética",
+       "Porque pesan",
+       "No importan"
+      ],
+      "exp": "Fuga."
+     },
+     {
+      "q": "¿Qué porcentaje de vinos son buenos?",
+      "ok": "19,0 %",
+      "mal": [
+       "50 %",
+       "81 %",
+       "5 %"
+      ],
+      "exp": "Clase minoritaria."
+     },
+     {
+      "q": "¿Cuántos vinos son buenos?",
+      "ok": "1.009",
+      "mal": [
+       "4.311",
+       "5.320",
+       "193"
+      ],
+      "exp": "Nota 7 o más."
+     },
+     {
+      "q": "¿Cómo se define «bueno»?",
+      "ok": "Nota 7 o más",
+      "mal": [
+       "Nota 5 o más",
+       "Nota 10",
+       "Nota 9"
+      ],
+      "exp": "Decisión nuestra."
+     },
+     {
+      "q": "¿Cuántos vinos hay de nota 9?",
+      "ok": "5",
+      "mal": [
+       "500",
+       "50",
+       "1.000"
+      ],
+      "exp": "Muy pocos."
+     },
+     {
+      "q": "¿Qué nota es la más frecuente?",
+      "ok": "6",
+      "mal": [
+       "3",
+       "9",
+       "7"
+      ],
+      "exp": "2.836 vinos."
+     },
+     {
+      "q": "¿Hay valores vacíos?",
+      "ok": "No",
+      "mal": [
+       "Muchos",
+       "Algunos",
+       "Todos"
+      ],
+      "exp": "isna() da 0."
+     },
+     {
+      "q": "¿Qué pasaría con otro corte?",
+      "ok": "Cambiaría el problema y los resultados",
+      "mal": [
+       "Nada",
+       "Todo igual",
+       "Mejoraría seguro"
+      ],
+      "exp": "Hay que decirlo."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo no cuadra",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Entrena"
+      ],
+      "exp": "Control de calidad."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: qué se parece a un vino bueno",
+   "fuente": "Cuaderno de Colab · Calidad de un vino según su química (UCI nº 186)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar qué diferencia, de media, a los vinos buenos de los demás y cuánto se relaciona cada variable con la etiqueta."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "groupby('bueno') y corrwith."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Anticipa qué variables pesarán en el modelo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que el alcohol es la pista más clara y que ninguna variable separa por sí sola."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "No bueno",
+        "Bueno"
+       ],
+       "filas": [
+        [
+         "Alcohol (% vol)",
+         "10,31",
+         "11,57"
+        ],
+        [
+         "Acidez volátil (g/L)",
+         "0,356",
+         "0,294"
+        ],
+        [
+         "Densidad (g/cm³)",
+         "0,995",
+         "0,993"
+        ],
+        [
+         "Cloruros (g/L)",
+         "0,060",
+         "0,044"
+        ],
+        [
+         "SO₂ total (mg/L)",
+         "116,0",
+         "106,2"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Correlación con ser bueno"
+       ],
+       "filas": [
+        [
+         "alcohol",
+         "+0,42"
+        ],
+        [
+         "density",
+         "−0,29"
+        ],
+        [
+         "chlorides",
+         "−0,16"
+        ],
+        [
+         "volatile_acidity",
+         "−0,14"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Color",
+        "Vinos buenos"
+       ],
+       "filas": [
+        [
+         "Tinto",
+         "13,5 %"
+        ],
+        [
+         "Blanco",
+         "20,8 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Los vinos buenos tienen, de media, más alcohol (11,6 frente a 10,3), menos cloruros y menos acidez volátil. Pero son medias: hay vinos buenos con poco alcohol y malos con mucho. Por eso ninguna variable resuelve el problema sola."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Las variables se parecen entre sí",
+       "x": "La densidad depende del alcohol y del azúcar: cuanto más alcohol, menos densidad. Cuando varias variables cuentan lo mismo, los coeficientes del modelo se reparten de formas poco intuitivas (lo veremos en el paso 5)."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(\"Porcentaje de vinos buenos según el color:\")\nprint((df.groupby(\"color\")[\"bueno\"].mean() * 100).round(1).to_string())\nprint()\ncols = [\"alcohol\", \"volatile_acidity\", \"density\", \"chlorides\", \"total_sulfur_dioxide\"]\nprint(\"Media de cada variable según sea o no bueno:\")\nprint(df.groupby(\"bueno\")[cols].mean().round(3).rename(index={0: \"no bueno\", 1: \"bueno\"}).to_string())\nprint()\nprint(\"Correlación de cada variable con ser bueno:\")\nnum = df.drop(columns=[\"color\", \"quality\", \"bueno\"])\nprint(num.corrwith(df[\"bueno\"]).round(2).sort_values().to_string())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "groupby('color')['bueno'].mean()",
+         "Fracción de buenos en cada color."
+        ],
+        [
+         "groupby('bueno')[cols].mean()",
+         "Media de las variables en buenos y no buenos."
+        ],
+        [
+         "corrwith(df['bueno'])",
+         "Correlación de cada variable con la etiqueta."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Porcentaje de vinos buenos según el color:\ncolor\nred      13.5\nwhite    20.8\n\nMedia de cada variable según sea o no bueno:\n          alcohol  volatile_acidity  density  chlorides  total_sulfur_dioxide\nbueno                                                                        \nno bueno   10.310             0.356    0.995      0.060               115.958\nbueno      11.573             0.294    0.993      0.044               106.211\n\nCorrelación de cada variable con ser bueno:\ndensity                -0.29\nchlorides              -0.16\nvolatile_acidity       -0.14\nresidual_sugar         -0.08\ntotal_sulfur_dioxide   -0.07\nfixed_acidity          -0.05\nfree_sulfur_dioxide     0.01\nsulphates               0.04\npH                      0.05\ncitric_acid             0.06\nalcohol                 0.42"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de medias",
+       "leer": "Compara el alcohol en las dos filas.",
+       "dice": "11,57 frente a 10,31 % vol: la diferencia más clara de la tabla.",
+       "ojo": "Es una pista, no una prueba: las medias esconden mucha mezcla."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Correlación del alcohol con ser bueno",
+         "+0,42"
+        ],
+        [
+         "Buenos entre los blancos",
+         "20,8 %"
+        ],
+        [
+         "Buenos entre los tintos",
+         "13,5 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué variable se relaciona más con ser bueno?",
+      "ok": "El alcohol (+0,42)",
+      "mal": [
+       "El pH",
+       "Los sulfatos",
+       "El azúcar"
+      ],
+      "exp": "A más alcohol, más probabilidad."
+     },
+     {
+      "q": "¿Qué alcohol medio tienen los vinos buenos?",
+      "ok": "11,57 % vol",
+      "mal": [
+       "10,31",
+       "9",
+       "14"
+      ],
+      "exp": "Frente a 10,31."
+     },
+     {
+      "q": "¿Qué color tiene más proporción de buenos?",
+      "ok": "Blanco (20,8 %)",
+      "mal": [
+       "Tinto (13,5 %)",
+       "Igual",
+       "Ninguno"
+      ],
+      "exp": "Aunque la diferencia no es enorme."
+     },
+     {
+      "q": "¿Qué indica una correlación negativa?",
+      "ok": "Que al subir una, baja la otra",
+      "mal": [
+       "Que hay error",
+       "Que no se relaciona",
+       "Que son iguales"
+      ],
+      "exp": "Densidad −0,29."
+     },
+     {
+      "q": "¿Una variable separa por sí sola buenos y malos?",
+      "ok": "No, hay mucha mezcla",
+      "mal": [
+       "Sí, el alcohol",
+       "Sí, la densidad",
+       "Sí, todas"
+      ],
+      "exp": "Medias no son reglas."
+     },
+     {
+      "q": "¿Por qué la densidad se relaciona con el alcohol?",
+      "ok": "Porque el alcohol es menos denso que el agua",
+      "mal": [
+       "Por azar",
+       "Por un error",
+       "Por el color"
+      ],
+      "exp": "Variables parecidas."
+     },
+     {
+      "q": "¿Qué hace groupby('bueno')?",
+      "ok": "Agrupa los vinos en buenos y no buenos",
+      "mal": [
+       "Borra",
+       "Dibuja",
+       "Suma todo"
+      ],
+      "exp": "Medias por grupo."
+     },
+     {
+      "q": "¿Qué tienen de menos los buenos?",
+      "ok": "Cloruros y acidez volátil",
+      "mal": [
+       "Alcohol",
+       "Densidad alta",
+       "Nada"
+      ],
+      "exp": "0,044 y 0,294."
+     },
+     {
+      "q": "¿Qué es corrwith?",
+      "ok": "La correlación de cada variable con una etiqueta",
+      "mal": [
+       "Un gráfico",
+       "Un modelo",
+       "Un error"
+      ],
+      "exp": "Resumen rápido."
+     },
+     {
+      "q": "¿Qué riesgo tienen las variables parecidas?",
+      "ok": "Que los coeficientes se interpreten mal",
+      "mal": [
+       "Ninguno",
+       "Que sobren datos",
+       "Que falte color"
+      ],
+      "exp": "Colinealidad."
+     },
+     {
+      "q": "¿Qué porcentaje de tintos son buenos?",
+      "ok": "13,5 %",
+      "mal": [
+       "20,8 %",
+       "50 %",
+       "81 %"
+      ],
+      "exp": "Menos que los blancos."
+     },
+     {
+      "q": "¿Para qué explorar antes de modelar?",
+      "ok": "Para anticipar qué pesará y qué dificultad hay",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No sirve"
+      ],
+      "exp": "Y detectar problemas."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar entrenamiento y prueba, y la línea base que engaña",
+   "fuente": "Cuaderno de Colab · Calidad de un vino según su química (UCI nº 186)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Reservar el 20 % de los vinos para el examen y calcular cuánto acierta un modelo que no sabe nada."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "get_dummies para el color, train_test_split con stratify."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Con solo un 19 % de buenos, el suelo de la exactitud es muy alto."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que decir siempre «no bueno» acierta el 81 % y no encuentra ni un vino bueno."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Vinos",
+        "Buenos"
+       ],
+       "filas": [
+        [
+         "Entrenamiento",
+         "4.256",
+         "19,0 %"
+        ],
+        [
+         "Prueba",
+         "1.064",
+         "19,0 % (202 vinos)"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "«stratify» mantiene el 19 % de buenos en los dos grupos. La línea base de la exactitud es 81,0 %: casi cualquier modelo parecerá bueno si solo miramos ese número. Por eso fijamos también la otra cara: el recall del modelo tonto es 0 %."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Dos líneas base, no una",
+       "x": "En clasificación desequilibrada la línea base se mira en exactitud (81,0 %) y en recall (0 %). Un modelo útil tiene que mejorar la segunda sin destrozar la primera."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = pd.get_dummies(df.drop(columns=[\"quality\", \"bueno\"]), columns=[\"color\"], drop_first=True).astype(float)\ny = df[\"bueno\"]\nX_ent, X_test, y_ent, y_test = train_test_split(X, y, test_size=0.20, stratify=y, random_state=42)\nprint(\"Entrenamiento:\", len(X_ent), \"vinos, buenos:\", f\"{y_ent.mean():.1%}\")\nprint(\"Prueba:       \", len(X_test), \"vinos, buenos:\", f\"{y_test.mean():.1%}\")\n\n# El suelo: decir siempre \"no bueno\"\nprint()\nprint(f\"Si decimos siempre «no bueno», acertamos el {(y_test == 0).mean():.1%} de la prueba...\")\nprint(f\"...pero no encontramos ni uno de los {int(y_test.sum())} vinos buenos (recall = 0 %)\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "pd.get_dummies(..., drop_first=True)",
+         "Convierte «color» en una columna 0/1 (color_white)."
+        ],
+        [
+         "stratify=y",
+         "Mantiene el 19 % de buenos en ambos grupos."
+        ],
+        [
+         "(y_test == 0).mean()",
+         "Aciertos de decir siempre «no bueno»."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 4256 vinos, buenos: 19.0%\nPrueba:        1064 vinos, buenos: 19.0%\n\nSi decimos siempre «no bueno», acertamos el 81.0% de la prueba...\n...pero no encontramos ni uno de los 202 vinos buenos (recall = 0 %)"
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento / prueba",
+         "4.256 / 1.064"
+        ],
+        [
+         "Buenos en la prueba",
+         "202"
+        ],
+        [
+         "Línea base (exactitud)",
+         "81,0 %"
+        ],
+        [
+         "Línea base (recall)",
+         "0 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos vinos van a la prueba?",
+      "ok": "1.064",
+      "mal": [
+       "4.256",
+       "5.320",
+       "202"
+      ],
+      "exp": "Un 20 %."
+     },
+     {
+      "q": "¿Cuántos vinos buenos tiene la prueba?",
+      "ok": "202",
+      "mal": [
+       "1.009",
+       "1.064",
+       "19"
+      ],
+      "exp": "El 19,0 %."
+     },
+     {
+      "q": "¿Cuánto acierta decir siempre «no bueno»?",
+      "ok": "81,0 %",
+      "mal": [
+       "0 %",
+       "19 %",
+       "50 %"
+      ],
+      "exp": "Una línea base engañosa."
+     },
+     {
+      "q": "¿Cuántos buenos encuentra ese modelo?",
+      "ok": "Ninguno (recall 0 %)",
+      "mal": [
+       "Todos",
+       "La mitad",
+       "202"
+      ],
+      "exp": "Por eso no sirve."
+     },
+     {
+      "q": "¿Qué hace stratify?",
+      "ok": "Mantiene el 19 % de buenos en ambos grupos",
+      "mal": [
+       "Borra clases",
+       "Ordena",
+       "Dibuja"
+      ],
+      "exp": "Reparto equilibrado."
+     },
+     {
+      "q": "¿Por qué el suelo es tan alto?",
+      "ok": "Porque la clase «no bueno» es la inmensa mayoría",
+      "mal": [
+       "Por error",
+       "Por azar",
+       "Por el color"
+      ],
+      "exp": "81 %."
+     },
+     {
+      "q": "¿Qué hace get_dummies?",
+      "ok": "Convierte una categoría en columnas 0/1",
+      "mal": [
+       "Dibuja",
+       "Suma",
+       "Borra"
+      ],
+      "exp": "color_white."
+     },
+     {
+      "q": "¿Qué es y?",
+      "ok": "La etiqueta bueno/no bueno",
+      "mal": [
+       "Las variables",
+       "El color",
+       "El error"
+      ],
+      "exp": "Lo que queremos adivinar."
+     },
+     {
+      "q": "¿Qué métrica deja claro que el modelo tonto no sirve?",
+      "ok": "El recall",
+      "mal": [
+       "La exactitud",
+       "Ninguna",
+       "El pH"
+      ],
+      "exp": "0 %."
+     },
+     {
+      "q": "¿Por qué se separa una prueba?",
+      "ok": "Para examinar con vinos que el modelo no ha visto",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "Evaluación honesta."
+     },
+     {
+      "q": "¿Qué porcentaje de buenos hay en el entrenamiento?",
+      "ok": "19,0 %",
+      "mal": [
+       "81 %",
+       "50 %",
+       "5 %"
+      ],
+      "exp": "Igual que en la prueba."
+     },
+     {
+      "q": "¿Qué debe hacer un modelo útil?",
+      "ok": "Mejorar el recall sin destrozar la exactitud",
+      "mal": [
+       "Solo la exactitud",
+       "Nada",
+       "Solo el pH"
+      ],
+      "exp": "Equilibrio."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Regresión logística: una probabilidad, no una nota",
+   "fuente": "Cuaderno de Colab · Calidad de un vino según su química (UCI nº 186)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ajustar una regresión logística y mirar su matriz de confusión."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LogisticRegression con StandardScaler delante."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Devuelve una probabilidad de ser bueno, que luego podemos cortar donde queramos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Descubrir que el 81,0 % de exactitud es idéntico al de no hacer nada."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "",
+        "dice no bueno",
+        "dice bueno"
+       ],
+       "filas": [
+        [
+         "real no bueno",
+         "803",
+         "59"
+        ],
+        [
+         "real bueno",
+         "143",
+         "59"
+        ]
+       ],
+       "pie": "Filas = real. Columnas = lo que dice el modelo.",
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable (escalada)",
+        "Coeficiente"
+       ],
+       "filas": [
+        [
+         "density",
+         "−1,34"
+        ],
+        [
+         "residual_sugar",
+         "+0,92"
+        ],
+        [
+         "fixed_acidity",
+         "+0,75"
+        ],
+        [
+         "alcohol",
+         "+0,57"
+        ],
+        [
+         "volatile_acidity",
+         "−0,51"
+        ],
+        [
+         "pH",
+         "+0,50"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El modelo da a cada vino una puntuación y la convierte en probabilidad entre 0 y 1. Si pasa de 0,5, dice «bueno». Acierta 862 de 1.064 (81,0 %), exactamente como el modelo tonto, pero con una diferencia enorme: encuentra 59 de los 202 vinos buenos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "No leas los coeficientes como causas",
+       "x": "La densidad sale como lo que más pesa y el alcohol queda en cuarto lugar, aunque el alcohol es lo que más se relaciona con la nota. Es porque densidad, azúcar y alcohol están mezcladas: el modelo reparte entre ellas. Para saber qué importa más hay que probar quitando variables, no mirar coeficientes."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "logi = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nlogi.fit(X_ent, y_ent)\npred = logi.predict(X_test)\nprint(f\"Exactitud en la prueba: {accuracy_score(y_test, pred):.1%}   (línea base: {(y_test == 0).mean():.1%})\")\ncm = confusion_matrix(y_test, pred)\nprint()\nprint(\"Matriz de confusión (filas = real, columnas = lo que dice el modelo):\")\nprint(pd.DataFrame(cm, index=[\"real no bueno\", \"real bueno\"], columns=[\"dice no bueno\", \"dice bueno\"]).to_string())\nprint()\nprint(\"Qué pesa más (coeficientes con variables escaladas, de mayor a menor efecto):\")\ncoef = pd.Series(logi[-1].coef_[0], index=X.columns).sort_values(key=abs, ascending=False)\nprint(coef.round(2).head(6).to_string())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "LogisticRegression(max_iter=1000)",
+         "Regresión logística; max_iter da margen para converger."
+        ],
+        [
+         "confusion_matrix(y_test, pred)",
+         "Cuenta cada pareja real/predicho."
+        ],
+        [
+         "logi[-1].coef_[0]",
+         "Los coeficientes del modelo, ya con variables escaladas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Exactitud en la prueba: 81.0%   (línea base: 81.0%)\n\nMatriz de confusión (filas = real, columnas = lo que dice el modelo):\n               dice no bueno  dice bueno\nreal no bueno            803          59\nreal bueno               143          59\n\nQué pesa más (coeficientes con variables escaladas, de mayor a menor efecto):\ndensity            -1.34\nresidual_sugar      0.92\nfixed_acidity       0.75\nalcohol             0.57\nvolatile_acidity   -0.51\npH                  0.50"
+      },
+      {
+       "t": "leer",
+       "ver": "La exactitud y la línea base",
+       "leer": "Compara los dos 81,0 %.",
+       "dice": "Son idénticos por casualidad: 803 + 59 aciertos = 862, igual que decir siempre «no bueno».",
+       "ojo": "Con la exactitud sola, este modelo parecería inútil; la matriz muestra que sí encuentra 59 buenos."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Exactitud",
+         "81,0 %"
+        ],
+        [
+         "Vinos buenos encontrados",
+         "59 de 202"
+        ],
+        [
+         "Falsas alarmas",
+         "59"
+        ],
+        [
+         "Coeficiente de la densidad",
+         "−1,34"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué exactitud tiene la logística en la prueba?",
+      "ok": "81,0 %",
+      "mal": [
+       "99 %",
+       "50 %",
+       "19 %"
+      ],
+      "exp": "862 de 1.064."
+     },
+     {
+      "q": "¿Qué exactitud tiene el modelo que dice siempre «no bueno»?",
+      "ok": "81,0 %",
+      "mal": [
+       "0 %",
+       "50 %",
+       "19 %"
+      ],
+      "exp": "Idéntica por casualidad."
+     },
+     {
+      "q": "¿Cuántos vinos buenos encuentra?",
+      "ok": "59 de 202",
+      "mal": [
+       "202",
+       "0",
+       "143"
+      ],
+      "exp": "Menos de un tercio."
+     },
+     {
+      "q": "¿Cuántas falsas alarmas da?",
+      "ok": "59",
+      "mal": [
+       "143",
+       "803",
+       "202"
+      ],
+      "exp": "Dice «bueno» y no lo es."
+     },
+     {
+      "q": "¿Cuántos buenos se le escapan?",
+      "ok": "143",
+      "mal": [
+       "59",
+       "202",
+       "803"
+      ],
+      "exp": "Falsos negativos."
+     },
+     {
+      "q": "¿Qué devuelve la regresión logística?",
+      "ok": "Una probabilidad entre 0 y 1",
+      "mal": [
+       "Una nota",
+       "Una recta",
+       "Un color"
+      ],
+      "exp": "Que se corta en un umbral."
+     },
+     {
+      "q": "¿Desde qué probabilidad dice «bueno» por defecto?",
+      "ok": "0,5",
+      "mal": [
+       "0,1",
+       "0,9",
+       "1"
+      ],
+      "exp": "El umbral por defecto."
+     },
+     {
+      "q": "¿Por qué no leer coeficientes como causas?",
+      "ok": "Porque las variables están mezcladas entre sí",
+      "mal": [
+       "Porque son pequeños",
+       "Por un error",
+       "Porque son enteros"
+      ],
+      "exp": "Densidad, azúcar y alcohol."
+     },
+     {
+      "q": "¿Qué variable pesa más en coeficiente?",
+      "ok": "La densidad (−1,34)",
+      "mal": [
+       "El alcohol",
+       "El pH",
+       "El color"
+      ],
+      "exp": "Pero engaña."
+     },
+     {
+      "q": "¿Qué enseña la matriz de este modelo?",
+      "ok": "Que sí encuentra buenos aunque la exactitud no mejore",
+      "mal": [
+       "Que es perfecto",
+       "Que no sirve",
+       "Nada"
+      ],
+      "exp": "Más que un solo porcentaje."
+     },
+     {
+      "q": "¿Para qué va StandardScaler delante?",
+      "ok": "Para comparar coeficientes en la misma escala",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "Y para converger mejor."
+     },
+     {
+      "q": "¿Qué es un falso negativo aquí?",
+      "ok": "Un vino bueno que el modelo descarta",
+      "mal": [
+       "Un vino malo marcado bueno",
+       "Un acierto",
+       "Un error de Python"
+      ],
+      "exp": "Se escapa."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Precisión, recall y especificidad",
+   "fuente": "Cuaderno de Colab · Calidad de un vino según su química (UCI nº 186)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular las métricas propias de la clasificación y entender qué mide cada una."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "precision_score, recall_score, f1_score y roc_auc_score."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Cada métrica responde a una pregunta distinta."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Poder decir con números qué tipo de error comete el modelo."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Métrica",
+        "Valor",
+        "Qué responde"
+       ],
+       "filas": [
+        [
+         "Exactitud",
+         "81,0 %",
+         "De todos los vinos, ¿cuántos acierta?"
+        ],
+        [
+         "Precisión",
+         "50,0 %",
+         "De los que dice «bueno», ¿cuántos lo son?"
+        ],
+        [
+         "Recall (sensibilidad)",
+         "29,2 %",
+         "De los buenos, ¿cuántos encuentra?"
+        ],
+        [
+         "Especificidad",
+         "93,2 %",
+         "De los no buenos, ¿cuántos descarta bien?"
+        ],
+        [
+         "F1",
+         "0,37",
+         "Equilibrio entre precisión y recall"
+        ],
+        [
+         "AUC",
+         "0,817",
+         "¿Ordena bien los vinos de peor a mejor?"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Imagina un detector de vinos buenos. Su precisión es la fiabilidad de cada aviso: la mitad de los avisos son falsos. Su recall es cuántos buenos detecta: menos de un tercio. La especificidad es lo bien que ignora los malos: casi todos. Un detector prudente tiene mucha especificidad y poco recall."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "AUC no depende del umbral",
+       "x": "El AUC (0,817) mide cómo ordena los vinos por probabilidad, vaya donde vaya el corte. Un valor de 0,5 equivale a ordenar al azar; 1,0, a un orden perfecto. Es útil para comparar modelos sin elegir aún el umbral."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def metricas(y_real, pred):\n    return (accuracy_score(y_real, pred), precision_score(y_real, pred, zero_division=0),\n            recall_score(y_real, pred), f1_score(y_real, pred))\na, pr, re, f1 = metricas(y_test, logi.predict(X_test))\nprint(f\"Exactitud: {a:.1%}  (de todos los vinos, cuántos acierta)\")\nprint(f\"Precisión: {pr:.1%}  (de los que dice «bueno», cuántos lo son)\")\nprint(f\"Recall:    {re:.1%}  (de los buenos de verdad, cuántos encuentra)\")\nprint(f\"F1:        {f1:.2f}   (equilibrio entre precisión y recall)\")\ntn, fp, fn, tp = confusion_matrix(y_test, logi.predict(X_test)).ravel()\nprint()\nprint(f\"Verdaderos positivos: {tp}   Falsos positivos: {fp}   Falsos negativos: {fn}   Verdaderos negativos: {tn}\")\nprint(f\"Especificidad (no buenos bien descartados): {tn / (tn + fp):.1%}\")\nprob = logi.predict_proba(X_test)[:, 1]\nprint(f\"AUC (qué bien ordena los vinos de peor a mejor): {roc_auc_score(y_test, prob):.3f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "precision_score(y_test, pred)",
+         "Verdaderos positivos entre todos los marcados «bueno»."
+        ],
+        [
+         "recall_score(y_test, pred)",
+         "Verdaderos positivos entre todos los buenos."
+        ],
+        [
+         "tn / (tn + fp)",
+         "Especificidad: negativos bien descartados."
+        ],
+        [
+         "roc_auc_score(y_test, prob)",
+         "Calidad del orden de las probabilidades."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Exactitud: 81.0%  (de todos los vinos, cuántos acierta)\nPrecisión: 50.0%  (de los que dice «bueno», cuántos lo son)\nRecall:    29.2%  (de los buenos de verdad, cuántos encuentra)\nF1:        0.37   (equilibrio entre precisión y recall)\n\nVerdaderos positivos: 59   Falsos positivos: 59   Falsos negativos: 143   Verdaderos negativos: 803\nEspecificidad (no buenos bien descartados): 93.2%\nAUC (qué bien ordena los vinos de peor a mejor): 0.817"
+      },
+      {
+       "t": "leer",
+       "ver": "Precisión y recall",
+       "leer": "Compara 50,0 % y 29,2 %.",
+       "dice": "La mitad de los avisos acierta, pero solo se encuentra el 29 % de los buenos.",
+       "ojo": "Las dos métricas cuentan cosas distintas: ninguna sola describe el modelo."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Precisión",
+         "50,0 %"
+        ],
+        [
+         "Recall",
+         "29,2 %"
+        ],
+        [
+         "Especificidad",
+         "93,2 %"
+        ],
+        [
+         "AUC",
+         "0,817"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué precisión tiene el modelo?",
+      "ok": "50,0 %",
+      "mal": [
+       "81,0 %",
+       "29,2 %",
+       "93,2 %"
+      ],
+      "exp": "59 de 118 avisos."
+     },
+     {
+      "q": "¿Qué recall tiene?",
+      "ok": "29,2 %",
+      "mal": [
+       "50,0 %",
+       "93,2 %",
+       "81,0 %"
+      ],
+      "exp": "59 de 202 buenos."
+     },
+     {
+      "q": "¿Qué especificidad tiene?",
+      "ok": "93,2 %",
+      "mal": [
+       "29,2 %",
+       "50,0 %",
+       "0 %"
+      ],
+      "exp": "Descarta casi todos los malos."
+     },
+     {
+      "q": "¿Qué mide la precisión?",
+      "ok": "La fiabilidad de cada aviso",
+      "mal": [
+       "Los aciertos totales",
+       "Cuántos buenos encuentra",
+       "El tiempo"
+      ],
+      "exp": "Verdaderos positivos / marcados."
+     },
+     {
+      "q": "¿Qué mide el recall?",
+      "ok": "Cuántos buenos de verdad encuentra",
+      "mal": [
+       "La fiabilidad de cada aviso",
+       "Los aciertos",
+       "El error"
+      ],
+      "exp": "Verdaderos positivos / buenos."
+     },
+     {
+      "q": "¿Qué es la especificidad?",
+      "ok": "Cuántos no buenos descarta bien",
+      "mal": [
+       "Cuántos buenos encuentra",
+       "Los aciertos",
+       "El error"
+      ],
+      "exp": "Verdaderos negativos / malos."
+     },
+     {
+      "q": "¿Qué resume el F1?",
+      "ok": "El equilibrio entre precisión y recall",
+      "mal": [
+       "La exactitud",
+       "El tiempo",
+       "El azar"
+      ],
+      "exp": "0,37."
+     },
+     {
+      "q": "¿Qué mide el AUC?",
+      "ok": "Qué bien ordena los vinos por probabilidad",
+      "mal": [
+       "Los aciertos",
+       "El umbral",
+       "El color"
+      ],
+      "exp": "No depende del umbral."
+     },
+     {
+      "q": "¿Qué AUC tiene un orden al azar?",
+      "ok": "0,5",
+      "mal": [
+       "0",
+       "1",
+       "0,9"
+      ],
+      "exp": "Es la línea base del AUC."
+     },
+     {
+      "q": "¿Qué le pasa al modelo con los buenos?",
+      "ok": "Se le escapan muchos",
+      "mal": [
+       "Los encuentra todos",
+       "No los ve nunca",
+       "Los inventa"
+      ],
+      "exp": "Recall bajo."
+     },
+     {
+      "q": "¿Basta una sola métrica para describir un modelo?",
+      "ok": "No, cada una cuenta algo distinto",
+      "mal": [
+       "Sí, la exactitud",
+       "Sí, el F1",
+       "Sí, el AUC"
+      ],
+      "exp": "Hay que ver varias."
+     },
+     {
+      "q": "¿Qué es un falso positivo?",
+      "ok": "Un vino marcado «bueno» que no lo es",
+      "mal": [
+       "Un bueno descartado",
+       "Un acierto",
+       "Un error de código"
+      ],
+      "exp": "Falsa alarma."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Elegir el umbral sin tocar la prueba",
+   "fuente": "Cuaderno de Colab · Calidad de un vino según su química (UCI nº 186)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Probar varios umbrales de decisión y elegir el que mejor equilibra precisión y recall."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "cross_val_predict con probabilidades sobre el entrenamiento."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El 0,5 no es sagrado: es solo el valor por defecto."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Aprender que el umbral se elige según lo que cueste cada error, y se decide sin mirar la prueba."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Umbral",
+        "Precisión",
+        "Recall",
+        "F1",
+        "Falsas alarmas",
+        "Buenos perdidos"
+       ],
+       "filas": [
+        [
+         "0,50",
+         "58,7 %",
+         "30,9 %",
+         "0,40",
+         "175",
+         "558"
+        ],
+        [
+         "0,40",
+         "52,2 %",
+         "45,0 %",
+         "0,48",
+         "332",
+         "444"
+        ],
+        [
+         "0,35",
+         "50,7 %",
+         "53,9 %",
+         "0,52",
+         "423",
+         "372"
+        ],
+        [
+         "0,30",
+         "48,3 %",
+         "61,3 %",
+         "0,54",
+         "529",
+         "312"
+        ],
+        [
+         "0,25",
+         "45,6 %",
+         "68,6 %",
+         "0,55",
+         "660",
+         "253"
+        ],
+        [
+         "0,20",
+         "41,6 %",
+         "77,0 %",
+         "0,54",
+         "871",
+         "186"
+        ],
+        [
+         "0,15",
+         "37,4 %",
+         "84,8 %",
+         "0,52",
+         "1.144",
+         "123"
+        ]
+       ],
+       "pie": "Validación cruzada con los 4.256 vinos de entrenamiento.",
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Umbral 0,25 en la prueba",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Exactitud",
+         "76,0 %"
+        ],
+        [
+         "Precisión",
+         "41,5 %"
+        ],
+        [
+         "Recall",
+         "64,4 %"
+        ],
+        [
+         "F1",
+         "0,50"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Bajar el umbral es «ser más generoso»: el modelo marca más vinos como buenos. Encuentra más buenos (sube el recall), pero también da más falsas alarmas (baja la precisión). El mejor umbral depende de lo que cueste cada error: si revisar un vino es barato, conviene un recall alto; si cada aviso falso es caro, una precisión alta."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La exactitud baja y el modelo mejora",
+       "x": "Con umbral 0,25 la exactitud cae de 81,0 % a 76,0 %, pero el modelo pasa de encontrar 59 buenos a encontrar unos 130 de 202. Quien solo mire la exactitud elegiría el peor modelo."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "El F1 no es un mandato",
+       "x": "Elegimos el umbral con mayor F1, que da el mismo peso a precisión y recall. Si tu problema pesa más una que otra, el umbral cambia: en el laboratorio podrás probarlo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Elegimos el umbral con validación cruzada SOLO sobre el entrenamiento\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nprob_cv = cross_val_predict(logi, X_ent, y_ent, cv=cv, method=\"predict_proba\")[:, 1]\nprint(f\"{'Umbral':>7}{'Precisión':>11}{'Recall':>9}{'F1':>7}{'Falsos+':>9}{'Falsos−':>9}\")\nmejor = (0, 0.5)\nfor u in (0.5, 0.4, 0.35, 0.3, 0.25, 0.2, 0.15):\n    pr_ = (prob_cv >= u).astype(int)\n    p_, r_, f_ = precision_score(y_ent, pr_), recall_score(y_ent, pr_), f1_score(y_ent, pr_)\n    fp_ = int(((pr_ == 1) & (y_ent == 0)).sum()); fn_ = int(((pr_ == 0) & (y_ent == 1)).sum())\n    print(f\"{u:>7.2f}{p_:>11.1%}{r_:>9.1%}{f_:>7.2f}{fp_:>9}{fn_:>9}\")\n    if f_ > mejor[0]: mejor = (f_, u)\nU = mejor[1]\nprint()\nprint(f\"Umbral elegido (mayor F1 en validación): {U}\")\npt = (logi.predict_proba(X_test)[:, 1] >= U).astype(int)\na, pr, re, f1 = metricas(y_test, pt)\nprint(f\"En la prueba con umbral {U}: exactitud {a:.1%}, precisión {pr:.1%}, recall {re:.1%}, F1 {f1:.2f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "cross_val_predict(..., method='predict_proba')",
+         "Probabilidad de cada vino del entrenamiento, calculada sin haberlo visto."
+        ],
+        [
+         "(prob_cv >= u).astype(int)",
+         "Decide «bueno» desde el umbral u."
+        ],
+        [
+         "max(...)",
+         "Se queda con el umbral de mayor F1."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": " Umbral  Precisión   Recall     F1  Falsos+  Falsos−\n   0.50      58.7%    30.9%   0.40      175      558\n   0.40      52.2%    45.0%   0.48      332      444\n   0.35      50.7%    53.9%   0.52      423      372\n   0.30      48.3%    61.3%   0.54      529      312\n   0.25      45.6%    68.6%   0.55      660      253\n   0.20      41.6%    77.0%   0.54      871      186\n   0.15      37.4%    84.8%   0.52     1144      123\n\nUmbral elegido (mayor F1 en validación): 0.25\nEn la prueba con umbral 0.25: exactitud 76.0%, precisión 41.5%, recall 64.4%, F1 0.50"
+      },
+      {
+       "t": "leer",
+       "ver": "Las filas de 0,50 y 0,25",
+       "leer": "Compara el recall y las falsas alarmas.",
+       "dice": "El recall pasa de 30,9 % a 68,6 %, y las falsas alarmas se multiplican por casi cuatro (175 a 660).",
+       "ojo": "No hay umbral gratis: mejorar una cosa cuesta otra."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Umbral elegido",
+         "0,25"
+        ],
+        [
+         "Recall en la prueba",
+         "64,4 %"
+        ],
+        [
+         "Precisión en la prueba",
+         "41,5 %"
+        ],
+        [
+         "Exactitud en la prueba",
+         "76,0 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué umbral sale elegido?",
+      "ok": "0,25",
+      "mal": [
+       "0,5",
+       "0,15",
+       "0,9"
+      ],
+      "exp": "Mayor F1 en validación."
+     },
+     {
+      "q": "¿Con qué datos se elige?",
+      "ok": "Solo con el entrenamiento (validación cruzada)",
+      "mal": [
+       "Con la prueba",
+       "Con todo",
+       "Al azar"
+      ],
+      "exp": "La prueba no se toca."
+     },
+     {
+      "q": "¿Qué le pasa al recall al bajar el umbral?",
+      "ok": "Sube",
+      "mal": [
+       "Baja",
+       "Igual",
+       "Desaparece"
+      ],
+      "exp": "Se marcan más vinos como buenos."
+     },
+     {
+      "q": "¿Qué le pasa a la precisión al bajar el umbral?",
+      "ok": "Baja",
+      "mal": [
+       "Sube siempre",
+       "Igual",
+       "Es 100 %"
+      ],
+      "exp": "Más falsas alarmas."
+     },
+     {
+      "q": "¿Qué exactitud tiene el modelo con umbral 0,25?",
+      "ok": "76,0 %",
+      "mal": [
+       "81,0 %",
+       "99 %",
+       "50 %"
+      ],
+      "exp": "Menos que con 0,5."
+     },
+     {
+      "q": "¿Entonces es peor modelo?",
+      "ok": "No, encuentra muchos más buenos",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "No sirve"
+      ],
+      "exp": "La exactitud engaña."
+     },
+     {
+      "q": "¿Qué recall tiene en la prueba?",
+      "ok": "64,4 %",
+      "mal": [
+       "29,2 %",
+       "100 %",
+       "0 %"
+      ],
+      "exp": "Unos 130 de 202."
+     },
+     {
+      "q": "¿Qué mide el F1?",
+      "ok": "El equilibrio entre precisión y recall",
+      "mal": [
+       "La exactitud",
+       "El tiempo",
+       "El azar"
+      ],
+      "exp": "Misma importancia a ambas."
+     },
+     {
+      "q": "¿De qué depende el mejor umbral?",
+      "ok": "De lo que cueste cada tipo de error",
+      "mal": [
+       "Del color",
+       "Del azar",
+       "Es siempre 0,5"
+      ],
+      "exp": "Decisión de negocio."
+     },
+     {
+      "q": "¿Qué es cross_val_predict?",
+      "ok": "Predecir cada vino con un modelo que no lo ha visto",
+      "mal": [
+       "Dibujar",
+       "Borrar",
+       "Sumar"
+      ],
+      "exp": "Validación cruzada."
+     },
+     {
+      "q": "¿Qué le pasa a las falsas alarmas al bajar el umbral?",
+      "ok": "Aumentan",
+      "mal": [
+       "Disminuyen",
+       "Igual",
+       "Son cero"
+      ],
+      "exp": "175 a 660."
+     },
+     {
+      "q": "¿Es 0,5 un umbral obligatorio?",
+      "ok": "No, es solo el valor por defecto",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Es una ley"
+      ],
+      "exp": "Se puede mover."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Pesos de clase y un modelo más flexible",
+   "fuente": "Cuaderno de Colab · Calidad de un vino según su química (UCI nº 186)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Probar dos alternativas: dar más peso a los vinos buenos y usar un Random Forest."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "class_weight='balanced' y RandomForestClassifier."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Comprobar si se puede mejorar sin mover el umbral."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que comparar modelos exige comparar con el mismo umbral, o usar una métrica que no dependa de él."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo (umbral 0,5)",
+        "Exactitud",
+        "Precisión",
+        "Recall",
+        "F1",
+        "AUC"
+       ],
+       "filas": [
+        [
+         "Logística",
+         "81,0 %",
+         "50,0 %",
+         "29,2 %",
+         "0,37",
+         "0,817"
+        ],
+        [
+         "Logística con pesos",
+         "73,1 %",
+         "39,5 %",
+         "78,2 %",
+         "0,52",
+         "0,817"
+        ],
+        [
+         "Random Forest",
+         "84,8 %",
+         "68,9 %",
+         "36,1 %",
+         "0,47",
+         "0,872"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Importancia (Random Forest)"
+       ],
+       "filas": [
+        [
+         "alcohol",
+         "0,164"
+        ],
+        [
+         "density",
+         "0,121"
+        ],
+        [
+         "chlorides",
+         "0,089"
+        ],
+        [
+         "total_sulfur_dioxide",
+         "0,084"
+        ],
+        [
+         "volatile_acidity",
+         "0,084"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Dar más peso a la clase poco frecuente es otra forma de «bajar el umbral»: por eso la logística con pesos sube el recall a 78,2 % pero baja la precisión, y su AUC no cambia (0,817). El Random Forest sí ordena mejor los vinos (AUC 0,872) y es el mejor en exactitud y precisión."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Comparar con el mismo umbral engaña",
+       "x": "Con umbral 0,5, la logística con pesos gana al Random Forest en F1 (0,52 frente a 0,47) solo porque está «más generosa». El AUC, que no depende del umbral, dice lo contrario: el Random Forest es mejor modelo. Para comparar con justicia, o se ajusta el umbral de cada uno o se mira el AUC."
+      },
+      {
+       "t": "etq",
+       "k": "nota",
+       "titulo": "Aquí la importancia sí es más fiable",
+       "x": "La importancia del Random Forest coincide con lo que vimos en el paso 3: alcohol, densidad y cloruros. Las variables siguen mezcladas, pero ya no hay signos engañosos que interpretar."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Ayuda dar más peso a la clase poco frecuente? ¿Y un modelo más flexible?\nmodelos = {\n    \"Logística\": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),\n    \"Logística con pesos\": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, class_weight=\"balanced\")),\n    \"Random Forest\": RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=-1),\n}\nprint(f\"{'Modelo (umbral 0,5)':<22}{'Exactitud':>10}{'Precisión':>11}{'Recall':>9}{'F1':>7}{'AUC':>8}\")\nres = {}\nfor nombre, m in modelos.items():\n    m.fit(X_ent, y_ent)\n    pb = m.predict_proba(X_test)[:, 1]; pd_ = (pb >= 0.5).astype(int)\n    a, pr, re, f1 = metricas(y_test, pd_); au = roc_auc_score(y_test, pb); res[nombre] = (f1, au)\n    print(f\"{nombre:<22}{a:>10.1%}{pr:>11.1%}{re:>9.1%}{f1:>7.2f}{au:>8.3f}\")\nimp = pd.Series(modelos[\"Random Forest\"].feature_importances_, index=X.columns).sort_values(ascending=False)\nprint()\nprint(\"Variables más importantes para el Random Forest:\")\nprint(imp.round(3).head(5).to_string())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "class_weight='balanced'",
+         "Da más peso a los errores en la clase minoritaria."
+        ],
+        [
+         "RandomForestClassifier(n_estimators=300)",
+         "300 árboles que votan."
+        ],
+        [
+         "roc_auc_score(y_test, pb)",
+         "Orden de las probabilidades, sin fijar umbral."
+        ],
+        [
+         "feature_importances_",
+         "Cuánto usa cada variable el bosque."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo (umbral 0,5)    Exactitud  Precisión   Recall     F1     AUC\nLogística                  81.0%      50.0%    29.2%   0.37   0.817\nLogística con pesos        73.1%      39.5%    78.2%   0.52   0.817\nRandom Forest              84.8%      68.9%    36.1%   0.47   0.872\n\nVariables más importantes para el Random Forest:\nalcohol                 0.164\ndensity                 0.121\nchlorides               0.089\ntotal_sulfur_dioxide    0.084\nvolatile_acidity        0.084"
+      },
+      {
+       "t": "leer",
+       "ver": "Las columnas F1 y AUC",
+       "leer": "Compara la logística con pesos y el Random Forest.",
+       "dice": "F1: 0,52 frente a 0,47. AUC: 0,817 frente a 0,872.",
+       "ojo": "Cada métrica da un ganador distinto: hay que saber qué se está preguntando."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Recall de la logística con pesos",
+         "78,2 %"
+        ],
+        [
+         "AUC del Random Forest",
+         "0,872"
+        ],
+        [
+         "Variable más importante",
+         "alcohol (0,164)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué hace class_weight='balanced'?",
+      "ok": "Da más peso a la clase minoritaria",
+      "mal": [
+       "Borra datos",
+       "Dibuja",
+       "Ordena"
+      ],
+      "exp": "Equivale a bajar el umbral."
+     },
+     {
+      "q": "¿Qué recall tiene la logística con pesos?",
+      "ok": "78,2 %",
+      "mal": [
+       "29,2 %",
+       "100 %",
+       "50 %"
+      ],
+      "exp": "Encuentra muchos buenos."
+     },
+     {
+      "q": "¿Qué le pasa a su precisión?",
+      "ok": "Baja (39,5 %)",
+      "mal": [
+       "Sube",
+       "Igual",
+       "Es 100 %"
+      ],
+      "exp": "Más falsas alarmas."
+     },
+     {
+      "q": "¿Qué AUC tiene el Random Forest?",
+      "ok": "0,872",
+      "mal": [
+       "0,817",
+       "0,5",
+       "1,0"
+      ],
+      "exp": "El mejor."
+     },
+     {
+      "q": "¿Qué AUC tiene la logística con pesos?",
+      "ok": "0,817, igual que sin pesos",
+      "mal": [
+       "0,872",
+       "0,5",
+       "0"
+      ],
+      "exp": "El orden no cambia."
+     },
+     {
+      "q": "¿Por qué gana en F1 la logística con pesos al 0,5?",
+      "ok": "Porque es más generosa con el umbral",
+      "mal": [
+       "Porque es mejor modelo",
+       "Por azar",
+       "Por un error"
+      ],
+      "exp": "Comparación injusta."
+     },
+     {
+      "q": "¿Qué modelo ordena mejor los vinos?",
+      "ok": "El Random Forest",
+      "mal": [
+       "La logística",
+       "Ninguno",
+       "Todos igual"
+      ],
+      "exp": "AUC 0,872."
+     },
+     {
+      "q": "¿Qué es un Random Forest?",
+      "ok": "Muchos árboles que votan",
+      "mal": [
+       "Una recta",
+       "Un solo árbol",
+       "Un gráfico"
+      ],
+      "exp": "300 árboles."
+     },
+     {
+      "q": "¿Qué variable es más importante para el bosque?",
+      "ok": "El alcohol",
+      "mal": [
+       "El pH",
+       "El color",
+       "Los sulfatos"
+      ],
+      "exp": "0,164."
+     },
+     {
+      "q": "¿Cómo comparar modelos con justicia?",
+      "ok": "Ajustar el umbral de cada uno o mirar el AUC",
+      "mal": [
+       "Mirar solo la exactitud",
+       "Mirar solo el F1 a 0,5",
+       "No comparar"
+      ],
+      "exp": "Misma vara."
+     },
+     {
+      "q": "¿Qué exactitud tiene el Random Forest?",
+      "ok": "84,8 %",
+      "mal": [
+       "81,0 %",
+       "50 %",
+       "99 %"
+      ],
+      "exp": "La más alta."
+     },
+     {
+      "q": "¿Con qué datos se evalúan?",
+      "ok": "Con la prueba, una sola vez",
+      "mal": [
+       "Con el entrenamiento",
+       "Con ninguno",
+       "Con todos"
+      ],
+      "exp": "Y sin ajustar nada con ella."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "¿Fue suerte este reparto? Repetir 100 veces",
+   "fuente": "Cuaderno de Colab · Calidad de un vino según su química (UCI nº 186)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Repetir el examen con 100 repartos distintos y comparar la logística y el Random Forest."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle con train_test_split y distintas semillas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un solo reparto puede favorecer a un modelo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Dar el resultado con su variación y revisar si funciona igual en tintos y en blancos."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "F1 medio",
+        "Mínimo",
+        "Máximo"
+       ],
+       "filas": [
+        [
+         "Logística",
+         "0,39",
+         "0,32",
+         "0,45"
+        ],
+        [
+         "Random Forest",
+         "0,47",
+         "0,38",
+         "0,54"
+        ]
+       ],
+       "pie": "100 repartos distintos con umbral 0,5. El Random Forest gana en 100 de 100.",
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Color (logística, prueba)",
+        "Vinos",
+        "Recall",
+        "Precisión"
+       ],
+       "filas": [
+        [
+         "Tinto",
+         "275",
+         "21,6 %",
+         "53,3 %"
+        ],
+        [
+         "Blanco",
+         "789",
+         "30,9 %",
+         "49,5 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El resultado cambia de un reparto a otro: el F1 de la logística va de 0,32 a 0,45. Pero el Random Forest gana en los 100 repartos, así que su ventaja no es casualidad. Y el modelo no rinde igual en los dos colores: encuentra menos vinos buenos entre los tintos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Cuidado con la diferencia entre colores",
+       "x": "Hay 275 tintos en la prueba y solo unos 37 son buenos: con tan pocos casos, la diferencia de recall (21,6 % frente a 30,9 %) es una pista, no una conclusión. Si el vino tinto importara, haría falta un modelo y una prueba para tintos solos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Fue suerte este reparto? 100 repartos distintos, mismo umbral (0,5) para comparar\nrng = np.random.RandomState(0)\nfilas = []\nfor _ in range(100):\n    a_, b_, c_, d_ = train_test_split(X, y, test_size=0.20, stratify=y, random_state=rng.randint(10**6))\n    fila = []\n    for m in (make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),\n              RandomForestClassifier(n_estimators=100, random_state=0, n_jobs=-1)):\n        m.fit(a_, c_); fila.append(f1_score(d_, m.predict(b_)))\n    filas.append(fila)\nf = np.array(filas)\nprint(\"F1 en 100 repartos distintos:\")\nfor i, n in enumerate([\"Logística\", \"Random Forest\"]):\n    print(f\"   {n:<14} media {f[:, i].mean():.2f}   mínimo {f[:, i].min():.2f}   máximo {f[:, i].max():.2f}\")\nprint(f\"   El Random Forest gana en {int((f[:, 1] > f[:, 0]).sum())} de 100 repartos\")\nprint()\n# Los vinos blancos y los tintos, ¿se parecen?\nfor color in (0, 1):\n    mask = X_test[\"color_white\"] == color\n    p_ = logi.predict(X_test[mask])\n    print(f\"Vinos {'blancos' if color else 'tintos'} en la prueba: {int(mask.sum())}, recall {recall_score(y_test[mask], p_):.1%}, precisión {precision_score(y_test[mask], p_, zero_division=0):.1%}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "rng.randint(10**6)",
+         "Una semilla distinta en cada vuelta."
+        ],
+        [
+         "f[:, 1] > f[:, 0]",
+         "Cuenta en cuántos repartos gana el Random Forest."
+        ],
+        [
+         "X_test['color_white'] == color",
+         "Selecciona solo los vinos de un color."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "F1 en 100 repartos distintos:\n   Logística      media 0.39   mínimo 0.32   máximo 0.45\n   Random Forest  media 0.47   mínimo 0.38   máximo 0.54\n   El Random Forest gana en 100 de 100 repartos\n\nVinos tintos en la prueba: 275, recall 21.6%, precisión 53.3%\nVinos blancos en la prueba: 789, recall 30.9%, precisión 49.5%"
+      },
+      {
+       "t": "leer",
+       "ver": "«Gana en 100 de 100»",
+       "leer": "Mira la última línea de la comparación.",
+       "dice": "El Random Forest supera a la logística en todos los repartos.",
+       "ojo": "Aquí la ventaja es sólida, a diferencia de las diferencias de una o dos flores del proyecto de iris."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "F1 medio de la logística",
+         "0,39"
+        ],
+        [
+         "F1 medio del Random Forest",
+         "0,47"
+        ],
+        [
+         "Repartos que gana el Random Forest",
+         "100 de 100"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos repartos se prueban?",
+      "ok": "100",
+      "mal": [
+       "2",
+       "10",
+       "1.000"
+      ],
+      "exp": "Semillas distintas."
+     },
+     {
+      "q": "¿Qué F1 medio tiene la logística?",
+      "ok": "0,39",
+      "mal": [
+       "0,47",
+       "0,9",
+       "0"
+      ],
+      "exp": "Mínimo 0,32 y máximo 0,45."
+     },
+     {
+      "q": "¿Qué F1 medio tiene el Random Forest?",
+      "ok": "0,47",
+      "mal": [
+       "0,39",
+       "0,9",
+       "0"
+      ],
+      "exp": "Mínimo 0,38 y máximo 0,54."
+     },
+     {
+      "q": "¿En cuántos repartos gana el Random Forest?",
+      "ok": "En los 100",
+      "mal": [
+       "En ninguno",
+       "En 50",
+       "En 10"
+      ],
+      "exp": "Ventaja sólida."
+     },
+     {
+      "q": "¿Por qué repetir el reparto?",
+      "ok": "Porque un solo reparto puede favorecer a un modelo",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No hace falta"
+      ],
+      "exp": "Varianza."
+     },
+     {
+      "q": "¿Rinde igual en tintos y blancos?",
+      "ok": "No, encuentra menos buenos entre los tintos",
+      "mal": [
+       "Sí, exacto",
+       "Mejor en tintos",
+       "No se mide"
+      ],
+      "exp": "Recall 21,6 % frente a 30,9 %."
+     },
+     {
+      "q": "¿Cuántos tintos hay en la prueba?",
+      "ok": "275",
+      "mal": [
+       "789",
+       "1.064",
+       "37"
+      ],
+      "exp": "Pocos."
+     },
+     {
+      "q": "¿Es concluyente la diferencia de colores?",
+      "ok": "No, hay pocos casos buenos entre los tintos",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Es un error"
+      ],
+      "exp": "Una pista."
+     },
+     {
+      "q": "¿Qué haría falta para estudiar los tintos?",
+      "ok": "Un modelo y una prueba solo para tintos",
+      "mal": [
+       "Nada",
+       "Más variables",
+       "Quitar datos"
+      ],
+      "exp": "Con más casos."
+     },
+     {
+      "q": "¿Qué aprendemos frente al proyecto de iris?",
+      "ok": "Que aquí la ventaja es sólida y allí era de una flor",
+      "mal": [
+       "Que iris es mejor",
+       "Que no hay diferencia",
+       "Nada"
+      ],
+      "exp": "Depende del tamaño."
+     },
+     {
+      "q": "¿Qué indica el mínimo de 0,32?",
+      "ok": "Un reparto malo puede dar mucho peor resultado",
+      "mal": [
+       "Que el modelo falla",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Dar un rango."
+     },
+     {
+      "q": "¿Qué es una prueba por subgrupos?",
+      "ok": "Evaluar por separado cada grupo, como cada color",
+      "mal": [
+       "Dibujar",
+       "Borrar",
+       "Sumar"
+      ],
+      "exp": "Mirar si funciona igual."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Un vino nuevo y resumen en cinco frases",
+   "fuente": "Cuaderno de Colab · Calidad de un vino según su química (UCI nº 186)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Usar el modelo con un vino que no está en los datos y escribir las conclusiones."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "predict_proba y comparación con el umbral elegido."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una predicción útil devuelve probabilidad, no solo una etiqueta."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Cerrar el proyecto con un texto listo para un informe."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Vino blanco nuevo",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Alcohol",
+         "12,3 % vol"
+        ],
+        [
+         "Acidez volátil",
+         "0,25 g/L"
+        ],
+        [
+         "Cloruros",
+         "0,035 g/L"
+        ],
+        [
+         "Probabilidad de ser bueno",
+         "45 %"
+        ],
+        [
+         "Con umbral 0,25",
+         "bueno"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El modelo da un 45 % de probabilidad: con el umbral habitual de 0,5 diría «no bueno»; con el 0,25 que elegimos, «bueno». La misma probabilidad conduce a decisiones distintas según el umbral: por eso hay que decir siempre cuál se ha usado y por qué."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué no se puede decir",
+       "x": "El modelo no dice que el vino sea bueno, sino que se parece a vinos que los catadores puntuaron alto. Con una precisión del 42 %, más de la mitad de los avisos serían falsos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "final = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(X_ent, y_ent)\nvino = pd.DataFrame([{\"fixed_acidity\": 6.8, \"volatile_acidity\": 0.25, \"citric_acid\": 0.32, \"residual_sugar\": 2.0, \"chlorides\": 0.035,\n                      \"free_sulfur_dioxide\": 30.0, \"total_sulfur_dioxide\": 110.0, \"density\": 0.9915, \"pH\": 3.25, \"sulphates\": 0.55,\n                      \"alcohol\": 12.3, \"color_white\": 1.0}])[X.columns]\nprob = final.predict_proba(vino)[0, 1]\nprint(f\"Vino blanco nuevo: alcohol 12,3 %, acidez volátil 0,25, cloruros 0,035\")\nprint(f\"Probabilidad de que sea «bueno» (nota 7 o más): {prob:.0%}\")\nprint(f\"Con umbral {U}: {'bueno' if prob >= U else 'no bueno'}\")\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿se puede saber si un vino será «bueno» (nota 7 o más) solo con su análisis químico?\")\nprint(f\"2. Datos: {len(df)} vinos portugueses distintos (tintos y blancos) con 11 análisis y la nota de catadores; solo el {df['bueno'].mean():.0%} son buenos.\")\nprint(f\"3. Resultado: decir siempre «no bueno» acierta el {(y_test == 0).mean():.0%} pero no encuentra ningún vino bueno; la regresión logística con umbral {U} encuentra el {recall_score(y_test, pt):.0%} de los buenos con una precisión del {precision_score(y_test, pt):.0%}.\")\nprint(\"4. Limitaciones: la nota es subjetiva, solo hay vinos de una región y un año, y hay muy pocos de nota 8 o 9.\")\nprint(\"5. Conclusión: con clases desequilibradas la exactitud engaña; hay que mirar precisión, recall y elegir el umbral según lo que cueste cada error.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "predict_proba(vino)[0, 1]",
+         "Probabilidad de la clase «bueno»."
+        ],
+        [
+         "prob >= U",
+         "Decisión con el umbral elegido en el paso 7."
+        ],
+        [
+         "print(...)",
+         "El resumen en cinco frases."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Vino blanco nuevo: alcohol 12,3 %, acidez volátil 0,25, cloruros 0,035\nProbabilidad de que sea «bueno» (nota 7 o más): 45%\nCon umbral 0.25: bueno\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿se puede saber si un vino será «bueno» (nota 7 o más) solo con su análisis químico?\n2. Datos: 5320 vinos portugueses distintos (tintos y blancos) con 11 análisis y la nota de catadores; solo el 19% son buenos.\n3. Resultado: decir siempre «no bueno» acierta el 81% pero no encuentra ningún vino bueno; la regresión logística con umbral 0.25 encuentra el 64% de los buenos con una precisión del 42%.\n4. Limitaciones: la nota es subjetiva, solo hay vinos de una región y un año, y hay muy pocos de nota 8 o 9.\n5. Conclusión: con clases desequilibradas la exactitud engaña; hay que mirar precisión, recall y elegir el umbral según lo que cueste cada error."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Probabilidad del vino nuevo",
+         "45 %"
+        ],
+        [
+         "Decisión con umbral 0,25",
+         "bueno"
+        ],
+        [
+         "Recall con umbral 0,25",
+         "64 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué probabilidad da el modelo al vino nuevo?",
+      "ok": "45 %",
+      "mal": [
+       "95 %",
+       "5 %",
+       "100 %"
+      ],
+      "exp": "Casi la mitad."
+     },
+     {
+      "q": "¿Qué diría con umbral 0,5?",
+      "ok": "«No bueno»",
+      "mal": [
+       "«Bueno»",
+       "Nada",
+       "Error"
+      ],
+      "exp": "45 % < 50 %."
+     },
+     {
+      "q": "¿Qué dice con umbral 0,25?",
+      "ok": "«Bueno»",
+      "mal": [
+       "«No bueno»",
+       "Nada",
+       "Error"
+      ],
+      "exp": "45 % > 25 %."
+     },
+     {
+      "q": "¿Por qué hay que decir el umbral usado?",
+      "ok": "Porque cambia la decisión",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No importa"
+      ],
+      "exp": "Mismo modelo, distinto resultado."
+     },
+     {
+      "q": "¿Qué precisión tiene el modelo con 0,25?",
+      "ok": "Un 42 %",
+      "mal": [
+       "99 %",
+       "100 %",
+       "10 %"
+      ],
+      "exp": "Más de la mitad de los avisos son falsos."
+     },
+     {
+      "q": "¿Qué recall tiene con 0,25?",
+      "ok": "Un 64 %",
+      "mal": [
+       "29 %",
+       "100 %",
+       "10 %"
+      ],
+      "exp": "Encuentra unos dos tercios."
+     },
+     {
+      "q": "¿Qué NO se puede decir de la predicción?",
+      "ok": "Que el vino sea bueno con seguridad",
+      "mal": [
+       "Que tiene probabilidad",
+       "Que hay un umbral",
+       "Que hay datos"
+      ],
+      "exp": "Es parecido a vinos bien puntuados."
+     },
+     {
+      "q": "¿Qué limitaciones tiene el estudio?",
+      "ok": "Nota subjetiva, una región y pocos vinos de nota 8 o 9",
+      "mal": [
+       "Demasiados datos",
+       "Ninguna",
+       "Es fácil"
+      ],
+      "exp": "Hay que decirlo."
+     },
+     {
+      "q": "¿Qué conclusión principal se saca?",
+      "ok": "Con clases desequilibradas la exactitud engaña",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que no sirve",
+       "Que sobran datos"
+      ],
+      "exp": "Mirar precisión y recall."
+     },
+     {
+      "q": "¿Qué ganó el Random Forest?",
+      "ok": "Mejor AUC (0,872) y ventaja en 100 de 100 repartos",
+      "mal": [
+       "Nada",
+       "Todo",
+       "Solo exactitud"
+      ],
+      "exp": "Ordena mejor."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "El enfriador hidráulico, con falsas alarmas y fallos no detectados",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Mantenimiento predictivo."
+     },
+     {
+      "q": "¿Qué es un buen resumen?",
+      "ok": "Pregunta, datos, resultado, límites y conclusión",
+      "mal": [
+       "Solo números",
+       "Solo gráficos",
+       "Un solo número"
+      ],
+      "exp": "Cinco frases."
+     }
+    ]
+   }
+  }
  }
 }
