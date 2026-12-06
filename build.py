@@ -388,6 +388,7 @@ pre.salida{margin:0 0 10px;padding:10px 14px;overflow-x:auto;font-size:.82rem;li
 .etiqueta-salida{margin:8px 0 2px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#4ade80;font-weight:600}
 .copiar{float:right;margin:6px 8px;padding:3px 10px;font-size:.78rem;border-radius:6px;border:1px solid var(--linea);
  background:transparent;color:var(--suave);cursor:pointer}
+.val-res{margin:8px 0 14px;color:var(--suave)}.val-res b{color:var(--texto,inherit)}.val-tabla{width:100%;border-collapse:collapse;margin:8px 0}.val-tabla td,.val-tabla th{padding:8px 10px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top;font-size:.94rem}.val-tabla th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}.val-e{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap;border:1px solid currentColor}.val-cumple{color:#4ade80}.val-parcial{color:#fbbf24}.val-pendiente{color:#fb7185}.val-na{color:#94a3b8}@media print{.val-e{color:#000!important}}
 figure.fig{margin:14px 0;padding:12px;border:1px solid var(--linea);border-radius:10px;background:var(--superficie);max-width:560px}
 figure.fig svg{width:100%;height:auto;display:block}
 figure.fig figcaption{font-size:.84rem;color:var(--suave);margin-top:8px}
@@ -3101,6 +3102,44 @@ class Sitio:
                     break
         return out
 
+    ESTADO_VAL = {"cumple": "Cumple", "parcial": "Parcial", "pendiente": "Pendiente", "na": "No aplica"}
+    CRIT_VAL = {"problema": "Problema", "datos": "Datos", "preparacion": "Preparación de los datos", "metodo": "Método",
+                "referencia": "Referencia inicial (línea base)", "separacion": "Entrenamiento y prueba",
+                "fugas": "Validación y fugas de información", "metricas": "Métricas", "comparacion": "Comparación con otros métodos",
+                "interpretacion": "Interpretación de errores", "limitaciones": "Limitaciones",
+                "reproducibilidad": "Reproducibilidad", "aplicacion": "Aplicación real"}
+
+    @staticmethod
+    def fecha_larga(iso):
+        meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+        try:
+            a, m, d = (int(x) for x in iso.split("-"))
+            return f"{d} de {meses[m - 1]} de {a}"
+        except (ValueError, IndexError):
+            return iso
+
+    def validacion_html(self, p):
+        v = p.get("validacion")
+        if not v:
+            return ('<h2 style="--c:#a78bfa">Validación y rigor técnico</h2>'
+                    '<p class="desc">Pendiente de auditoría: este proyecto aún no tiene guía completa, así que todavía no se ha '
+                    'comprobado su metodología (separación de datos, línea base, fugas de información, métricas y límites).</p>')
+        pts = v.get("puntos", [])
+        cuenta = {e: sum(1 for x in pts if x.get("e") == e) for e in self.ESTADO_VAL}
+        aplican = len(pts) - cuenta["na"]
+        filas = "".join(
+            f'<tr><td>{esc(self.CRIT_VAL.get(x["k"], x["k"]))}</td>'
+            f'<td><span class="val-e val-{esc(x["e"])}">{esc(self.ESTADO_VAL.get(x["e"], x["e"]))}</span></td>'
+            f'<td>{esc(x.get("n", ""))}</td></tr>' for x in pts)
+        resumen = (f'<p class="val-res"><b>{cuenta["cumple"]} de {aplican}</b> puntos comprobados y documentados'
+                   f'{(", " + str(cuenta["parcial"]) + (" parcial" if cuenta["parcial"] == 1 else " parciales")) if cuenta["parcial"] else ""}'
+                   f'{(", " + str(cuenta["pendiente"]) + " pendientes") if cuenta["pendiente"] else ""}'
+                   f'{(", " + str(cuenta["na"]) + (" no aplica" if cuenta["na"] == 1 else " no aplican")) if cuenta["na"] else ""}. '
+                   f'Revisión del {esc(self.fecha_larga(v.get("revisado", "")))}.</p>')
+        return ('<h2 style="--c:#a78bfa">Validación y rigor técnico<small>qué se ha comprobado y qué falta</small></h2>'
+                + resumen + '<div class="tabla-scroll"><table class="val-tabla"><thead><tr><th>Punto</th><th>Estado</th><th>Nota</th></tr></thead>'
+                f'<tbody>{filas}</tbody></table></div>')
+
     def ficha_proyecto(self, p):
         def fila(k, v):
             return f"<dt>{esc(k)}</dt><dd>{v}</dd>" if v else ""
@@ -3207,6 +3246,7 @@ class Sitio:
             + f'<p>{esc(p.get("resultados") or "Este proyecto aún no está completado: aquí aparecerán la gráfica final, la ecuación, el R² y la conclusión.")}</p>'
             + '<h2 style="--c:#fb7185">Limitaciones</h2>'
             + f'<p>{esc(p.get("limitaciones") or "Se explicarán al completar el proyecto: qué no cubre el modelo y en qué casos no conviene fiarse de él.")}</p>'
+            + self.validacion_html(p)
             + '<h2 style="--c:#818cf8">Código</h2>' + f"<p>{codigo}</p>"
             + f'<p class="desc">¿Has encontrado un error o tienes una mejora? Será bienvenida.{contacto}</p>'
             + noticias)

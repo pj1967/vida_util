@@ -778,7 +778,77 @@
       },
       "registros": "9.568 registros reales · UCI",
       "conclusion": "La temperatura sola ya permite predecir la potencia con un error típico de unos 5 MW sobre un rango de 76 MW. Para afinar más, el siguiente paso es sumar variables (proyecto de regresión múltiple).",
-      "dificultad": 1
+      "dificultad": 1,
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "parcial",
+            "n": "Fuente verificada, pero falta la nota de licencia."
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "parcial",
+            "n": "El CSV tiene 41 filas repetidas que la guía no comenta: una copia puede caer en entrenamiento y otra en prueba."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "na",
+            "n": "Proyecto introductorio: un solo método (la recta) a propósito."
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "consumo-coche-peso",
@@ -1050,7 +1120,78 @@
             }
           ]
         }
-      ]
+      ],
+      "metodo": "Regresión lineal simple por mínimos cuadrados, comparada con un modelo base (la media) y evaluada con un reparto y con validación cruzada de 5 particiones.",
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "398 coches distintos, sin filas repetidas; reparto al azar y validación cruzada de 5 particiones."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "na",
+            "n": "Proyecto introductorio: la recta se compara con el modelo base, no con otros métodos."
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "hormigon-cemento",
@@ -1347,7 +1488,78 @@
             }
           ]
         }
-      ]
+      ],
+      "metodo": "Regresión lineal simple por mínimos cuadrados, comparada con un modelo base (la media), con repartos distintos e intervalo de predicción del 95 %.",
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "parcial",
+            "n": "25 filas repetidas conservadas; la guía lo avisa y explica que el resultado sale algo más optimista."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "na",
+            "n": "Proyecto introductorio: la recta se compara con el modelo base, no con otros métodos."
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "potencia-central-regresion-multiple",
@@ -1492,7 +1704,78 @@
           "porque": "Una predicción sin rango da falsa precisión.",
           "para": "Tener un texto listo para el informe o la web."
         }
-      ]
+      ],
+      "metodo": "Regresión lineal múltiple con cuatro variables, comparada con la recta simple y con la media; coeficientes con intervalo del 95 %, estandarizados y VIF para vigilar la colinealidad.",
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "parcial",
+            "n": "41 filas repetidas conservadas; la guía lo avisa, pero no se mide su efecto."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "bateria-nasa",
@@ -1643,7 +1926,78 @@
           "porque": "Saber contar un resultado con sus límites.",
           "para": "Tener un texto listo para informe o web."
         }
-      ]
+      ],
+      "metodo": "Recta y polinomios de grado 2 y 3 ajustados con los ciclos pasados y evaluados en los ciclos futuros (575 a 821), con estimación del ciclo de fin de vida.",
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "parcial",
+            "n": "Falta verificar la fuente y la licencia de la serie de la batería."
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Separación temporal: se entrena con el pasado y se examina el futuro."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": "Paso de diagnóstico con la forma de los errores y la estabilidad de la predicción."
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "demanda-electrica",
@@ -1797,7 +2151,78 @@
           "porque": "Una predicción sin rango da falsa precisión.",
           "para": "Texto listo para el informe."
         }
-      ]
+      ],
+      "metodo": "Regresión múltiple que añade por pasos variables de frío y calor, día de la semana, festivos y tendencia; entrenada de 2015 a 2022 y probada en 2023-2024, frente a «siempre la media» y «repetir la semana anterior».",
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "parcial",
+            "n": "Falta verificar la fuente y la licencia de los datos."
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Separación temporal: entrenamiento 2015-2022, prueba 2023-2024."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": "Paso dedicado a dónde se equivoca el modelo (festivos, estaciones)."
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "ruido-perfil-aerodinamico",
@@ -1949,7 +2374,78 @@
           "porque": "Una predicción sin rango da falsa precisión.",
           "para": "Tener un texto listo para informe o web."
         }
-      ]
+      ],
+      "metodo": "Regresión múltiple, polinomios, árbol, Random Forest y Gradient Boosting, comparados con la media y evaluados con un reparto 80/20 y con validación cruzada al azar y por configuración.",
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Validación cruzada por configuración, además de al azar."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "motor-nasa",
@@ -2102,7 +2598,77 @@
           "3 · Histograma de los errores",
           "Los errores se reparten alrededor de cero, con algo más de peso hacia la derecha: el modelo tiende a ser optimista."
         ]
-      ]
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "parcial",
+            "n": "Falta verificar la fuente y la licencia (datos simulados de la NASA)."
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "La evaluación usa motores completos que el modelo no ha visto."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": "Paso dedicado a dónde falla el modelo y qué ajustes importan."
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "emisiones-turbina-gas",
@@ -2253,7 +2819,77 @@
           "porque": "Una predicción sin rango da falsa precisión.",
           "para": "Texto listo para el informe."
         }
-      ]
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Validación dejando un año entero fuera; examen final en 2015."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "iris-clasificacion",
@@ -2390,7 +3026,77 @@
           "porque": "Un resultado útil indica también su confianza.",
           "para": "Texto listo para el informe."
         }
-      ]
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Una fila repetida conservada; sin grupos ni orden temporal que vigilar."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "calidad-vino",
@@ -2527,29 +3233,100 @@
           "porque": "Una predicción útil indica su probabilidad.",
           "para": "Texto listo para el informe."
         }
-      ]
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "parcial",
+            "n": "Las limitaciones dicen en qué no es un caso real, pero falta un apartado de qué faltaría para usarlo."
+          }
+        ]
+      }
     },
     {
       "id": "enfriador-hidraulico-binario",
       "titulo": "¿Enfriador sano o degradado?",
-      "estado": "idea",
+      "estado": "proximo",
       "area": "mantenimiento",
       "tipo": "Clasificación",
       "tecnica": "Clasificación binaria con árboles",
-      "descripcion": "Decidir con los sensores de un banco hidráulico si el enfriador funciona bien.",
+      "descripcion": "Decidir con los sensores de un banco hidráulico real si el enfriador está sano o degradado, y aprender a contar falsas alarmas, fallos no detectados y a validar por configuraciones.",
       "dataset": {
-        "nombre": "Condition monitoring of hydraulic systems (UCI)",
+        "nombre": "Condition monitoring of hydraulic systems (UCI nº 447), Helwig, Pignanelli y Schütze (2015)",
         "url": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
         "verificado": true
       },
-      "objetivo": "Primera clasificación con sensores reales y dos clases.",
-      "datos": "Banco de pruebas hidráulico real: ciclos de trabajo y estado de cada componente.",
+      "objetivo": "Primera clasificación con sensores reales y dos clases: leer reglas de un árbol, medir falsas alarmas y fallos no detectados, y validar por configuraciones del banco en vez de al azar.",
+      "datos": "2.205 ciclos de 60 s de un banco de pruebas hidráulico real, cada uno resumido en la media de 17 sensores (presiones, caudales, temperaturas, vibración, y tres sensores virtuales), con el estado de enfriador, válvula, bomba y acumulador; el enfriador está degradado en 1.464 ciclos (66,4 %).",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "Exactitud y matriz de confusión.",
+      "metrica": "Exactitud, falsas alarmas, fallos no detectados, recall y precisión, frente a la línea base de decir siempre «degradado» (66,4 %).",
       "esquema": [
         "Cargar sensores y etiqueta del enfriador.",
         "Resumir cada ciclo en pocas cifras.",
@@ -2557,18 +3334,184 @@
         "Evaluar y mirar qué sensores pesan.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Banco de pruebas, no un circuito en servicio.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Con un reparto al azar, el árbol de profundidad 3 usa solo el sensor virtual CE (corte en 31,96 %) y acierta el 99,8 % de la prueba (0 falsas alarmas y 1 fallo no detectado). Sin CE ni CP acierta el 100,0 % y sin CE, CP ni temperaturas el 99,3 %. Validando por configuraciones del banco: regresión logística 99,9 %, Random Forest 99,3 % y árbol 99,1 %. El reparto al azar da al árbol 99,9 % de media, algo más optimista.",
+      "limitaciones": "Es un banco de pruebas con fallos provocados, un solo tipo de aceite y una sola máquina, no un circuito en servicio. El sensor CE se calcula a partir de otros y casi mide lo que se quiere predecir. Con 441 ciclos de prueba, un error cambia la exactitud en 0,2 puntos. Antes de usarlo en servicio habría que validarlo con datos de la propia flota.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/enfriador-hidraulico-binario.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/enfriador-hidraulico-binario.ipynb"
+      },
       "noticias_palabras": [
         "hydraulic",
         "hidráulic"
       ],
       "bloque": "clasificacion",
       "nivel": "basico",
-      "tiempo": "45 min",
-      "dificultad": 3
+      "tiempo": "1 h",
+      "dificultad": 3,
+      "csv": "enfriador-hidraulico.csv",
+      "metodo": "Árbol de decisión de profundidad 3, regresión logística y Random Forest, evaluados con un reparto estratificado y con validación por las 144 configuraciones del banco (GroupKFold).",
+      "flujo": {
+        "entrada": [
+          "🌡️",
+          "17 sensores",
+          "entradas · presión, caudal, temperatura"
+        ],
+        "modelo": [
+          "🌳",
+          "Árbol",
+          "una regla legible"
+        ],
+        "salida": [
+          "🛠️",
+          "Sano o degradado",
+          "salida · estado del enfriador"
+        ]
+      },
+      "registros": "2.205 ciclos reales · UCI",
+      "conclusion": "Con un banco de pruebas, el estado del enfriador se reconoce con más del 99 % de acierto, y la clave no es el modelo sino la validación: separar por configuraciones, contar falsas alarmas y fallos no detectados, y comprobar que el resultado no depende de un solo sensor. Antes de usarlo en un circuito real habría que validarlo con datos de la propia flota.",
+      "graficos_texto": [],
+      "pasos": [
+        {
+          "titulo": "Mantenimiento predictivo: ¿está degradado el enfriador?",
+          "que": "Entender qué se clasifica, los dos errores del mantenimiento y la validación por grupos.",
+          "como": "Explicación sin código: banco hidráulico, falsas alarmas, fallos no detectados y plan de diez pasos.",
+          "porque": "Un 99 % de acierto no basta si no se sabe cómo se ha medido.",
+          "para": "Llegar al código sabiendo qué esperar."
+        },
+        {
+          "titulo": "Cargar los datos y definir «degradado»",
+          "que": "Cargar los ciclos y definir «degradado».",
+          "como": "pd.read_csv, comparación sobre la eficiencia y groupby(...).ngroup().",
+          "porque": "Hay que decidir qué es degradado antes de ver resultados.",
+          "para": "1.464 ciclos degradados (66,4 %) en 144 configuraciones."
+        },
+        {
+          "titulo": "Explorar los sensores",
+          "que": "Ver cómo cambian los sensores con el estado del enfriador.",
+          "como": "groupby('enfriador').mean() y corrwith.",
+          "porque": "Si un sensor separa casi solo, un modelo sencillo bastará.",
+          "para": "Temperaturas, presiones y CE cambian de forma ordenada."
+        },
+        {
+          "titulo": "Separar entrenamiento y prueba, y por qué no separar por orden",
+          "que": "Separar y fijar la línea base; ver por qué no separar por orden.",
+          "como": "train_test_split con stratify.",
+          "porque": "El archivo está ordenado por estado del enfriador.",
+          "para": "Línea base 66,4 %; por orden, la prueba sería solo ciclos sanos."
+        },
+        {
+          "titulo": "Un árbol de decisión legible",
+          "que": "Entrenar un árbol legible.",
+          "como": "DecisionTreeClassifier(max_depth=3) y export_text.",
+          "porque": "Un árbol se puede leer y explicar.",
+          "para": "Una sola regla sobre CE: 99,8 % de acierto."
+        },
+        {
+          "titulo": "Falsas alarmas y fallos no detectados",
+          "que": "Contar falsas alarmas y fallos no detectados.",
+          "como": "confusion_matrix, recall y precisión.",
+          "porque": "Cada error tiene un coste distinto en mantenimiento.",
+          "para": "0 falsas alarmas y 1 fallo no detectado en la prueba."
+        },
+        {
+          "titulo": "¿Y sin los sensores CE y CP?",
+          "que": "Probar sin los sensores virtuales CE y CP.",
+          "como": "Cuatro listas de sensores con el mismo árbol.",
+          "porque": "Un modelo que depende de un solo sensor es frágil.",
+          "para": "99,3 % incluso sin CE, CP ni temperaturas."
+        },
+        {
+          "titulo": "Validación por configuraciones del banco",
+          "que": "Validar por configuraciones del banco.",
+          "como": "GroupKFold y cross_val_predict.",
+          "porque": "Los ciclos de una configuración se parecen entre sí.",
+          "para": "Logística 99,9 %, Random Forest 99,3 %, árbol 99,1 %."
+        },
+        {
+          "titulo": "¿Fue suerte? El azar frente a las configuraciones",
+          "que": "Comparar el azar con las configuraciones.",
+          "como": "100 repartos al azar y desglose de errores por estado.",
+          "porque": "El reparto al azar es optimista.",
+          "para": "99,9 % al azar frente a 99,1 % por configuraciones."
+        },
+        {
+          "titulo": "Un ciclo nuevo y resumen en cinco frases",
+          "que": "Clasificar un ciclo y resumir en cinco frases.",
+          "como": "predict con el árbol y resumen.",
+          "porque": "Un buen informe dice qué se midió y qué falta.",
+          "para": "Texto listo para el informe."
+        }
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "cumple",
+            "n": "El paso final explica qué faltaría para usarlo en un circuito real."
+          }
+        ]
+      }
     },
     {
       "id": "estado-circuito-hidraulico",
