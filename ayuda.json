@@ -33656,6 +33656,47 @@
       {
        "t": "salida",
        "x": " sepalo_largo_cm  sepalo_ancho_cm  petalo_largo_cm  petalo_ancho_cm especie\n             5.1              3.5              1.4              0.2  setosa\n             4.9              3.0              1.4              0.2  setosa\n             4.7              3.2              1.3              0.2  setosa\n\nFilas y columnas: (150, 5)\nFlores de cada especie: {'setosa': 50, 'versicolor': 50, 'virginica': 50}\nFilas repetidas: 1    Valores vacíos: 0\nComprobación superada"
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántas flores hay de cada especie",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g2-1.png",
+       "x": "Tres barras iguales: el reparto está equilibrado.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por especie; la altura es cuántas flores hay de esa especie."
+        ],
+        [
+         "Cómo se lee",
+         "Compara las alturas. Si una barra fuese mucho más alta, el modelo vería muchas más flores de esa especie y la preferiría."
+        ],
+        [
+         "Si sale bien",
+         "Las tres barras iguales (50, 50 y 50): ninguna especie domina y un modelo no puede ganar «de oficio»."
+        ],
+        [
+         "Si sale mal",
+         "Una barra enorme y otra diminuta: habría que vigilar que el modelo no se limite a adivinar la más común."
+        ],
+        [
+         "Para qué sirve",
+         "Antes de entrenar, comprobar que los datos están equilibrados."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -33982,6 +34023,88 @@
        "x": "Media de cada medida por especie (cm):\n            sepalo_largo_cm  sepalo_ancho_cm  petalo_largo_cm  petalo_ancho_cm\nespecie                                                                       \nsetosa                 5.01             3.43             1.46             0.25\nversicolor             5.94             2.77             4.26             1.33\nvirginica              6.59             2.97             5.55             2.03\n\nPétalo largo: mínimo y máximo de cada especie (cm):\n            min  max\nespecie             \nsetosa      1.0  1.9\nversicolor  3.0  5.1\nvirginica   4.5  6.9\n\nMedidas en las que versicolor y virginica se solapan:\n   sepalo_largo_cm    solape de 2.1 cm\n   sepalo_ancho_cm    solape de 1.2 cm\n   petalo_largo_cm    solape de 0.6 cm\n   petalo_ancho_cm    solape de 0.4 cm"
       },
       {
+       "t": "h",
+       "x": "📈 Pétalo largo frente a pétalo ancho",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-1.png",
+       "x": "Cada punto es una flor; setosa queda aparte y las otras dos se tocan un poco.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una nube de 150 puntos. Cada punto es una flor: a la derecha, pétalos más largos; arriba, más anchos. El color es la especie."
+        ],
+        [
+         "Cómo se lee",
+         "Busca grupos de un mismo color. Si los colores forman islas separadas, un modelo sencillo podrá separarlas."
+        ],
+        [
+         "Si sale bien",
+         "Setosa (azul) en una isla propia abajo a la izquierda, y versicolor y virginica en dos nubes casi separadas."
+        ],
+        [
+         "Si sale mal",
+         "Si los colores estuvieran todos mezclados, con estas medidas no se podría reconocer la especie."
+        ],
+        [
+         "Para qué sirve",
+         "Ver con tus ojos, antes de usar ningún modelo, si el problema tiene solución."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Las cuatro medidas por especie",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-2.png",
+       "x": "Cajas: la línea central es la mediana y la caja contiene a la mitad de las flores.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuatro grupos de tres cajas, una caja por especie. La caja encierra a la mitad de las flores y la línea negra es el valor central (mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si las cajas de dos especies se tocan en altura. Si no se tocan, esa medida separa bien esas dos especies."
+        ],
+        [
+         "Si sale bien",
+         "En las medidas del pétalo las cajas están casi separadas: son las más útiles para decidir."
+        ],
+        [
+         "Si sale mal",
+         "En el sépalo ancho las cajas se pisan: esa medida, sola, ayuda poco."
+        ],
+        [
+         "Para qué sirve",
+         "Descubrir qué medidas separan mejor las especies."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "La tabla de mínimos y máximos",
        "leer": "Compara el máximo de setosa con el mínimo de versicolor.",
@@ -34271,6 +34394,47 @@
       {
        "t": "salida",
        "x": "Entrenamiento: 120 flores -> {'setosa': 40, 'virginica': 40, 'versicolor': 40}\nPrueba:        30 flores -> {'setosa': 10, 'virginica': 10, 'versicolor': 10}\n\nSi decimos siempre «setosa», acertamos el 33.3% de la prueba"
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto de entrenamiento y prueba",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g4-1.png",
+       "x": "Cada especie se reparte igual: 40 flores para entrenar y 10 para examinar.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Para cada especie, dos barras: cuántas flores van al entrenamiento (azul) y cuántas a la prueba (naranja)."
+        ],
+        [
+         "Cómo se lee",
+         "Comprueba que la proporción entre azul y naranja es la misma en las tres especies (aquí 4 a 1)."
+        ],
+        [
+         "Si sale bien",
+         "Las tres especies con 40 y 10: el examen incluye flores de todas."
+        ],
+        [
+         "Si sale mal",
+         "Si una especie no tuviera ninguna flor en la prueba, el examen no la comprobaría."
+        ],
+        [
+         "Para qué sirve",
+         "Confirmar que la separación en entrenamiento y prueba es justa (por eso se usa stratify)."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -34577,6 +34741,47 @@
        "x": "Regla: si el pétalo largo mide menos de 2.45 cm -> setosa\n       si no, si el pétalo ancho mide menos de 1.70 cm -> versicolor; si no -> virginica\nAciertos en el entrenamiento: 96.7%\nAciertos en la prueba:        93.3%"
       },
       {
+       "t": "h",
+       "x": "📈 La regla a mano dibujada sobre las flores de la prueba",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-1.png",
+       "x": "Zonas de color: lo que dice la regla. Puntos: las flores reales de la prueba.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "El fondo se divide en tres zonas con dos líneas: la regla. Los puntos son las 30 flores de la prueba; un círculo negro marca cada error."
+        ],
+        [
+         "Cómo se lee",
+         "Cada punto debería caer en la zona de su mismo color. Los puntos de otro color, o con círculo, son fallos de la regla."
+        ],
+        [
+         "Si sale bien",
+         "Casi todos los puntos dentro de su zona; los pocos errores en la frontera entre versicolor y virginica."
+        ],
+        [
+         "Si sale mal",
+         "Muchos círculos negros o errores lejos de las fronteras: la regla estaría mal ajustada."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué hace exactamente una regla y dónde se equivoca."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "Las dos líneas de aciertos",
        "leer": "Compara entrenamiento y prueba.",
@@ -34863,6 +35068,47 @@
       {
        "t": "salida",
        "x": "k = 5, con medidas escaladas: 93.3% de acierto en la prueba\nk = 5, sin escalar:            100.0%\n\nPrimera flor de la prueba: {'sepalo_largo_cm': 4.4, 'sepalo_ancho_cm': 3.0, 'petalo_largo_cm': 1.3, 'petalo_ancho_cm': 0.2} -> especie real: setosa\n   vecino a distancia 0.21: setosa\n   vecino a distancia 0.23: setosa\n   vecino a distancia 0.35: setosa\n   vecino a distancia 0.50: setosa\n   vecino a distancia 0.50: setosa"
+      },
+      {
+       "t": "h",
+       "x": "📈 Cómo reparte el espacio el modelo de k vecinos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-1.png",
+       "x": "El color de fondo es la especie que predice el modelo en cada punto.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un mapa pintado en tres colores. Cada punto del mapa es una flor imaginaria con ese pétalo largo y ancho; el color es la especie que el modelo le asignaría. Los puntos son flores de entrenamiento."
+        ],
+        [
+         "Cómo se lee",
+         "Una flor nueva cae en algún lugar del mapa y el modelo le da el color de esa zona. Las fronteras son los sitios donde duda."
+        ],
+        [
+         "Si sale bien",
+         "Zonas compactas y limpias, con los puntos de cada color dentro de su zona."
+        ],
+        [
+         "Si sale mal",
+         "Fronteras muy enrevesadas, con islas de color por todas partes: el modelo se estaría aprendiendo flores sueltas de memoria."
+        ],
+        [
+         "Para qué sirve",
+         "Ver «por dentro» cómo toma decisiones el modelo (aquí con dos medidas, para poder dibujarlo)."
+        ]
+       ],
+       "gr": 1
       },
       {
        "t": "leer",
@@ -35159,6 +35405,47 @@
       {
        "t": "salida",
        "x": "Exactitud en la prueba: 93.3%  (28 de 30 flores)\n\nMatriz de confusión (filas = especie real, columnas = lo que dice el modelo):\n                 dice setosa  dice versicolor  dice virginica\nreal setosa               10                0               0\nreal versicolor            0               10               0\nreal virginica             0                2               8\n\nFlores que el modelo confunde:\n     sepalo_largo_cm  sepalo_ancho_cm  petalo_largo_cm  petalo_ancho_cm       real        dice\n138              6.0              3.0              4.8              1.8  virginica  versicolor\n134              6.1              2.6              5.6              1.4  virginica  versicolor"
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-1.png",
+       "x": "Cada casilla cuenta flores; la diagonal son los aciertos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una cuadrícula 3 × 3. Cada fila es la especie real y cada columna lo que dijo el modelo. El número es cuántas flores cayeron en esa casilla."
+        ],
+        [
+         "Cómo se lee",
+         "Mira la diagonal (de arriba a la izquierda a abajo a la derecha): son aciertos. Cualquier número fuera de la diagonal es un error, y su fila y columna dicen qué confundió con qué."
+        ],
+        [
+         "Si sale bien",
+         "Números grandes en la diagonal y ceros fuera."
+        ],
+        [
+         "Si sale mal",
+         "Números fuera de la diagonal. Aquí hay un 2 en «real virginica, dice versicolor»: dos flores virginica que el modelo tomó por versicolor."
+        ],
+        [
+         "Para qué sirve",
+         "Ver no solo cuántos errores hay, sino de qué tipo son."
+        ]
+       ],
+       "gr": 1
       },
       {
        "t": "leer",
@@ -35476,6 +35763,47 @@
       {
        "t": "salida",
        "x": "  k  Acierto medio  Desviación\n  1          94.2%       0.020\n  3          96.7%       0.017\n  5          95.8%       0.026\n  7          93.3%       0.020\n  9          95.8%       0.026\n 11          95.0%       0.041\n 15          92.5%       0.017\n 21          91.7%       0.053\n\nk elegido: 3\nAcierto en la prueba con k = 3: 93.3%"
+      },
+      {
+       "t": "h",
+       "x": "📈 Acierto según el número de vecinos (k)",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-1.png",
+       "x": "La línea es el acierto medio y la banda, cuánto varía entre repartos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una línea que sube y baja: el acierto de cada k. La banda sombreada es la variación entre los 5 trozos de la validación."
+        ],
+        [
+         "Cómo se lee",
+         "Busca el punto más alto y comprueba que la banda no sea enorme. Si varios k dan casi lo mismo, la elección importa poco."
+        ],
+        [
+         "Si sale bien",
+         "Una línea casi plana y alta: el modelo no es sensible a k; elegimos uno cualquiera de los mejores."
+        ],
+        [
+         "Si sale mal",
+         "Una línea que cae mucho para k pequeño o grande: elegir mal k estropearía el modelo."
+        ],
+        [
+         "Para qué sirve",
+         "Elegir k con datos y no al azar, y ver cuánta confianza da esa elección."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -35786,6 +36114,47 @@
        "x": "200 repartos distintos con k = 3:\n   media 94.1%   mínimo 80.0%   máximo 100.0%\n   repartos con el 100 % de acierto: 30 de 200\n   cada flor de la prueba pesa 3.3% del resultado\n\nValidación cruzada de 5 trozos con las 150 flores: [0.9   1.    0.933 0.967 0.9  ] -> media 94.0%"
       },
       {
+       "t": "h",
+       "x": "📈 Si repetimos el reparto 200 veces",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-1.png",
+       "x": "Cada barra cuenta en cuántos repartos salió ese acierto.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un histograma: cada barra dice cuántas de las 200 repeticiones dieron ese porcentaje de acierto."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más estrecho y alto el grupo, más estable es el modelo. La línea de puntos es la media."
+        ],
+        [
+         "Si sale bien",
+         "Un grupo alto y estrecho. Aquí la mayoría de repartos da entre 90 y 100 %, y la media (94,1 %) resume bien el modelo."
+        ],
+        [
+         "Si sale mal",
+         "Barras muy dispersas. Aquí hay repartos de hasta el 80 %, así que un solo reparto con suerte (100 %) daría una idea demasiado buena."
+        ],
+        [
+         "Para qué sirve",
+         "Comprobar que el resultado no fue suerte de un reparto concreto."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "Mínimo y máximo",
        "leer": "Compara 80 % y 100 %.",
@@ -36072,6 +36441,47 @@
       {
        "t": "salida",
        "x": "Flor nueva: sépalo 6,1 × 2,8 cm, pétalo 4,7 × 1,3 cm\nEspecie predicha: versicolor\n   probabilidad de setosa: 0%\n   probabilidad de versicolor: 100%\n   probabilidad de virginica: 0%\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿se puede reconocer la especie de una flor iris con cuatro medidas de sus pétalos y sépalos?\n2. Datos: 150 flores medidas por un botánico, 50 de cada una de tres especies.\n3. Resultado: k vecinos (k = 3) acierta el 93% de la prueba y, repitiendo el reparto 200 veces, el 94% de media; decir siempre la misma especie acertaría el 33 %.\n4. Limitaciones: 150 flores, tres especies muy conocidas y una sola fuente; versicolor y virginica son las que se confunden.\n5. Conclusión: con pocas flores cada una pesa mucho, así que conviene repetir el reparto antes de fiarse de un solo número."
+      },
+      {
+       "t": "h",
+       "x": "📈 Probabilidad de cada especie para la flor nueva",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g10-1.png",
+       "x": "Cada barra es lo segura que está el modelo de cada especie.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por especie con la probabilidad que le da el modelo a esta flor nueva."
+        ],
+        [
+         "Cómo se lee",
+         "La barra más larga es la especie elegida. Pero fíjate también en la segunda: si está cerca, el modelo duda."
+        ],
+        [
+         "Si sale bien",
+         "Una barra muy larga y las otras cortas: el modelo está seguro."
+        ],
+        [
+         "Si sale mal",
+         "Dos barras parecidas (por ejemplo 55 % y 45 %): la decisión es casi una moneda al aire y conviene revisar la flor a mano."
+        ],
+        [
+         "Para qué sirve",
+         "Saber no solo qué decide el modelo, sino cuánto se fía de su decisión."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -36640,6 +37050,47 @@
       {
        "t": "salida",
        "x": "Filas y columnas: (6497, 13)\nValores vacíos: 0\nFilas repetidas: 1177\nVinos por color: {'white': 4898, 'red': 1599}\nNotas: {3: 30, 4: 216, 5: 2138, 6: 2836, 7: 1079, 8: 193, 9: 5}\n\nTras quitar repetidas: (5320, 13)\nVinos buenos: 1009 (19.0%)   no buenos: 4311\nComprobación superada"
+      },
+      {
+       "t": "h",
+       "x": "📈 Las notas de los vinos y quiénes son «buenos»",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g2-1.png",
+       "x": "Las barras verdes son los vinos con nota 7 o más: una minoría.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por cada nota (de 3 a 9) con cuántos vinos la recibieron. En verde, las notas 7 o más, que son las que llamamos «bueno»."
+        ],
+        [
+         "Cómo se lee",
+         "Mira cuánto ocupa lo verde frente a lo gris. Cuanto menor sea, más difícil es encontrar vinos buenos entre tantos normales."
+        ],
+        [
+         "Si sale bien",
+         "Una parte verde razonable, que da ejemplos suficientes para aprender a reconocerla."
+        ],
+        [
+         "Si sale mal",
+         "Casi todo gris: un modelo perezoso que dijera siempre «no bueno» acertaría casi siempre, y no serviría de nada."
+        ],
+        [
+         "Para qué sirve",
+         "Ver el desequilibrio antes de modelar: es la razón de que la exactitud engañe en este proyecto."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -36987,6 +37438,88 @@
        "x": "Porcentaje de vinos buenos según el color:\ncolor\nred      13.5\nwhite    20.8\n\nMedia de cada variable según sea o no bueno:\n          alcohol  volatile_acidity  density  chlorides  total_sulfur_dioxide\nbueno                                                                        \nno bueno   10.310             0.356    0.995      0.060               115.958\nbueno      11.573             0.294    0.993      0.044               106.211\n\nCorrelación de cada variable con ser bueno:\ndensity                -0.29\nchlorides              -0.16\nvolatile_acidity       -0.14\nresidual_sugar         -0.08\ntotal_sulfur_dioxide   -0.07\nfixed_acidity          -0.05\nfree_sulfur_dioxide     0.01\nsulphates               0.04\npH                      0.05\ncitric_acid             0.06\nalcohol                 0.42"
       },
       {
+       "t": "h",
+       "x": "📈 Alcohol y acidez volátil, según el vino sea bueno o no",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-1.png",
+       "x": "Dos histogramas superpuestos: los buenos tienden a más alcohol y menos acidez volátil.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos montañas por gráfico: la gris son los vinos no buenos y la verde los buenos. Cuanto más alta la montaña en un valor, más vinos de ese tipo tienen ese valor."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si las dos montañas están en sitios distintos. Si una está más a la derecha, esa variable ayuda a separarlas; si se pisan casi del todo, ayuda poco."
+        ],
+        [
+         "Si sale bien",
+         "Montañas desplazadas, aunque se solapen: la variable da una pista (más alcohol, más probabilidad de «bueno»)."
+        ],
+        [
+         "Si sale mal",
+         "Montañas idénticas: esa variable no sirve para decidir. Aquí ninguna separa del todo: por eso el problema es difícil."
+        ],
+        [
+         "Para qué sirve",
+         "Descubrir qué análisis químicos dan más pistas, antes de usar ningún modelo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación de cada variable con ser bueno",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-2.png",
+       "x": "Barras hacia la derecha: más valor, más probabilidad de ser bueno; hacia la izquierda, al revés.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por variable. Hacia la derecha (verde) la variable sube cuando el vino es bueno; hacia la izquierda (naranja) baja."
+        ],
+        [
+         "Cómo se lee",
+         "Fíjate en las barras más largas: son las variables más relacionadas con ser bueno. Una barra cerca de 0 significa que no hay relación lineal."
+        ],
+        [
+         "Si sale bien",
+         "Unas pocas barras claramente largas (alcohol, densidad…): hay señal aprovechable."
+        ],
+        [
+         "Si sale mal",
+         "Todas las barras cortas (por debajo de ±0,1): habría poca señal y el modelo tendría que conformarse con poco."
+        ],
+        [
+         "Para qué sirve",
+         "Dar una primera idea de qué variables importarán, y comprobarlo después con el modelo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "La tabla de medias",
        "leer": "Compara el alcohol en las dos filas.",
@@ -37272,6 +37805,47 @@
       {
        "t": "salida",
        "x": "Entrenamiento: 4256 vinos, buenos: 19.0%\nPrueba:        1064 vinos, buenos: 19.0%\n\nSi decimos siempre «no bueno», acertamos el 81.0% de la prueba...\n...pero no encontramos ni uno de los 202 vinos buenos (recall = 0 %)"
+      },
+      {
+       "t": "h",
+       "x": "📈 La línea base: exactitud alta, recall cero",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g4-1.png",
+       "x": "El modelo perezoso «siempre no bueno» parece bueno en exactitud y no encuentra ningún vino bueno.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos barras del modelo más tonto posible: la exactitud (cuántos vinos acierta) y el recall (cuántos vinos buenos encuentra)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara las dos barras. Si una es muy alta y la otra cero, el modelo hace trampa sin saberlo."
+        ],
+        [
+         "Si sale bien",
+         "Aquí es la referencia: cualquier modelo útil debe superar este recall de 0 % sin perder mucha exactitud."
+        ],
+        [
+         "Si sale mal",
+         "Un modelo que solo iguala estas barras no ha aprendido nada."
+        ],
+        [
+         "Para qué sirve",
+         "Entender por qué no basta con mirar la exactitud cuando una clase es rara."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -37593,6 +38167,88 @@
        "x": "Exactitud en la prueba: 81.0%   (línea base: 81.0%)\n\nMatriz de confusión (filas = real, columnas = lo que dice el modelo):\n               dice no bueno  dice bueno\nreal no bueno            803          59\nreal bueno               143          59\n\nQué pesa más (coeficientes con variables escaladas, de mayor a menor efecto):\ndensity            -1.34\nresidual_sugar      0.92\nfixed_acidity       0.75\nalcohol             0.57\nvolatile_acidity   -0.51\npH                  0.50"
       },
       {
+       "t": "h",
+       "x": "📈 Matriz de confusión de la regresión logística",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-1.png",
+       "x": "Cuatro casillas: aciertos en la diagonal y los dos tipos de error fuera.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una cuadrícula 2 × 2. Filas: la calidad real. Columnas: lo que dijo el modelo. Cada número cuenta vinos."
+        ],
+        [
+         "Cómo se lee",
+         "La diagonal (arriba izquierda y abajo derecha) son aciertos. Abajo a la izquierda están los buenos que el modelo no vio (falsos negativos); arriba a la derecha, los que llamó buenos sin serlo (falsos positivos)."
+        ],
+        [
+         "Si sale bien",
+         "Números grandes en la diagonal y pequeños fuera; en particular, pocos buenos perdidos."
+        ],
+        [
+         "Si sale mal",
+         "Una casilla abajo a la izquierda grande: el modelo deja escapar muchos vinos buenos, aunque la exactitud total sea alta."
+        ],
+        [
+         "Para qué sirve",
+         "Ver qué tipo de error comete, no solo cuántos."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué variables pesan más en el modelo",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-2.png",
+       "x": "Coeficientes de la regresión logística con variables escaladas.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por variable: cuánto empuja el modelo hacia «bueno» (derecha, verde) o hacia «no bueno» (izquierda, naranja). Al estar las variables escaladas, se pueden comparar."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras más largas son las variables que más influyen. El signo indica la dirección."
+        ],
+        [
+         "Si sale bien",
+         "Unas pocas variables con barras claras que tengan sentido (más alcohol, más probabilidad de «bueno»)."
+        ],
+        [
+         "Si sale mal",
+         "Pesos enormes en variables que se parecen entre sí: pueden compensarse y no ser fiables."
+        ],
+        [
+         "Para qué sirve",
+         "Entender en qué se fija el modelo; es la parte «explicable» de la regresión logística."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "La exactitud y la línea base",
        "leer": "Compara los dos 81,0 %.",
@@ -37906,6 +38562,88 @@
       {
        "t": "salida",
        "x": "Exactitud: 81.0%  (de todos los vinos, cuántos acierta)\nPrecisión: 50.0%  (de los que dice «bueno», cuántos lo son)\nRecall:    29.2%  (de los buenos de verdad, cuántos encuentra)\nF1:        0.37   (equilibrio entre precisión y recall)\n\nVerdaderos positivos: 59   Falsos positivos: 59   Falsos negativos: 143   Verdaderos negativos: 803\nEspecificidad (no buenos bien descartados): 93.2%\nAUC (qué bien ordena los vinos de peor a mejor): 0.817"
+      },
+      {
+       "t": "h",
+       "x": "📈 Las cuatro métricas lado a lado",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-1.png",
+       "x": "Exactitud, precisión, recall y F1 con el modelo y el umbral 0,5.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuatro barras: exactitud (aciertos totales), precisión (de los que dice «bueno», cuántos lo son), recall (de los buenos, cuántos encuentra) y F1 (equilibrio entre precisión y recall)."
+        ],
+        [
+         "Cómo se lee",
+         "Si las cuatro son parecidas, el modelo es equilibrado. Si la exactitud destaca mucho sobre el recall, el modelo está ocultando vinos buenos."
+        ],
+        [
+         "Si sale bien",
+         "Barras parecidas y por encima de la línea base en recall."
+        ],
+        [
+         "Si sale mal",
+         "Exactitud alta y recall bajo: el modelo parece bueno pero encuentra pocos vinos buenos."
+        ],
+        [
+         "Para qué sirve",
+         "Elegir la métrica adecuada para el problema, no la más bonita."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva ROC",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-2.png",
+       "x": "Cuanto más se curva hacia la esquina superior izquierda, mejor ordena los vinos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una curva que sube desde la esquina de abajo a la izquierda. Cada punto de la curva es un umbral distinto: más abajo, más prudente; más arriba, más permisivo."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la curva con la línea de puntos (azar). Cuanto más separada hacia arriba y a la izquierda, mejor. El AUC es el área bajo la curva."
+        ],
+        [
+         "Si sale bien",
+         "Una curva claramente por encima de la diagonal y cerca de la esquina superior izquierda."
+        ],
+        [
+         "Si sale mal",
+         "Una curva pegada a la diagonal: el modelo no distingue buenos de no buenos mejor que tirar una moneda."
+        ],
+        [
+         "Para qué sirve",
+         "Ver el comportamiento del modelo con todos los umbrales a la vez, no solo con el 0,5."
+        ]
+       ],
+       "gr": 1
       },
       {
        "t": "leer",
@@ -38281,6 +39019,47 @@
        "x": " Umbral  Precisión   Recall     F1  Falsos+  Falsos−\n   0.50      58.7%    30.9%   0.40      175      558\n   0.40      52.2%    45.0%   0.48      332      444\n   0.35      50.7%    53.9%   0.52      423      372\n   0.30      48.3%    61.3%   0.54      529      312\n   0.25      45.6%    68.6%   0.55      660      253\n   0.20      41.6%    77.0%   0.54      871      186\n   0.15      37.4%    84.8%   0.52     1144      123\n\nUmbral elegido (mayor F1 en validación): 0.25\nEn la prueba con umbral 0.25: exactitud 76.0%, precisión 41.5%, recall 64.4%, F1 0.50"
       },
       {
+       "t": "h",
+       "x": "📈 Cómo cambian precisión, recall y F1 con el umbral",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-1.png",
+       "x": "El umbral decide a partir de qué probabilidad decimos «bueno».",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres curvas según el umbral: la azul es la precisión, la naranja el recall y la verde el F1. La línea de puntos es el umbral que elegimos."
+        ],
+        [
+         "Cómo se lee",
+         "Al bajar el umbral (hacia la izquierda), el modelo dice «bueno» más veces: sube el recall pero baja la precisión. Al subirlo pasa lo contrario. El F1 tiene un máximo: el mejor equilibrio."
+        ],
+        [
+         "Si sale bien",
+         "Un máximo claro de F1 y un umbral elegido justo ahí."
+        ],
+        [
+         "Si sale mal",
+         "Un F1 casi plano: cualquier umbral da lo mismo y la elección debe basarse en el coste de cada error, no en el F1."
+        ],
+        [
+         "Para qué sirve",
+         "Elegir el umbral según lo que cueste equivocarse en cada sentido."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "Las filas de 0,50 y 0,25",
        "leer": "Compara el recall y las falsas alarmas.",
@@ -38630,6 +39409,129 @@
        "x": "Modelo (umbral 0,5)    Exactitud  Precisión   Recall     F1     AUC\nLogística                  81.0%      50.0%    29.2%   0.37   0.817\nLogística con pesos        73.1%      39.5%    78.2%   0.52   0.817\nRandom Forest              84.8%      68.9%    36.1%   0.47   0.872\n\nVariables más importantes para el Random Forest:\nalcohol                 0.164\ndensity                 0.121\nchlorides               0.089\ntotal_sulfur_dioxide    0.084\nvolatile_acidity        0.084"
       },
       {
+       "t": "h",
+       "x": "📈 Comparar los tres modelos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-1.png",
+       "x": "F1 y AUC de cada modelo en la prueba.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Para cada modelo, dos barras: el F1 (naranja) y el AUC (azul)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara modelos con el mismo color. Una diferencia pequeña entre dos barras puede ser ruido: hace falta el paso 9 para saber si es real."
+        ],
+        [
+         "Si sale bien",
+         "Un modelo que gana en las dos métricas."
+        ],
+        [
+         "Si sale mal",
+         "Diferencias de unos pocos puntos: no basta para declarar un ganador."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si el modelo más complejo compensa."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué variables usa el Random Forest",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-2.png",
+       "x": "Las diez variables más importantes para el bosque de árboles.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras que dicen cuánto se apoya el bosque de árboles en cada variable para decidir."
+        ],
+        [
+         "Cómo se lee",
+         "Las más largas son las que más ayudan a separar buenos de no buenos. Compáralas con los pesos de la logística del paso 5: si coinciden, hay más confianza."
+        ],
+        [
+         "Si sale bien",
+         "Pocas variables dominantes que ya habíamos visto en la exploración (alcohol, acidez volátil, densidad)."
+        ],
+        [
+         "Si sale mal",
+         "Importancia repartida casi por igual: no hay una señal clara."
+        ],
+        [
+         "Para qué sirve",
+         "Entender en qué se fija un modelo más complejo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Calibración: ¿80 % significa 80 %?",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-3.png",
+       "x": "Si el modelo dice «30 % de probabilidad», ¿ocurre de verdad el 30 % de las veces?",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Se agrupan los vinos por la probabilidad que les da el modelo y, en cada grupo, se mira qué proporción eran buenos de verdad."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados los puntos a la línea de puntos, mejor. Por encima de la línea, el modelo es demasiado pesimista; por debajo, demasiado optimista."
+        ],
+        [
+         "Si sale bien",
+         "Puntos cerca de la diagonal: puedes fiarte de las probabilidades como probabilidades."
+        ],
+        [
+         "Si sale mal",
+         "Puntos lejos de la diagonal: el modelo ordena bien pero sus porcentajes no son fiables."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden usar las probabilidades del modelo tal cual."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "Las columnas F1 y AUC",
        "leer": "Compara la logística con pesos y el Random Forest.",
@@ -38945,6 +39847,47 @@
        "x": "F1 en 100 repartos distintos:\n   Logística      media 0.39   mínimo 0.32   máximo 0.45\n   Random Forest  media 0.47   mínimo 0.38   máximo 0.54\n   El Random Forest gana en 100 de 100 repartos\n\nVinos tintos en la prueba: 275, recall 21.6%, precisión 53.3%\nVinos blancos en la prueba: 789, recall 30.9%, precisión 49.5%"
       },
       {
+       "t": "h",
+       "x": "📈 Variación del F1 en 100 repartos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-1.png",
+       "x": "Cada caja resume los 100 resultados de un modelo.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una caja por modelo: la caja contiene la mitad de los resultados, la línea negra es la mediana y los bigotes llegan casi al mínimo y al máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Si dos cajas apenas se tocan, un modelo es de verdad mejor. Cuanto más alta la caja, mejor el modelo; cuanto más estrecha, más estable."
+        ],
+        [
+         "Si sale bien",
+         "Cajas estrechas y separadas: hay un ganador claro y estable."
+        ],
+        [
+         "Si sale mal",
+         "Cajas que se pisan mucho: la diferencia que vimos en el paso 8 pudo ser suerte del reparto."
+        ],
+        [
+         "Para qué sirve",
+         "Saber si la ventaja de un modelo es real o casualidad."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "«Gana en 100 de 100»",
        "leer": "Mira la última línea de la comparación.",
@@ -39239,6 +40182,47 @@
       {
        "t": "salida",
        "x": "Vino blanco nuevo: alcohol 12,3 %, acidez volátil 0,25, cloruros 0,035\nProbabilidad de que sea «bueno» (nota 7 o más): 45%\nCon umbral 0.25: bueno\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿se puede saber si un vino será «bueno» (nota 7 o más) solo con su análisis químico?\n2. Datos: 5320 vinos portugueses distintos (tintos y blancos) con 11 análisis y la nota de catadores; solo el 19% son buenos.\n3. Resultado: decir siempre «no bueno» acierta el 81% pero no encuentra ningún vino bueno; la regresión logística con umbral 0.25 encuentra el 64% de los buenos con una precisión del 42%.\n4. Limitaciones: la nota es subjetiva, solo hay vinos de una región y un año, y hay muy pocos de nota 8 o 9.\n5. Conclusión: con clases desequilibradas la exactitud engaña; hay que mirar precisión, recall y elegir el umbral según lo que cueste cada error."
+      },
+      {
+       "t": "h",
+       "x": "📈 La probabilidad del vino nuevo frente al umbral",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g10-1.png",
+       "x": "La barra es la probabilidad y la línea, el umbral para decir «bueno».",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra con la probabilidad que da el modelo a este vino y una línea vertical con el umbral que elegimos."
+        ],
+        [
+         "Cómo se lee",
+         "Si la barra pasa de la línea, el modelo dice «bueno»; si no, «no bueno». Cuanto más cerca de la línea, más dudosa es la decisión."
+        ],
+        [
+         "Si sale bien",
+         "Una barra muy lejos de la línea, en un sentido u otro: decisión segura."
+        ],
+        [
+         "Si sale mal",
+         "Una barra pegada a la línea: el vino es un caso dudoso y convendría catarlo."
+        ],
+        [
+         "Para qué sirve",
+         "Ver si la decisión es clara o dudosa, no solo su etiqueta."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -39796,6 +40780,47 @@
       {
        "t": "salida",
        "x": "Ciclos y columnas: (2205, 22)   sensores: 17\nValores vacíos: 0    Filas repetidas: 0\nEficiencia del enfriador (3 = casi fallo, 20 = reducida, 100 = plena): {3.0: 732, 20.0: 732, 100.0: 741}\nCiclos con enfriador degradado: 1464 (66.4%)   sanos: 741\nConfiguraciones distintas del banco: 144\nEnfriador en las filas 0, 800 y 1600: [3.0, 20.0, 100.0]\nComprobación superada"
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos ciclos hay de cada estado del enfriador",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g2-1.png",
+       "x": "Hay tres estados de eficiencia; los que no son 100 forman la clase «degradado».",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por estado del enfriador con el número de ciclos. Naranja: degradado (eficiencia 3 o 20). Verde: plena (100)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara lo naranja con lo verde. Aquí hay más ciclos degradados que sanos, lo contrario de lo habitual en una fábrica."
+        ],
+        [
+         "Si sale bien",
+         "Hay ejemplos de sobra de los dos casos, así que el modelo puede aprender a distinguirlos."
+        ],
+        [
+         "Si sale mal",
+         "Si casi todo fuera de una clase, habría que desconfiar de una exactitud alta."
+        ],
+        [
+         "Para qué sirve",
+         "Ver el reparto de las clases y entender qué significa «degradado» en este proyecto."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -40138,6 +41163,88 @@
        "x": "Media de algunos sensores según el estado del enfriador:\n           CE_media  CP_media  TS1_media  TS4_media  PS5_media  FS2_media\nenfriador                                                                \n3.0           19.57      1.51      54.96      50.35       8.51       9.12\n20.0          27.20      1.74      45.47      41.01       9.08       9.66\n100.0         46.93      2.17      35.96      30.97       9.89      10.16\n\nCorrelación de cada sensor con «enfriador degradado»:\nCE_media     -0.96\nCP_media     -0.91\nPS6_media    -0.90\nPS5_media    -0.90\nPS4_media    -0.84\nFS2_media    -0.81\nPS3_media    -0.61\nEPS1_media   -0.51\nFS1_media    -0.27\nSE_media     -0.19\nPS1_media    -0.05\nPS2_media     0.02\nVS1_media     0.75\nTS1_media     0.84\nTS3_media     0.84\nTS2_media     0.85\nTS4_media     0.86"
       },
       {
+       "t": "h",
+       "x": "📈 Cuatro sensores según el estado del enfriador",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-1.png",
+       "x": "Cada grupo de cajas es un sensor; dentro, una caja por estado.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuatro paneles, uno por sensor. En cada uno, tres cajas: enfriador casi fallado (3), reducido (20) y pleno (100). La altura de la caja es el valor del sensor."
+        ],
+        [
+         "Cómo se lee",
+         "Si las cajas de un panel están en alturas distintas y no se pisan, ese sensor distingue bien los estados."
+        ],
+        [
+         "Si sale bien",
+         "Cajas bien separadas, sobre todo en CE y CP: esos sensores casi «dicen» el estado."
+        ],
+        [
+         "Si sale mal",
+         "Cajas apiladas a la misma altura: ese sensor no ayuda a distinguir."
+        ],
+        [
+         "Para qué sirve",
+         "Ver qué sensores separan los estados y por qué un modelo sencillo bastará."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación de cada sensor con «degradado»",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-2.png",
+       "x": "Las barras más largas son los sensores más ligados al estado del enfriador.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por sensor. Hacia la derecha el sensor sube cuando el enfriador está degradado; hacia la izquierda, baja."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras largas indican sensores muy relacionados con el estado. Una barra cerca de 0 no tiene relación lineal."
+        ],
+        [
+         "Si sale bien",
+         "Algunas barras muy largas (CE, CP, temperaturas): hay señal fuerte."
+        ],
+        [
+         "Si sale mal",
+         "Todas las barras cortas: el estado no se reflejaría en los sensores."
+        ],
+        [
+         "Para qué sirve",
+         "Anticipar qué sensores usará el modelo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "La tabla por estados",
        "leer": "Compara TS1 y CE en las tres filas.",
@@ -40429,6 +41536,47 @@
       {
        "t": "salida",
        "x": "Entrenamiento: 1764 ciclos, degradados: 66.4%\nPrueba:        441 ciclos, degradados: 66.4%\n\nSi decimos siempre «degradado»: acierto 66.4%, no detectamos ningún sano (especificidad 0 %)\n\nSi separáramos por orden (últimos 20 % para la prueba), la prueba tendría\n   enfriador: {100.0: 441}  -> solo ciclos sanos"
+      },
+      {
+       "t": "h",
+       "x": "📈 El archivo está ordenado por estado",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g4-1.png",
+       "x": "Cada punto es un ciclo en el orden del archivo; la línea marca el corte del 80 %.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es un ciclo, colocado según su posición en el archivo (eje horizontal) y la eficiencia de su enfriador (eje vertical)."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos estuvieran mezclados, el orden daría igual. Aquí forman bloques: primero unos estados y al final solo ciclos sanos (100)."
+        ],
+        [
+         "Si sale bien",
+         "Una nube de puntos mezclada, sin bloques: se podría cortar el archivo por donde sea."
+        ],
+        [
+         "Si sale mal",
+         "Bloques claros, como aquí: cortar por orden daría una prueba con un solo tipo de ciclo, y por eso usamos un reparto al azar estratificado."
+        ],
+        [
+         "Para qué sirve",
+         "Entender por qué no se puede separar entrenamiento y prueba «por la mitad»."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -40706,6 +41854,47 @@
       {
        "t": "salida",
        "x": "|--- CE_media <= 31.96\n|   |--- class: 1\n|--- CE_media >  31.96\n|   |--- class: 0\n\nExactitud en la prueba: 99.8%  (440 de 441 ciclos)"
+      },
+      {
+       "t": "h",
+       "x": "📈 El árbol de decisión dibujado",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-1.png",
+       "x": "Cada caja es una pregunta sobre un sensor; las hojas son la decisión final.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un diagrama que se lee de arriba abajo. En cada caja se hace una pregunta (por ejemplo «CE ≤ 31,96»): si es cierta se baja a la izquierda y si no, a la derecha. Las cajas finales (hojas) dan la decisión; el color indica la clase y cuántos ciclos cayeron ahí."
+        ],
+        [
+         "Cómo se lee",
+         "Sigue el camino de un ciclo desde la caja de arriba hasta una hoja. Cuanto más intenso el color de una hoja, más puros los ciclos que acabaron en ella."
+        ],
+        [
+         "Si sale bien",
+         "Pocas preguntas y hojas de un solo color. Aquí basta una sola pregunta sobre CE (≤ 31,96) para separar todos los ciclos de entrenamiento: una regla sencilla y clara."
+        ],
+        [
+         "Si sale mal",
+         "Un árbol enorme con hojas mezcladas: costaría explicarlo y suele sobreajustarse."
+        ],
+        [
+         "Para qué sirve",
+         "Ver con claridad qué regla aplica el modelo, que es la gran ventaja de un árbol."
+        ]
+       ],
+       "gr": 1
       },
       {
        "t": "leer",
@@ -41030,6 +42219,88 @@
       {
        "t": "salida",
        "x": "Matriz de confusión (filas = real, columnas = lo que dice el modelo):\n                dice sano  dice degradado\nreal sano             148               0\nreal degradado          1             292\n\nFalsas alarmas (sano marcado como degradado): 0  -> una revisión innecesaria\nFallos no detectados (degradado dado por sano): 1 -> un enfriador degradado sigue trabajando\nRecall (degradados detectados): 99.7%\nPrecisión (avisos que eran ciertos): 100.0%\nEspecificidad (sanos bien reconocidos): 100.0%\n\nImportancia de cada sensor en el árbol:\nCE_media    1.0"
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: falsas alarmas y fallos no detectados",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-1.png",
+       "x": "Los dos tipos de error son distintos y tienen costes distintos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una cuadrícula 2 × 2. Filas: el estado real. Columnas: lo que dijo el modelo. Cada número cuenta ciclos."
+        ],
+        [
+         "Cómo se lee",
+         "Arriba a la derecha: falsas alarmas (sano marcado como degradado, una revisión inútil). Abajo a la izquierda: fallos no detectados (degradado dado por sano, el error peligroso)."
+        ],
+        [
+         "Si sale bien",
+         "Todo en la diagonal y ceros fuera, o casi."
+        ],
+        [
+         "Si sale mal",
+         "Un número grande abajo a la izquierda: enfriadores degradados que el modelo deja trabajando."
+        ],
+        [
+         "Para qué sirve",
+         "Contar por separado los dos errores, porque no cuestan lo mismo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Importancia de cada sensor en el árbol",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-2.png",
+       "x": "Qué sensores usa de verdad el árbol para decidir.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por cada sensor que aparece en alguna pregunta del árbol. Los sensores que no usa no aparecen."
+        ],
+        [
+         "Cómo se lee",
+         "Una barra casi del 100 % significa que el árbol decide casi solo con ese sensor."
+        ],
+        [
+         "Si sale bien",
+         "Varios sensores con peso repartido: la decisión no depende de uno solo."
+        ],
+        [
+         "Si sale mal",
+         "Un solo sensor domina, como aquí (CE pesa el 100 %): si falla o se calibra mal, el modelo se hunde. En el paso 7 lo probaremos."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar dependencias peligrosas de un único sensor."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -41337,6 +42608,47 @@
        "x": "Sensores usados                Exactitud  Falsas alarmas  No detectados\nTodos los sensores                 99.8%               0              1\nSin CE ni CP                      100.0%               0              0\nSin CE, CP ni temperaturas         99.3%               1              2\nSolo CE                            99.8%               0              1"
       },
       {
+       "t": "h",
+       "x": "📈 Errores según los sensores disponibles",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-1.png",
+       "x": "Cada barra es un grupo de sensores; se cuentan los errores en la prueba.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuatro barras, una por grupo de sensores. La altura es el número total de errores en la prueba, dividido en falsas alarmas (naranja) y fallos no detectados (azul)."
+        ],
+        [
+         "Cómo se lee",
+         "Si al quitar sensores la barra casi no sube, el modelo no depende de ellos. Si se dispara, dependía de ese sensor."
+        ],
+        [
+         "Si sale bien",
+         "Barras bajas y parecidas aunque se quiten CE, CP y temperaturas: el estado se reconoce de varias maneras."
+        ],
+        [
+         "Si sale mal",
+         "Una barra que se dispara al quitar un sensor: modelo frágil."
+        ],
+        [
+         "Para qué sirve",
+         "Comprobar que el modelo no depende de un solo sensor «virtual»."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "La fila «Sin CE, CP ni temperaturas»",
        "leer": "Compara con la primera fila.",
@@ -41637,6 +42949,47 @@
       {
        "t": "salida",
        "x": "Modelo (5 grupos de configuraciones)   Exactitud  Falsas alarmas  No detectados\nÁrbol (profundidad 3)                      99.1%              13              7\nRegresión logística                        99.9%               1              1\nRandom Forest                              99.3%               8              7\n\nLínea base («siempre degradado»): 66.4%"
+      },
+      {
+       "t": "h",
+       "x": "📈 Errores de cada modelo validando por configuraciones",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-1.png",
+       "x": "Cada configuración del banco se examina entera, sin haberla visto al entrenar.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por modelo con sus errores totales, repartidos entre falsas alarmas y fallos no detectados."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más baja la barra, mejor. Fíjate en el color: dos modelos con los mismos errores pueden fallar en cosas distintas."
+        ],
+        [
+         "Si sale bien",
+         "Barras muy bajas y parecidas: casi da igual el modelo, el problema es muy separable."
+        ],
+        [
+         "Si sale mal",
+         "Un modelo con muchos más fallos no detectados: peligroso aunque su exactitud parezca buena."
+        ],
+        [
+         "Para qué sirve",
+         "Elegir modelo mirando los errores, no solo el porcentaje de acierto."
+        ]
+       ],
+       "gr": 1
       },
       {
        "t": "leer",
@@ -41950,6 +43303,88 @@
        "x": "Árbol, 100 repartos al azar: media 99.9%, mínimo 99.5%, máximo 100.0%\nÁrbol, validación por configuraciones: 99.1%\n\nErrores del árbol (validación por configuraciones) según el estado real del enfriador:\nenfriador\ncasi fallo (3)     1\nreducida (20)      6\nplena (100)       13"
       },
       {
+       "t": "h",
+       "x": "📈 Repartos al azar frente a validación por configuraciones",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-1.png",
+       "x": "Cada barra cuenta repartos con ese acierto; la línea es la validación por configuraciones.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un histograma con el acierto de 100 repartos al azar. La línea de puntos es el acierto validando por configuraciones."
+        ],
+        [
+         "Cómo se lee",
+         "Si la línea cae a la izquierda de casi todas las barras, el reparto al azar es más optimista que la validación honesta."
+        ],
+        [
+         "Si sale bien",
+         "La línea dentro del grupo de barras: ambos métodos coinciden."
+        ],
+        [
+         "Si sale mal",
+         "La línea claramente por debajo, como aquí: el reparto al azar daba una imagen demasiado buena."
+        ],
+        [
+         "Para qué sirve",
+         "Cuantificar cuánto se infla el resultado al repartir mal."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde se equivoca el árbol",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-2.png",
+       "x": "Errores según el estado real del enfriador.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por estado real del enfriador con cuántos ciclos de ese estado clasificó mal el árbol."
+        ],
+        [
+         "Cómo se lee",
+         "El estado con la barra más alta es donde el modelo falla más. Los fallos en «reducida» suelen ser los más difíciles porque están cerca de sano."
+        ],
+        [
+         "Si sale bien",
+         "Errores casi inexistentes en todos los estados."
+        ],
+        [
+         "Si sale mal",
+         "Errores concentrados en el estado «casi fallo»: sería el peor sitio, porque es el más peligroso."
+        ],
+        [
+         "Para qué sirve",
+         "Saber dónde mirar para mejorar el modelo o desconfiar de él."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "Los errores por estado",
        "leer": "Mira cuántos son del enfriador en casi fallo.",
@@ -42240,6 +43675,47 @@
       {
        "t": "salida",
        "x": "Un ciclo del banco (CE = 27.4 %, TS1 = 45.9 °C)\nEstado real del enfriador: 20 -> predicción: degradado\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿puede decirse si el enfriador de un banco hidráulico está degradado a partir de los sensores de un ciclo?\n2. Datos: 2205 ciclos de un banco de pruebas real, con 17 sensores resumidos en su media; el 66% tiene el enfriador degradado.\n3. Resultado: un árbol de profundidad 3 acierta el 99.8% de la prueba y el 99.1% validado por configuraciones, frente al 66% de decir siempre «degradado».\n4. Limitaciones: es un banco de pruebas con fallos provocados, no un circuito en servicio; el sensor CE casi mide lo que se quiere predecir.\n5. Conclusión: para un problema tan separable la clave no es el modelo sino validar bien (por configuraciones) y contar falsas alarmas y fallos no detectados."
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde cae el ciclo nuevo respecto al umbral del árbol",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g10-1.png",
+       "x": "Histograma del sensor CE por estado y el valor del ciclo clasificado.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos montañas: los ciclos sanos (verde) y degradados (naranja) según el sensor CE. La línea de puntos es el corte del árbol y la azul es el ciclo nuevo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira a qué lado del corte cae la línea azul: de ese lado está la decisión. Cuanto más lejos del corte, más segura."
+        ],
+        [
+         "Si sale bien",
+         "Línea azul lejos del corte, en medio de una montaña: decisión clara."
+        ],
+        [
+         "Si sale mal",
+         "Línea azul pegada al corte: caso dudoso, convendría revisarlo."
+        ],
+        [
+         "Para qué sirve",
+         "Ver la decisión como lo que es: una posición respecto a una regla."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -42804,6 +44280,47 @@
       {
        "t": "salida",
        "x": "Lotes y columnas: (1567, 592)   sensores: 590\nFechas: 2008-07-19 a 2008-10-17\nLotes con fallo: 104 (6.6%)   sin fallo: 1463\nValores vacíos: 4.5% del total\nSensores con más de la mitad de valores vacíos: 28\nSensores que no cambian nunca (constantes): 116\nFilas repetidas: 0\nComprobación superada"
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué parte de cada sensor está vacía",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g2-1.png",
+       "x": "Cada punto es un sensor, ordenados de menos a más vacío.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una curva con los 590 sensores colocados de izquierda a derecha, del que tiene menos huecos al que tiene más. La altura es el porcentaje de valores vacíos."
+        ],
+        [
+         "Cómo se lee",
+         "La parte plana al principio son sensores completos. Lo que sube por encima de la línea naranja son sensores casi inservibles."
+        ],
+        [
+         "Si sale bien",
+         "Casi todos los sensores en la parte baja: se puede trabajar con ellos."
+        ],
+        [
+         "Si sale mal",
+         "Muchos sensores por encima de la línea: habría que descartarlos o hacer algo con ellos."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir cómo tratar los sensores vacíos antes de modelar."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -43136,6 +44653,88 @@
        "x": "Lotes y fallos por mes:\n         lotes  fallos  % fallos\nfecha                           \n2008-07     63      14      22.2\n2008-08    555      51       9.2\n2008-09    590      17       2.9\n2008-10    359      22       6.1\n\nLos 5 sensores más correlacionados con el fallo (valor absoluto):\ns059    0.156\ns103    0.151\ns510    0.132\ns348    0.131\ns431    0.120\nCon 590 sensores y 104 fallos, una correlación así de baja se obtiene también por azar:\n   la mejor correlación con etiquetas barajadas al azar: 0.085 de media (20 intentos)"
       },
       {
+       "t": "h",
+       "x": "📈 Porcentaje de lotes con fallo, mes a mes",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-1.png",
+       "x": "El proceso cambia con el tiempo: el porcentaje de fallos baja y sube.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por mes con el porcentaje de lotes que fallaron, el número de lotes de ese mes y una línea con la media de todo el periodo."
+        ],
+        [
+         "Cómo se lee",
+         "Compara cada barra con la línea de puntos. Si las barras fueran parecidas, el proceso sería estable."
+        ],
+        [
+         "Si sale bien",
+         "Barras parecidas entre sí: un modelo del pasado vale para el futuro."
+        ],
+        [
+         "Si sale mal",
+         "Barras muy distintas (aquí de un 22 % a un 3 %): el proceso cambia y un modelo entrenado con el pasado puede fallar en el futuro."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar la deriva del proceso, uno de los mayores enemigos de estos modelos."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Los 20 sensores más correlacionados con el fallo, frente al azar",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-2.png",
+       "x": "Las barras reales apenas superan la línea del azar.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por cada uno de los 20 sensores más correlacionados con el fallo. La línea naranja es la correlación más alta que se obtendría con fallos inventados."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras que sobresalen claramente de la línea naranja serían señal real. Las que apenas la tocan pueden ser casualidad."
+        ],
+        [
+         "Si sale bien",
+         "Varias barras muy por encima de la línea: hay sensores con una relación fuerte."
+        ],
+        [
+         "Si sale mal",
+         "Barras que apenas pasan de la línea, como aquí: casi no hay señal individual en ningún sensor."
+        ],
+        [
+         "Para qué sirve",
+         "Calibrar las expectativas: cuánto se puede esperar de ningún modelo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "La comparación con las etiquetas barajadas",
        "leer": "Compara 0,156 con 0,085.",
@@ -43451,6 +45050,47 @@
       {
        "t": "salida",
        "x": "Entrenamiento: 1096 lotes (2008-07-19 a 2008-09-26), fallos: 7.1%\nPrueba:        471 lotes (2008-09-26 a 2008-10-17), fallos: 5.5% (26 lotes)\n\nSi decimos siempre «sin fallo»: acierto 94.5%, recall 0 % (no detecta ningún fallo)\nPrecisión media (AP) de adivinar al azar: 0.055   AUC de adivinar al azar: 0.500"
+      },
+      {
+       "t": "h",
+       "x": "📈 Fallos a lo largo del tiempo y dónde cortamos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g4-1.png",
+       "x": "Porcentaje de fallos en ventanas de 100 lotes; la línea separa pasado y futuro.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una línea con el porcentaje de fallos de los últimos 100 lotes en cada fecha. A la derecha de la línea de puntos, la zona de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Fíjate en cuánto sube y baja la línea y en si la zona de prueba tiene un nivel parecido al del entrenamiento."
+        ],
+        [
+         "Si sale bien",
+         "Una línea casi plana: pasado y futuro se parecen y el examen es justo."
+        ],
+        [
+         "Si sale mal",
+         "Una línea que cambia mucho: el examen es más difícil que el entrenamiento, y eso es lo realista."
+        ],
+        [
+         "Para qué sirve",
+         "Entender por qué se prueba con las fechas más recientes y qué cambia en ellas."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -43744,6 +45384,47 @@
       {
        "t": "salida",
        "x": "Sensores al empezar: 590\nSensores tras quitar los constantes (con el entrenamiento): 468\nMedia de la primera columna: entrenamiento -0.0 | prueba 0.132  (en la prueba no tiene por qué ser 0)"
+      },
+      {
+       "t": "h",
+       "x": "📈 La media de cada sensor en la prueba tras preparar",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-1.png",
+       "x": "Si todo fuera igual al entrenamiento, todas valdrían 0.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un histograma con la media de cada uno de los 468 sensores en los lotes de prueba, tras prepararlos con lo aprendido en el entrenamiento."
+        ],
+        [
+         "Cómo se lee",
+         "Si pasado y futuro fueran iguales, todas las barras estarían pegadas a 0. Cuanto más se separan, más ha cambiado el proceso."
+        ],
+        [
+         "Si sale bien",
+         "Una montaña estrecha centrada en 0."
+        ],
+        [
+         "Si sale mal",
+         "Una montaña ancha, o sensores acumulados en el borde de ±3, como aquí: varios sensores del futuro no se comportan como los del pasado."
+        ],
+        [
+         "Para qué sirve",
+         "Ver con datos la deriva y comprobar que el preparado no usó la prueba (si la usara, estaría centrada en 0)."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
@@ -44031,6 +45712,47 @@
       {
        "t": "salida",
        "x": "Regresión logística con todos los sensores:\n   AUC en la prueba: 0.596   (azar = 0.500)\n   Precisión media (AP): 0.069   (azar = 0.055)\n   AUC en el entrenamiento: 0.973  <- el modelo se aprende el pasado y no generaliza"
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva ROC: entrenamiento frente a prueba",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-1.png",
+       "x": "El modelo brilla con lo que ya vio y casi no supera al azar con lo nuevo.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos curvas ROC del mismo modelo: una con los lotes con los que se entrenó (verde) y otra con los lotes del futuro (naranja), más la diagonal del azar."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más se despega una curva de la diagonal hacia arriba a la izquierda, mejor. Compara la distancia entre la verde y la naranja: es el sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Las dos curvas juntas y por encima de la diagonal."
+        ],
+        [
+         "Si sale mal",
+         "Verde casi perfecta y naranja pegada a la diagonal, como aquí: el modelo memorizó el pasado."
+        ],
+        [
+         "Para qué sirve",
+         "Ver el sobreajuste de un vistazo."
+        ]
+       ],
+       "gr": 1
       },
       {
        "t": "leer",
@@ -44338,6 +46060,47 @@
        "x": "Los 20 mejores sensores, elegidos dentro del entrenamiento:\n   AUC en la prueba: 0.620   AP: 0.117\n\nCon fallos inventados al azar (no hay nada que aprender, AUC esperado = 0,5):\n   eligiendo sensores con todos los datos (trampa): AUC 0.608\n   eligiendo sensores dentro de cada trozo (bien):  AUC 0.492"
       },
       {
+       "t": "h",
+       "x": "📈 La trampa de elegir sensores con todos los datos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-1.png",
+       "x": "Con fallos inventados, el AUC correcto es 0,5.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos barras: el AUC que sale con fallos inventados al azar cuando se eligen los sensores con todos los datos (trampa) y cuando se eligen dentro de cada trozo de validación (bien)."
+        ],
+        [
+         "Cómo se lee",
+         "Como los fallos son inventados, lo correcto es 0,5. Cualquier barra por encima de la línea es una ilusión."
+        ],
+        [
+         "Si sale bien",
+         "Las dos barras en 0,5, o muy cerca: nada que aprender, y así lo dice el método."
+        ],
+        [
+         "Si sale mal",
+         "Una barra claramente por encima de 0,5, como la de la trampa: el método hace creer que hay señal donde no la hay."
+        ],
+        [
+         "Para qué sirve",
+         "Entender la fuga en la selección de variables, la trampa más común en datos con muchas columnas."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "Las dos últimas líneas",
        "leer": "Compara 0,608 y 0,492.",
@@ -44638,6 +46401,47 @@
       {
        "t": "salida",
        "x": "Modelo (prueba = futuro)            AUC      AP\nLogística, todos los sensores     0.596   0.069\nLogística, 20 mejores sensores    0.620   0.117\nRandom Forest                     0.490   0.060\nGradient Boosting                 0.597   0.076\nAzar                              0.500   0.055"
+      },
+      {
+       "t": "h",
+       "x": "📈 AUC y precisión media de cada modelo",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-1.png",
+       "x": "Las líneas punteadas son lo que daría el azar.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos paneles con los cuatro modelos. A la izquierda, el AUC; a la derecha, la precisión media. La línea de puntos marca el azar."
+        ],
+        [
+         "Cómo se lee",
+         "Una barra que no pasa de la línea es un modelo que no mejora el azar. Compara cuánto sobresale la mejor."
+        ],
+        [
+         "Si sale bien",
+         "Barras claramente a la derecha de la línea."
+        ],
+        [
+         "Si sale mal",
+         "Barras pegadas a la línea o por debajo, como el Random Forest: no ha encontrado nada útil."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si algún modelo aporta de verdad y no quedarse con el más complicado."
+        ]
+       ],
+       "gr": 1
       },
       {
        "t": "leer",
@@ -44966,6 +46770,88 @@
        "x": "AUC con reparto al azar (validación cruzada de 5 trozos): 0.720\nAUC separando por fechas (entrenar con el pasado, probar con el futuro): 0.620\n\nAUC de la prueba con intervalo del 95 %: de 0.49 a 0.75  (con solo 26 fallos en la prueba)\n\nRevisando el 20 % de lotes más sospechosos (94 lotes) se encuentran 12 de 26 fallos;\nal azar se encontrarían unos 5.2."
       },
       {
+       "t": "h",
+       "x": "📈 Intervalo del AUC por remuestreo",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-1.png",
+       "x": "Con solo 26 fallos, el AUC podría ser bastante distinto.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un histograma con 1.000 AUC calculados remuestreando los lotes de la prueba. La zona verde es el intervalo del 95 %; la línea negra, el azar."
+        ],
+        [
+         "Cómo se lee",
+         "Si la zona verde incluye la línea del azar, no podemos descartar que el modelo no sepa nada."
+        ],
+        [
+         "Si sale bien",
+         "La zona verde claramente a la derecha de la línea negra."
+        ],
+        [
+         "Si sale mal",
+         "La zona verde cruza la línea negra, como aquí: hay indicios, no pruebas."
+        ],
+        [
+         "Para qué sirve",
+         "Contar el resultado con su incertidumbre."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Fallos encontrados al revisar los lotes más sospechosos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-2.png",
+       "x": "Si se revisan primero los lotes que el modelo marca como más sospechosos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una curva con el porcentaje de fallos hallados (vertical) según el porcentaje de lotes revisados (horizontal), revisando primero los que el modelo considera más sospechosos. La diagonal es revisar al azar."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más se despega la curva de la diagonal hacia arriba, más útil es el modelo para priorizar. El punto naranja marca el 20 % de lotes."
+        ],
+        [
+         "Si sale bien",
+         "Una curva muy por encima de la diagonal desde el principio."
+        ],
+        [
+         "Si sale mal",
+         "Una curva pegada a la diagonal: revisar con el modelo no sería mejor que revisar al azar."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el AUC a lo que importa en la fábrica: cuántos fallos se encuentran revisando solo una parte."
+        ]
+       ],
+       "gr": 1
+      },
+      {
        "t": "leer",
        "ver": "Intervalo y revisión del 20 %",
        "leer": "Compara el intervalo con los 12 de 26.",
@@ -45256,6 +47142,47 @@
       {
        "t": "salida",
        "x": "Un lote de la prueba (fecha 2008-09-26): probabilidad de fallo según el modelo 9%  (fallo real: 0)\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿pueden 590 sensores de una fábrica de chips anticipar qué lotes fallarán?\n2. Datos: 1567 lotes de tres meses, con 104 fallos (6.6%), un 4.5% de valores vacíos y 116 sensores constantes.\n3. Resultado: entrenando con el pasado y probando con el futuro, el mejor modelo apenas supera al azar (AUC 0.62 frente a 0,50, con un intervalo de 0.49 a 0.75).\n4. Limitaciones: solo 26 fallos en la prueba, un periodo corto, sensores anónimos y un proceso que cambia con el tiempo.\n5. Conclusión: aquí lo importante es no engañarse: seleccionar sensores con todos los datos o repartir al azar hacía parecer que había señal donde apenas la hay."
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde cae el lote de ejemplo entre los lotes de la prueba",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g10-1.png",
+       "x": "Histograma de las probabilidades de fallo y posición del lote de ejemplo.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos montañas con las probabilidades que da el modelo a los lotes de prueba: verde para los que no fallaron y naranja para los que sí. La línea negra es el lote de ejemplo."
+        ],
+        [
+         "Cómo se lee",
+         "Si el modelo separara bien, la montaña naranja estaría claramente a la derecha de la verde. Aquí se solapan casi del todo, y el lote de ejemplo queda en la zona mezclada."
+        ],
+        [
+         "Si sale bien",
+         "Montañas separadas: una probabilidad alta significaría casi seguro fallo."
+        ],
+        [
+         "Si sale mal",
+         "Montañas superpuestas, como aquí: ninguna probabilidad es concluyente y el modelo solo sirve para ordenar y priorizar."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué fiabilidad tiene realmente la probabilidad que da el modelo."
+        ]
+       ],
+       "gr": 1
       }
      ]
     },
