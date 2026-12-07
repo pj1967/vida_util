@@ -3508,7 +3508,7 @@
           {
             "k": "aplicacion",
             "e": "cumple",
-            "n": "El paso final explica qué faltaría para usarlo en un circuito real."
+            "n": "El paso final explica qué faltaría para usarlo en un caso real."
           }
         ]
       }
@@ -3730,24 +3730,25 @@
     {
       "id": "fallos-semiconductores",
       "titulo": "Fallos en fabricación de semiconductores",
-      "estado": "idea",
+      "estado": "proximo",
       "area": "ingeniería",
       "tipo": "Clasificación",
       "tecnica": "Selección de variables y clases desequilibradas",
-      "descripcion": "Predecir fallos de producción con cientos de sensores y muy pocos fallos.",
+      "descripcion": "Intentar anticipar qué lotes de chips fallarán a partir de 590 sensores, y aprender a no engañarse: selección de variables sin fugas, validación por fechas e incertidumbre.",
       "dataset": {
-        "nombre": "SECOM (UCI)",
+        "nombre": "SECOM (UCI nº 179), McCann y Johnston (2008)",
         "url": "https://archive.ics.uci.edu/dataset/179/secom",
-        "verificado": false
+        "verificado": true
       },
-      "objetivo": "Aprender a manejar muchas variables, huecos y pocos casos positivos.",
-      "datos": "Medidas reales de un proceso de fabricación de semiconductores.",
+      "objetivo": "Un caso difícil de clasificación: preparar sin fugas, elegir sensores dentro de la validación, separar por fechas y contar con honestidad un resultado modesto.",
+      "datos": "1.567 lotes de una fábrica de semiconductores (julio a octubre de 2008) con 590 sensores anónimos, la fecha y si el lote falló la prueba final; 104 fallos (6,6 %), 4,5 % de valores vacíos, 116 sensores constantes.",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "Precisión, recall y F1.",
+      "metrica": "AUC y precisión media (AP) frente al azar (0,5 y 0,055), con intervalo por bootstrap y fallos hallados al revisar el 20 % más sospechoso.",
       "esquema": [
         "Cargar y tratar los valores que faltan.",
         "Quitar variables inútiles.",
@@ -3755,10 +3756,12 @@
         "Evaluar con validación cruzada.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Datos anónimos: no se sabe qué mide cada sensor.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Mejor modelo: logística con 20 sensores, AUC 0,620 y AP 0,117 en el futuro (intervalo del 95 % de 0,49 a 0,75, con solo 26 fallos). Random Forest 0,490 y Gradient Boosting 0,597. Repartir al azar da 0,72, más optimista. Con fallos inventados, elegir sensores con todos los datos da 0,608 frente a 0,492 bien hecho. Revisando el 20 % de lotes más sospechosos se hallan 12 de 26 fallos (azar: unos 5).",
+      "limitaciones": "Solo tres meses, 26 fallos en la prueba y un proceso que cambia (22 % de fallos en julio, 2,9 % en septiembre). Sensores anónimos. El intervalo incluye el azar: hay indicios, no pruebas. Serviría para priorizar revisiones, no para decidir.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallos-semiconductores.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallos-semiconductores.ipynb"
+      },
       "noticias_palabras": [
         "semiconductor",
         "manufactur",
@@ -3766,8 +3769,171 @@
       ],
       "bloque": "clasificacion",
       "nivel": "avanzado",
-      "tiempo": "2 h 30 min",
-      "dificultad": 3
+      "tiempo": "2 h 30",
+      "dificultad": 5,
+      "metodo": "Pipeline (imputación, escalado, selección de 20 sensores) con regresión logística, Random Forest y Gradient Boosting, validado entrenando con el 70 % más antiguo y probando con el 30 % más reciente.",
+      "flujo": {
+        "entrada": [
+          "🌡️",
+          "17 sensores",
+          "entradas · presión, caudal, temperatura"
+        ],
+        "modelo": [
+          "🌳",
+          "Árbol",
+          "una regla legible"
+        ],
+        "salida": [
+          "🛠️",
+          "Sano o degradado",
+          "salida · estado del enfriador"
+        ]
+      },
+      "registros": "1.567 lotes reales · UCI",
+      "conclusion": "En SECOM casi no hay señal: el mejor modelo apenas supera al azar (AUC 0,62, con un intervalo que lo incluye). El valor está en el método: preparar sin fugas, elegir sensores dentro de la validación, separar por fechas y contar el resultado con su incertidumbre.",
+      "graficos_texto": [],
+      "pasos": [
+        {
+          "titulo": "Cuando casi no hay señal: fallos en una fábrica de chips",
+          "que": "Entender el problema, la fuga en la selección de sensores y la validación por fechas.",
+          "como": "Explicación sin código: 590 sensores, 104 fallos y plan de diez pasos.",
+          "porque": "Con pocos fallos y muchas variables es fácil engañarse.",
+          "para": "Llegar al código sabiendo que el resultado será modesto."
+        },
+        {
+          "titulo": "Cargar los datos y comprobarlos",
+          "que": "Cargar los lotes ordenados por fecha y comprobar vacíos y constantes.",
+          "como": "pd.read_csv con parse_dates, isna, nunique y assert.",
+          "porque": "Con 590 sensores los problemas de datos son la norma.",
+          "para": "1.567 lotes, 116 sensores constantes, 28 muy vacíos."
+        },
+        {
+          "titulo": "Explorar: fallos mes a mes y señales por azar",
+          "que": "Ver los fallos mes a mes y las correlaciones frente al azar.",
+          "como": "groupby por mes y corrwith con etiquetas barajadas.",
+          "porque": "Si el proceso cambia, el pasado puede no valer para el futuro.",
+          "para": "22 % de fallos en julio y 2,9 % en septiembre; mejor correlación 0,156 frente a 0,085 del azar."
+        },
+        {
+          "titulo": "Separar pasado y futuro, y la línea base",
+          "que": "Separar pasado y futuro y fijar la línea base.",
+          "como": "Corte por posición en datos ordenados por fecha.",
+          "porque": "En la fábrica solo se conoce el pasado.",
+          "para": "1.096 lotes de entrenamiento, 471 de prueba con 26 fallos."
+        },
+        {
+          "titulo": "Preparar los datos sin hacer trampa",
+          "que": "Preparar los datos dentro de un pipeline, sin fugas.",
+          "como": "SimpleImputer, VarianceThreshold y StandardScaler ajustados al entrenamiento.",
+          "porque": "Preparar también aprende y puede filtrar el futuro.",
+          "para": "De 590 a 468 sensores."
+        },
+        {
+          "titulo": "Un primer modelo: regresión logística",
+          "que": "Entrenar una regresión logística y medirla en el futuro.",
+          "como": "LogisticRegression con pesos de clase y C = 0,01.",
+          "porque": "Con más sensores que fallos el entrenamiento miente.",
+          "para": "AUC 0,973 en entrenamiento y 0,596 en prueba."
+        },
+        {
+          "titulo": "Elegir sensores sin hacer trampa",
+          "que": "Elegir 20 sensores y demostrar la trampa con fallos inventados.",
+          "como": "SelectKBest dentro del pipeline frente a fuera.",
+          "porque": "Elegir variables con todos los datos crea señal de la nada.",
+          "para": "Con fallos inventados: 0,608 con trampa y 0,492 bien hecho."
+        },
+        {
+          "titulo": "Comparar modelos",
+          "que": "Comparar cuatro modelos con el azar.",
+          "como": "Logística, Random Forest y Gradient Boosting.",
+          "porque": "Con poca señal el modelo complejo no gana.",
+          "para": "Mejor logística con 20 sensores (AUC 0,620); Random Forest 0,490."
+        },
+        {
+          "titulo": "Azar frente a fechas, e incertidumbre",
+          "que": "Comparar azar y fechas, poner intervalo y traducir a la práctica.",
+          "como": "Validación cruzada, bootstrap y revisión del 20 % más sospechoso.",
+          "porque": "Con 26 fallos hay mucha incertidumbre.",
+          "para": "AUC 0,72 al azar frente a 0,62 por fechas; IC 0,49 a 0,75; 12 de 26 fallos en el 20 %."
+        },
+        {
+          "titulo": "Un lote nuevo y resumen en cinco frases",
+          "que": "Puntuar un lote y resumir en cinco frases.",
+          "como": "predict_proba y resumen.",
+          "porque": "Un informe honesto cuenta lo que se encontró y lo que no.",
+          "para": "Texto listo para el informe."
+        }
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": "Entrenamiento con el pasado y prueba con el futuro, sin repartir al azar."
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Prueba temporal (el 30 % más reciente), preparación y selección de sensores dentro del pipeline, y demostración de la fuga con fallos inventados."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": "Cuatro modelos frente al azar y frente al reparto aleatorio."
+          },
+          {
+            "k": "interpretacion",
+            "e": "parcial",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": "Dice que el intervalo incluye el azar, que hay 26 fallos y que el proceso cambia."
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "cumple",
+            "n": "El paso final explica qué faltaría para usarlo en un caso real."
+          }
+        ]
+      }
     },
     {
       "id": "mlp-digitos",
