@@ -47339,5 +47339,3618 @@
     ]
    }
   }
+ },
+ "estado-circuito-hidraulico": {
+  "1": {
+   "titulo": "Cuatro componentes, cuatro diagnósticos: el estado de un circuito hidráulico",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "Un banco hidráulico real con cuatro componentes que se pueden degradar. Un proyecto para aprender a diagnosticar varios componentes a la vez y, sobre todo, a no fiarse de un resultado que depende de cómo se valida.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: ¿qué componente está fallando?"
+    },
+    {
+     "t": "p",
+     "x": "Un circuito hidráulico mueve aceite a presión para accionar máquinas. Tiene un enfriador que baja la temperatura del aceite, una válvula que conmuta, una bomba que puede perder aceite por fugas y un acumulador que guarda presión. Si uno se degrada, la máquina sigue funcionando un tiempo pero cada vez peor. La pregunta: ¿pueden los sensores decir cuál de los cuatro componentes está degradado?"
+    },
+    {
+     "t": "p",
+     "x": "Los datos vienen de un banco de pruebas real (UCI nº 447; Helwig, Pignanelli y Schütze, 2015). Se repitió un ciclo de trabajo de 60 segundos con distintas combinaciones de estados de los cuatro componentes, y se midieron 17 sensores. Cada ciclo se resume aquí en una fila con la media de cada sensor."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Componente",
+      "Estados medidos",
+      "Qué es «degradado»"
+     ],
+     "filas": [
+      [
+       "Enfriador",
+       "3, 20 y 100 (eficiencia, %)",
+       "Menos de 100"
+      ],
+      [
+       "Válvula",
+       "73, 80, 90 y 100 (conmutación, %)",
+       "Menos de 100"
+      ],
+      [
+       "Bomba",
+       "0, 1 y 2 (fuga)",
+       "Más de 0"
+      ],
+      [
+       "Acumulador",
+       "90, 100, 115 y 130 (presión, bar)",
+       "Menos de 130"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Lo que hace diferente a este proyecto"
+    },
+    {
+     "t": "p",
+     "x": "Primera diferencia: no hay una sola respuesta, sino cuatro, una por componente. Segunda: unos componentes son fáciles y otros muy difíciles, y hay que descubrir cuáles. Tercera: cada combinación de estados de los cuatro componentes es una configuración del banco, y un mismo modelo se evalúa de dos maneras: repartiendo los ciclos al azar o dejando configuraciones enteras fuera del entrenamiento. El resultado cambia muchísimo, y ese contraste es el corazón del proyecto."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Diagnosticar el estado de cuatro componentes con los sensores de cada ciclo."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Un modelo por componente, y comparar validarlo al azar frente a por configuraciones."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Un acierto del 99 % puede ser una ilusión si la validación regala información."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender a medir si un modelo funcionaría con casos que nunca ha visto."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Un banco de pruebas no es un circuito real",
+     "x": "Los fallos están provocados a propósito y cada ciclo se repite en un entorno controlado. Sirve para aprender la técnica, no para prometer resultados en un circuito en servicio."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Métricas que usaremos",
+     "x": "La exactitud (de cada 100 ciclos, cuántos acierta) y la línea base (lo que acertaría un modelo tonto que dice siempre lo más frecuente). Además, falsas alarmas (sano marcado como degradado) y fallos no detectados (degradado dado por sano), y el F1 medio cuando hay varias clases."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar, definir un objetivo por componente y ver qué sensores los delatan."
+      ],
+      [
+       "4",
+       "Separar por configuraciones y fijar la línea base de cada componente."
+      ],
+      [
+       "5 y 6",
+       "Regresión logística y árboles de decisión, uno por componente."
+      ],
+      [
+       "7",
+       "Estados concretos: clasificación con varias clases."
+      ],
+      [
+       "8 y 9",
+       "Validar al azar frente a por configuraciones; condiciones estables y curva de aprendizaje."
+      ],
+      [
+       "10",
+       "Diagnóstico de un ciclo nuevo y resumen en cinco frases."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Gráficos",
+     "x": "Desde este proyecto, cada paso incluye gráficos del comportamiento del modelo, con una tabla que explica qué se ve, cómo se lee, qué significa que salga bien o mal y para qué sirve."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué componentes tiene el banco?",
+      "ok": "Enfriador, válvula, bomba y acumulador",
+      "mal": [
+       "Motor, rueda y freno",
+       "Solo el enfriador",
+       "Pantalla y teclado"
+      ],
+      "exp": "Cuatro componentes."
+     },
+     {
+      "q": "¿Cuántos sensores se usan?",
+      "ok": "17",
+      "mal": [
+       "4",
+       "590",
+       "2"
+      ],
+      "exp": "Presiones, caudales, temperaturas y más."
+     },
+     {
+      "q": "¿Qué es una configuración del banco?",
+      "ok": "Una combinación de estados de los cuatro componentes",
+      "mal": [
+       "Un ajuste del ordenador",
+       "Un sensor",
+       "Un gráfico"
+      ],
+      "exp": "144 configuraciones."
+     },
+     {
+      "q": "¿Cuántos modelos entrenamos?",
+      "ok": "Uno por componente",
+      "mal": [
+       "Uno solo",
+       "Cuatro mil",
+       "Ninguno"
+      ],
+      "exp": "Cuatro diagnósticos."
+     },
+     {
+      "q": "¿Qué es una falsa alarma?",
+      "ok": "Marcar como degradado algo que está sano",
+      "mal": [
+       "Dejar pasar un fallo",
+       "Un sensor roto",
+       "Un gráfico"
+      ],
+      "exp": "Revisión innecesaria."
+     },
+     {
+      "q": "¿Qué es un fallo no detectado?",
+      "ok": "Dar por sano algo que está degradado",
+      "mal": [
+       "Una falsa alarma",
+       "Un error de código",
+       "Un sensor nuevo"
+      ],
+      "exp": "El error peligroso."
+     },
+     {
+      "q": "¿Qué es la línea base?",
+      "ok": "El acierto de decir siempre lo más frecuente",
+      "mal": [
+       "El mejor modelo",
+       "El peor sensor",
+       "Un gráfico"
+      ],
+      "exp": "El suelo."
+     },
+     {
+      "q": "¿Qué contraste es el corazón del proyecto?",
+      "ok": "Validar al azar frente a validar por configuraciones",
+      "mal": [
+       "Rojo frente a azul",
+       "Logística frente a árbol",
+       "Gráficos frente a tablas"
+      ],
+      "exp": "Cambia muchísimo."
+     },
+     {
+      "q": "¿Por qué no se promete nada para un circuito real?",
+      "ok": "Porque es un banco de pruebas con fallos provocados",
+      "mal": [
+       "Porque es caro",
+       "Porque no hay datos",
+       "Porque es lento"
+      ],
+      "exp": "Es un entorno controlado."
+     },
+     {
+      "q": "¿Qué es «degradado» para el enfriador?",
+      "ok": "Una eficiencia menor de 100",
+      "mal": [
+       "Mayor de 100",
+       "Cualquier valor",
+       "Igual a 3"
+      ],
+      "exp": "100 es plena."
+     },
+     {
+      "q": "¿Qué mide el F1 medio?",
+      "ok": "Equilibrio entre precisión y recall, promediado entre clases",
+      "mal": [
+       "La velocidad",
+       "El número de sensores",
+       "El tamaño"
+      ],
+      "exp": "Para varias clases."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos y definir un objetivo por componente",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cargar los 2.205 ciclos y convertir el estado de cada componente en «sano» o «degradado»."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, comparaciones como df['enfriador'] < 100 y groupby(...).ngroup()."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Hay que decidir qué es degradado antes de ver ningún resultado."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener cuatro objetivos y 144 configuraciones para validar bien más adelante."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Comprobación",
+        "Resultado"
+       ],
+       "filas": [
+        [
+         "Ciclos y columnas",
+         "2.205 × 22"
+        ],
+        [
+         "Sensores",
+         "17 (presiones, caudales, temperaturas, vibración y tres «virtuales»)"
+        ],
+        [
+         "Valores vacíos y filas repetidas",
+         "0 y 0"
+        ],
+        [
+         "Configuraciones del banco",
+         "144"
+        ],
+        [
+         "Ciclos estables / inestables",
+         "756 / 1.449"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "% de ciclos degradados"
+       ],
+       "filas": [
+        [
+         "Enfriador",
+         "66,4 %"
+        ],
+        [
+         "Válvula",
+         "49,0 %"
+        ],
+        [
+         "Bomba (fuga)",
+         "44,6 %"
+        ],
+        [
+         "Acumulador",
+         "72,8 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Cada componente tiene su propia etiqueta. Convertimos cada una en un «sano» (0) o «degradado» (1) para tener cuatro problemas de sí o no. Además, calculamos la configuración de cada ciclo: la combinación de los cuatro estados. Los ciclos de una misma configuración se parecen mucho entre sí, y eso será clave en el paso 4."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Ojo con los porcentajes",
+       "x": "Aquí lo degradado es más frecuente que lo sano en tres de los cuatro componentes, al revés que en una fábrica real, porque el banco se probó adrede con muchos fallos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/enfriador-hidraulico.csv\"\ndf = pd.read_csv(URL)\nsensores = [c for c in df.columns if c.endswith(\"_media\")]\ncomponentes = [\"enfriador\", \"valvula\", \"bomba_fuga\", \"acumulador\"]\nprint(\"Ciclos y columnas:\", df.shape, \"  sensores:\", len(sensores))\nprint(\"Valores vacíos:\", int(df.isna().sum().sum()), \"   Filas repetidas:\", df.duplicated().sum())\nprint()\nfor c in componentes:\n    print(f\"{c:<11}\", df[c].value_counts().sort_index().astype(int).to_dict())\n\n# Un objetivo «degradado» (1) o «sano» (0) para cada componente\nobjetivos = {\n    \"enfriador\":  (df[\"enfriador\"] < 100).astype(int),     # 100 = eficiencia plena\n    \"valvula\":    (df[\"valvula\"] < 100).astype(int),       # 100 = conmutación óptima\n    \"bomba_fuga\": (df[\"bomba_fuga\"] > 0).astype(int),      # 0 = sin fuga\n    \"acumulador\": (df[\"acumulador\"] < 130).astype(int),    # 130 = presión óptima\n}\nprint()\nprint(\"Porcentaje de ciclos degradados de cada componente:\")\nfor c, y in objetivos.items():\n    print(f\"   {c:<11}{y.mean():>7.1%}\")\n\n# Cada combinación de estados de los cuatro componentes es una configuración del banco\ndf[\"config\"] = df.groupby(componentes).ngroup()\nprint()\nprint(\"Configuraciones distintas del banco:\", df[\"config\"].nunique())\nprint(\"Ciclos con condiciones estables:\", int(df[\"estable\"].sum()), \" inestables:\", int((df[\"estable\"] == 0).sum()))\nassert df[\"PS1_media\"].between(100, 200).all() and df[\"TS1_media\"].between(15, 60).all()\nprint(\"Comprobación superada\")\n\n# ===== Gráfico: Cuántos ciclos hay en cada estado de cada componente =====\nfig, axs = plt.subplots(1, 4, figsize=(13, 3.6))\nfor ax, c in zip(axs, componentes):\n    cuenta = df[c].value_counts().sort_index()\n    ax.bar([str(int(v)) for v in cuenta.index], cuenta.values, color=PAL[0])\n    for i, v in enumerate(cuenta.values): ax.text(i, v + 15, str(v), ha=\"center\", fontsize=9)\n    ax.set_title(c.replace(\"_\", \" \")); ax.set_ylim(0, 1350); ax.set_xlabel(\"Valor del estado\")\naxs[0].set_ylabel(\"Número de ciclos\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df[c] < 100",
+         "Comparación: da verdadero para los ciclos degradados."
+        ],
+        [
+         ".astype(int)",
+         "Convierte verdadero/falso en 1/0."
+        ],
+        [
+         "groupby(componentes).ngroup()",
+         "Un número de configuración para cada combinación de estados."
+        ],
+        [
+         "assert ...",
+         "Detiene el programa si algún sensor sale de su rango."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Ciclos y columnas: (2205, 22)   sensores: 17\nValores vacíos: 0    Filas repetidas: 0\n\nenfriador   {3.0: 732, 20.0: 732, 100.0: 741}\nvalvula     {73.0: 360, 80.0: 360, 90.0: 360, 100.0: 1125}\nbomba_fuga  {0.0: 1221, 1.0: 492, 2.0: 492}\nacumulador  {90.0: 808, 100.0: 399, 115.0: 399, 130.0: 599}\n\nPorcentaje de ciclos degradados de cada componente:\n   enfriador    66.4%\n   valvula      49.0%\n   bomba_fuga   44.6%\n   acumulador   72.8%\n\nConfiguraciones distintas del banco: 144\nCiclos con condiciones estables: 756  inestables: 1449\nComprobación superada"
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos ciclos hay en cada estado de cada componente",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g2-1.png",
+       "x": "Cuatro paneles, uno por componente; cada barra es un estado.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuatro paneles, uno por componente (enfriador, válvula, bomba, acumulador). En cada uno, una barra por cada estado en el que se probó y cuántos ciclos hay de él."
+        ],
+        [
+         "Cómo se lee",
+         "El valor de cada estado (100, 90, 73…) es un porcentaje de eficiencia, conmutación o presión: el más alto es el estado óptimo y los más bajos, los degradados."
+        ],
+        [
+         "Si sale bien",
+         "Cada componente con ejemplos suficientes de todos sus estados, como aquí (de 360 ciclos para arriba)."
+        ],
+        [
+         "Si sale mal",
+         "Estados con muy pocos ciclos: el modelo apenas los vería y los reconocería peor."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué hay que clasificar antes de empezar: no una etiqueta, sino cuatro."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ciclos y columnas",
+         "(2205, 22)"
+        ],
+        [
+         "Configuraciones",
+         "144"
+        ],
+        [
+         "Degradados del acumulador",
+         "72,8 %"
+        ],
+        [
+         "Comprobación",
+         "Comprobación superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos ciclos hay?",
+      "ok": "2.205",
+      "mal": [
+       "144",
+       "17",
+       "756"
+      ],
+      "exp": "Una fila por ciclo."
+     },
+     {
+      "q": "¿Cuántos sensores se usan?",
+      "ok": "17",
+      "mal": [
+       "4",
+       "22",
+       "144"
+      ],
+      "exp": "Medias del ciclo."
+     },
+     {
+      "q": "¿Cuántas configuraciones distintas hay?",
+      "ok": "144",
+      "mal": [
+       "17",
+       "2.205",
+       "4"
+      ],
+      "exp": "Combinaciones de los cuatro estados."
+     },
+     {
+      "q": "¿Qué componente tiene más ciclos degradados?",
+      "ok": "El acumulador (72,8 %)",
+      "mal": [
+       "La bomba",
+       "La válvula",
+       "El enfriador"
+      ],
+      "exp": "Casi tres de cada cuatro."
+     },
+     {
+      "q": "¿Y cuál menos?",
+      "ok": "La bomba (44,6 %)",
+      "mal": [
+       "El enfriador",
+       "El acumulador",
+       "La válvula"
+      ],
+      "exp": "Aun así, casi la mitad."
+     },
+     {
+      "q": "¿Qué es degradado para la bomba?",
+      "ok": "Con alguna fuga (más de 0)",
+      "mal": [
+       "Sin fuga",
+       "Un valor igual a 100",
+       "Un sensor roto"
+      ],
+      "exp": "0 es sin fuga."
+     },
+     {
+      "q": "¿Hay valores vacíos?",
+      "ok": "No, ninguno",
+      "mal": [
+       "Muchos",
+       "Algunos",
+       "Todos"
+      ],
+      "exp": "Datos completos."
+     },
+     {
+      "q": "¿Por qué hay tantos ciclos degradados?",
+      "ok": "Porque el banco se probó adrede con muchos fallos",
+      "mal": [
+       "Por un error",
+       "Por azar",
+       "Porque los sensores fallan"
+      ],
+      "exp": "Entorno de pruebas."
+     },
+     {
+      "q": "¿Cuántos ciclos son estables?",
+      "ok": "756",
+      "mal": [
+       "1.449",
+       "2.205",
+       "144"
+      ],
+      "exp": "Y 1.449 inestables."
+     },
+     {
+      "q": "¿Qué hace groupby(...).ngroup()?",
+      "ok": "Da un número a cada combinación de estados",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "La configuración."
+     },
+     {
+      "q": "¿Por qué importa la configuración?",
+      "ok": "Porque los ciclos de una misma se parecen mucho",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No importa"
+      ],
+      "exp": "Y afectará a la validación."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo no cuadra",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Suma"
+      ],
+      "exp": "Control de calidad."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: qué sensor delata a cada componente",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir qué sensores se mueven cuando cada componente se degrada."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "corrwith entre cada sensor y cada objetivo, en un mapa de calor."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Anticipa qué componentes serán fáciles y cuáles difíciles."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que el enfriador se delata con muchos sensores, y la válvula con ninguno."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "Sensores más correlacionados (valor absoluto)"
+       ],
+       "filas": [
+        [
+         "Enfriador",
+         "CE (0,96), CP (0,91), PS6 (0,90)"
+        ],
+        [
+         "Válvula",
+         "SE (0,24), FS1 (0,21), EPS1 (0,19)"
+        ],
+        [
+         "Bomba (fuga)",
+         "SE (0,48), FS1 (0,44), EPS1 (0,42)"
+        ],
+        [
+         "Acumulador",
+         "EPS1 (0,32), PS1 (0,28), PS2 (0,26)"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Estado de la válvula",
+        "Media de PS1",
+        "Desviación"
+       ],
+       "filas": [
+        [
+         "73",
+         "161,41",
+         "5,51"
+        ],
+        [
+         "80",
+         "161,21",
+         "5,36"
+        ],
+        [
+         "90",
+         "161,24",
+         "5,52"
+        ],
+        [
+         "100",
+         "159,72",
+         "3,67"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Para el enfriador hay muchos sensores con correlación de 0,8 o 0,9: casi cualquier sensor de temperatura lo delata. Para la válvula, la mejor correlación es 0,24: ningún sensor, por sí solo, cambia lo suficiente. Y el sensor PS1 mide casi lo mismo con la válvula en cualquier estado."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Anticipo",
+       "x": "Si un componente no se refleja en ningún sensor, es muy probable que ningún modelo lo reconozca bien. Lo comprobaremos en los pasos siguientes."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Qué sensores se mueven con el estado de cada componente? Correlación (valor absoluto) con cada objetivo\ncorr = pd.DataFrame({c: df[sensores].corrwith(y).abs() for c, y in objetivos.items()})\nprint(\"Los 3 sensores más correlacionados con cada componente degradado:\")\nfor c in componentes:\n    print(f\"   {c:<11}\", \", \".join(f\"{s.replace('_media', '')} ({v:.2f})\" for s, v in corr[c].sort_values(ascending=False).head(3).items()))\nprint()\nprint(\"Correlación más alta de cada componente:\")\nprint(corr.max().round(2).to_string())\nprint()\nprint(\"Presión del sensor PS1 según el estado de la válvula (media y desviación):\")\nprint(df.groupby(\"valvula\")[\"PS1_media\"].agg([\"mean\", \"std\"]).round(2).to_string())\n\n# ===== Gráfico: Qué sensores delatan a cada componente =====\nfig, ax = plt.subplots(figsize=(6.4, 7))\nim = ax.imshow(corr.values, cmap=\"Blues\", vmin=0, vmax=1, aspect=\"auto\")\nax.set_xticks(range(4)); ax.set_xticklabels([c.replace(\"_\", \"\\n\") for c in componentes])\nax.set_yticks(range(len(sensores))); ax.set_yticklabels([s.replace(\"_media\", \"\") for s in sensores])\nfor i in range(len(sensores)):\n    for j in range(4):\n        ax.text(j, i, f\"{corr.values[i, j]:.2f}\", ha=\"center\", va=\"center\", fontsize=8, color=\"white\" if corr.values[i, j] > .5 else \"black\")\nax.set_title(\"Correlación sensor - componente degradado\"); ax.grid(False); fig.colorbar(im, ax=ax, shrink=.6)\nplt.show()\n\n# ===== Gráfico: Un componente fácil y otro difícil =====\nfig, axs = plt.subplots(1, 2, figsize=(10.5, 3.8))\nest = sorted(df[\"bomba_fuga\"].unique())\nbp = axs[0].boxplot([df.loc[df[\"bomba_fuga\"] == e, \"FS1_media\"] for e in est], patch_artist=True, showfliers=False, medianprops={\"color\": \"black\"})\nfor caja, c in zip(bp[\"boxes\"], PAL): caja.set_facecolor(c); caja.set_alpha(.6)\naxs[0].set_xticks(range(1, len(est) + 1)); axs[0].set_xticklabels([\"sin fuga\", \"fuga leve\", \"fuga grave\"])\naxs[0].set_ylabel(\"FS1 (caudal; sin valores atípicos)\"); axs[0].set_title(\"Fugas de la bomba: se distinguen\")\nest = sorted(df[\"valvula\"].unique())\nbp = axs[1].boxplot([df.loc[df[\"valvula\"] == e, \"PS1_media\"] for e in est], patch_artist=True, showfliers=False, medianprops={\"color\": \"black\"})\nfor caja, c in zip(bp[\"boxes\"], PAL): caja.set_facecolor(c); caja.set_alpha(.6)\naxs[1].set_xticks(range(1, len(est) + 1)); axs[1].set_xticklabels([str(int(e)) for e in est])\naxs[1].set_xlabel(\"Estado de la válvula\"); axs[1].set_ylabel(\"PS1 (presión)\"); axs[1].set_title(\"Válvula: las cajas se pisan\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df[sensores].corrwith(y).abs()",
+         "Correlación de cada sensor con el objetivo, sin signo."
+        ],
+        [
+         "sort_values(ascending=False).head(3)",
+         "Los tres sensores más correlacionados."
+        ],
+        [
+         "groupby('valvula')['PS1_media'].agg(...)",
+         "Media y desviación de un sensor según el estado de la válvula."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Los 3 sensores más correlacionados con cada componente degradado:\n   enfriador   CE (0.96), CP (0.91), PS6 (0.90)\n   valvula     SE (0.24), FS1 (0.21), EPS1 (0.19)\n   bomba_fuga  SE (0.48), FS1 (0.44), EPS1 (0.42)\n   acumulador  EPS1 (0.32), PS1 (0.28), PS2 (0.26)\n\nCorrelación más alta de cada componente:\nenfriador     0.96\nvalvula       0.24\nbomba_fuga    0.48\nacumulador    0.32\n\nPresión del sensor PS1 según el estado de la válvula (media y desviación):\n           mean   std\nvalvula              \n73.0     161.41  5.51\n80.0     161.21  5.36\n90.0     161.24  5.52\n100.0    159.72  3.67"
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué sensores delatan a cada componente",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-1.png",
+       "x": "Mapa de calor: más oscuro, más correlación con que ese componente esté degradado.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una tabla de colores: cada fila es un sensor y cada columna un componente. El número y el color dicen cuánto se mueve ese sensor cuando el componente está degradado (de 0 a 1)."
+        ],
+        [
+         "Cómo se lee",
+         "Busca casillas oscuras. Una columna con casillas oscuras significa que ese componente se delata fácilmente; una columna clara, que cuesta."
+        ],
+        [
+         "Si sale bien",
+         "Cada componente con al menos un sensor claramente oscuro."
+        ],
+        [
+         "Si sale mal",
+         "Una columna entera clara, como la de la válvula: ningún sensor, por sí solo, la delata y habrá que combinar varios."
+        ],
+        [
+         "Para qué sirve",
+         "Saber de antemano qué componentes serán fáciles y cuáles difíciles."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Un componente fácil y otro difícil",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-2.png",
+       "x": "Pistas claras (bomba) frente a nubes que se pisan (válvula).",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos paneles con cajas. A la izquierda, el caudal FS1 según la fuga de la bomba. A la derecha, la presión PS1 según el estado de la válvula."
+        ],
+        [
+         "Cómo se lee",
+         "Si las cajas están a alturas distintas, el sensor distingue los estados. Si están a la misma altura, no."
+        ],
+        [
+         "Si sale bien",
+         "Cajas bien escalonadas, como en la bomba."
+        ],
+        [
+         "Si sale mal",
+         "Cajas superpuestas, como en la válvula: la misma presión puede venir de cualquier estado, y será difícil clasificarla."
+        ],
+        [
+         "Para qué sirve",
+         "Ver con tus ojos por qué un componente es fácil y otro no."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "La correlación de la válvula",
+       "leer": "Mira el 0,24 de la válvula frente al 0,96 del enfriador.",
+       "dice": "Un componente se delata, el otro casi no.",
+       "ojo": "Anticipa el resultado de los pasos 5 a 8."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Mejor correlación del enfriador",
+         "0,96 (sensor CE)"
+        ],
+        [
+         "Mejor correlación de la válvula",
+         "0,24 (sensor SE)"
+        ],
+        [
+         "Mejor correlación de la bomba",
+         "0,48 (sensor SE)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué sensor delata mejor al enfriador?",
+      "ok": "CE, con 0,96",
+      "mal": [
+       "SE",
+       "PS1",
+       "FS1"
+      ],
+      "exp": "Un sensor virtual."
+     },
+     {
+      "q": "¿Qué correlación máxima tiene la válvula?",
+      "ok": "0,24",
+      "mal": [
+       "0,96",
+       "0,5",
+       "0"
+      ],
+      "exp": "Muy baja."
+     },
+     {
+      "q": "¿Qué componente tiene señal más débil?",
+      "ok": "La válvula",
+      "mal": [
+       "El enfriador",
+       "La bomba",
+       "Ninguno"
+      ],
+      "exp": "Ningún sensor la delata."
+     },
+     {
+      "q": "¿Qué mide una correlación cercana a 0?",
+      "ok": "Que el sensor no se mueve con el componente",
+      "mal": [
+       "Un error",
+       "Que es perfecto",
+       "Nada"
+      ],
+      "exp": "No hay relación lineal."
+     },
+     {
+      "q": "¿Qué indica un mapa de calor oscuro?",
+      "ok": "Una correlación alta",
+      "mal": [
+       "Un error",
+       "Datos vacíos",
+       "Una correlación nula"
+      ],
+      "exp": "Más oscuro, más relación."
+     },
+     {
+      "q": "¿Qué sensor delata mejor a la bomba?",
+      "ok": "SE, con 0,48",
+      "mal": [
+       "CE",
+       "PS1",
+       "TS1"
+      ],
+      "exp": "Y FS1, con 0,44."
+     },
+     {
+      "q": "¿Cambia PS1 mucho con el estado de la válvula?",
+      "ok": "No, casi nada",
+      "mal": [
+       "Mucho",
+       "Siempre",
+       "Es un error"
+      ],
+      "exp": "Entre 159,7 y 161,4."
+     },
+     {
+      "q": "¿Qué anticipa esta exploración?",
+      "ok": "Qué componentes serán fáciles y cuáles difíciles",
+      "mal": [
+       "Nada",
+       "Que todo será perfecto",
+       "Que sobran datos"
+      ],
+      "exp": "Enfriador fácil, válvula difícil."
+     },
+     {
+      "q": "¿Por qué usar el valor absoluto?",
+      "ok": "Para ver la fuerza sin importar el signo",
+      "mal": [
+       "Por estética",
+       "Por error",
+       "Para borrar datos"
+      ],
+      "exp": "Positiva o negativa."
+     },
+     {
+      "q": "¿Por qué explorar antes de modelar?",
+      "ok": "Para saber qué esperar y detectar problemas",
+      "mal": [
+       "Por obligación",
+       "Por estética",
+       "No sirve"
+      ],
+      "exp": "Y no llevarse sorpresas."
+     },
+     {
+      "q": "¿Qué es un sensor «virtual»?",
+      "ok": "Uno que se calcula a partir de otros",
+      "mal": [
+       "Uno roto",
+       "Uno caro",
+       "Uno de pega"
+      ],
+      "exp": "Como CE o CP."
+     },
+     {
+      "q": "¿Qué enseñan las cajas de la bomba y la válvula?",
+      "ok": "Que la bomba se distingue y la válvula se pisa",
+      "mal": [
+       "Que son iguales",
+       "Que sobran sensores",
+       "Nada"
+      ],
+      "exp": "Mira el gráfico."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar por configuraciones y fijar la línea base",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Reservar configuraciones enteras para la prueba y calcular el suelo de cada componente."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "GroupShuffleSplit con la configuración como grupo."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si una configuración se reparte entre entrenamiento y prueba, el modelo ya la ha visto."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Un examen justo: configuraciones nuevas, nunca vistas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Ciclos",
+        "Configuraciones"
+       ],
+       "filas": [
+        [
+         "Entrenamiento",
+         "1.666",
+         "115"
+        ],
+        [
+         "Prueba",
+         "539",
+         "29 (ninguna repetida)"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "Línea base (decir siempre…)",
+        "Acierto"
+       ],
+       "filas": [
+        [
+         "Enfriador",
+         "«degradado»",
+         "84,8 %"
+        ],
+        [
+         "Válvula",
+         "«degradado»",
+         "37,1 %"
+        ],
+        [
+         "Bomba",
+         "«sano»",
+         "71,2 %"
+        ],
+        [
+         "Acumulador",
+         "«degradado»",
+         "77,4 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Cada configuración tiene unos 10 ciclos casi idénticos (la misma máquina repetida). Si se reparten al azar, unos caen en el entrenamiento y otros en la prueba y el modelo «reconoce» la configuración en vez de aprender el componente. Aquí la prueba son 29 configuraciones completas que el modelo nunca ha visto."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La línea base cambia con el reparto",
+       "x": "En esta prueba hay pocos ciclos de válvula degradada (solo un 37 %), así que el modelo perezoso acierta menos que en el conjunto completo. Por eso la línea base se calcula siempre sobre la prueba, no sobre todos los datos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = df[sensores]\n# Separar por CONFIGURACIONES: cada configuración del banco va entera al entrenamiento o entera a la prueba\ncorte = GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=3)\ni_ent, i_test = next(corte.split(X, groups=df[\"config\"]))\nX_ent, X_test = X.iloc[i_ent], X.iloc[i_test]\nassert set(df[\"config\"].iloc[i_ent]).isdisjoint(set(df[\"config\"].iloc[i_test]))\nprint(\"Entrenamiento:\", len(i_ent), \"ciclos de\", df[\"config\"].iloc[i_ent].nunique(), \"configuraciones\")\nprint(\"Prueba:       \", len(i_test), \"ciclos de\", df[\"config\"].iloc[i_test].nunique(), \"configuraciones (ninguna repetida)\")\nprint()\nprint(\"Línea base: decir siempre el estado más frecuente del entrenamiento\")\nbase = {}\nfor c, y in objetivos.items():\n    mas = y.iloc[i_ent].mode()[0]\n    base[c] = (y.iloc[i_test] == mas).mean()\n    print(f\"   {c:<11} acierto {base[c]:.1%}   (dice siempre «{'degradado' if mas else 'sano'}»)\")\n\n# ===== Gráfico: Línea base de cada componente =====\nv = [base[c] * 100 for c in componentes]\nfig, ax = plt.subplots(figsize=(7, 3.8))\nax.bar([c.replace(\"_\", \" \") for c in componentes], v, color=PAL[4])\nfor i, x in enumerate(v): ax.text(i, x + 1.5, f\"{x:.0f} %\", ha=\"center\", fontweight=\"bold\")\nax.set_ylim(0, 105); ax.set_ylabel(\"Acierto de la línea base (%)\"); ax.set_title(\"El suelo que debe superar cualquier modelo\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "GroupShuffleSplit(test_size=0.20)",
+         "Reparte los ciclos reservando un 20 % de los grupos."
+        ],
+        [
+         "groups=df['config']",
+         "Los ciclos de una misma configuración nunca se separan."
+        ],
+        [
+         "assert ...isdisjoint(...)",
+         "Comprueba que ninguna configuración está en los dos conjuntos."
+        ],
+        [
+         "y.iloc[i_ent].mode()[0]",
+         "El estado más frecuente del entrenamiento."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 1666 ciclos de 115 configuraciones\nPrueba:        539 ciclos de 29 configuraciones (ninguna repetida)\n\nLínea base: decir siempre el estado más frecuente del entrenamiento\n   enfriador   acierto 84.8%   (dice siempre «degradado»)\n   valvula     acierto 37.1%   (dice siempre «degradado»)\n   bomba_fuga  acierto 71.2%   (dice siempre «sano»)\n   acumulador  acierto 77.4%   (dice siempre «degradado»)"
+      },
+      {
+       "t": "h",
+       "x": "📈 Línea base de cada componente",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g4-1.png",
+       "x": "Acierto de decir siempre el estado más frecuente del entrenamiento.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por componente con el acierto del modelo más tonto: decir siempre lo más habitual."
+        ],
+        [
+         "Cómo se lee",
+         "Cada barra es el suelo de su componente. Un modelo solo es útil si lo supera claramente."
+        ],
+        [
+         "Si sale bien",
+         "Suelos bajos (como la válvula): cualquier modelo que acierte más aporta mucho."
+        ],
+        [
+         "Si sale mal",
+         "Suelos altos (el enfriador, casi un 85 %): un modelo con un 90 % parece bueno pero apenas mejora lo que ya daba la línea base."
+        ],
+        [
+         "Para qué sirve",
+         "Fijar la vara de medir de cada componente antes de entrenar ninguno."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento",
+         "1.666 ciclos, 115 configuraciones"
+        ],
+        [
+         "Prueba",
+         "539 ciclos, 29 configuraciones"
+        ],
+        [
+         "Línea base del enfriador",
+         "84,8 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos ciclos van a la prueba?",
+      "ok": "539",
+      "mal": [
+       "1.666",
+       "2.205",
+       "29"
+      ],
+      "exp": "Unas 29 configuraciones."
+     },
+     {
+      "q": "¿Cuántas configuraciones tiene el entrenamiento?",
+      "ok": "115",
+      "mal": [
+       "29",
+       "144",
+       "539"
+      ],
+      "exp": "El resto va a la prueba."
+     },
+     {
+      "q": "¿Qué pasa con una configuración?",
+      "ok": "Va entera al entrenamiento o entera a la prueba",
+      "mal": [
+       "Se reparte",
+       "Se borra",
+       "Se repite"
+      ],
+      "exp": "Sin mezclas."
+     },
+     {
+      "q": "¿Por qué no repartir los ciclos al azar?",
+      "ok": "Porque los de una configuración se parecen y se «filtran»",
+      "mal": [
+       "Por estética",
+       "Es más lento",
+       "Por obligación"
+      ],
+      "exp": "Fuga de información."
+     },
+     {
+      "q": "¿Qué comprueba el assert?",
+      "ok": "Que ninguna configuración está en los dos conjuntos",
+      "mal": [
+       "Que hay vacíos",
+       "Que el modelo acierta",
+       "Nada"
+      ],
+      "exp": "isdisjoint."
+     },
+     {
+      "q": "¿Qué línea base tiene el enfriador?",
+      "ok": "84,8 %",
+      "mal": [
+       "37,1 %",
+       "100 %",
+       "50 %"
+      ],
+      "exp": "Decir siempre «degradado»."
+     },
+     {
+      "q": "¿Y la válvula?",
+      "ok": "37,1 %",
+      "mal": [
+       "84,8 %",
+       "77,4 %",
+       "100 %"
+      ],
+      "exp": "Pocos ciclos degradados en la prueba."
+     },
+     {
+      "q": "¿Qué dice siempre el modelo perezoso para la bomba?",
+      "ok": "«Sano»",
+      "mal": [
+       "«Degradado»",
+       "Nada",
+       "Cualquier cosa"
+      ],
+      "exp": "El estado más frecuente."
+     },
+     {
+      "q": "¿Por qué se calcula la línea base sobre la prueba?",
+      "ok": "Porque es con lo que se comparará el modelo",
+      "mal": [
+       "Por estética",
+       "Por error",
+       "No hace falta"
+      ],
+      "exp": "Misma vara de medir."
+     },
+     {
+      "q": "¿Qué es GroupShuffleSplit?",
+      "ok": "Un reparto aleatorio por grupos",
+      "mal": [
+       "Un gráfico",
+       "Un modelo",
+       "Un sensor"
+      ],
+      "exp": "Respeta las configuraciones."
+     },
+     {
+      "q": "¿Qué es la línea base?",
+      "ok": "El acierto de decir siempre lo más frecuente",
+      "mal": [
+       "El mejor acierto",
+       "El número de sensores",
+       "Un error"
+      ],
+      "exp": "El suelo."
+     },
+     {
+      "q": "¿Cuántos ciclos tiene cada configuración, de media?",
+      "ok": "Unos 10",
+      "mal": [
+       "Unos 500",
+       "Solo 1",
+       "Unos 2.000"
+      ],
+      "exp": "2.205 entre 144."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Una regresión logística por componente",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar cuatro modelos y medirlos en configuraciones nuevas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "StandardScaler y LogisticRegression para cada componente."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Es el primer modelo serio y el punto de comparación para los demás."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver en qué componentes el modelo supera a la línea base y en cuáles no."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "Línea base",
+        "Exactitud",
+        "Falsas alarmas",
+        "No detectados"
+       ],
+       "filas": [
+        [
+         "Enfriador",
+         "84,8 %",
+         "100,0 %",
+         "0",
+         "0"
+        ],
+        [
+         "Válvula",
+         "37,1 %",
+         "77,4 %",
+         "57",
+         "65"
+        ],
+        [
+         "Bomba",
+         "71,2 %",
+         "99,8 %",
+         "1",
+         "0"
+        ],
+        [
+         "Acumulador",
+         "77,4 %",
+         "76,1 %",
+         "91",
+         "38"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Para el enfriador y la bomba, el modelo acierta casi todo en configuraciones que nunca vio. Para la válvula mejora mucho la línea base (de 37 % a 77 %) pero se equivoca en 122 de 539 ciclos. Y para el acumulador no la mejora: acierta el 76,1 %, por debajo del 77,4 % de decir siempre «degradado»."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Un modelo que no supera a la línea base",
+       "x": "En el acumulador, el modelo no aporta nada respecto a un modelo que no mira los sensores. Esto es un resultado: no sabemos aún diagnosticarlo con estos datos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Una regresión logística por componente (con los sensores escalados)\nlogis, pred_log = {}, {}\nprint(f\"{'Componente':<12}{'Línea base':>11}{'Exactitud':>11}{'Falsas alarmas':>16}{'No detectados':>15}\")\nfor c, y in objetivos.items():\n    m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=3000)).fit(X_ent, y.iloc[i_ent])\n    p = m.predict(X_test); logis[c], pred_log[c] = m, p\n    tn, fp, fn, tp = confusion_matrix(y.iloc[i_test], p, labels=[0, 1]).ravel()\n    print(f\"{c:<12}{base[c]:>11.1%}{accuracy_score(y.iloc[i_test], p):>11.1%}{fp:>16}{fn:>15}\")\n\n# ===== Gráfico: Exactitud de la regresión logística frente a la línea base =====\nfig, ax = plt.subplots(figsize=(7.4, 4))\nx = np.arange(4); w = .38\nb = [base[c] * 100 for c in componentes]; a = [accuracy_score(objetivos[c].iloc[i_test], pred_log[c]) * 100 for c in componentes]\nax.bar(x - w / 2, b, w, color=PAL[4], label=\"Línea base\"); ax.bar(x + w / 2, a, w, color=PAL[0], label=\"Regresión logística\")\nfor i, (u, v) in enumerate(zip(b, a)): ax.text(i + w / 2, v + 1, f\"{v:.0f}\", ha=\"center\", fontsize=9)\nax.set_xticks(x); ax.set_xticklabels([c.replace(\"_\", \" \") for c in componentes]); ax.set_ylim(0, 125); ax.set_ylabel(\"Acierto en la prueba (%)\"); ax.legend(loc=\"upper center\", ncol=2)\nax.set_title(\"Modelo frente a línea base, por componente\")\nplt.show()\n\n# ===== Gráfico: Matrices de confusión de los cuatro componentes =====\ndef matriz(ax, real, dice, etiquetas, titulo):\n    cm = confusion_matrix(real, dice, labels=etiquetas)\n    ax.imshow(cm, cmap=\"Blues\"); n = len(etiquetas)\n    ax.set_xticks(range(n)); ax.set_xticklabels(etiquetas); ax.set_yticks(range(n)); ax.set_yticklabels(etiquetas)\n    for i in range(n):\n        for j in range(n):\n            ax.text(j, i, cm[i, j], ha=\"center\", va=\"center\", fontweight=\"bold\", color=\"white\" if cm[i, j] > cm.max() / 2 else \"black\")\n    ax.set_title(titulo); ax.set_xlabel(\"Lo que dice el modelo\"); ax.set_ylabel(\"Estado real\"); ax.grid(False)\n\nfig, axs = plt.subplots(1, 4, figsize=(14, 3.6))\nfor ax, c in zip(axs, componentes):\n    matriz(ax, objetivos[c].iloc[i_test], pred_log[c], [0, 1], c.replace(\"_\", \" \"))\n    ax.set_xticklabels([\"sano\", \"degr.\"]); ax.set_yticklabels([\"sano\", \"degr.\"])\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StandardScaler()",
+         "Pone todos los sensores en la misma escala."
+        ],
+        [
+         "LogisticRegression(max_iter=3000)",
+         "Calcula la probabilidad de estar degradado."
+        ],
+        [
+         "confusion_matrix(...).ravel()",
+         "Separa aciertos, falsas alarmas y fallos no detectados."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Componente   Línea base  Exactitud  Falsas alarmas  No detectados\nenfriador         84.8%     100.0%               0              0\nvalvula           37.1%      77.4%              57             65\nbomba_fuga        71.2%      99.8%               1              0\nacumulador        77.4%      76.1%              91             38"
+      },
+      {
+       "t": "h",
+       "x": "📈 Exactitud de la regresión logística frente a la línea base",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-1.png",
+       "x": "Si la barra azul no supera a la gris, el modelo no ha aprendido nada útil.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Por cada componente, dos barras: la línea base (gris) y la regresión logística (azul) en configuraciones que no vio al entrenar."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las dos barras de cada componente. Cuanto más sobresale la azul, más aporta el modelo."
+        ],
+        [
+         "Si sale bien",
+         "Una barra azul muy por encima de la gris: el componente se reconoce (enfriador y bomba)."
+        ],
+        [
+         "Si sale mal",
+         "Una barra azul igual o menor que la gris, como en el acumulador: el modelo no mejora lo que ya sabíamos sin él."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué componentes el modelo aporta algo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Matrices de confusión de los cuatro componentes",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-2.png",
+       "x": "Una por componente: aciertos en la diagonal, errores fuera.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuatro cuadrículas 2 × 2, una por componente. Filas: estado real. Columnas: lo que dijo el modelo."
+        ],
+        [
+         "Cómo se lee",
+         "Arriba a la derecha, falsas alarmas (sano marcado como degradado); abajo a la izquierda, fallos no detectados (degradado dado por sano)."
+        ],
+        [
+         "Si sale bien",
+         "Casi todo en la diagonal, como en el enfriador y la bomba."
+        ],
+        [
+         "Si sale mal",
+         "Números altos fuera de la diagonal, como en la válvula y el acumulador: se confunde el estado sano con el degradado."
+        ],
+        [
+         "Para qué sirve",
+         "Ver el tipo de error de cada componente, no solo el porcentaje."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "El acumulador",
+       "leer": "Compara 76,1 % con 77,4 %.",
+       "dice": "El modelo no supera a la línea base.",
+       "ojo": "Un resultado honesto: aquí no hay mejora."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Enfriador",
+         "100,0 %"
+        ],
+        [
+         "Válvula",
+         "77,4 %, 57 falsas alarmas y 65 no detectados"
+        ],
+        [
+         "Acumulador",
+         "76,1 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué exactitud tiene el modelo para el enfriador?",
+      "ok": "100,0 %",
+      "mal": [
+       "84,8 %",
+       "50 %",
+       "37,1 %"
+      ],
+      "exp": "Casi perfecto."
+     },
+     {
+      "q": "¿Y para la válvula?",
+      "ok": "77,4 %",
+      "mal": [
+       "100 %",
+       "37,1 %",
+       "50 %"
+      ],
+      "exp": "Mejora mucho la línea base."
+     },
+     {
+      "q": "¿Y para el acumulador?",
+      "ok": "76,1 %",
+      "mal": [
+       "100 %",
+       "50 %",
+       "85 %"
+      ],
+      "exp": "No supera a la línea base."
+     },
+     {
+      "q": "¿Qué componente no mejora la línea base?",
+      "ok": "El acumulador",
+      "mal": [
+       "El enfriador",
+       "La bomba",
+       "Ninguno"
+      ],
+      "exp": "76,1 frente a 77,4."
+     },
+     {
+      "q": "¿Cuántos fallos no detectados tiene la válvula?",
+      "ok": "65",
+      "mal": [
+       "57",
+       "0",
+       "122"
+      ],
+      "exp": "Y 57 falsas alarmas."
+     },
+     {
+      "q": "¿Qué hace StandardScaler?",
+      "ok": "Pone los sensores en la misma escala",
+      "mal": [
+       "Borra",
+       "Dibuja",
+       "Suma"
+      ],
+      "exp": "Para comparar."
+     },
+     {
+      "q": "¿Por qué importa la escala?",
+      "ok": "Porque los sensores miden en unidades muy distintas",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No importa"
+      ],
+      "exp": "Presión, caudal, temperatura."
+     },
+     {
+      "q": "¿Cuántas falsas alarmas tiene el acumulador?",
+      "ok": "91",
+      "mal": [
+       "38",
+       "0",
+       "57"
+      ],
+      "exp": "Sano marcado como degradado."
+     },
+     {
+      "q": "¿Es útil un modelo que no supera la línea base?",
+      "ok": "No, no aporta nada",
+      "mal": [
+       "Sí, siempre",
+       "Es perfecto",
+       "Depende del color"
+      ],
+      "exp": "Hay que decirlo."
+     },
+     {
+      "q": "¿Qué significa un fallo no detectado en la válvula?",
+      "ok": "Una válvula degradada que se da por sana",
+      "mal": [
+       "Un sensor roto",
+       "Una falsa alarma",
+       "Un gráfico"
+      ],
+      "exp": "El error peligroso."
+     },
+     {
+      "q": "¿Qué es una regresión logística?",
+      "ok": "Un modelo que calcula una probabilidad de pertenecer a una clase",
+      "mal": [
+       "Una recta",
+       "Un árbol",
+       "Un gráfico"
+      ],
+      "exp": "Entre 0 y 1."
+     },
+     {
+      "q": "¿Cuántos modelos se entrenan en este paso?",
+      "ok": "Cuatro, uno por componente",
+      "mal": [
+       "Uno",
+       "Dos",
+       "Diez"
+      ],
+      "exp": "Cuatro diagnósticos."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Árboles de decisión y sensores más usados",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Probar un árbol de decisión para cada componente y ver en qué sensores se fija."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "DecisionTreeClassifier(max_depth=4) y feature_importances_."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un árbol se puede leer: dice en qué sensores confía."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Confirmar que el enfriador y la bomba dependen de pocos sensores, y la válvula y el acumulador no."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "Exactitud del árbol",
+        "Sensores más usados"
+       ],
+       "filas": [
+        [
+         "Enfriador",
+         "98,9 %",
+         "CP (100 %)"
+        ],
+        [
+         "Válvula",
+         "76,3 %",
+         "SE (48 %), PS2 (32 %)"
+        ],
+        [
+         "Bomba",
+         "99,6 %",
+         "FS1 (96 %), TS2 (3 %)"
+        ],
+        [
+         "Acumulador",
+         "49,0 %",
+         "EPS1 (38 %), TS2 (24 %)"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El árbol del enfriador decide solo con el sensor CP, y el de la bomba con el caudal FS1: son componentes que se reconocen con una pista. Los de la válvula y el acumulador reparten el peso entre varios sensores y aun así aciertan poco: el árbol del acumulador acierta solo el 49,0 %, peor que decir siempre «degradado» (77,4 %)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Un árbol puede empeorar a la regresión",
+       "x": "Con un acierto de 49 %, el árbol del acumulador es peor que la regresión logística (76,1 %). Un modelo más flexible no siempre es mejor: aprende rarezas del entrenamiento que no valen para configuraciones nuevas."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Un árbol de decisión por componente: ¿mejora?, ¿en qué sensores se fija?\narboles, imp = {}, {}\nprint(f\"{'Componente':<12}{'Exactitud':>11}   Sensores más usados\")\nfor c, y in objetivos.items():\n    a = DecisionTreeClassifier(max_depth=4, random_state=0).fit(X_ent, y.iloc[i_ent])\n    arboles[c] = a\n    imp[c] = pd.Series(a.feature_importances_, index=[s.replace(\"_media\", \"\") for s in sensores])\n    top = imp[c].sort_values(ascending=False).head(2)\n    print(f\"{c:<12}{accuracy_score(y.iloc[i_test], a.predict(X_test)):>11.1%}   \" + \", \".join(f\"{s} ({v:.0%})\" for s, v in top.items()))\nimp = pd.DataFrame(imp)\n\n# ===== Gráfico: Qué sensores usa cada árbol =====\nfig, ax = plt.subplots(figsize=(6.4, 7))\nim = ax.imshow(imp.values, cmap=\"Purples\", vmin=0, vmax=1, aspect=\"auto\")\nax.set_xticks(range(4)); ax.set_xticklabels([c.replace(\"_\", \"\\n\") for c in componentes])\nax.set_yticks(range(len(imp))); ax.set_yticklabels(imp.index)\nfor i in range(imp.shape[0]):\n    for j in range(imp.shape[1]):\n        if imp.values[i, j] >= .02: ax.text(j, i, f\"{imp.values[i, j]:.0%}\", ha=\"center\", va=\"center\", fontsize=8, color=\"white\" if imp.values[i, j] > .5 else \"black\")\nax.set_title(\"Importancia de cada sensor\"); ax.grid(False); fig.colorbar(im, ax=ax, shrink=.6)\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "DecisionTreeClassifier(max_depth=4)",
+         "Un árbol de como máximo cuatro preguntas seguidas."
+        ],
+        [
+         "feature_importances_",
+         "Cuánto se apoya el árbol en cada sensor."
+        ],
+        [
+         "imp[c].sort_values(...).head(2)",
+         "Los dos sensores más usados de cada componente."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Componente    Exactitud   Sensores más usados\nenfriador         98.9%   CP (100%), PS1 (0%)\nvalvula           76.3%   SE (48%), PS2 (32%)\nbomba_fuga        99.6%   FS1 (96%), TS2 (3%)\nacumulador        49.0%   EPS1 (38%), TS2 (24%)"
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué sensores usa cada árbol",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-1.png",
+       "x": "Mapa de calor con la importancia de cada sensor en el árbol de cada componente.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una tabla de colores: filas, sensores; columnas, componentes. El porcentaje dice cuánto se apoya el árbol de ese componente en ese sensor (cada columna suma 100 %)."
+        ],
+        [
+         "Cómo se lee",
+         "Una columna con una casilla muy oscura significa que el árbol decide casi con un solo sensor. Una columna repartida significa que combina varios."
+        ],
+        [
+         "Si sale bien",
+         "Casillas oscuras en sensores con sentido físico (el caudal FS1 para la fuga de la bomba)."
+        ],
+        [
+         "Si sale mal",
+         "Importancia repartida por todas partes con exactitud baja, como en la válvula o el acumulador: el árbol busca pistas donde no las hay."
+        ],
+        [
+         "Para qué sirve",
+         "Entender en qué se fija cada modelo, que es la parte «explicable» de un árbol."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Enfriador",
+         "98,9 % usando casi solo CP"
+        ],
+        [
+         "Bomba",
+         "99,6 % usando casi solo FS1"
+        ],
+        [
+         "Acumulador",
+         "49,0 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿En qué sensor se fija el árbol del enfriador?",
+      "ok": "CP",
+      "mal": [
+       "FS1",
+       "SE",
+       "PS2"
+      ],
+      "exp": "El 100 %."
+     },
+     {
+      "q": "¿Y el de la bomba?",
+      "ok": "FS1, el caudal",
+      "mal": [
+       "CP",
+       "SE",
+       "TS1"
+      ],
+      "exp": "El 96 %."
+     },
+     {
+      "q": "¿Qué exactitud da el árbol del acumulador?",
+      "ok": "49,0 %",
+      "mal": [
+       "99 %",
+       "77,4 %",
+       "100 %"
+      ],
+      "exp": "Peor que la línea base."
+     },
+     {
+      "q": "¿Qué significa que un árbol se apoye en un solo sensor?",
+      "ok": "Que decide casi con una única pista",
+      "mal": [
+       "Que es lento",
+       "Que hay errores",
+       "Nada"
+      ],
+      "exp": "Y si ese sensor falla, el modelo también."
+     },
+     {
+      "q": "¿Qué hace max_depth=4?",
+      "ok": "Limita el árbol a cuatro preguntas seguidas",
+      "mal": [
+       "Lo dibuja",
+       "Lo borra",
+       "Lo acelera"
+      ],
+      "exp": "Evita árboles enormes."
+     },
+     {
+      "q": "¿Qué es feature_importances_?",
+      "ok": "Cuánto usa el árbol cada sensor",
+      "mal": [
+       "El error",
+       "El acierto",
+       "El tiempo"
+      ],
+      "exp": "Suma 100 %."
+     },
+     {
+      "q": "¿Mejora siempre un árbol a la regresión?",
+      "ok": "No, en el acumulador empeora",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Nunca es distinto"
+      ],
+      "exp": "49 frente a 76."
+     },
+     {
+      "q": "¿Por qué puede empeorar?",
+      "ok": "Aprende rarezas del entrenamiento que no valen con configuraciones nuevas",
+      "mal": [
+       "Por un error",
+       "Por el color",
+       "Por las fechas"
+      ],
+      "exp": "Sobreajuste."
+     },
+     {
+      "q": "¿Cuál es el acierto del árbol de la válvula?",
+      "ok": "76,3 %",
+      "mal": [
+       "99,6 %",
+       "49,0 %",
+       "100 %"
+      ],
+      "exp": "Parecido a la regresión."
+     },
+     {
+      "q": "¿Qué componentes dependen de pocos sensores?",
+      "ok": "Enfriador y bomba",
+      "mal": [
+       "Válvula y acumulador",
+       "Todos",
+       "Ninguno"
+      ],
+      "exp": "Una pista basta."
+     },
+     {
+      "q": "¿Qué ventaja tiene un árbol?",
+      "ok": "Se puede leer y explicar",
+      "mal": [
+       "Es más rápido siempre",
+       "Es más exacto siempre",
+       "No necesita datos"
+      ],
+      "exp": "Es explicable."
+     },
+     {
+      "q": "¿Cuántos árboles se entrenan?",
+      "ok": "Cuatro, uno por componente",
+      "mal": [
+       "Uno",
+       "Dos",
+       "Cien"
+      ],
+      "exp": "Como las regresiones."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Estados concretos: clasificación con varias clases",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Pasar de «sano o degradado» a reconocer el estado exacto de la válvula, la bomba y el acumulador."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LogisticRegression multiclase, F1 medio y recall por estado."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El estado exacto es lo que decide cuándo hay que parar la máquina."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que más clases significa un problema más difícil y que la exactitud total puede esconder estados perdidos."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "Estados",
+        "Línea base",
+        "Exactitud",
+        "F1 medio"
+       ],
+       "filas": [
+        [
+         "Válvula",
+         "4",
+         "62,9 %",
+         "68,3 %",
+         "0,51"
+        ],
+        [
+         "Bomba",
+         "3",
+         "71,2 %",
+         "95,5 %",
+         "0,90"
+        ],
+        [
+         "Acumulador",
+         "4",
+         "46,8 %",
+         "27,6 %",
+         "0,31"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Estado de la válvula",
+        "Ciclos",
+        "Recall"
+       ],
+       "filas": [
+        [
+         "73",
+         "90",
+         "72,2 %"
+        ],
+        [
+         "80",
+         "40",
+         "37,5 %"
+        ],
+        [
+         "90",
+         "70",
+         "1,4 %"
+        ],
+        [
+         "100",
+         "339",
+         "84,7 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Con varios estados no basta decir «acierta o no»: el F1 medio promedia el F1 de cada estado y castiga si alguno se pierde. La bomba sigue bien (0,90). La válvula acierta el 68,3 % pero casi no reconoce el estado 90: solo 1 de cada 70 ciclos. Y el acumulador queda en un 27,6 %, por debajo de su línea base (46,8 %)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El recall por estado cuenta lo que la exactitud esconde",
+       "x": "La exactitud de la válvula parece aceptable (68 %), pero el estado 90 casi nunca se reconoce. Mirar solo el total tapa un estado entero."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Más fino que sano/degradado: ¿en cuál de los estados concretos está cada componente?\nprint(f\"{'Componente':<12}{'Estados':>8}{'Línea base':>12}{'Exactitud':>11}{'F1 medio':>10}\")\nmulti = {}\nfor c in (\"valvula\", \"bomba_fuga\", \"acumulador\"):\n    y = df[c]\n    m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=3000)).fit(X_ent, y.iloc[i_ent])\n    p = m.predict(X_test); multi[c] = (m, p)\n    b = (y.iloc[i_test] == y.iloc[i_ent].mode()[0]).mean()\n    print(f\"{c:<12}{y.nunique():>8}{b:>12.1%}{accuracy_score(y.iloc[i_test], p):>11.1%}{f1_score(y.iloc[i_test], p, average='macro'):>10.2f}\")\nprint()\nprint(\"Recall de cada estado de la válvula (de los ciclos de ese estado, cuántos reconoce):\")\ny_v = df[\"valvula\"].iloc[i_test]\nfor e, r in zip(sorted(y_v.unique()), recall_score(y_v, multi[\"valvula\"][1], average=None, labels=sorted(y_v.unique()))):\n    print(f\"   válvula {int(e):>3} ({int((y_v == e).sum())} ciclos): {r:.1%}\")\n\n# ===== Gráfico: Matrices de confusión con varias clases =====\ndef matriz(ax, real, dice, etiquetas, titulo):\n    cm = confusion_matrix(real, dice, labels=etiquetas)\n    ax.imshow(cm, cmap=\"Blues\"); n = len(etiquetas)\n    ax.set_xticks(range(n)); ax.set_xticklabels(etiquetas); ax.set_yticks(range(n)); ax.set_yticklabels(etiquetas)\n    for i in range(n):\n        for j in range(n):\n            ax.text(j, i, cm[i, j], ha=\"center\", va=\"center\", fontweight=\"bold\", color=\"white\" if cm[i, j] > cm.max() / 2 else \"black\")\n    ax.set_title(titulo); ax.set_xlabel(\"Lo que dice el modelo\"); ax.set_ylabel(\"Estado real\"); ax.grid(False)\n\nfig, axs = plt.subplots(1, 3, figsize=(14, 4.4))\nfor ax, c in zip(axs, (\"valvula\", \"bomba_fuga\", \"acumulador\")):\n    et = sorted(df[c].unique()); matriz(ax, df[c].iloc[i_test], multi[c][1], et, c.replace(\"_\", \" \"))\n    ax.set_xticklabels([str(int(e)) for e in et]); ax.set_yticklabels([str(int(e)) for e in et])\nplt.show()\n\n# ===== Gráfico: Recall de cada estado de la válvula =====\ny_v = df[\"valvula\"].iloc[i_test]; et = sorted(y_v.unique())\nrec = recall_score(y_v, multi[\"valvula\"][1], average=None, labels=et) * 100\nfig, ax = plt.subplots(figsize=(6.4, 3.8))\nax.bar([str(int(e)) for e in et], rec, color=[PAL[1] if r < 50 else PAL[2] for r in rec])\nfor i, r in enumerate(rec): ax.text(i, r + 2, f\"{r:.0f} %\", ha=\"center\", fontweight=\"bold\")\nax.set_ylim(0, 110); ax.set_xlabel(\"Estado de la válvula\"); ax.set_ylabel(\"Recall (%)\"); ax.set_title(\"¿Qué estados reconoce la válvula?\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df[c].iloc[i_test]",
+         "El estado exacto de cada ciclo de la prueba."
+        ],
+        [
+         "f1_score(..., average='macro')",
+         "F1 de cada estado, promediado."
+        ],
+        [
+         "recall_score(..., average=None)",
+         "Recall de cada estado por separado."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Componente   Estados  Línea base  Exactitud  F1 medio\nvalvula            4       62.9%      68.3%      0.51\nbomba_fuga         3       71.2%      95.5%      0.90\nacumulador         4       46.8%      27.6%      0.31\n\nRecall de cada estado de la válvula (de los ciclos de ese estado, cuántos reconoce):\n   válvula  73 (90 ciclos): 72.2%\n   válvula  80 (40 ciclos): 37.5%\n   válvula  90 (70 ciclos): 1.4%\n   válvula 100 (339 ciclos): 84.7%"
+      },
+      {
+       "t": "h",
+       "x": "📈 Matrices de confusión con varias clases",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-1.png",
+       "x": "Válvula, bomba y acumulador, con todos sus estados concretos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres cuadrículas, una por componente. Cada fila es un estado real y cada columna el estado que dijo el modelo. Los números cuentan ciclos."
+        ],
+        [
+         "Cómo se lee",
+         "La diagonal son aciertos. Un número fuera de la diagonal dice qué estado se tomó por cuál; los estados vecinos (por ejemplo 90 y 100) suelen confundirse entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Diagonal marcada y ceros fuera, como en la bomba."
+        ],
+        [
+         "Si sale mal",
+         "Una fila entera repartida, como el estado 90 de la válvula: el modelo no lo reconoce y lo reparte entre los demás."
+        ],
+        [
+         "Para qué sirve",
+         "Ver con qué estados concretos se confunde cada componente."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Recall de cada estado de la válvula",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-2.png",
+       "x": "De los ciclos de cada estado, qué porcentaje reconoce el modelo.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por estado de la válvula: del total de ciclos de ese estado, el porcentaje que el modelo identifica bien."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más baja la barra, más se pierde ese estado. La exactitud total puede esconder estados que no se reconocen."
+        ],
+        [
+         "Si sale bien",
+         "Barras altas en todos los estados."
+        ],
+        [
+         "Si sale mal",
+         "Algún estado casi en cero (el 90): aunque la exactitud total parezca aceptable, ese estado pasa desapercibido."
+        ],
+        [
+         "Para qué sirve",
+         "Descubrir qué estados concretos se escapan."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "El estado 90 de la válvula",
+       "leer": "Mira el 1,4 % de recall.",
+       "dice": "El modelo casi nunca lo reconoce.",
+       "ojo": "La exactitud total no lo mostraba."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Bomba: exactitud y F1 medio",
+         "95,5 % y 0,90"
+        ],
+        [
+         "Recall del estado 90 de la válvula",
+         "1,4 %"
+        ],
+        [
+         "Acumulador: exactitud",
+         "27,6 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos estados tiene la bomba?",
+      "ok": "3",
+      "mal": [
+       "2",
+       "4",
+       "10"
+      ],
+      "exp": "0, 1 y 2."
+     },
+     {
+      "q": "¿Qué exactitud tiene la bomba en varias clases?",
+      "ok": "95,5 %",
+      "mal": [
+       "68,3 %",
+       "27,6 %",
+       "100 %"
+      ],
+      "exp": "Sigue siendo fácil."
+     },
+     {
+      "q": "¿Qué exactitud tiene el acumulador?",
+      "ok": "27,6 %",
+      "mal": [
+       "95,5 %",
+       "68,3 %",
+       "46,8 %"
+      ],
+      "exp": "Peor que la línea base."
+     },
+     {
+      "q": "¿Qué estado de la válvula casi no se reconoce?",
+      "ok": "El 90",
+      "mal": [
+       "El 100",
+       "El 73",
+       "El 80"
+      ],
+      "exp": "Recall de 1,4 %."
+     },
+     {
+      "q": "¿Qué mide el recall de un estado?",
+      "ok": "De los ciclos de ese estado, cuántos reconoce",
+      "mal": [
+       "Los aciertos totales",
+       "El tiempo",
+       "El error"
+      ],
+      "exp": "Por estado."
+     },
+     {
+      "q": "¿Qué hace el F1 medio?",
+      "ok": "Promedia el F1 de cada estado",
+      "mal": [
+       "Suma los errores",
+       "Cuenta sensores",
+       "Dibuja"
+      ],
+      "exp": "Castiga estados perdidos."
+     },
+     {
+      "q": "¿Por qué la exactitud puede engañar con varias clases?",
+      "ok": "Porque un estado perdido queda tapado por los demás",
+      "mal": [
+       "Porque es lenta",
+       "Porque es difícil",
+       "Porque no existe"
+      ],
+      "exp": "El estado 90."
+     },
+     {
+      "q": "¿Qué componente tiene peor F1 medio?",
+      "ok": "El acumulador (0,31)",
+      "mal": [
+       "La bomba",
+       "La válvula",
+       "El enfriador"
+      ],
+      "exp": "Casi no reconoce estados."
+     },
+     {
+      "q": "¿Qué estado de la válvula se reconoce mejor?",
+      "ok": "El 100 (84,7 %)",
+      "mal": [
+       "El 90",
+       "El 80",
+       "El 73"
+      ],
+      "exp": "El más frecuente."
+     },
+     {
+      "q": "¿Qué es una clasificación multiclase?",
+      "ok": "Con más de dos clases posibles",
+      "mal": [
+       "Con dos clases",
+       "Sin clases",
+       "Con una sola"
+      ],
+      "exp": "Aquí hasta cuatro."
+     },
+     {
+      "q": "¿Por qué es más difícil que sano o degradado?",
+      "ok": "Hay que distinguir estados vecinos",
+      "mal": [
+       "Hay menos datos",
+       "Es más lento",
+       "No es más difícil"
+      ],
+      "exp": "Entre 90 y 100."
+     },
+     {
+      "q": "¿Qué lección deja este paso?",
+      "ok": "Mirar los estados uno a uno, no solo el total",
+      "mal": [
+       "Que sobran sensores",
+       "Que no hay datos",
+       "Nada"
+      ],
+      "exp": "El recall por estado."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Validación al azar frente a por configuraciones",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir cada componente de dos formas: repartiendo los ciclos al azar y dejando configuraciones fuera."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "cross_val_predict con StratifiedKFold y con GroupKFold, usando un Random Forest."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Es la pregunta decisiva: ¿funcionaría con una configuración que el modelo nunca ha visto?"
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Descubrir que válvula y acumulador parecían resueltos y no lo estaban."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "Línea base",
+        "Al azar",
+        "Por configuraciones",
+        "Diferencia"
+       ],
+       "filas": [
+        [
+         "Enfriador",
+         "66,4 %",
+         "99,9 %",
+         "99,2 %",
+         "0,7 puntos"
+        ],
+        [
+         "Válvula",
+         "51,0 %",
+         "98,5 %",
+         "73,8 %",
+         "24,7 puntos"
+        ],
+        [
+         "Bomba",
+         "55,4 %",
+         "99,8 %",
+         "99,6 %",
+         "0,2 puntos"
+        ],
+        [
+         "Acumulador",
+         "72,8 %",
+         "99,5 %",
+         "78,3 %",
+         "21,1 puntos"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Con un reparto al azar, los cuatro componentes salen entre el 98 y el 100 %: parece un problema resuelto. Pero al dejar configuraciones enteras fuera, el enfriador y la bomba siguen en el 99 %, mientras que la válvula cae al 73,8 % y el acumulador al 78,3 %. El 98 % era una ilusión: el modelo reconocía configuraciones ya vistas, no el estado de la válvula."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La lección más importante del proyecto",
+       "x": "Dos validaciones del mismo modelo con los mismos datos dan un 98,5 % y un 73,8 %. La diferencia de 24,7 puntos no es un error: es la medida de cuánto se infla un resultado al validar mal."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# El examen honesto: 5 grupos de configuraciones frente a 5 trozos al azar, con un Random Forest\nrf = RandomForestClassifier(n_estimators=150, random_state=0, n_jobs=-1)\ngkf = GroupKFold(n_splits=5)\nalea = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\nprint(f\"{'Componente':<12}{'Línea base':>11}{'Al azar':>9}{'Por configuraciones':>21}{'Diferencia':>12}\")\nres_az, res_gr, pred_gr = {}, {}, {}\nfor c, y in objetivos.items():\n    p_az = cross_val_predict(rf, X, y, cv=alea)\n    p_gr = cross_val_predict(rf, X, y, cv=gkf, groups=df[\"config\"])\n    res_az[c], res_gr[c], pred_gr[c] = accuracy_score(y, p_az), accuracy_score(y, p_gr), p_gr\n    print(f\"{c:<12}{max(y.mean(), 1 - y.mean()):>11.1%}{res_az[c]:>9.1%}{res_gr[c]:>21.1%}{(res_az[c] - res_gr[c]) * 100:>10.1f} pt\")\n\n# ===== Gráfico: Al azar frente a por configuraciones =====\nfig, ax = plt.subplots(figsize=(8, 4.2))\nx = np.arange(4); w = .27\nb = [max(objetivos[c].mean(), 1 - objetivos[c].mean()) * 100 for c in componentes]\naz = [res_az[c] * 100 for c in componentes]; gr = [res_gr[c] * 100 for c in componentes]\nax.bar(x - w, b, w, color=PAL[4], label=\"Línea base\"); ax.bar(x, az, w, color=PAL[1], label=\"Reparto al azar\"); ax.bar(x + w, gr, w, color=PAL[2], label=\"Por configuraciones\")\nfor i, (u, v) in enumerate(zip(az, gr)):\n    ax.text(i, u + 1, f\"{u:.0f}\", ha=\"center\", fontsize=8); ax.text(i + w, v + 1, f\"{v:.0f}\", ha=\"center\", fontsize=8, fontweight=\"bold\")\nax.set_xticks(x); ax.set_xticklabels([c.replace(\"_\", \" \") for c in componentes]); ax.set_ylim(0, 128)\nax.set_ylabel(\"Acierto (%)\"); ax.legend(loc=\"upper center\", ncol=3, fontsize=8); ax.set_title(\"El reparto al azar infla válvula y acumulador\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "GroupKFold(n_splits=5)",
+         "Cinco trozos en los que las configuraciones no se separan."
+        ],
+        [
+         "StratifiedKFold(shuffle=True)",
+         "Cinco trozos al azar, sin respetar configuraciones."
+        ],
+        [
+         "cross_val_predict(...)",
+         "Predice cada ciclo con un modelo que no lo vio."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Componente   Línea base  Al azar  Por configuraciones  Diferencia\nenfriador         66.4%    99.9%                99.2%       0.7 pt\nvalvula           51.0%    98.5%                73.8%      24.7 pt\nbomba_fuga        55.4%    99.8%                99.6%       0.2 pt\nacumulador        72.8%    99.5%                78.3%      21.1 pt"
+      },
+      {
+       "t": "h",
+       "x": "📈 Al azar frente a por configuraciones",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-1.png",
+       "x": "La comparación más importante del proyecto.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Para cada componente, tres barras: la línea base (gris), el acierto con un reparto al azar (naranja) y el acierto validando por configuraciones (verde)."
+        ],
+        [
+         "Cómo se lee",
+         "Si la naranja y la verde son parecidas, da igual cómo se valide. Si la naranja es mucho mayor, el reparto al azar está regalando información: los ciclos de una misma configuración se parecen y el modelo los reconoce."
+        ],
+        [
+         "Si sale bien",
+         "Naranja y verde casi iguales, como el enfriador y la bomba."
+        ],
+        [
+         "Si sale mal",
+         "Naranja mucho más alta que verde, como la válvula (98 % frente a 74 %) y el acumulador (99 % frente a 78 %): el 98 % era una ilusión."
+        ],
+        [
+         "Para qué sirve",
+         "Ver cuánto se infla un resultado al validar mal."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Las columnas Al azar y Por configuraciones",
+       "leer": "Compara 98,5 % con 73,8 % en la válvula.",
+       "dice": "Las dos validaciones dan resultados muy distintos.",
+       "ojo": "En enfriador y bomba da igual; en válvula y acumulador no."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Válvula, al azar",
+         "98,5 %"
+        ],
+        [
+         "Válvula, por configuraciones",
+         "73,8 %"
+        ],
+        [
+         "Acumulador, por configuraciones",
+         "78,3 %"
+        ],
+        [
+         "Enfriador, por configuraciones",
+         "99,2 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué acierto da la válvula validando al azar?",
+      "ok": "98,5 %",
+      "mal": [
+       "73,8 %",
+       "51,0 %",
+       "100 %"
+      ],
+      "exp": "Parece resuelta."
+     },
+     {
+      "q": "¿Y por configuraciones?",
+      "ok": "73,8 %",
+      "mal": [
+       "98,5 %",
+       "99,2 %",
+       "51,0 %"
+      ],
+      "exp": "La realidad."
+     },
+     {
+      "q": "¿Qué componentes no cambian al validar bien?",
+      "ok": "Enfriador y bomba",
+      "mal": [
+       "Válvula y acumulador",
+       "Todos",
+       "Ninguno"
+      ],
+      "exp": "Se reconocen igual."
+     },
+     {
+      "q": "¿Qué diferencia hay en el acumulador?",
+      "ok": "21,1 puntos",
+      "mal": [
+       "0,2",
+       "24,7",
+       "0"
+      ],
+      "exp": "99,5 frente a 78,3."
+     },
+     {
+      "q": "¿Por qué el reparto al azar infla el resultado?",
+      "ok": "Porque ciclos casi idénticos de una configuración caen en entrenamiento y prueba",
+      "mal": [
+       "Por un error",
+       "Por el color",
+       "Porque es más rápido"
+      ],
+      "exp": "El modelo reconoce configuraciones."
+     },
+     {
+      "q": "¿Qué es GroupKFold?",
+      "ok": "Una validación que no separa los ciclos de una configuración",
+      "mal": [
+       "Un modelo",
+       "Un gráfico",
+       "Un sensor"
+      ],
+      "exp": "Cinco trozos de configuraciones."
+     },
+     {
+      "q": "¿Cuál sería la validación honesta?",
+      "ok": "La de configuraciones nuevas",
+      "mal": [
+       "La del azar",
+       "La más alta",
+       "Ninguna"
+      ],
+      "exp": "Como en un caso real."
+     },
+     {
+      "q": "¿Qué componente sigue siendo un problema?",
+      "ok": "La válvula y el acumulador",
+      "mal": [
+       "El enfriador",
+       "La bomba",
+       "Ninguno"
+      ],
+      "exp": "74 % y 78 %."
+     },
+     {
+      "q": "¿Qué mide cross_val_predict?",
+      "ok": "La predicción de cada ciclo con un modelo que no lo vio",
+      "mal": [
+       "El tiempo",
+       "El tamaño",
+       "El error de código"
+      ],
+      "exp": "Para evaluar."
+     },
+     {
+      "q": "¿Se debe fiar uno de un 98 % con validación al azar aquí?",
+      "ok": "No, puede ser una ilusión",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Es perfecto"
+      ],
+      "exp": "Valida por configuraciones."
+     },
+     {
+      "q": "¿Cuál es la línea base de la válvula?",
+      "ok": "51,0 %",
+      "mal": [
+       "73,8 %",
+       "98,5 %",
+       "37,1 %"
+      ],
+      "exp": "Con todos los datos."
+     },
+     {
+      "q": "¿Qué lección deja este paso?",
+      "ok": "El método de validación decide si un resultado es creíble",
+      "mal": [
+       "Que el bosque es mejor",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Y hay que contarlo."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Condiciones estables y curva de aprendizaje",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar si la válvula se reconoce mejor con condiciones estables, y cuánto ayuda tener más configuraciones."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Aciertos del paso 8 separados por la columna «estable», y entrenamientos con parte de las configuraciones."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Para saber si el problema es de datos, de condiciones o del modelo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir qué hacer a continuación: recoger más datos o cambiar el enfoque."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Ciclos de la válvula",
+        "Ciclos",
+        "Acierto"
+       ],
+       "filas": [
+        [
+         "Estables",
+         "756",
+         "77,0 %"
+        ],
+        [
+         "Inestables",
+         "1.449",
+         "72,1 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Configuraciones para entrenar",
+        "Acierto de la válvula (media de 5 sorteos)"
+       ],
+       "filas": [
+        [
+         "11",
+         "36,4 % (± 2,7)"
+        ],
+        [
+         "28",
+         "58,8 % (± 16,0)"
+        ],
+        [
+         "57",
+         "76,5 % (± 3,6)"
+        ],
+        [
+         "86",
+         "75,3 % (± 3,3)"
+        ],
+        [
+         "115",
+         "81,3 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Las condiciones estables ayudan algo (77,0 % frente a 72,1 %), pero no explican el problema. En la curva de aprendizaje, con pocas configuraciones el modelo acierta poco y con 57 o más ya llega al 76 %. Aún sube un poco al final (81,3 % con todas): más configuraciones probablemente ayudarían, pero no resolverían el problema."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una curva con ruido",
+       "x": "Con pocas configuraciones, el resultado depende de cuáles toquen (± 16 puntos con 28). Por eso cada punto es la media de cinco sorteos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# 1) ¿Ayuda tener condiciones estables? Acierto de la válvula por grupos de configuraciones\ny_v = objetivos[\"valvula\"]\nok = pred_gr[\"valvula\"] == y_v\nprint(\"Válvula, aciertos según las condiciones del ciclo:\")\nfor est, n in ((1, \"estables\"), (0, \"inestables\")):\n    m = df[\"estable\"] == est\n    print(f\"   ciclos {n:<10}({int(m.sum()):>4}): {ok[m].mean():.1%}\")\nprint()\n# 2) Curva de aprendizaje: ¿cuántas configuraciones hacen falta? (entrenar con una parte, probar siempre en la misma prueba)\n#    Cada punto es la media de 5 sorteos distintos de configuraciones\nrng = np.random.RandomState(0)\nconfigs = df[\"config\"].iloc[i_ent].unique()\nprint(\"Acierto de la válvula según las configuraciones usadas para entrenar (media de 5 sorteos):\")\ncurva = []\nfor frac in (0.1, 0.25, 0.5, 0.75, 1.0):\n    aciertos = []\n    for _ in range(1 if frac == 1.0 else 5):\n        elegidas = rng.choice(configs, max(3, int(len(configs) * frac)), replace=False)\n        sel = df[\"config\"].iloc[i_ent].isin(elegidas).values\n        m = RandomForestClassifier(n_estimators=100, random_state=0, n_jobs=-1).fit(X_ent[sel], y_v.iloc[i_ent][sel])\n        aciertos.append(accuracy_score(y_v.iloc[i_test], m.predict(X_test)))\n    curva.append((len(elegidas), np.mean(aciertos), np.std(aciertos)))\n    print(f\"   {len(elegidas):>3} configuraciones: {np.mean(aciertos):.1%}  (± {np.std(aciertos):.1%})\")\n\n# ===== Gráfico: Condiciones estables frente a inestables =====\nfig, ax = plt.subplots(figsize=(5.6, 3.8))\nv = [ok[df[\"estable\"] == 1].mean() * 100, ok[df[\"estable\"] == 0].mean() * 100]\nax.bar([\"Estables\", \"Inestables\"], v, color=[PAL[2], PAL[1]])\nfor i, x_ in enumerate(v): ax.text(i, x_ + 1.5, f\"{x_:.0f} %\", ha=\"center\", fontweight=\"bold\")\nax.set_ylim(0, 100); ax.set_ylabel(\"Acierto de la válvula (%)\"); ax.set_title(\"¿Importan las condiciones del ciclo?\")\nplt.show()\n\n# ===== Gráfico: Curva de aprendizaje de la válvula =====\nn_ = [c[0] for c in curva]; m_ = np.array([c[1] for c in curva]) * 100; s_ = np.array([c[2] for c in curva]) * 100\nfig, ax = plt.subplots(figsize=(6.6, 3.9))\nax.plot(n_, m_, \"o-\", color=PAL[0]); ax.fill_between(n_, m_ - s_, m_ + s_, color=PAL[0], alpha=.15)\nax.set_xlabel(\"Configuraciones usadas para entrenar\"); ax.set_ylabel(\"Acierto en la prueba (%)\"); ax.set_title(\"¿Ayudan más configuraciones?\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "ok = pred_gr['valvula'] == y_v",
+         "Para cada ciclo, si el modelo acertó."
+        ],
+        [
+         "ok[m].mean()",
+         "Porcentaje de aciertos de los ciclos de un grupo."
+        ],
+        [
+         "rng.choice(configs, ...)",
+         "Elige al azar algunas configuraciones para entrenar."
+        ],
+        [
+         "np.mean(aciertos)",
+         "Media de los cinco sorteos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Válvula, aciertos según las condiciones del ciclo:\n   ciclos estables  ( 756): 77.0%\n   ciclos inestables(1449): 72.1%\n\nAcierto de la válvula según las configuraciones usadas para entrenar (media de 5 sorteos):\n    11 configuraciones: 36.4%  (± 2.7%)\n    28 configuraciones: 58.8%  (± 16.0%)\n    57 configuraciones: 76.5%  (± 3.6%)\n    86 configuraciones: 75.3%  (± 3.3%)\n   115 configuraciones: 81.3%  (± 0.0%)"
+      },
+      {
+       "t": "h",
+       "x": "📈 Condiciones estables frente a inestables",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-1.png",
+       "x": "Acierto de la válvula según las condiciones en que se midió el ciclo.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos barras con el acierto del modelo en ciclos medidos con condiciones estables y en ciclos inestables."
+        ],
+        [
+         "Cómo se lee",
+         "Si una barra es mucho más alta, las condiciones importan y habría que filtrarlas o tenerlas en cuenta."
+        ],
+        [
+         "Si sale bien",
+         "Barras parecidas: el modelo funciona igual en todas las condiciones."
+        ],
+        [
+         "Si sale mal",
+         "Una diferencia grande: el modelo solo valdría en las condiciones fáciles. Aquí la diferencia es de unos 5 puntos."
+        ],
+        [
+         "Para qué sirve",
+         "Comprobar si el modelo depende de condiciones concretas."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva de aprendizaje de la válvula",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-2.png",
+       "x": "Acierto según cuántas configuraciones se usan para entrenar.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una línea que sube según se añaden configuraciones al entrenamiento; la banda es la variación entre 5 sorteos."
+        ],
+        [
+         "Cómo se lee",
+         "Si la línea sigue subiendo al final, más datos mejorarían el modelo. Si se aplana, el límite es el modelo o la información disponible."
+        ],
+        [
+         "Si sale bien",
+         "Una curva que se aplana alta: ya hay datos de sobra."
+        ],
+        [
+         "Si sale mal",
+         "Una curva que aún sube, como aquí: más configuraciones probablemente mejorarían la válvula."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si hace falta recoger más datos o cambiar de enfoque."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ciclos estables",
+         "77,0 %"
+        ],
+        [
+         "Ciclos inestables",
+         "72,1 %"
+        ],
+        [
+         "Con todas las configuraciones",
+         "81,3 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué acierto tiene la válvula en ciclos estables?",
+      "ok": "77,0 %",
+      "mal": [
+       "72,1 %",
+       "98,5 %",
+       "50 %"
+      ],
+      "exp": "Algo mejor."
+     },
+     {
+      "q": "¿Y en inestables?",
+      "ok": "72,1 %",
+      "mal": [
+       "77,0 %",
+       "98,5 %",
+       "50 %"
+      ],
+      "exp": "Algo peor."
+     },
+     {
+      "q": "¿Explican las condiciones el problema?",
+      "ok": "No, la diferencia es de unos 5 puntos",
+      "mal": [
+       "Sí del todo",
+       "Siempre",
+       "Es un error"
+      ],
+      "exp": "Ayudan algo."
+     },
+     {
+      "q": "¿Qué muestra una curva de aprendizaje?",
+      "ok": "El acierto según los datos usados para entrenar",
+      "mal": [
+       "El tiempo",
+       "Los sensores",
+       "El error"
+      ],
+      "exp": "Más datos, más acierto."
+     },
+     {
+      "q": "¿Qué acierto hay con 11 configuraciones?",
+      "ok": "36,4 %",
+      "mal": [
+       "81,3 %",
+       "76,5 %",
+       "58,8 %"
+      ],
+      "exp": "Muy poco."
+     },
+     {
+      "q": "¿Qué acierto hay con todas?",
+      "ok": "81,3 %",
+      "mal": [
+       "36,4 %",
+       "58,8 %",
+       "98 %"
+      ],
+      "exp": "Aún sube un poco."
+     },
+     {
+      "q": "¿Por qué cada punto es la media de 5 sorteos?",
+      "ok": "Porque el resultado depende de qué configuraciones toquen",
+      "mal": [
+       "Por estética",
+       "Por error",
+       "Por obligación"
+      ],
+      "exp": "± 16 puntos con 28."
+     },
+     {
+      "q": "¿Qué indica una curva que aún sube?",
+      "ok": "Que más datos probablemente ayudarían",
+      "mal": [
+       "Que sobran datos",
+       "Que no hay error",
+       "Nada"
+      ],
+      "exp": "Pero no del todo."
+     },
+     {
+      "q": "¿Qué significa «condiciones estables»?",
+      "ok": "Ciclos medidos en condiciones constantes",
+      "mal": [
+       "Ciclos caros",
+       "Ciclos rotos",
+       "Ciclos largos"
+      ],
+      "exp": "756 ciclos."
+     },
+     {
+      "q": "¿Cuál sería un siguiente paso razonable?",
+      "ok": "Recoger más configuraciones o cambiar de enfoque",
+      "mal": [
+       "Rendirse",
+       "Ocultar el resultado",
+       "Repartir al azar"
+      ],
+      "exp": "Datos o método."
+     },
+     {
+      "q": "¿Qué es la desviación (± 16)?",
+      "ok": "Lo que varía el resultado entre sorteos",
+      "mal": [
+       "Un error de código",
+       "La media",
+       "El tiempo"
+      ],
+      "exp": "Con pocas configuraciones."
+     },
+     {
+      "q": "¿Qué lección deja este paso?",
+      "ok": "Conocer si falta información, condiciones o datos",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que no hay problema",
+       "Nada"
+      ],
+      "exp": "Para decidir qué hacer."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Diagnóstico de un ciclo nuevo y resumen en cinco frases",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Diagnosticar un ciclo con un modelo por componente y escribir las conclusiones."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "predict_proba con un Random Forest por componente."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un informe honesto cuenta lo que funciona y lo que no."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Cerrar el proyecto con un texto listo para un informe."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "Prob. degradado",
+        "Diagnóstico",
+        "Estado real"
+       ],
+       "filas": [
+        [
+         "Enfriador",
+         "0 %",
+         "sano",
+         "sano"
+        ],
+        [
+         "Válvula",
+         "1 %",
+         "sano",
+         "sano"
+        ],
+        [
+         "Bomba",
+         "0 %",
+         "sano",
+         "sano"
+        ],
+        [
+         "Acumulador",
+         "100 %",
+         "degradado",
+         "degradado"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Para el ciclo nº 1500, el sistema diagnostica el enfriador, la válvula y la bomba como sanos y el acumulador como degradado, y acierta los cuatro. Pero ojo: el modelo se entrenó con todos los ciclos, y la válvula y el acumulador son los componentes en los que más hay que desconfiar con una configuración nueva (74 % y 78 %)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué faltaría para usarlo en un circuito real",
+       "x": "Datos de un circuito en servicio y no de un banco de pruebas, con fallos reales y no provocados. Resumir cada ciclo en una media borra información: con la señal completa, la válvula y el acumulador podrían reconocerse mejor. Y habría que calcular el coste de una falsa alarma frente al de un fallo no detectado."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Diagnóstico de un ciclo nuevo: un modelo por componente, con las probabilidades\nfinales = {c: RandomForestClassifier(n_estimators=150, random_state=0, n_jobs=-1).fit(X, y) for c, y in objetivos.items()}\nciclo = X.iloc[[1500]]\nprint(\"Ciclo nº 1500 del banco\")\nprint(f\"{'Componente':<12}{'Prob. degradado':>17}{'Diagnóstico':>14}{'Estado real':>13}\")\nprob_ciclo = {}\nfor c, y in objetivos.items():\n    pr = float(finales[c].predict_proba(ciclo)[0, 1]); prob_ciclo[c] = pr\n    print(f\"{c:<12}{pr:>17.0%}{'degradado' if pr >= 0.5 else 'sano':>14}{'degradado' if y.iloc[1500] else 'sano':>13}\")\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿pueden los sensores de un banco hidráulico decir si cada uno de sus cuatro componentes está sano o degradado?\")\nprint(f\"2. Datos: {len(df)} ciclos reales de {df['config'].nunique()} configuraciones del banco, con {len(sensores)} sensores resumidos en su media.\")\nprint(f\"3. Resultado: el enfriador ({res_gr['enfriador']:.0%}) y la bomba ({res_gr['bomba_fuga']:.0%}) se reconocen casi perfectamente validando por configuraciones; la válvula ({res_gr['valvula']:.0%}) y el acumulador ({res_gr['acumulador']:.0%}) no, aunque un reparto al azar los hace parecer resueltos ({res_az['valvula']:.0%} y {res_az['acumulador']:.0%}).\")\nprint(\"4. Limitaciones: es un banco de pruebas con fallos provocados y resume cada ciclo en una media, lo que borra información de la válvula y el acumulador.\")\nprint(\"5. Conclusión: un buen resultado depende de cómo se valida; con configuraciones nuevas, dos de los cuatro componentes siguen siendo un problema abierto.\")\n\n# ===== Gráfico: Diagnóstico del ciclo nuevo =====\nfig, ax = plt.subplots(figsize=(6.8, 3.6))\nv = [prob_ciclo[c] * 100 for c in componentes]\nax.barh([c.replace(\"_\", \" \") for c in componentes][::-1], v[::-1], color=[PAL[1] if x >= 50 else PAL[2] for x in v[::-1]])\nfor i, x in enumerate(v[::-1]): ax.text(x + 1.5, i, f\"{x:.0f} %\", va=\"center\", fontweight=\"bold\")\nax.axvline(50, color=\"black\", linestyle=\"--\"); ax.set_xlim(0, 112); ax.set_xlabel(\"Probabilidad de estar degradado (%)\"); ax.set_title(\"Diagnóstico del ciclo nº 1500\"); ax.grid(False)\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "finales = {c: RandomForest...fit(X, y)}",
+         "Un modelo por componente, entrenado con todos los ciclos."
+        ],
+        [
+         "predict_proba(ciclo)[0, 1]",
+         "Probabilidad de estar degradado."
+        ],
+        [
+         "print(...)",
+         "El resumen en cinco frases."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Ciclo nº 1500 del banco\nComponente    Prob. degradado   Diagnóstico  Estado real\nenfriador                  0%          sano         sano\nvalvula                    1%          sano         sano\nbomba_fuga                 0%          sano         sano\nacumulador               100%     degradado    degradado\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿pueden los sensores de un banco hidráulico decir si cada uno de sus cuatro componentes está sano o degradado?\n2. Datos: 2205 ciclos reales de 144 configuraciones del banco, con 17 sensores resumidos en su media.\n3. Resultado: el enfriador (99%) y la bomba (100%) se reconocen casi perfectamente validando por configuraciones; la válvula (74%) y el acumulador (78%) no, aunque un reparto al azar los hace parecer resueltos (98% y 99%).\n4. Limitaciones: es un banco de pruebas con fallos provocados y resume cada ciclo en una media, lo que borra información de la válvula y el acumulador.\n5. Conclusión: un buen resultado depende de cómo se valida; con configuraciones nuevas, dos de los cuatro componentes siguen siendo un problema abierto."
+      },
+      {
+       "t": "h",
+       "x": "📈 Diagnóstico del ciclo nuevo",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g10-1.png",
+       "x": "Probabilidad de degradación de cada componente.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por componente con la probabilidad que da el modelo de que esté degradado. La línea de puntos marca el 50 %."
+        ],
+        [
+         "Cómo se lee",
+         "Naranja: pasa del 50 % y se diagnostica degradado. Verde: sano. Cuanto más cerca del 50 %, más dudoso."
+        ],
+        [
+         "Si sale bien",
+         "Barras muy cortas o muy largas: diagnósticos seguros."
+        ],
+        [
+         "Si sale mal",
+         "Barras cerca del 50 %: casos dudosos; con la válvula y el acumulador conviene desconfiar aunque salgan altas."
+        ],
+        [
+         "Para qué sirve",
+         "Un informe de estado de los cuatro componentes de un solo vistazo."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Diagnóstico del acumulador",
+         "100 % degradado"
+        ],
+        [
+         "Enfriador, válvula y bomba",
+         "Sanos"
+        ],
+        [
+         "Resultado más importante",
+         "Al azar 98 %, por configuraciones 74 % (válvula)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué diagnostica el modelo para el acumulador del ciclo 1500?",
+      "ok": "Degradado",
+      "mal": [
+       "Sano",
+       "Dudoso",
+       "Nada"
+      ],
+      "exp": "100 % de probabilidad."
+     },
+     {
+      "q": "¿Acierta los cuatro componentes?",
+      "ok": "Sí, en este ciclo",
+      "mal": [
+       "No",
+       "Solo uno",
+       "Ninguno"
+      ],
+      "exp": "Coinciden con el estado real."
+     },
+     {
+      "q": "¿En qué componentes se debe desconfiar con una configuración nueva?",
+      "ok": "Válvula y acumulador",
+      "mal": [
+       "Enfriador y bomba",
+       "Todos",
+       "Ninguno"
+      ],
+      "exp": "74 % y 78 %."
+     },
+     {
+      "q": "¿Qué resultado resume mejor el proyecto?",
+      "ok": "Validar al azar infla la válvula del 74 % al 98 %",
+      "mal": [
+       "Que el bosque es el mejor",
+       "Que todo es perfecto",
+       "Que no hay datos"
+      ],
+      "exp": "Cómo se valida."
+     },
+     {
+      "q": "¿Qué limitación tiene el estudio?",
+      "ok": "Es un banco de pruebas con fallos provocados",
+      "mal": [
+       "Hay demasiados datos",
+       "Ninguna",
+       "Es fácil"
+      ],
+      "exp": "No un circuito real."
+     },
+     {
+      "q": "¿Por qué resumir cada ciclo en una media pierde información?",
+      "ok": "Porque borra cómo cambia cada sensor durante el ciclo",
+      "mal": [
+       "Por un error",
+       "Por estética",
+       "No pierde nada"
+      ],
+      "exp": "Podría ayudar a la válvula."
+     },
+     {
+      "q": "¿Qué faltaría para usarlo en un circuito real?",
+      "ok": "Datos reales, el coste de cada error y revalidar",
+      "mal": [
+       "Nada",
+       "Un color",
+       "Más gráficos"
+      ],
+      "exp": "Y validar en servicio."
+     },
+     {
+      "q": "¿Qué es un buen resumen?",
+      "ok": "Pregunta, datos, resultado, límites y conclusión",
+      "mal": [
+       "Solo números",
+       "Solo gráficos",
+       "Un solo número"
+      ],
+      "exp": "Cinco frases."
+     },
+     {
+      "q": "¿Por qué entrenar con todos los ciclos al final?",
+      "ok": "Porque ya se midió cómo rinde y se quiere el mejor modelo posible",
+      "mal": [
+       "Por error",
+       "Porque sí",
+       "Para ocultar el resultado"
+      ],
+      "exp": "Después de validar."
+     },
+     {
+      "q": "¿Qué dos componentes se reconocen casi perfectamente?",
+      "ok": "Enfriador y bomba",
+      "mal": [
+       "Válvula y acumulador",
+       "Todos",
+       "Ninguno"
+      ],
+      "exp": "99 %."
+     },
+     {
+      "q": "¿Cuántas configuraciones tiene el banco?",
+      "ok": "144",
+      "mal": [
+       "17",
+       "4",
+       "2.205"
+      ],
+      "exp": "Combinaciones de estados."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "Fallo de máquina con pocos casos de avería",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Otro caso de clasificación."
+     }
+    ]
+   }
+  }
  }
 }

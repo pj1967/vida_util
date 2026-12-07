@@ -3516,25 +3516,26 @@
     {
       "id": "estado-circuito-hidraulico",
       "titulo": "Estado de un circuito hidráulico",
-      "estado": "idea",
+      "estado": "proximo",
       "nivel": "medio",
       "area": "mantenimiento",
       "tipo": "Clasificación",
       "tecnica": "Regresión logística y árboles",
-      "descripcion": "Identificar si el enfriador, la válvula, la bomba y el acumulador de un banco hidráulico están sanos o degradados.",
+      "descripcion": "Diagnosticar el estado de los cuatro componentes de un banco hidráulico (enfriador, válvula, bomba y acumulador) y descubrir que un 98 % validado al azar puede ser un 74 % con configuraciones nuevas.",
       "dataset": {
-        "nombre": "Condition monitoring of hydraulic systems (UCI)",
+        "nombre": "Condition monitoring of hydraulic systems (UCI nº 447), Helwig, Pignanelli y Schütze (2015)",
         "url": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
         "verificado": true
       },
-      "objetivo": "Aprender clasificación con muchos sensores y a leer una matriz de confusión.",
-      "datos": "Ciclos de trabajo de un banco de pruebas hidráulico real con sensores de presión, caudal, temperatura y vibración, y el estado de cada componente.",
+      "objetivo": "Clasificar varios componentes a la vez con sensores reales, leer matrices de confusión de dos y de varias clases y comprobar cuánto cambia un resultado según cómo se valide.",
+      "datos": "2.205 ciclos de 60 s de un banco de pruebas hidráulico real, cada uno resumido en la media de 17 sensores, con el estado de enfriador, válvula, bomba y acumulador (144 configuraciones del banco).",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "Exactitud, precisión, recall y matriz de confusión.",
+      "metrica": "Exactitud frente a la línea base, falsas alarmas, fallos no detectados, F1 medio y recall por estado.",
       "esquema": [
         "Cargar sensores y etiquetas.",
         "Resumir cada ciclo en pocas cifras (media, máximo).",
@@ -3542,18 +3543,184 @@
         "Evaluar con matriz de confusión.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Es un banco de pruebas, no un circuito en servicio.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Con configuraciones nuevas, la regresión logística acierta el enfriador al 100,0 % y la bomba al 99,8 %, la válvula al 77,4 % (línea base 37,1 %) y el acumulador al 76,1 %, sin superar su línea base (77,4 %). Con varias clases, el estado 90 de la válvula se reconoce solo en el 1,4 % de sus ciclos. Un Random Forest validado al azar da 98,5 % para la válvula y 99,5 % para el acumulador, y por configuraciones 73,8 % y 78,3 %; el enfriador (99,2 %) y la bomba (99,6 %) no cambian.",
+      "limitaciones": "Es un banco de pruebas con fallos provocados, no un circuito en servicio. Cada ciclo se resume en una media, lo que borra información de la válvula y el acumulador. Con 29 configuraciones de prueba, el resultado de cada componente depende de pocas configuraciones. Antes de usarlo en servicio habría que validarlo con datos de la propia flota.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb"
+      },
       "noticias_palabras": [
         "hydraulic",
         "hidráulic",
         "condition monitoring"
       ],
       "bloque": "clasificacion",
-      "tiempo": "1 h 15 min",
-      "dificultad": 1
+      "tiempo": "2 h",
+      "dificultad": 4,
+      "csv": "enfriador-hidraulico.csv",
+      "metodo": "Regresión logística, árbol de decisión (profundidad 4) y Random Forest, uno por componente, con reparto y validación por configuraciones del banco (GroupShuffleSplit y GroupKFold) frente a repartos al azar.",
+      "flujo": {
+        "entrada": [
+          "🌡️",
+          "17 sensores",
+          "entradas · presión, caudal, temperatura"
+        ],
+        "modelo": [
+          "🌳",
+          "Árbol",
+          "una regla legible"
+        ],
+        "salida": [
+          "🛠️",
+          "Sano o degradado",
+          "salida · estado del enfriador"
+        ]
+      },
+      "registros": "2.205 ciclos reales · UCI",
+      "conclusion": "El enfriador y la bomba se diagnostican casi perfectamente aunque se validen con configuraciones nuevas, pero la válvula y el acumulador no: un reparto al azar los hace parecer resueltos (98 y 99 %) y por configuraciones caen al 74 y 78 %. La clave del proyecto no es el modelo, sino cómo se valida.",
+      "graficos_texto": [],
+      "pasos": [
+        {
+          "titulo": "Cuatro componentes, cuatro diagnósticos: el estado de un circuito hidráulico",
+          "que": "Entender cuatro diagnósticos a la vez y el contraste entre validar al azar y por configuraciones.",
+          "como": "Explicación sin código: banco hidráulico, cuatro componentes y plan de diez pasos.",
+          "porque": "Un acierto del 99 % puede ser una ilusión según cómo se valide.",
+          "para": "Llegar al código sabiendo qué se va a comparar."
+        },
+        {
+          "titulo": "Cargar los datos y definir un objetivo por componente",
+          "que": "Cargar los ciclos y definir un objetivo sano/degradado por componente.",
+          "como": "pd.read_csv, comparaciones y groupby(...).ngroup().",
+          "porque": "Hay que decidir qué es degradado antes de ver resultados.",
+          "para": "2.205 ciclos, 144 configuraciones y cuatro objetivos."
+        },
+        {
+          "titulo": "Explorar: qué sensor delata a cada componente",
+          "que": "Ver qué sensores delatan a cada componente.",
+          "como": "corrwith y mapa de calor.",
+          "porque": "Anticipa qué componentes serán fáciles y cuáles difíciles.",
+          "para": "Enfriador 0,96 de correlación; válvula solo 0,24."
+        },
+        {
+          "titulo": "Separar por configuraciones y fijar la línea base",
+          "que": "Separar por configuraciones y fijar la línea base de cada componente.",
+          "como": "GroupShuffleSplit con la configuración como grupo.",
+          "porque": "Los ciclos de una configuración se parecen y se filtrarían.",
+          "para": "1.666 ciclos para entrenar y 539 de 29 configuraciones nuevas para probar."
+        },
+        {
+          "titulo": "Una regresión logística por componente",
+          "que": "Entrenar una regresión logística por componente.",
+          "como": "StandardScaler y LogisticRegression.",
+          "porque": "Es el primer modelo y el punto de comparación.",
+          "para": "Enfriador 100 %, bomba 99,8 %, válvula 77,4 % y acumulador 76,1 % (no supera la línea base)."
+        },
+        {
+          "titulo": "Árboles de decisión y sensores más usados",
+          "que": "Probar un árbol por componente y ver los sensores que usa.",
+          "como": "DecisionTreeClassifier(max_depth=4) y feature_importances_.",
+          "porque": "Un árbol se puede leer.",
+          "para": "Enfriador con solo CP, bomba con solo FS1; el acumulador empeora al 49 %."
+        },
+        {
+          "titulo": "Estados concretos: clasificación con varias clases",
+          "que": "Reconocer el estado exacto de válvula, bomba y acumulador.",
+          "como": "Logística multiclase, F1 medio y recall por estado.",
+          "porque": "La exactitud total puede esconder estados perdidos.",
+          "para": "Estado 90 de la válvula: recall de 1,4 %."
+        },
+        {
+          "titulo": "Validación al azar frente a por configuraciones",
+          "que": "Validar al azar frente a por configuraciones.",
+          "como": "StratifiedKFold frente a GroupKFold con Random Forest.",
+          "porque": "Es la pregunta decisiva: ¿funciona con configuraciones nuevas?",
+          "para": "Válvula 98,5 % al azar frente a 73,8 % por configuraciones."
+        },
+        {
+          "titulo": "Condiciones estables y curva de aprendizaje",
+          "que": "Mirar condiciones estables y la curva de aprendizaje.",
+          "como": "Aciertos por grupo y entrenamientos con parte de las configuraciones.",
+          "porque": "Distinguir si falta información, condiciones o datos.",
+          "para": "Estables 77,0 % frente a 72,1 %; con todas las configuraciones 81,3 %."
+        },
+        {
+          "titulo": "Diagnóstico de un ciclo nuevo y resumen en cinco frases",
+          "que": "Diagnosticar un ciclo y resumir en cinco frases.",
+          "como": "predict_proba con un Random Forest por componente.",
+          "porque": "Un informe honesto cuenta lo que funciona y lo que no.",
+          "para": "Texto listo para el informe."
+        }
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "parcial",
+            "n": "Falta la nota de licencia."
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": "Configuraciones enteras reservadas para la prueba, comprobado con un assert."
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Separación y validación por configuraciones del banco; se mide cuánto se infla el resultado con un reparto al azar."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": "Regresión logística, árbol y Random Forest frente a la línea base de cada componente."
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": "Dice que es un banco de pruebas, que la media del ciclo borra información y que hay pocas configuraciones de prueba."
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "cumple",
+            "n": "El paso final explica qué faltaría para usarlo en un caso real."
+          }
+        ]
+      }
     },
     {
       "id": "fallo-maquina-clases-desequilibradas",
