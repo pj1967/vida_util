@@ -3556,7 +3556,7 @@
       ],
       "bloque": "clasificacion",
       "tiempo": "2 h",
-      "dificultad": 4,
+      "dificultad": 1,
       "csv": "enfriador-hidraulico.csv",
       "metodo": "Regresión logística, árbol de decisión (profundidad 4) y Random Forest, uno por componente, con reparto y validación por configuraciones del banco (GroupShuffleSplit y GroupKFold) frente a repartos al azar.",
       "flujo": {
@@ -3661,8 +3661,8 @@
           },
           {
             "k": "datos",
-            "e": "parcial",
-            "n": "Falta la nota de licencia."
+            "e": "cumple",
+            "n": ""
           },
           {
             "k": "preparacion",
@@ -3725,25 +3725,26 @@
     {
       "id": "fallo-maquina-clases-desequilibradas",
       "titulo": "Fallo de máquina con pocos casos de avería",
-      "estado": "idea",
+      "estado": "proximo",
       "nivel": "medio",
       "area": "mantenimiento",
       "tipo": "Clasificación",
       "tecnica": "Clasificación con clases desequilibradas",
-      "descripcion": "Predecir fallos cuando casi todos los registros son de funcionamiento normal.",
+      "descripcion": "Predecir averías de una máquina herramienta cuando solo el 3,4 % de los registros son fallos: por qué la exactitud engaña, cómo elegir el umbral y cómo ayudar al modelo con la física.",
       "dataset": {
-        "nombre": "AI4I 2020 Predictive Maintenance (UCI)",
+        "nombre": "AI4I 2020 Predictive Maintenance Dataset (UCI nº 601), Matzka (2020), datos sintéticos",
         "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
-        "verificado": false
+        "verificado": true
       },
-      "objetivo": "Entender por qué la exactitud engaña cuando hay pocos fallos y cómo medir mejor.",
-      "datos": "Datos sintéticos que imitan el mantenimiento de máquinas.",
+      "objetivo": "Aprender a evaluar y ajustar un clasificador cuando lo que interesa es lo raro: precisión, recall, AP, pesos, umbral por coste y variables físicas.",
+      "datos": "10.000 registros sintéticos de una máquina herramienta con calidad del producto, temperaturas, velocidad, par y desgaste, y si hubo fallo (339, el 3,4 %) y de qué tipo (desgaste, disipación, potencia, sobrecarga, aleatorio).",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "Precisión, recall y F1.",
+      "metrica": "Precisión media (AP), recall, precisión, F1 y coste de cada error, frente a la línea base de decir siempre «no falla» (96,6 % de acierto, recall 0).",
       "esquema": [
         "Cargar y ver cuántos fallos hay.",
         "Modelo ingenuo que siempre dice «no falla».",
@@ -3751,17 +3752,183 @@
         "Ajustar el umbral.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Datos sintéticos: sirve para aprender la técnica, no para sacar conclusiones sobre máquinas reales.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Decir siempre «no falla» acierta el 96,6 % sin detectar ningún fallo. La logística con pesos detecta 56 de 68 fallos pero con 339 falsas alarmas. Con el umbral 0,2 (elegido por validación cruzada) logra precisión 45,7 % y recall 47,1 %. Con las variables físicas, Random Forest llega a AP 0,876 y Gradient Boosting a 0,917 (intervalo del 95 %: 0,85 a 0,96), frente a 0,034 del azar. Se detectan todos los fallos de disipación, potencia y sobrecarga entre el 5 % de registros más sospechosos, pero ninguno de los aleatorios.",
+      "limitaciones": "Son datos sintéticos generados con reglas físicas deterministas, por lo que los árboles lo tienen fácil; en una máquina real el resultado sería peor. La prueba tiene solo 68 fallos. Los fallos aleatorios no son predecibles. La precisión con recall del 80 % se calcula sobre la prueba, así que es una referencia. Antes de usarlo habría que validarlo con datos reales y conocer el coste de cada error.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb"
+      },
       "noticias_palabras": [
         "predictive maintenance",
         "mantenimiento predictivo"
       ],
       "bloque": "clasificacion",
-      "tiempo": "1 h 30 min",
-      "dificultad": 2
+      "tiempo": "2 h",
+      "dificultad": 2,
+      "csv": "fallo-maquina.csv",
+      "metodo": "Regresión logística con y sin pesos, Random Forest y Gradient Boosting, con reparto estratificado, umbral elegido por validación cruzada y tres variables físicas.",
+      "flujo": {
+        "entrada": [
+          "🔧",
+          "Par, velocidad, temperaturas, desgaste",
+          "entradas · medidas de la máquina"
+        ],
+        "modelo": [
+          "🌲",
+          "Gradient Boosting",
+          "reglas con umbrales"
+        ],
+        "salida": [
+          "⚠️",
+          "Probabilidad de fallo",
+          "salida · avisar o no"
+        ]
+      },
+      "registros": "10.000 registros sintéticos · UCI",
+      "conclusion": "Cuando casi nada falla, la exactitud no sirve: hay que medir precisión, recall y AP, elegir el umbral según el coste de cada error y dar al modelo variables con sentido físico. Con estos datos sintéticos un modelo de árboles llega a AP 0,92, pero hay fallos que ningún modelo puede anticipar y el resultado real sería menor.",
+      "graficos_texto": [],
+      "pasos": [
+        {
+          "titulo": "Cuando casi nada falla: predecir averías con muy pocos casos",
+          "que": "Entender por qué la exactitud engaña cuando casi nada falla.",
+          "como": "Explicación sin código: clases desequilibradas, precisión, recall, umbral y plan de diez pasos.",
+          "porque": "Un 96,6 % de acierto puede ser un modelo que no detecta nada.",
+          "para": "Llegar al código sabiendo qué medir."
+        },
+        {
+          "titulo": "Cargar los datos y ver el desequilibrio",
+          "que": "Cargar los 10.000 registros y ver el desequilibrio.",
+          "como": "pd.read_csv, value_counts y assert.",
+          "porque": "Hay que ver cuántos fallos hay y de qué tipo antes de entrenar.",
+          "para": "339 fallos (3,4 %) y columnas fallo_* que no se pueden usar."
+        },
+        {
+          "titulo": "Explorar: qué cambia cuando hay fallo",
+          "que": "Comparar registros con y sin fallo.",
+          "como": "groupby, corrwith e histogramas.",
+          "porque": "Ver qué pistas hay y cuánto se solapan.",
+          "para": "Par y desgaste dan pistas; ninguna variable separa sola."
+        },
+        {
+          "titulo": "Separar, línea base y la trampa de las columnas fallo_*",
+          "que": "Separar con stratify y ver la trampa de las columnas fallo_*.",
+          "como": "train_test_split(stratify=y) y un árbol con y sin la respuesta.",
+          "porque": "Con pocos fallos, un reparto sin cuidado deja la prueba casi sin ellos.",
+          "para": "Línea base 96,6 %; la trampa da 99,5 %."
+        },
+        {
+          "titulo": "Primer modelo: regresión logística con y sin pesos",
+          "que": "Entrenar una logística con y sin pesos.",
+          "como": "LogisticRegression y class_weight='balanced'.",
+          "porque": "Sin pesos casi nunca avisa; con pesos avisa demasiado.",
+          "para": "Recall 10,3 % frente a 82,4 %."
+        },
+        {
+          "titulo": "Elegir el umbral",
+          "que": "Elegir el umbral con validación cruzada.",
+          "como": "cross_val_predict y comparación de umbrales.",
+          "porque": "El 0,5 no es sagrado: depende del coste de cada error.",
+          "para": "Umbral 0,2: precisión 45,7 % y recall 47,1 %."
+        },
+        {
+          "titulo": "Ingeniería de variables: la física del problema",
+          "que": "Crear variables físicas.",
+          "como": "Diferencia de temperatura, potencia y esfuerzo.",
+          "porque": "Un modelo lineal no sabe física.",
+          "para": "AP de 0,38 a 0,43 con la logística."
+        },
+        {
+          "titulo": "Comparar modelos",
+          "que": "Comparar logística, Random Forest y Gradient Boosting.",
+          "como": "AUC, AP y precisión con recall del 80 %.",
+          "porque": "Los fallos responden a reglas con umbrales, y los árboles son reglas.",
+          "para": "AP 0,43 frente a 0,88 y 0,92."
+        },
+        {
+          "titulo": "Incertidumbre y tipos de fallo",
+          "que": "Poner margen de error y ver qué tipos se detectan.",
+          "como": "Bootstrap de la prueba y revisión del 5 % más sospechoso.",
+          "porque": "Con 68 fallos en la prueba, el resultado podría cambiar.",
+          "para": "AP 0,92 (0,85 a 0,96); los aleatorios no se detectan."
+        },
+        {
+          "titulo": "Una máquina nueva y resumen en cinco frases",
+          "que": "Puntuar una máquina nueva y resumir en cinco frases.",
+          "como": "predict_proba con el mejor modelo.",
+          "porque": "Un informe honesto cuenta lo que funciona, lo que no y lo que falta.",
+          "para": "Probabilidad de fallo 64 % para la máquina de ejemplo."
+        }
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "parcial",
+            "n": "Falta la nota de licencia."
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Columnas fallo_* excluidas y demostrada la trampa; reparto estratificado y umbral elegido por validación cruzada en el entrenamiento."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": "Logística con y sin pesos, Random Forest y Gradient Boosting frente al azar y a decir siempre «no falla»."
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": "Dice que los datos son sintéticos, que hay solo 68 fallos en la prueba y que los aleatorios no son predecibles."
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "cumple",
+            "n": "El paso final explica qué faltaría para usarlo en un caso real."
+          }
+        ]
+      }
     },
     {
       "id": "fallos-planchas-acero",
@@ -3937,7 +4104,7 @@
       "bloque": "clasificacion",
       "nivel": "avanzado",
       "tiempo": "2 h 30",
-      "dificultad": 5,
+      "dificultad": 3,
       "metodo": "Pipeline (imputación, escalado, selección de 20 sensores) con regresión logística, Random Forest y Gradient Boosting, validado entrenando con el 70 % más antiguo y probando con el 30 % más reciente.",
       "flujo": {
         "entrada": [

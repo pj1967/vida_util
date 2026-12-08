@@ -50952,5 +50952,3802 @@
     ]
    }
   }
+ },
+ "fallo-maquina-clases-desequilibradas": {
+  "1": {
+   "titulo": "Cuando casi nada falla: predecir averías con muy pocos casos",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "El problema típico del mantenimiento predictivo: de cada 100 registros, solo 3 terminan en avería. Un modelo que dice «no falla» siempre acierta el 96,6 % y no sirve para nada. Aquí aprenderás a medir bien, a elegir cuándo avisar y a ayudar al modelo con la física de la máquina.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: pocos fallos entre muchos registros normales"
+    },
+    {
+     "t": "p",
+     "x": "En una máquina bien mantenida casi todo funciona. Las averías son raras, y son justo lo que interesa detectar. Eso crea un problema para el aprendizaje automático: si solo el 3 % de los registros son fallos, un modelo perezoso que diga siempre «no falla» acierta el 97 % de las veces y no encuentra ni una avería. Se llama clases desequilibradas."
+    },
+    {
+     "t": "p",
+     "x": "Usaremos el conjunto AI4I 2020 (UCI nº 601; Matzka, 2020): 10.000 registros de una máquina herramienta, con temperaturas, velocidad, par y desgaste de la herramienta, y si hubo fallo y de qué tipo. Son datos sintéticos: se generaron con un simulador basado en reglas de máquinas reales, y eso hay que tenerlo presente al leer los resultados."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Variable",
+      "Qué es"
+     ],
+     "filas": [
+      [
+       "tipo",
+       "Calidad del producto: L (baja), M (media), H (alta)"
+      ],
+      [
+       "temp_aire_k, temp_proceso_k",
+       "Temperatura del aire y del proceso, en kelvin"
+      ],
+      [
+       "velocidad_rpm",
+       "Velocidad de giro"
+      ],
+      [
+       "par_nm",
+       "Par de la máquina, en newton-metro"
+      ],
+      [
+       "desgaste_min",
+       "Minutos de desgaste de la herramienta"
+      ],
+      [
+       "fallo",
+       "1 si hubo avería, 0 si no. Es lo que queremos predecir"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. Cuatro ideas nuevas"
+    },
+    {
+     "t": "p",
+     "x": "Primera: la exactitud engaña. Con un 3 % de fallos hay que mirar la precisión (de los avisos, cuántos son ciertos), el recall (de los fallos, cuántos se detectan) y la precisión media. Segunda: el umbral. Un modelo da una probabilidad, y tú decides a partir de cuál avisas; eso depende de lo que cueste cada error. Tercera: ayudar al modelo con variables físicas, como la potencia (par por velocidad) o la diferencia de temperatura. Cuarta: la fuga de etiqueta: en los datos vienen columnas que describen el fallo ya ocurrido, y usarlas sería hacer trampa."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Predecir si una máquina fallará, con solo un 3,4 % de fallos en los datos."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Pesos para la clase rara, umbral elegido con validación y variables físicas."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Un 96,6 % de acierto puede significar un modelo que no hace nada."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender a medir y ajustar un modelo cuando lo que interesa es lo raro."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Datos sintéticos",
+     "x": "Los fallos de este conjunto se generaron con reglas físicas simples. Por eso algunos modelos llegan a resultados muy altos. En una máquina real, con ruido y causas desconocidas, el resultado sería peor."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Métricas que usaremos",
+     "x": "Precisión: de los avisos que da el modelo, cuántos son fallos reales. Recall: de los fallos reales, cuántos detecta. F1: equilibrio entre las dos. Precisión media (AP): resume la curva de precisión frente a recall; adivinar al azar da la proporción de fallos (0,034)."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar los datos, ver el desequilibrio y explorar."
+      ],
+      [
+       "4",
+       "Separar, fijar la línea base y ver la trampa de las columnas fallo_*."
+      ],
+      [
+       "5 y 6",
+       "Primer modelo, pesos para la clase rara y elección del umbral."
+      ],
+      [
+       "7",
+       "Ingeniería de variables: la física del problema."
+      ],
+      [
+       "8 y 9",
+       "Comparar modelos, incertidumbre y qué tipos de fallo se detectan."
+      ],
+      [
+       "10",
+       "Una máquina nueva y el resumen en cinco frases."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Gráficos",
+     "x": "Cada paso incluye gráficos del comportamiento del modelo, con una tabla que explica qué se ve, cómo se lee, qué significa que salga bien o mal y para qué sirve."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué porcentaje de registros tiene fallo?",
+      "ok": "Un 3,4 %",
+      "mal": [
+       "Un 50 %",
+       "Un 20 %",
+       "Un 0,1 %"
+      ],
+      "exp": "339 de 10.000."
+     },
+     {
+      "q": "¿Qué son clases desequilibradas?",
+      "ok": "Que una clase es mucho menos frecuente que la otra",
+      "mal": [
+       "Que hay muchas columnas",
+       "Que los datos están desordenados",
+       "Que faltan datos"
+      ],
+      "exp": "Pocos fallos y muchos registros normales."
+     },
+     {
+      "q": "¿Cuánto acierta un modelo que dice siempre «no falla»?",
+      "ok": "Un 96,6 %",
+      "mal": [
+       "Un 50 %",
+       "Un 3,4 %",
+       "Un 100 %"
+      ],
+      "exp": "Y no encuentra ningún fallo."
+     },
+     {
+      "q": "¿Qué mide el recall?",
+      "ok": "De los fallos reales, cuántos detecta el modelo",
+      "mal": [
+       "Los aciertos totales",
+       "Los avisos ciertos",
+       "La velocidad"
+      ],
+      "exp": "Fallos encontrados."
+     },
+     {
+      "q": "¿Qué mide la precisión?",
+      "ok": "De los avisos, cuántos son fallos reales",
+      "mal": [
+       "Los fallos encontrados",
+       "El tiempo",
+       "La exactitud"
+      ],
+      "exp": "Avisos ciertos."
+     },
+     {
+      "q": "¿Qué es el umbral?",
+      "ok": "La probabilidad a partir de la cual el modelo avisa",
+      "mal": [
+       "Un sensor",
+       "Un gráfico",
+       "Un error"
+      ],
+      "exp": "Se elige según el coste de cada error."
+     },
+     {
+      "q": "¿Qué es la fuga de etiqueta?",
+      "ok": "Usar columnas que ya contienen la respuesta",
+      "mal": [
+       "Perder datos",
+       "Un error de código",
+       "Un sensor roto"
+      ],
+      "exp": "Como fallo_*."
+     },
+     {
+      "q": "¿Por qué son importantes los datos sintéticos aquí?",
+      "ok": "Porque los resultados altos pueden no repetirse en máquinas reales",
+      "mal": [
+       "Porque son caros",
+       "Porque son feos",
+       "No importan"
+      ],
+      "exp": "Están hechos con reglas."
+     },
+     {
+      "q": "¿Qué es la potencia mecánica?",
+      "ok": "El par multiplicado por la velocidad de giro",
+      "mal": [
+       "La temperatura",
+       "El desgaste",
+       "El tipo"
+      ],
+      "exp": "Una variable física."
+     },
+     {
+      "q": "¿Qué AP tiene adivinar al azar?",
+      "ok": "0,034, la proporción de fallos",
+      "mal": [
+       "0,5",
+       "1",
+       "0"
+      ],
+      "exp": "Muy bajo."
+     },
+     {
+      "q": "¿Qué mide el F1?",
+      "ok": "El equilibrio entre precisión y recall",
+      "mal": [
+       "La velocidad",
+       "El número de fallos",
+       "El tamaño"
+      ],
+      "exp": "Un solo número."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos y ver el desequilibrio",
+   "fuente": "Cuaderno de Colab · Fallo de máquina con pocos casos de avería (UCI nº 601)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cargar los 10.000 registros y contar cuántos terminan en fallo y de qué tipo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, value_counts y un assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Hay que ver el desequilibrio antes de entrenar nada."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir qué columnas se pueden usar sin hacer trampa."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Comprobación",
+        "Resultado"
+       ],
+       "filas": [
+        [
+         "Filas y columnas",
+         "10.000 × 14"
+        ],
+        [
+         "Valores vacíos, filas y productos repetidos",
+         "0, 0 y 0"
+        ],
+        [
+         "Calidad del producto",
+         "L 6.000 · M 2.997 · H 1.003"
+        ],
+        [
+         "Registros con fallo",
+         "339 (3,4 %)"
+        ],
+        [
+         "Registros sin fallo",
+         "9.661"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Tipo de fallo",
+        "Registros"
+       ],
+       "filas": [
+        [
+         "Desgaste de la herramienta",
+         "46"
+        ],
+        [
+         "Disipación de calor",
+         "115"
+        ],
+        [
+         "Potencia",
+         "95"
+        ],
+        [
+         "Sobrecarga",
+         "98"
+        ],
+        [
+         "Aleatorio",
+         "19"
+        ]
+       ],
+       "pie": "La suma (373) supera los 339 fallos porque algunos registros tienen más de un tipo de fallo.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Casi 29 de cada 30 registros son normales. Los fallos son 339 y se reparten en cinco tipos, algunos con muy pocos casos (19 aleatorios, 46 de desgaste)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Las columnas que no se pueden usar",
+       "x": "fallo_desgaste, fallo_disipacion, fallo_potencia, fallo_sobrecarga y fallo_aleatorio dicen qué tipo de fallo ocurrió, es decir, la respuesta. Se quitan de las variables, igual que udi y producto (que son solo identificadores). Lo comprobaremos en el paso 4."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/fallo-maquina.csv\"\ndf = pd.read_csv(URL)\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Valores vacíos:\", int(df.isna().sum().sum()), \"   Filas repetidas:\", df.duplicated().sum(), \"   Productos repetidos:\", int(df[\"producto\"].duplicated().sum()))\nprint(\"Calidad del producto:\", df[\"tipo\"].value_counts().to_dict())\nprint()\nprint(\"Registros con fallo:\", int(df[\"fallo\"].sum()), f\"({df['fallo'].mean():.1%})   sin fallo:\", int((df['fallo'] == 0).sum()))\nmodos = [\"fallo_desgaste\", \"fallo_disipacion\", \"fallo_potencia\", \"fallo_sobrecarga\", \"fallo_aleatorio\"]\nprint(\"Fallos de cada tipo:\", {m.replace(\"fallo_\", \"\"): int(df[m].sum()) for m in modos})\nprint()\n# Las columnas fallo_* describen el fallo ya ocurrido: usarlas para predecir sería hacer trampa\nprint(\"Columnas que NO se pueden usar para predecir:\", [\"udi\", \"producto\"] + modos)\nassert df[\"par_nm\"].between(0, 100).all() and df[\"temp_aire_k\"].between(280, 320).all() and set(df[\"fallo\"].unique()) == {0, 1}\nprint(\"Comprobación superada\")\n\n# ===== Gráfico: Registros con y sin fallo, y tipos de fallo =====\nfig, axs = plt.subplots(1, 2, figsize=(11, 3.8))\nv = [int((df[\"fallo\"] == 0).sum()), int(df[\"fallo\"].sum())]\naxs[0].bar([\"Sin fallo\", \"Con fallo\"], v, color=[PAL[4], PAL[1]])\nfor i, x_ in enumerate(v): axs[0].text(i, x_ + 150, f\"{x_:,}\".replace(\",\", \".\"), ha=\"center\", fontweight=\"bold\")\naxs[0].set_ylim(0, 11000); axs[0].set_ylabel(\"Registros\"); axs[0].set_title(f\"Solo un {df['fallo'].mean():.1%} termina en fallo\")\ncuenta = {m.replace(\"fallo_\", \"\"): int(df[m].sum()) for m in modos}\naxs[1].bar(list(cuenta.keys()), list(cuenta.values()), color=PAL[1])\nfor i, x_ in enumerate(cuenta.values()): axs[1].text(i, x_ + 2, str(x_), ha=\"center\")\naxs[1].set_ylim(0, 135); axs[1].set_ylabel(\"Fallos\"); axs[1].set_title(\"Tipos de fallo\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df['fallo'].mean()",
+         "Proporción de registros con fallo."
+        ],
+        [
+         "df[m].sum()",
+         "Cuántos fallos hay de cada tipo."
+        ],
+        [
+         "df['producto'].duplicated().sum()",
+         "Comprueba que no hay productos repetidos."
+        ],
+        [
+         "assert ...",
+         "Detiene el programa si algo sale de rango."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Filas y columnas: (10000, 14)\nValores vacíos: 0    Filas repetidas: 0    Productos repetidos: 0\nCalidad del producto: {'L': 6000, 'M': 2997, 'H': 1003}\n\nRegistros con fallo: 339 (3.4%)   sin fallo: 9661\nFallos de cada tipo: {'desgaste': 46, 'disipacion': 115, 'potencia': 95, 'sobrecarga': 98, 'aleatorio': 19}\n\nColumnas que NO se pueden usar para predecir: ['udi', 'producto', 'fallo_desgaste', 'fallo_disipacion', 'fallo_potencia', 'fallo_sobrecarga', 'fallo_aleatorio']\nComprobación superada"
+      },
+      {
+       "t": "h",
+       "x": "📈 Registros con y sin fallo, y tipos de fallo",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g2-1.png",
+       "x": "Casi todo es funcionamiento normal; los fallos son una pequeña parte.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, una barra enorme (registros sin fallo) y otra diminuta (con fallo). A la derecha, los fallos desglosados en cinco tipos."
+        ],
+        [
+         "Cómo se lee",
+         "Compara las alturas de la izquierda: la proporción es de unos 28 sin fallo por cada fallo. A la derecha, cada tipo de fallo tiene muy pocos casos."
+        ],
+        [
+         "Si sale bien",
+         "Clases más equilibradas, con cientos de fallos de cada tipo."
+        ],
+        [
+         "Si sale mal",
+         "Una barra diminuta, como aquí: un modelo perezoso que dijera siempre «no falla» acertaría el 96,6 % de las veces."
+        ],
+        [
+         "Para qué sirve",
+         "Ver el desequilibrio, que es la razón de ser de este proyecto."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(10000, 14)"
+        ],
+        [
+         "Fallos",
+         "339 (3,4 %)"
+        ],
+        [
+         "Fallos de disipación",
+         "115"
+        ],
+        [
+         "Comprobación",
+         "Comprobación superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos registros hay?",
+      "ok": "10.000",
+      "mal": [
+       "339",
+       "14",
+       "9.661"
+      ],
+      "exp": "Una fila por registro."
+     },
+     {
+      "q": "¿Cuántos tienen fallo?",
+      "ok": "339",
+      "mal": [
+       "9.661",
+       "10.000",
+       "46"
+      ],
+      "exp": "El 3,4 %."
+     },
+     {
+      "q": "¿Cuál es el tipo de fallo más frecuente?",
+      "ok": "Disipación de calor (115)",
+      "mal": [
+       "Aleatorio",
+       "Desgaste",
+       "Potencia"
+      ],
+      "exp": "Seguido de sobrecarga (98)."
+     },
+     {
+      "q": "¿Y el menos frecuente?",
+      "ok": "Aleatorio (19)",
+      "mal": [
+       "Disipación",
+       "Sobrecarga",
+       "Potencia"
+      ],
+      "exp": "Muy pocos casos."
+     },
+     {
+      "q": "¿Por qué la suma de tipos supera a los fallos?",
+      "ok": "Porque algunos registros tienen más de un tipo",
+      "mal": [
+       "Por un error",
+       "Por azar",
+       "Porque sobran datos"
+      ],
+      "exp": "373 frente a 339."
+     },
+     {
+      "q": "¿Qué columnas no se pueden usar para predecir?",
+      "ok": "Las fallo_*, que ya contienen la respuesta",
+      "mal": [
+       "Las temperaturas",
+       "El par",
+       "La velocidad"
+      ],
+      "exp": "Fuga de etiqueta."
+     },
+     {
+      "q": "¿Por qué se quitan udi y producto?",
+      "ok": "Porque son solo identificadores",
+      "mal": [
+       "Por estética",
+       "Por error",
+       "Porque son largos"
+      ],
+      "exp": "No describen la máquina."
+     },
+     {
+      "q": "¿Hay valores vacíos?",
+      "ok": "No, ninguno",
+      "mal": [
+       "Muchos",
+       "Algunos",
+       "Todos"
+      ],
+      "exp": "Datos completos."
+     },
+     {
+      "q": "¿Qué calidad de producto es la más frecuente?",
+      "ok": "L (baja), con 6.000",
+      "mal": [
+       "H",
+       "M",
+       "Ninguna"
+      ],
+      "exp": "El 60 %."
+     },
+     {
+      "q": "¿Qué hace df['fallo'].mean()?",
+      "ok": "Calcula la proporción de fallos",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma sensores"
+      ],
+      "exp": "Un 3,4 %."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo no cuadra",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Suma"
+      ],
+      "exp": "Control de calidad."
+     },
+     {
+      "q": "¿Qué significa «clases desequilibradas»?",
+      "ok": "Que hay muchos más registros normales que fallos",
+      "mal": [
+       "Que hay pocas columnas",
+       "Que faltan datos",
+       "Que hay fallos repetidos"
+      ],
+      "exp": "Y complica evaluar."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: qué cambia cuando hay fallo",
+   "fuente": "Cuaderno de Colab · Fallo de máquina con pocos casos de avería (UCI nº 601)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Comparar las medidas de los registros con fallo y sin fallo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "groupby, medias, corrwith e histogramas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Para saber qué pistas hay y cuánto se solapan."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que el par y el desgaste dan pistas, pero ninguna variable separa los fallos por sí sola."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Calidad",
+        "% con fallo"
+       ],
+       "filas": [
+        [
+         "L (baja)",
+         "3,92 %"
+        ],
+        [
+         "M (media)",
+         "2,77 %"
+        ],
+        [
+         "H (alta)",
+         "2,09 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "",
+        "Aire (K)",
+        "Proceso (K)",
+        "Velocidad (rpm)",
+        "Par (Nm)",
+        "Desgaste (min)"
+       ],
+       "filas": [
+        [
+         "Sin fallo",
+         "300,0",
+         "310,0",
+         "1.540,3",
+         "39,6",
+         "106,7"
+        ],
+        [
+         "Con fallo",
+         "300,9",
+         "310,3",
+         "1.496,5",
+         "50,2",
+         "143,8"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Correlación con el fallo"
+       ],
+       "filas": [
+        [
+         "Par",
+         "0,19"
+        ],
+        [
+         "Desgaste",
+         "0,11"
+        ],
+        [
+         "Temperatura del aire",
+         "0,08"
+        ],
+        [
+         "Temperatura del proceso",
+         "0,04"
+        ],
+        [
+         "Velocidad",
+         "−0,04"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Los registros con fallo tienen más par (50,2 frente a 39,6 Nm) y más desgaste (143,8 frente a 106,7 min). Pero las correlaciones son bajas: el par llega solo a 0,19. Ninguna variable por sí sola separa los fallos, y el gráfico lo muestra: las montañas se solapan mucho."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una correlación baja no significa que no haya señal",
+       "x": "Los fallos aparecen en situaciones muy concretas (por ejemplo, par muy alto o muy bajo), y la correlación lineal no las recoge bien. Lo veremos en el paso 7."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(\"Porcentaje de fallos según la calidad del producto:\")\nprint((df.groupby(\"tipo\")[\"fallo\"].mean() * 100).round(2).to_string())\nprint()\ncols = [\"temp_aire_k\", \"temp_proceso_k\", \"velocidad_rpm\", \"par_nm\", \"desgaste_min\"]\nprint(\"Media de cada variable, sin fallo y con fallo:\")\nprint(df.groupby(\"fallo\")[cols].mean().round(1).rename(index={0: \"sin fallo\", 1: \"con fallo\"}).to_string())\nprint()\nprint(\"Correlación de cada variable con el fallo:\")\nprint(df[cols].corrwith(df[\"fallo\"]).round(2).sort_values().to_string())\n\n# ===== Gráfico: Par y desgaste, con y sin fallo =====\nfig, axs = plt.subplots(1, 2, figsize=(11, 3.8))\nfor ax, col, tit in zip(axs, [\"par_nm\", \"desgaste_min\"], [\"Par (Nm)\", \"Desgaste de la herramienta (min)\"]):\n    ax.hist(df.loc[df[\"fallo\"] == 0, col], bins=40, alpha=.6, color=PAL[4], density=True, label=\"sin fallo\")\n    ax.hist(df.loc[df[\"fallo\"] == 1, col], bins=40, alpha=.7, color=PAL[1], density=True, label=\"con fallo\")\n    ax.set_xlabel(tit); ax.set_ylabel(\"Proporción de registros\"); ax.legend()\nplt.show()\n\n# ===== Gráfico: Porcentaje de fallos según la calidad del producto =====\ntasa = df.groupby(\"tipo\")[\"fallo\"].mean().reindex([\"L\", \"M\", \"H\"]) * 100\nfig, ax = plt.subplots(figsize=(5.6, 3.6))\nax.bar(tasa.index, tasa.values, color=PAL[:3])\nfor i, x_ in enumerate(tasa.values): ax.text(i, x_ + .06, f\"{x_:.2f} %\", ha=\"center\", fontweight=\"bold\")\nax.set_ylim(0, 4.8); ax.set_xlabel(\"Calidad del producto\"); ax.set_ylabel(\"Registros con fallo (%)\"); ax.set_title(\"Fallos según la calidad\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df.groupby('tipo')['fallo'].mean()",
+         "Porcentaje de fallos de cada calidad."
+        ],
+        [
+         "groupby('fallo')[cols].mean()",
+         "Media de cada variable, con y sin fallo."
+        ],
+        [
+         "corrwith(df['fallo'])",
+         "Correlación de cada variable con el fallo."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Porcentaje de fallos según la calidad del producto:\ntipo\nH    2.09\nL    3.92\nM    2.77\n\nMedia de cada variable, sin fallo y con fallo:\n           temp_aire_k  temp_proceso_k  velocidad_rpm  par_nm  desgaste_min\nfallo                                                                      \nsin fallo        300.0           310.0         1540.3    39.6         106.7\ncon fallo        300.9           310.3         1496.5    50.2         143.8\n\nCorrelación de cada variable con el fallo:\nvelocidad_rpm    -0.04\ntemp_proceso_k    0.04\ntemp_aire_k       0.08\ndesgaste_min      0.11\npar_nm            0.19"
+      },
+      {
+       "t": "h",
+       "x": "📈 Par y desgaste, con y sin fallo",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-1.png",
+       "x": "Los registros con fallo tienden a más par y más desgaste.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos histogramas con dos montañas cada uno: la gris son los registros sin fallo y la naranja los que fallaron. En cada panel, una variable."
+        ],
+        [
+         "Cómo se lee",
+         "Si la montaña naranja está desplazada hacia un lado respecto a la gris, esa variable da una pista. Si están una encima de otra, no."
+        ],
+        [
+         "Si sale bien",
+         "Montañas claramente en sitios distintos."
+        ],
+        [
+         "Si sale mal",
+         "Aquí hay solapamiento fuerte: ninguna variable, sola, separa los fallos. Hace falta combinarlas."
+        ],
+        [
+         "Para qué sirve",
+         "Ver qué variables dan pistas y cuánto se solapan."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de fallos según la calidad del producto",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-2.png",
+       "x": "Calidad baja (L), media (M) y alta (H).",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres barras: el porcentaje de registros con fallo en productos de calidad baja (L), media (M) y alta (H)."
+        ],
+        [
+         "Cómo se lee",
+         "Si las barras fueran muy distintas, la calidad sería una pista importante. Si son parecidas, aporta poco."
+        ],
+        [
+         "Si sale bien",
+         "Diferencias grandes entre calidades."
+        ],
+        [
+         "Si sale mal",
+         "Diferencias pequeñas, como aquí (de 2 a 4 %): la calidad ayuda algo, pero no explica los fallos."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si una variable merece entrar en el modelo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Las correlaciones",
+       "leer": "Mira que la más alta es solo 0,19.",
+       "dice": "Hay pistas, pero ninguna variable decide por sí sola.",
+       "ojo": "Habrá que combinar variables o crear nuevas."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Fallos en calidad L",
+         "3,92 %"
+        ],
+        [
+         "Par medio con fallo",
+         "50,2 Nm"
+        ],
+        [
+         "Mejor correlación",
+         "0,19 (par)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué calidad tiene más fallos?",
+      "ok": "L (baja), con 3,92 %",
+      "mal": [
+       "H",
+       "M",
+       "Todas igual"
+      ],
+      "exp": "La de menor calidad."
+     },
+     {
+      "q": "¿Qué par medio tienen los registros con fallo?",
+      "ok": "50,2 Nm",
+      "mal": [
+       "39,6",
+       "40",
+       "100"
+      ],
+      "exp": "Más que los sin fallo."
+     },
+     {
+      "q": "¿Qué desgaste medio tienen los registros con fallo?",
+      "ok": "143,8 min",
+      "mal": [
+       "106,7",
+       "300",
+       "0"
+      ],
+      "exp": "Más desgaste."
+     },
+     {
+      "q": "¿Qué variable tiene mayor correlación con el fallo?",
+      "ok": "El par (0,19)",
+      "mal": [
+       "La velocidad",
+       "La temperatura del proceso",
+       "La calidad"
+      ],
+      "exp": "Aun así es baja."
+     },
+     {
+      "q": "¿Separa alguna variable los fallos por sí sola?",
+      "ok": "No, las montañas se solapan",
+      "mal": [
+       "Sí, el par",
+       "Sí, todas",
+       "Sí, la calidad"
+      ],
+      "exp": "Hay que combinarlas."
+     },
+     {
+      "q": "¿Qué indica una correlación baja?",
+      "ok": "Poca relación lineal, no necesariamente poca señal",
+      "mal": [
+       "Que no hay datos",
+       "Un error",
+       "Que es perfecto"
+      ],
+      "exp": "Los fallos pueden estar en zonas concretas."
+     },
+     {
+      "q": "¿Qué calidad tiene menos fallos?",
+      "ok": "H (alta), con 2,09 %",
+      "mal": [
+       "L",
+       "M",
+       "Ninguna"
+      ],
+      "exp": "La de mayor calidad."
+     },
+     {
+      "q": "¿Qué dice la velocidad media de los registros con fallo?",
+      "ok": "Es algo menor (1.496 frente a 1.540)",
+      "mal": [
+       "Es mucho mayor",
+       "Es igual",
+       "Es cero"
+      ],
+      "exp": "Y su correlación es −0,04."
+     },
+     {
+      "q": "¿Qué hace groupby('fallo')?",
+      "ok": "Calcula estadísticas por grupo, con y sin fallo",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Entrena"
+      ],
+      "exp": "Compara."
+     },
+     {
+      "q": "¿Por qué explorar antes de modelar?",
+      "ok": "Para saber qué esperar y detectar problemas",
+      "mal": [
+       "Por obligación",
+       "Por estética",
+       "No sirve"
+      ],
+      "exp": "Y no llevarse sorpresas."
+     },
+     {
+      "q": "¿Qué se ve en el histograma del par?",
+      "ok": "Fallos con par muy bajo y muy alto",
+      "mal": [
+       "Un solo grupo",
+       "Ninguno",
+       "Fallos con par normal"
+      ],
+      "exp": "Las colas."
+     },
+     {
+      "q": "¿Qué anticipa esta exploración?",
+      "ok": "Que habrá que crear variables que reflejen la física",
+      "mal": [
+       "Que todo será perfecto",
+       "Que no hay fallos",
+       "Nada"
+      ],
+      "exp": "Paso 7."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar, línea base y la trampa de las columnas fallo_*",
+   "fuente": "Cuaderno de Colab · Fallo de máquina con pocos casos de avería (UCI nº 601)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Reservar el 20 % de los datos para el examen y fijar el suelo que debe superar cualquier modelo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "train_test_split con stratify=y."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Con tan pocos fallos, un reparto sin cuidado podría dejar la prueba casi sin ellos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un examen justo y ver con un ejemplo qué es una fuga de etiqueta."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Registros",
+        "Fallos"
+       ],
+       "filas": [
+        [
+         "Entrenamiento",
+         "8.000",
+         "271 (3,4 %)"
+        ],
+        [
+         "Prueba",
+         "2.000",
+         "68 (3,4 %)"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Referencia",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Decir siempre «no falla»",
+         "96,6 % de acierto, 0 % de recall"
+        ],
+        [
+         "Precisión media (AP) de adivinar al azar",
+         "0,034"
+        ],
+        [
+         "Árbol de decisión honesto (solo medidas)",
+         "97,1 % de acierto"
+        ],
+        [
+         "Árbol con las columnas fallo_* (trampa)",
+         "99,5 % de acierto"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "stratify=y mantiene la misma proporción de fallos (3,4 %) en entrenamiento y prueba. Un acierto de 96,6 % sin detectar ni un fallo es la referencia: cualquier modelo útil debe encontrar fallos sin perder mucha exactitud."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La trampa",
+       "x": "Si dejamos las columnas fallo_* como variables, un árbol sencillo acierta el 99,5 %: no predice, lee la respuesta. Un resultado casi perfecto en un problema difícil suele ser una señal de trampa."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = pd.get_dummies(df[[\"tipo\", \"temp_aire_k\", \"temp_proceso_k\", \"velocidad_rpm\", \"par_nm\", \"desgaste_min\"]], columns=[\"tipo\"], drop_first=True).astype(float)\ny = df[\"fallo\"]\nX_ent, X_test, y_ent, y_test = train_test_split(X, y, test_size=0.20, stratify=y, random_state=42)\nprint(\"Entrenamiento:\", len(X_ent), \"registros, fallos:\", int(y_ent.sum()), f\"({y_ent.mean():.1%})\")\nprint(\"Prueba:       \", len(X_test), \"registros, fallos:\", int(y_test.sum()), f\"({y_test.mean():.1%})\")\nprint()\nprint(f\"Si decimos siempre «no falla»: acierto {(y_test == 0).mean():.1%}, recall 0 % (no encontramos ni uno de los {int(y_test.sum())} fallos)\")\nprint(f\"Precisión media (AP) de adivinar al azar: {y_test.mean():.3f}\")\nprint()\n# La trampa: dejar las columnas fallo_* como variables\ntrampa = pd.concat([X, df[[\"fallo_desgaste\", \"fallo_disipacion\", \"fallo_potencia\", \"fallo_sobrecarga\", \"fallo_aleatorio\"]]], axis=1)\na, b, c, d = train_test_split(trampa, y, test_size=0.20, stratify=y, random_state=42)\nm = DecisionTreeClassifier(max_depth=3, random_state=0).fit(a, c)\nprint(f\"Con las columnas fallo_* como variables, un árbol acierta el {accuracy_score(d, m.predict(b)):.1%}: ¡la respuesta ya estaba en los datos!\")\n\n# ===== Gráfico: El modelo perezoso y la trampa de las columnas fallo_* =====\nhonesto = DecisionTreeClassifier(max_depth=3, random_state=0).fit(X_ent, y_ent)\nv = [(y_test == 0).mean() * 100, accuracy_score(y_test, honesto.predict(X_test)) * 100, accuracy_score(d, m.predict(b)) * 100]\nfig, ax = plt.subplots(figsize=(7.4, 3.9))\nax.bar([\"Siempre\\n«no falla»\", \"Árbol honesto\", \"Árbol con\\ncolumnas fallo_*\"], v, color=[PAL[4], PAL[0], PAL[1]])\nfor i, x_ in enumerate(v): ax.text(i, x_ + .1, f\"{x_:.1f} %\", ha=\"center\", fontweight=\"bold\")\nax.set_ylim(90, 101); ax.set_ylabel(\"Exactitud en la prueba (%)\"); ax.set_title(\"Tres formas de acertar (eje cortado en 90 %)\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "train_test_split(..., test_size=0.20, stratify=y)",
+         "Reserva el 20 % para la prueba y mantiene la proporción de fallos."
+        ],
+        [
+         "(y_test == 0).mean()",
+         "Acierto de decir siempre «no falla»."
+        ],
+        [
+         "pd.concat([X, df[fallo_*]], axis=1)",
+         "Añade las columnas con la respuesta: la trampa."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 8000 registros, fallos: 271 (3.4%)\nPrueba:        2000 registros, fallos: 68 (3.4%)\n\nSi decimos siempre «no falla»: acierto 96.6%, recall 0 % (no encontramos ni uno de los 68 fallos)\nPrecisión media (AP) de adivinar al azar: 0.034\n\nCon las columnas fallo_* como variables, un árbol acierta el 99.5%: ¡la respuesta ya estaba en los datos!"
+      },
+      {
+       "t": "h",
+       "x": "📈 El modelo perezoso y la trampa de las columnas fallo_*",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g4-1.png",
+       "x": "Tres modelos: el que dice siempre «no falla», un árbol honesto y un árbol con trampa.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres barras de exactitud en la prueba: el modelo que no hace nada, un árbol que usa solo las medidas y un árbol al que se le dejaron las columnas que describen el fallo."
+        ],
+        [
+         "Cómo se lee",
+         "Fíjate en que el eje empieza en el 90 %, para poder ver diferencias pequeñas. Las tres barras son muy altas, pero por razones muy distintas."
+        ],
+        [
+         "Si sale bien",
+         "El árbol honesto un poco por encima del perezoso, sin parecer perfecto."
+        ],
+        [
+         "Si sale mal",
+         "Una barra casi perfecta como la tercera: casi siempre es una señal de trampa. El modelo lee la respuesta en vez de predecirla."
+        ],
+        [
+         "Para qué sirve",
+         "Aprender a desconfiar de los resultados demasiado buenos."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento / prueba",
+         "8.000 / 2.000"
+        ],
+        [
+         "Fallos en la prueba",
+         "68"
+        ],
+        [
+         "Línea base",
+         "96,6 %"
+        ],
+        [
+         "Con trampa",
+         "99,5 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos fallos hay en la prueba?",
+      "ok": "68",
+      "mal": [
+       "271",
+       "339",
+       "2.000"
+      ],
+      "exp": "El 3,4 %."
+     },
+     {
+      "q": "¿Cuántos registros tiene el entrenamiento?",
+      "ok": "8.000",
+      "mal": [
+       "2.000",
+       "10.000",
+       "271"
+      ],
+      "exp": "El 80 %."
+     },
+     {
+      "q": "¿Qué hace stratify=y?",
+      "ok": "Mantiene la proporción de fallos en los dos conjuntos",
+      "mal": [
+       "Ordena",
+       "Borra",
+       "Dibuja"
+      ],
+      "exp": "Reparto justo."
+     },
+     {
+      "q": "¿Por qué es importante con pocos fallos?",
+      "ok": "Porque la prueba podría quedarse casi sin fallos",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No importa"
+      ],
+      "exp": "Sin fallos no se puede evaluar."
+     },
+     {
+      "q": "¿Cuánto acierta decir siempre «no falla»?",
+      "ok": "96,6 %",
+      "mal": [
+       "50 %",
+       "3,4 %",
+       "100 %"
+      ],
+      "exp": "Sin detectar ninguno."
+     },
+     {
+      "q": "¿Qué AP tiene el azar?",
+      "ok": "0,034",
+      "mal": [
+       "0,5",
+       "1",
+       "0,966"
+      ],
+      "exp": "La proporción de fallos."
+     },
+     {
+      "q": "¿Qué acierto da el árbol con las columnas fallo_*?",
+      "ok": "99,5 %",
+      "mal": [
+       "97,1 %",
+       "96,6 %",
+       "50 %"
+      ],
+      "exp": "La trampa."
+     },
+     {
+      "q": "¿Por qué ese acierto es trampa?",
+      "ok": "Porque las columnas ya dicen si hubo fallo",
+      "mal": [
+       "Por un error",
+       "Por el color",
+       "Por azar"
+      ],
+      "exp": "Fuga de etiqueta."
+     },
+     {
+      "q": "¿Qué pasa con la exactitud del árbol honesto?",
+      "ok": "97,1 %, casi igual que el modelo perezoso",
+      "mal": [
+       "100 %",
+       "50 %",
+       "0 %"
+      ],
+      "exp": "No es una buena métrica aquí."
+     },
+     {
+      "q": "¿Qué es una fuga de etiqueta?",
+      "ok": "Usar como variable algo que contiene la respuesta",
+      "mal": [
+       "Perder datos",
+       "Un error de código",
+       "Quitar vacíos"
+      ],
+      "exp": "Resultado falso."
+     },
+     {
+      "q": "¿Qué desconfianza debe despertar un 99,5 % en un problema difícil?",
+      "ok": "Que haya trampa",
+      "mal": [
+       "Que es perfecto",
+       "Que sobran datos",
+       "Ninguna"
+      ],
+      "exp": "Revisar las variables."
+     },
+     {
+      "q": "¿Qué es X_test?",
+      "ok": "Las medidas de los registros reservados para el examen",
+      "mal": [
+       "La etiqueta",
+       "Los registros de entrenamiento",
+       "El error"
+      ],
+      "exp": "Datos que el modelo no ha visto."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Primer modelo: regresión logística con y sin pesos",
+   "fuente": "Cuaderno de Colab · Fallo de máquina con pocos casos de avería (UCI nº 601)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar una regresión logística y ver qué pasa al dar más importancia a los fallos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LogisticRegression, con y sin class_weight='balanced'."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Sin pesos, el modelo prefiere no arriesgarse y casi nunca avisa."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver el compromiso entre fallos perdidos y falsas alarmas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo (umbral 0,5)",
+        "Exactitud",
+        "Precisión",
+        "Recall",
+        "Falsas alarmas",
+        "Fallos perdidos"
+       ],
+       "filas": [
+        [
+         "Logística",
+         "96,8 %",
+         "63,6 %",
+         "10,3 %",
+         "4",
+         "61"
+        ],
+        [
+         "Logística con pesos",
+         "82,5 %",
+         "14,2 %",
+         "82,4 %",
+         "339",
+         "12"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Resumen",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "AUC de la logística",
+         "0,900"
+        ],
+        [
+         "Precisión media (AP)",
+         "0,422"
+        ],
+        [
+         "AP del azar",
+         "0,034"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Sin pesos, el modelo acierta el 96,8 % (mejor que el perezoso) pero detecta solo 7 de 68 fallos. Con pesos, detecta 56 de 68, pero da 339 falsas alarmas: la exactitud baja al 82,5 %. Ninguna de las dos versiones es la buena; el umbral del paso 6 permitirá elegir el punto intermedio."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La exactitud ya no es la mejor guía",
+       "x": "El modelo con peor exactitud (82,5 %) encuentra 8 veces más fallos. En mantenimiento, perder un fallo suele costar mucho más que una revisión de más."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Primer modelo: regresión logística con umbral 0,5, sin y con pesos para la clase rara\ndef informe(nombre, modelo):\n    modelo.fit(X_ent, y_ent)\n    prob = modelo.predict_proba(X_test)[:, 1]; pred = (prob >= 0.5).astype(int)\n    tn, fp, fn, tp = confusion_matrix(y_test, pred).ravel()\n    print(f\"{nombre:<26}{accuracy_score(y_test, pred):>10.1%}{precision_score(y_test, pred, zero_division=0):>11.1%}{recall_score(y_test, pred):>9.1%}{fp:>9}{fn:>9}\")\n    return modelo, prob\nprint(f\"{'Modelo':<26}{'Exactitud':>10}{'Precisión':>11}{'Recall':>9}{'Falsas+':>9}{'Perdidos':>9}\")\nlogi, prob_logi = informe(\"Logística\", make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)))\nlogi_p, prob_logi_p = informe(\"Logística con pesos\", make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, class_weight=\"balanced\")))\nprint()\nprint(f\"AUC de la logística: {roc_auc_score(y_test, prob_logi):.3f}   Precisión media (AP): {average_precision_score(y_test, prob_logi):.3f}   (azar = {y_test.mean():.3f})\")\n\n# ===== Gráfico: Matrices de confusión sin y con pesos =====\ndef matriz(ax, real, dice, titulo):\n    cm = confusion_matrix(real, dice)\n    ax.imshow(cm, cmap=\"Blues\")\n    ax.set_xticks([0, 1]); ax.set_xticklabels([\"no falla\", \"falla\"]); ax.set_yticks([0, 1]); ax.set_yticklabels([\"no falla\", \"falla\"])\n    for i in range(2):\n        for j in range(2):\n            ax.text(j, i, cm[i, j], ha=\"center\", va=\"center\", fontsize=15, fontweight=\"bold\", color=\"white\" if cm[i, j] > cm.max() / 2 else \"black\")\n    ax.set_title(titulo); ax.set_xlabel(\"Lo que dice el modelo\"); ax.set_ylabel(\"Real\"); ax.grid(False)\n\nfig, axs = plt.subplots(1, 2, figsize=(10, 4.4))\nmatriz(axs[0], y_test, (prob_logi >= 0.5).astype(int), \"Logística sin pesos\")\nmatriz(axs[1], y_test, (prob_logi_p >= 0.5).astype(int), \"Logística con pesos\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "class_weight='balanced'",
+         "Da más peso a los registros de la clase rara."
+        ],
+        [
+         "predict_proba(X_test)[:, 1]",
+         "Probabilidad de fallo de cada registro."
+        ],
+        [
+         "(prob >= 0.5).astype(int)",
+         "Avisa si la probabilidad pasa del umbral 0,5."
+        ],
+        [
+         "confusion_matrix(...).ravel()",
+         "Aciertos, falsas alarmas y fallos perdidos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                     Exactitud  Precisión   Recall  Falsas+ Perdidos\nLogística                      96.8%      63.6%    10.3%        4       61\nLogística con pesos            82.5%      14.2%    82.4%      339       12\n\nAUC de la logística: 0.900   Precisión media (AP): 0.422   (azar = 0.034)"
+      },
+      {
+       "t": "h",
+       "x": "📈 Matrices de confusión sin y con pesos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-1.png",
+       "x": "Mismo modelo, dos formas de tratar la clase rara.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos cuadrículas 2 × 2. Filas: lo que pasó de verdad. Columnas: lo que dijo el modelo. A la izquierda, el modelo sin pesos; a la derecha, dando más importancia a los fallos."
+        ],
+        [
+         "Cómo se lee",
+         "Abajo a la izquierda están los fallos perdidos (había fallo y se dijo «no falla»). Arriba a la derecha, las falsas alarmas. Compara cómo cambian al usar pesos."
+        ],
+        [
+         "Si sale bien",
+         "Pocos fallos perdidos y pocas falsas alarmas a la vez (muy difícil de conseguir)."
+        ],
+        [
+         "Si sale mal",
+         "Sin pesos: casi todos los fallos perdidos (61 de 68). Con pesos: se encuentran casi todos, pero a costa de 339 falsas alarmas."
+        ],
+        [
+         "Para qué sirve",
+         "Ver que hay un compromiso entre perder fallos y dar falsas alarmas."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Las dos filas",
+       "leer": "Compara exactitud y recall en cada modelo.",
+       "dice": "La exactitud baja del 96,8 % al 82,5 %, pero el recall sube del 10,3 % al 82,4 %.",
+       "ojo": "Un modelo con menos exactitud puede ser mucho más útil."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Logística sin pesos: fallos perdidos",
+         "61 de 68"
+        ],
+        [
+         "Logística con pesos: falsas alarmas",
+         "339"
+        ],
+        [
+         "AUC",
+         "0,900"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos fallos detecta la logística sin pesos?",
+      "ok": "7 de 68",
+      "mal": [
+       "68 de 68",
+       "56 de 68",
+       "0"
+      ],
+      "exp": "Solo el 10,3 %."
+     },
+     {
+      "q": "¿Y con pesos?",
+      "ok": "56 de 68",
+      "mal": [
+       "7 de 68",
+       "68 de 68",
+       "0"
+      ],
+      "exp": "El 82,4 %."
+     },
+     {
+      "q": "¿Qué coste tiene usar pesos?",
+      "ok": "Muchas falsas alarmas (339)",
+      "mal": [
+       "Ninguno",
+       "Más tiempo",
+       "Menos datos"
+      ],
+      "exp": "La precisión cae al 14,2 %."
+     },
+     {
+      "q": "¿Qué hace class_weight='balanced'?",
+      "ok": "Da más peso a los registros con fallo",
+      "mal": [
+       "Borra datos",
+       "Dibuja",
+       "Ordena"
+      ],
+      "exp": "Por ser pocos."
+     },
+     {
+      "q": "¿Qué exactitud tiene la logística sin pesos?",
+      "ok": "96,8 %",
+      "mal": [
+       "82,5 %",
+       "100 %",
+       "50 %"
+      ],
+      "exp": "Algo mejor que el perezoso."
+     },
+     {
+      "q": "¿Por qué la exactitud engaña aquí?",
+      "ok": "Porque hay muchos más registros normales que fallos",
+      "mal": [
+       "Porque es lenta",
+       "Porque es difícil",
+       "Sí sirve siempre"
+      ],
+      "exp": "Clases desequilibradas."
+     },
+     {
+      "q": "¿Qué es una falsa alarma?",
+      "ok": "Avisar de un fallo que no ocurre",
+      "mal": [
+       "Perder un fallo",
+       "Un sensor roto",
+       "Un gráfico"
+      ],
+      "exp": "Una revisión de más."
+     },
+     {
+      "q": "¿Qué es un fallo perdido?",
+      "ok": "Un fallo real que el modelo no avisa",
+      "mal": [
+       "Una falsa alarma",
+       "Un error de código",
+       "Un sensor nuevo"
+      ],
+      "exp": "El error caro."
+     },
+     {
+      "q": "¿Qué AUC tiene la logística?",
+      "ok": "0,900",
+      "mal": [
+       "0,5",
+       "1",
+       "0,422"
+      ],
+      "exp": "Ordena bien los registros."
+     },
+     {
+      "q": "¿Qué AP tiene la logística?",
+      "ok": "0,422",
+      "mal": [
+       "0,034",
+       "0,9",
+       "1"
+      ],
+      "exp": "Mucho más que el azar."
+     },
+     {
+      "q": "¿Qué es el umbral 0,5?",
+      "ok": "Avisar si la probabilidad de fallo pasa del 50 %",
+      "mal": [
+       "Avisar siempre",
+       "No avisar nunca",
+       "Un tipo de gráfico"
+      ],
+      "exp": "Se puede cambiar."
+     },
+     {
+      "q": "¿Qué se hará en el paso 6?",
+      "ok": "Elegir mejor el umbral",
+      "mal": [
+       "Borrar datos",
+       "Cambiar de datos",
+       "Nada"
+      ],
+      "exp": "El punto intermedio."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Elegir el umbral",
+   "fuente": "Cuaderno de Colab · Fallo de máquina con pocos casos de avería (UCI nº 601)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Decidir a partir de qué probabilidad el modelo debe avisar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Validación cruzada solo con el entrenamiento y comparar varios umbrales."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El umbral 0,5 no es sagrado: se puede ajustar al coste de cada error."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Pasar de un modelo que casi nunca avisa o que avisa siempre a uno equilibrado."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Umbral",
+        "Precisión",
+        "Recall",
+        "F1",
+        "Falsas alarmas",
+        "Fallos perdidos"
+       ],
+       "filas": [
+        [
+         "0,50",
+         "72,6 %",
+         "19,6 %",
+         "0,31",
+         "20",
+         "218"
+        ],
+        [
+         "0,30",
+         "58,9 %",
+         "38,0 %",
+         "0,46",
+         "72",
+         "168"
+        ],
+        [
+         "0,20",
+         "46,7 %",
+         "52,4 %",
+         "0,49",
+         "162",
+         "129"
+        ],
+        [
+         "0,15",
+         "38,8 %",
+         "57,2 %",
+         "0,46",
+         "245",
+         "116"
+        ],
+        [
+         "0,10",
+         "27,1 %",
+         "63,1 %",
+         "0,38",
+         "461",
+         "100"
+        ],
+        [
+         "0,05",
+         "16,9 %",
+         "73,1 %",
+         "0,27",
+         "972",
+         "73"
+        ]
+       ],
+       "pie": "Validación cruzada de 5 trozos sobre los 8.000 registros de entrenamiento.",
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Con el umbral elegido (0,2) en la prueba",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Precisión",
+         "45,7 %"
+        ],
+        [
+         "Recall",
+         "47,1 %"
+        ],
+        [
+         "F1",
+         "0,46"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Bajar el umbral hace que el modelo avise más veces: encuentra más fallos (sube el recall) pero con más falsas alarmas (baja la precisión). El F1 es el equilibrio y es máximo en 0,2. Pero el F1 trata los dos errores por igual; si perder un fallo cuesta 10 veces más que una falsa alarma, el mejor umbral baja a 0,11 (gráfico del coste)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El umbral se elige sin mirar la prueba",
+       "x": "Se elige con validación cruzada sobre el entrenamiento y después se aplica una sola vez a la prueba. Si se eligiera mirando la prueba, el resultado saldría optimista."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Elegir el umbral con validación cruzada SOLO sobre el entrenamiento\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nprob_cv = cross_val_predict(make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)), X_ent, y_ent, cv=cv, method=\"predict_proba\")[:, 1]\nprint(f\"{'Umbral':>7}{'Precisión':>11}{'Recall':>9}{'F1':>7}{'Falsas+':>9}{'Perdidos':>9}\")\nmejor = (0, 0.5)\nfor u in (0.5, 0.3, 0.2, 0.15, 0.1, 0.07, 0.05):\n    p_ = (prob_cv >= u).astype(int)\n    pr_, re_, f_ = precision_score(y_ent, p_, zero_division=0), recall_score(y_ent, p_), f1_score(y_ent, p_)\n    fp_ = int(((p_ == 1) & (y_ent == 0)).sum()); fn_ = int(((p_ == 0) & (y_ent == 1)).sum())\n    print(f\"{u:>7.2f}{pr_:>11.1%}{re_:>9.1%}{f_:>7.2f}{fp_:>9}{fn_:>9}\")\n    if f_ > mejor[0]: mejor = (f_, u)\nU = mejor[1]\npt = (prob_logi >= U).astype(int)\nprint()\nprint(f\"Umbral elegido (mayor F1 en validación): {U}\")\nprint(f\"En la prueba con umbral {U}: precisión {precision_score(y_test, pt, zero_division=0):.1%}, recall {recall_score(y_test, pt):.1%}, F1 {f1_score(y_test, pt):.2f}\")\n\n# ===== Gráfico: Cómo cambian precisión, recall y F1 con el umbral =====\nus = np.linspace(0.03, 0.8, 50)\nP_, R_, F_ = [], [], []\nfor u in us:\n    q = (prob_cv >= u).astype(int)\n    P_.append(precision_score(y_ent, q, zero_division=0)); R_.append(recall_score(y_ent, q)); F_.append(f1_score(y_ent, q))\nfig, ax = plt.subplots(figsize=(7.2, 4))\nax.plot(us, P_, color=PAL[0], label=\"Precisión\"); ax.plot(us, R_, color=PAL[1], label=\"Recall\"); ax.plot(us, F_, color=PAL[2], linewidth=2.5, label=\"F1\")\nax.axvline(U, color=\"black\", linestyle=\"--\"); ax.text(U + .01, .9, f\"umbral elegido = {U}\")\nax.set_xlabel(\"Umbral de probabilidad\"); ax.set_ylabel(\"Valor (0 a 1)\"); ax.set_title(\"El umbral reparte entre precisión y recall\"); ax.legend(loc=\"center right\")\nplt.show()\n\n# ===== Gráfico: Curva de precisión-recall en la prueba =====\nfrom sklearn.metrics import precision_recall_curve\npr_, rc_, _ = precision_recall_curve(y_test, prob_logi)\nfig, ax = plt.subplots(figsize=(5.8, 4.6))\nax.plot(rc_, pr_, color=PAL[0], linewidth=2, label=f\"Logística (AP = {average_precision_score(y_test, prob_logi):.2f})\")\nax.axhline(y_test.mean(), color=PAL[4], linestyle=\"--\", label=f\"Azar (AP = {y_test.mean():.2f})\")\nax.set_xlabel(\"Recall (fallos encontrados)\"); ax.set_ylabel(\"Precisión (avisos ciertos)\"); ax.set_ylim(0, 1.02); ax.set_title(\"Precisión frente a recall\"); ax.legend()\nplt.show()\n\n# ===== Gráfico: Coste total según el umbral =====\ncostes = []\nfor u in us:\n    q = (prob_cv >= u).astype(int)\n    fp_ = int(((q == 1) & (y_ent == 0)).sum()); fn_ = int(((q == 0) & (y_ent == 1)).sum())\n    costes.append(fp_ * 1 + fn_ * 10)\ncostes = np.array(costes); mejor_u = us[costes.argmin()]\nfig, ax = plt.subplots(figsize=(7, 3.8))\nax.plot(us, costes, color=PAL[3], linewidth=2); ax.axvline(mejor_u, color=\"black\", linestyle=\"--\")\nax.text(mejor_u + .01, costes.max() * .9, f\"umbral de menor coste = {mejor_u:.2f}\")\nax.set_xlabel(\"Umbral de probabilidad\"); ax.set_ylabel(\"Coste total (unidades)\"); ax.set_title(\"Coste = falsas alarmas + 10 × fallos perdidos\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "cross_val_predict(..., method='predict_proba')",
+         "Probabilidades de cada registro con un modelo que no lo vio."
+        ],
+        [
+         "for u in (0.5, 0.3, ...)",
+         "Prueba varios umbrales."
+        ],
+        [
+         "f1_score(y_ent, p_)",
+         "Equilibrio entre precisión y recall."
+        ],
+        [
+         "U = mejor[1]",
+         "El umbral con mayor F1."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": " Umbral  Precisión   Recall     F1  Falsas+ Perdidos\n   0.50      72.6%    19.6%   0.31       20      218\n   0.30      58.9%    38.0%   0.46       72      168\n   0.20      46.7%    52.4%   0.49      162      129\n   0.15      38.8%    57.2%   0.46      245      116\n   0.10      27.1%    63.1%   0.38      461      100\n   0.07      21.3%    69.4%   0.33      694       83\n   0.05      16.9%    73.1%   0.27      972       73\n\nUmbral elegido (mayor F1 en validación): 0.2\nEn la prueba con umbral 0.2: precisión 45.7%, recall 47.1%, F1 0.46"
+      },
+      {
+       "t": "h",
+       "x": "📈 Cómo cambian precisión, recall y F1 con el umbral",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-1.png",
+       "x": "El umbral decide a partir de qué probabilidad se avisa.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres curvas según el umbral: la azul es la precisión, la naranja el recall y la verde el F1. La línea de puntos es el umbral elegido con validación cruzada."
+        ],
+        [
+         "Cómo se lee",
+         "Al bajar el umbral (hacia la izquierda), se avisa más veces: sube el recall y baja la precisión. El F1 tiene un máximo: el mejor equilibrio entre los dos."
+        ],
+        [
+         "Si sale bien",
+         "Un máximo claro de F1 y un umbral elegido justo ahí."
+        ],
+        [
+         "Si sale mal",
+         "Un F1 plano o muy bajo: cualquier umbral da un resultado pobre, y el problema está en el modelo, no en el umbral."
+        ],
+        [
+         "Para qué sirve",
+         "Elegir cuándo avisar, que en mantenimiento es una decisión de negocio."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva de precisión-recall en la prueba",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-2.png",
+       "x": "Cuanto más arriba, mejor; la línea de puntos es el azar.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una curva con todos los umbrales posibles: a la izquierda, avisos muy selectivos (pocos y casi todos ciertos); a la derecha, se encuentran más fallos pero la precisión cae. La línea punteada es lo que daría adivinar."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más arriba y a la derecha pase la curva, mejor. El área bajo ella es la precisión media (AP)."
+        ],
+        [
+         "Si sale bien",
+         "Una curva pegada a la esquina superior derecha."
+        ],
+        [
+         "Si sale mal",
+         "Una curva que cae enseguida hacia la línea del azar: hay que sacrificar mucha precisión para encontrar más fallos."
+        ],
+        [
+         "Para qué sirve",
+         "Ver todos los compromisos posibles, no solo uno. Es la curva adecuada cuando hay pocos fallos."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Coste total según el umbral",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-3.png",
+       "x": "Suponiendo que perder un fallo cuesta 10 veces más que una falsa alarma.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una curva con el coste total de los errores según el umbral, suponiendo que una falsa alarma cuesta 1 unidad y un fallo perdido 10 (una suposición que debes cambiar por tus costes reales)."
+        ],
+        [
+         "Cómo se lee",
+         "El punto más bajo de la curva es el umbral que menos cuesta. Si el fallo perdido fuese más caro, el mínimo se movería hacia umbrales más bajos (avisar más)."
+        ],
+        [
+         "Si sale bien",
+         "Un mínimo claro, que da una decisión concreta."
+        ],
+        [
+         "Si sale mal",
+         "Una curva casi plana: el coste apenas depende del umbral y la decisión no es crítica."
+        ],
+        [
+         "Para qué sirve",
+         "Llevar la decisión del umbral al terreno del dinero y de las consecuencias, que es donde se decide en la práctica."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "La fila del umbral 0,2",
+       "leer": "Compara con la fila de 0,5.",
+       "dice": "El recall pasa del 19,6 % al 52,4 %, con más falsas alarmas.",
+       "ojo": "Se elige el equilibrio según lo que cueste cada error."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Umbral elegido",
+         "0,2"
+        ],
+        [
+         "Precisión y recall en la prueba",
+         "45,7 % y 47,1 %"
+        ],
+        [
+         "F1 en la prueba",
+         "0,46"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué umbral da mayor F1 en validación?",
+      "ok": "0,2",
+      "mal": [
+       "0,5",
+       "0,05",
+       "0,3"
+      ],
+      "exp": "El equilibrio."
+     },
+     {
+      "q": "¿Qué pasa al bajar el umbral?",
+      "ok": "Avisa más: sube el recall y baja la precisión",
+      "mal": [
+       "Avisa menos",
+       "Nada",
+       "Da error"
+      ],
+      "exp": "Compromiso."
+     },
+     {
+      "q": "¿Con qué datos se elige el umbral?",
+      "ok": "Con validación cruzada sobre el entrenamiento",
+      "mal": [
+       "Con la prueba",
+       "Al azar",
+       "Con todos"
+      ],
+      "exp": "Sin mirar la prueba."
+     },
+     {
+      "q": "¿Qué recall tiene el umbral 0,5 en validación?",
+      "ok": "19,6 %",
+      "mal": [
+       "52,4 %",
+       "73,1 %",
+       "100 %"
+      ],
+      "exp": "Casi no avisa."
+     },
+     {
+      "q": "¿Qué precisión tiene el umbral 0,05?",
+      "ok": "16,9 %",
+      "mal": [
+       "72,6 %",
+       "58,9 %",
+       "100 %"
+      ],
+      "exp": "Muchas falsas alarmas."
+     },
+     {
+      "q": "¿Qué mide el F1?",
+      "ok": "El equilibrio entre precisión y recall",
+      "mal": [
+       "La velocidad",
+       "El tamaño",
+       "El tiempo"
+      ],
+      "exp": "Un solo número."
+     },
+     {
+      "q": "¿Cuál es el inconveniente del F1?",
+      "ok": "Trata igual los dos errores",
+      "mal": [
+       "Es lento",
+       "Es raro",
+       "Ninguno"
+      ],
+      "exp": "Aunque cuesten distinto."
+     },
+     {
+      "q": "¿Qué umbral sale si perder un fallo cuesta 10 veces más?",
+      "ok": "Más bajo, hacia 0,11",
+      "mal": [
+       "Más alto",
+       "Igual",
+       "Imposible"
+      ],
+      "exp": "Avisar más."
+     },
+     {
+      "q": "¿Qué hace cross_val_predict?",
+      "ok": "Predice cada registro con un modelo que no lo vio",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "Para evaluar."
+     },
+     {
+      "q": "¿Qué precisión y recall se obtienen en la prueba?",
+      "ok": "45,7 % y 47,1 %",
+      "mal": [
+       "96 % y 96 %",
+       "10 % y 10 %",
+       "100 % y 100 %"
+      ],
+      "exp": "Con el umbral 0,2."
+     },
+     {
+      "q": "¿Por qué no se elige el umbral mirando la prueba?",
+      "ok": "Porque el resultado saldría optimista",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Es más lento"
+      ],
+      "exp": "Haría trampa sin querer."
+     },
+     {
+      "q": "¿Quién decide el umbral final en la práctica?",
+      "ok": "Lo que cueste cada error",
+      "mal": [
+       "El azar",
+       "Un sensor",
+       "El color"
+      ],
+      "exp": "Una decisión de negocio."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Ingeniería de variables: la física del problema",
+   "fuente": "Cuaderno de Colab · Fallo de máquina con pocos casos de avería (UCI nº 601)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Crear tres variables que reflejen cómo se producen los fallos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Operaciones entre columnas: diferencia de temperatura, potencia y esfuerzo."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un modelo sencillo no sabe física: hay que dársela."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Mejorar el modelo con conocimiento de ingeniería, sin cambiar de algoritmo."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable nueva",
+        "Cómo se calcula",
+        "Qué refleja"
+       ],
+       "filas": [
+        [
+         "dif_temp",
+         "temperatura del proceso − del aire",
+         "Cuánto calor se disipa"
+        ],
+        [
+         "potencia_w",
+         "par × velocidad × 2π / 60",
+         "Potencia mecánica; los fallos aparecen si es muy baja o muy alta"
+        ],
+        [
+         "esfuerzo",
+         "desgaste × par",
+         "Sobrecarga de la herramienta"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Logística con pesos",
+        "AUC",
+        "AP"
+       ],
+       "filas": [
+        [
+         "Sin variables nuevas",
+         "0,907",
+         "0,382"
+        ],
+        [
+         "Con variables nuevas",
+         "0,938",
+         "0,430"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Según la documentación del conjunto, las averías se producen en situaciones físicas concretas: poca diferencia de temperatura con velocidad baja (mala disipación), potencia fuera de un rango (potencia), y mucho desgaste con mucho par (sobrecarga). Un modelo lineal no puede inventar esas variables por sí solo, así que se las damos. La mejora con la logística es modesta (AP de 0,38 a 0,43); su verdadero efecto se verá con modelos de árboles en el paso 8."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Esto es conocimiento de ingeniería",
+       "x": "Aquí es donde un técnico de mantenimiento aporta más que un algoritmo: saber qué combinación de medidas importa en su máquina."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Ingeniería de variables: darle al modelo lo que la física del problema sugiere\ndef con_fisica(d):\n    d = d.copy()\n    d[\"dif_temp\"] = d[\"temp_proceso_k\"] - d[\"temp_aire_k\"]                    # cuánto se calienta el proceso sobre el aire\n    d[\"potencia_w\"] = d[\"par_nm\"] * d[\"velocidad_rpm\"] * 2 * np.pi / 60       # potencia mecánica = par × velocidad angular\n    d[\"esfuerzo\"] = d[\"desgaste_min\"] * d[\"par_nm\"]                           # desgaste × par: sobrecarga de la herramienta\n    return d\nXF_ent, XF_test = con_fisica(X_ent), con_fisica(X_test)\nprint(\"Variables nuevas:\", [c for c in XF_ent.columns if c not in X_ent.columns])\nlogi_f = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight=\"balanced\")).fit(XF_ent, y_ent)\npf = logi_f.predict_proba(XF_test)[:, 1]\nprint()\nprint(f\"{'Logística con pesos':<26}{'AUC':>7}{'AP':>8}\")\nprint(f\"{'   sin variables nuevas':<26}{roc_auc_score(y_test, prob_logi_p):>7.3f}{average_precision_score(y_test, prob_logi_p):>8.3f}\")\nprint(f\"{'   con variables nuevas':<26}{roc_auc_score(y_test, pf):>7.3f}{average_precision_score(y_test, pf):>8.3f}\")\n\n# ===== Gráfico: La física del problema en dos gráficos =====\nXf = con_fisica(X)\nfig, axs = plt.subplots(1, 2, figsize=(12, 4.2))\naxs[0].hist(Xf.loc[y == 0, \"potencia_w\"], bins=50, alpha=.6, color=PAL[4], density=True, label=\"sin fallo\")\naxs[0].hist(Xf.loc[y == 1, \"potencia_w\"], bins=50, alpha=.7, color=PAL[1], density=True, label=\"con fallo\")\naxs[0].set_xlabel(\"Potencia mecánica (W) = par × velocidad angular\"); axs[0].set_ylabel(\"Proporción\"); axs[0].legend(); axs[0].set_title(\"Potencia\")\naxs[1].scatter(Xf.loc[y == 0, \"velocidad_rpm\"], Xf.loc[y == 0, \"dif_temp\"], s=4, color=PAL[4], alpha=.4, label=\"sin fallo\")\naxs[1].scatter(Xf.loc[y == 1, \"velocidad_rpm\"], Xf.loc[y == 1, \"dif_temp\"], s=14, color=PAL[1], label=\"con fallo\")\naxs[1].set_xlabel(\"Velocidad (rpm)\"); axs[1].set_ylabel(\"Temperatura del proceso − del aire (K)\"); axs[1].legend(); axs[1].set_title(\"Disipación de calor\")\nplt.show()\n\n# ===== Gráfico: Efecto de las variables nuevas =====\nfig, axs = plt.subplots(1, 2, figsize=(10, 3.8))\nfor ax, f_, tit, base in zip(axs, [roc_auc_score, average_precision_score], [\"AUC (azar = 0,5)\", f\"Precisión media (azar = {y_test.mean():.3f})\"], [0.5, y_test.mean()]):\n    v = [f_(y_test, prob_logi_p), f_(y_test, pf)]\n    ax.bar([\"Sin variables\\nnuevas\", \"Con variables\\nnuevas\"], v, color=[PAL[4], PAL[2]]); ax.axhline(base, color=\"black\", linestyle=\"--\")\n    for i, x_ in enumerate(v): ax.text(i, x_ + .01, f\"{x_:.3f}\", ha=\"center\", fontweight=\"bold\")\n    ax.set_title(tit); ax.set_ylim(0, 1.05)\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "d['dif_temp'] = ... − ...",
+         "Diferencia entre dos columnas."
+        ],
+        [
+         "par × velocidad × 2π / 60",
+         "Potencia mecánica: el par por la velocidad angular en rad/s."
+        ],
+        [
+         "desgaste × par",
+         "Producto de dos columnas."
+        ],
+        [
+         "roc_auc_score / average_precision_score",
+         "Comparan el modelo antes y después."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Variables nuevas: ['dif_temp', 'potencia_w', 'esfuerzo']\n\nLogística con pesos           AUC      AP\n   sin variables nuevas     0.907   0.382\n   con variables nuevas     0.938   0.430"
+      },
+      {
+       "t": "h",
+       "x": "📈 La física del problema en dos gráficos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-1.png",
+       "x": "Los fallos se agrupan en zonas concretas de potencia y de temperatura.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la distribución de la potencia que desarrolla la máquina; los fallos (naranja) aparecen en las colas, cuando la potencia es muy baja o muy alta. A la derecha, cada punto es un registro según su velocidad y su diferencia de temperatura; los fallos se concentran abajo a la izquierda."
+        ],
+        [
+         "Cómo se lee",
+         "Busca zonas donde se acumula lo naranja. Esas zonas son reglas que el modelo puede aprender: «potencia fuera de rango» o «poca velocidad y poca diferencia de temperatura»."
+        ],
+        [
+         "Si sale bien",
+         "Zonas naranjas bien delimitadas: la variable nueva facilita mucho el trabajo del modelo."
+        ],
+        [
+         "Si sale mal",
+         "Naranja repartido por todas partes: la variable nueva no ayuda y habría que probar otra."
+        ],
+        [
+         "Para qué sirve",
+         "Ver por qué las variables que sugiere la física (potencia, diferencia de temperatura) mejoran el modelo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Efecto de las variables nuevas",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-2.png",
+       "x": "AUC y precisión media de la logística, antes y después.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos paneles con dos barras: la logística con pesos sin las variables nuevas (gris) y con ellas (verde). La línea de puntos es el azar."
+        ],
+        [
+         "Cómo se lee",
+         "Si la barra verde supera a la gris, las variables nuevas ayudan. Compara también con la línea del azar."
+        ],
+        [
+         "Si sale bien",
+         "Una barra verde claramente más alta."
+        ],
+        [
+         "Si sale mal",
+         "Barras iguales: las variables nuevas no aportan información que el modelo no tuviera."
+        ],
+        [
+         "Para qué sirve",
+         "Comprobar con datos que la ingeniería de variables sirve de algo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "AP 0,382 frente a 0,430",
+       "leer": "Compara las dos filas.",
+       "dice": "Mejora algo con las variables nuevas.",
+       "ojo": "Con un modelo lineal la mejora es modesta; con árboles será mucho mayor."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Variables nuevas",
+         "dif_temp, potencia_w, esfuerzo"
+        ],
+        [
+         "AUC con variables nuevas",
+         "0,938"
+        ],
+        [
+         "AP con variables nuevas",
+         "0,430"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué variables nuevas se crean?",
+      "ok": "dif_temp, potencia_w y esfuerzo",
+      "mal": [
+       "Solo una",
+       "Cinco",
+       "Ninguna"
+      ],
+      "exp": "Tres."
+     },
+     {
+      "q": "¿Qué es dif_temp?",
+      "ok": "La temperatura del proceso menos la del aire",
+      "mal": [
+       "La suma",
+       "Su producto",
+       "El par"
+      ],
+      "exp": "Disipación."
+     },
+     {
+      "q": "¿Cómo se calcula la potencia mecánica?",
+      "ok": "Par multiplicado por velocidad angular",
+      "mal": [
+       "Par más velocidad",
+       "Velocidad entre par",
+       "Solo la velocidad"
+      ],
+      "exp": "En watios."
+     },
+     {
+      "q": "¿Qué es el esfuerzo en este proyecto?",
+      "ok": "Desgaste multiplicado por par",
+      "mal": [
+       "Temperatura",
+       "Velocidad",
+       "Calidad"
+      ],
+      "exp": "Sobrecarga."
+     },
+     {
+      "q": "¿Qué AP tiene la logística con variables nuevas?",
+      "ok": "0,430",
+      "mal": [
+       "0,382",
+       "0,034",
+       "1"
+      ],
+      "exp": "Mejora algo."
+     },
+     {
+      "q": "¿Qué AUC tiene?",
+      "ok": "0,938",
+      "mal": [
+       "0,907",
+       "0,5",
+       "1"
+      ],
+      "exp": "Antes 0,907."
+     },
+     {
+      "q": "¿Por qué ayudan las variables nuevas?",
+      "ok": "Reflejan la física de los fallos",
+      "mal": [
+       "Por estética",
+       "Por azar",
+       "Hay más datos"
+      ],
+      "exp": "Conocimiento de ingeniería."
+     },
+     {
+      "q": "¿Puede una regresión logística inventar un producto de columnas?",
+      "ok": "No, hay que dárselo",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Es automático"
+      ],
+      "exp": "Es un modelo lineal."
+     },
+     {
+      "q": "¿Qué es ingeniería de variables?",
+      "ok": "Crear variables nuevas a partir de las existentes con sentido físico",
+      "mal": [
+       "Quitar filas",
+       "Dibujar",
+       "Cambiar el código"
+      ],
+      "exp": "Feature engineering."
+     },
+     {
+      "q": "¿Quién aporta más en este paso?",
+      "ok": "Quien conoce la máquina",
+      "mal": [
+       "El algoritmo",
+       "El azar",
+       "Nadie"
+      ],
+      "exp": "Un técnico de mantenimiento."
+     },
+     {
+      "q": "¿Cuándo aparecen los fallos de potencia?",
+      "ok": "Con potencia muy baja o muy alta",
+      "mal": [
+       "Con potencia normal",
+       "Nunca",
+       "Con temperatura baja"
+      ],
+      "exp": "Las colas del gráfico."
+     },
+     {
+      "q": "¿Qué anticipa este paso para el siguiente?",
+      "ok": "Que los árboles aprovecharán mucho más estas variables",
+      "mal": [
+       "Que no sirven",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Paso 8."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Comparar modelos",
+   "fuente": "Cuaderno de Colab · Fallo de máquina con pocos casos de avería (UCI nº 601)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Comparar la regresión logística con un Random Forest y un Gradient Boosting."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Los tres con las variables nuevas, medidos con AUC, AP y precisión al 80 % de recall."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los árboles aprenden zonas y reglas que un modelo lineal no puede."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver cuánto gana un modelo de árboles con las mismas variables."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo (con variables nuevas)",
+        "AUC",
+        "AP",
+        "Precisión con recall del 80 %"
+       ],
+       "filas": [
+        [
+         "Logística con pesos",
+         "0,938",
+         "0,430",
+         "25,1 %"
+        ],
+        [
+         "Random Forest",
+         "0,979",
+         "0,876",
+         "96,5 %"
+        ],
+        [
+         "Gradient Boosting",
+         "0,981",
+         "0,917",
+         "100,0 %"
+        ],
+        [
+         "Azar",
+         "0,500",
+         "0,034",
+         "—"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Con las mismas variables, la logística llega a un AP de 0,43 y los modelos de árboles a 0,88 y 0,92. Con un recall del 80 % (encontrar 8 de cada 10 fallos), la logística acierta uno de cada cuatro avisos y el Gradient Boosting prácticamente todos. Los fallos de este conjunto responden a reglas con umbrales, y los árboles son justo eso: reglas con umbrales."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Cuidado con este resultado",
+       "x": "Es un conjunto sintético generado con reglas simples. En una máquina real habría ruido, causas desconocidas y fallos que ninguna medida anticipa; ahí los resultados serían bastante peores. La columna de precisión con recall del 80 % se calcula sobre la prueba, así que es una referencia, no una garantía."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "modelos = {\n    \"Logística con pesos\": make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight=\"balanced\")),\n    \"Random Forest\": RandomForestClassifier(n_estimators=300, class_weight=\"balanced_subsample\", min_samples_leaf=2, random_state=0, n_jobs=-1),\n    \"Gradient Boosting\": HistGradientBoostingClassifier(max_depth=4, learning_rate=0.05, max_iter=250, class_weight=\"balanced\", random_state=0),\n}\nprint(f\"{'Modelo (con variables nuevas)':<30}{'AUC':>7}{'AP':>8}{'Recall':>9}{'Precisión':>11}\")\nres = {}\nfor nombre, m in modelos.items():\n    m.fit(XF_ent, y_ent)\n    pb = m.predict_proba(XF_test)[:, 1]; res[nombre] = pb\n    # umbral para encontrar el 80 % de los fallos\n    umbral = np.sort(pb[y_test.values == 1])[int(0.2 * y_test.sum())]\n    pr80 = precision_score(y_test, (pb >= umbral).astype(int))\n    print(f\"{nombre:<30}{roc_auc_score(y_test, pb):>7.3f}{average_precision_score(y_test, pb):>8.3f}{0.8:>9.0%}{pr80:>11.1%}\")\nprint(f\"{'Azar':<30}{0.5:>7.3f}{y_test.mean():>8.3f}\")\nprint()\nprint(\"(Recall fijado en el 80 %: la columna Precisión dice cuántos avisos son ciertos cuando se quiere encontrar 8 de cada 10 fallos)\")\n\n# ===== Gráfico: Curvas de precisión-recall de los tres modelos =====\nfrom sklearn.metrics import precision_recall_curve\nfig, ax = plt.subplots(figsize=(6.6, 5))\nfor (nombre, pb_), c in zip(res.items(), PAL):\n    pr_, rc_, _ = precision_recall_curve(y_test, pb_)\n    ax.plot(rc_, pr_, color=c, linewidth=2, label=f\"{nombre} (AP = {average_precision_score(y_test, pb_):.2f})\")\nax.axhline(y_test.mean(), color=PAL[4], linestyle=\"--\", label=f\"Azar (AP = {y_test.mean():.2f})\")\nax.set_xlabel(\"Recall (fallos encontrados)\"); ax.set_ylabel(\"Precisión (avisos ciertos)\"); ax.set_ylim(0, 1.02); ax.set_title(\"Comparación de modelos\"); ax.legend(loc=\"lower left\")\nplt.show()\n\n# ===== Gráfico: Qué variables usa el Random Forest =====\nnombres = list(XF_ent.columns)\nimp = pd.Series(modelos[\"Random Forest\"].feature_importances_, index=nombres).sort_values()\nfig, ax = plt.subplots(figsize=(6.6, 4))\nax.barh(imp.index, imp.values, color=[PAL[2] if n in (\"dif_temp\", \"potencia_w\", \"esfuerzo\") else PAL[4] for n in imp.index]); ax.grid(axis=\"y\", alpha=0)\nax.set_xlabel(\"Importancia (la suma es 1)\"); ax.set_title(\"Variables que usa el Random Forest (en verde, las nuevas)\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "RandomForestClassifier(class_weight='balanced_subsample')",
+         "Muchos árboles que votan, con más peso en la clase rara."
+        ],
+        [
+         "HistGradientBoostingClassifier(...)",
+         "Árboles en cadena, cada uno corrige al anterior."
+        ],
+        [
+         "np.sort(pb[y_test == 1])[...]",
+         "Umbral con el que se encuentra el 80 % de los fallos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo (con variables nuevas)     AUC      AP   Recall  Precisión\nLogística con pesos             0.938   0.430      80%      25.1%\nRandom Forest                   0.979   0.876      80%      96.5%\nGradient Boosting               0.981   0.917      80%     100.0%\nAzar                            0.500   0.034\n\n(Recall fijado en el 80 %: la columna Precisión dice cuántos avisos son ciertos cuando se quiere encontrar 8 de cada 10 fallos)"
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas de precisión-recall de los tres modelos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-1.png",
+       "x": "Un modelo más arriba y a la derecha es un modelo mejor.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una curva por modelo. Cada punto de una curva es un umbral: más a la derecha se encuentran más fallos y más abajo hay más falsas alarmas."
+        ],
+        [
+         "Cómo se lee",
+         "Gana el modelo cuya curva se mantiene más alta mientras avanza hacia la derecha. Mira cuánto aguanta antes de caer."
+        ],
+        [
+         "Si sale bien",
+         "Una curva pegada al techo hasta casi el 100 % de recall."
+        ],
+        [
+         "Si sale mal",
+         "Una curva que cae pronto: el modelo se confunde en cuanto se le pide encontrar más fallos."
+        ],
+        [
+         "Para qué sirve",
+         "Elegir el modelo con una vista completa, no con un solo número."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué variables usa el Random Forest",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-2.png",
+       "x": "Importancia de cada variable para el bosque de árboles.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por variable con lo que se apoya en ella el bosque de árboles. En verde, las tres variables que añadimos."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras más largas son las variables que más usa. Si las verdes están arriba, la ingeniería de variables sirvió."
+        ],
+        [
+         "Si sale bien",
+         "Las variables nuevas entre las más largas."
+        ],
+        [
+         "Si sale mal",
+         "Importancia repartida por igual: ninguna variable destaca y el modelo está adivinando."
+        ],
+        [
+         "Para qué sirve",
+         "Entender en qué se apoya el modelo y comprobar que lo hace en variables con sentido físico."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "La columna AP",
+       "leer": "Compara 0,43 con 0,92.",
+       "dice": "Los árboles multiplican por dos la precisión media.",
+       "ojo": "Con las mismas variables, el tipo de modelo marca una gran diferencia."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Mejor modelo",
+         "Gradient Boosting (AP 0,917)"
+        ],
+        [
+         "Random Forest",
+         "AP 0,876"
+        ],
+        [
+         "Logística",
+         "AP 0,430"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo da el mejor AP?",
+      "ok": "Gradient Boosting (0,917)",
+      "mal": [
+       "Logística",
+       "Azar",
+       "Random Forest"
+      ],
+      "exp": "Y Random Forest 0,876."
+     },
+     {
+      "q": "¿Qué AP da la logística con variables nuevas?",
+      "ok": "0,430",
+      "mal": [
+       "0,917",
+       "0,034",
+       "1"
+      ],
+      "exp": "Mucho menos."
+     },
+     {
+      "q": "¿Por qué ganan los árboles?",
+      "ok": "Porque los fallos responden a reglas con umbrales",
+      "mal": [
+       "Por azar",
+       "Por estética",
+       "Porque son más viejos"
+      ],
+      "exp": "Y los árboles son reglas."
+     },
+     {
+      "q": "¿Qué precisión tiene la logística con recall del 80 %?",
+      "ok": "25,1 %",
+      "mal": [
+       "96,5 %",
+       "100 %",
+       "80 %"
+      ],
+      "exp": "Uno de cada cuatro avisos."
+     },
+     {
+      "q": "¿Y el Gradient Boosting?",
+      "ok": "100,0 %",
+      "mal": [
+       "25,1 %",
+       "50 %",
+       "80 %"
+      ],
+      "exp": "Casi todos los avisos son ciertos."
+     },
+     {
+      "q": "¿Qué AUC tiene el Gradient Boosting?",
+      "ok": "0,981",
+      "mal": [
+       "0,5",
+       "0,938",
+       "1"
+      ],
+      "exp": "Casi perfecto."
+     },
+     {
+      "q": "¿Qué es un Random Forest?",
+      "ok": "Muchos árboles que votan",
+      "mal": [
+       "Un árbol grande",
+       "Un gráfico",
+       "Una recta"
+      ],
+      "exp": "Conjunto de árboles."
+     },
+     {
+      "q": "¿Qué advertencia hay sobre estos resultados?",
+      "ok": "Los datos son sintéticos y simples",
+      "mal": [
+       "Ninguna",
+       "Son perfectos",
+       "Son lentos"
+      ],
+      "exp": "Máquinas reales serían peores."
+     },
+     {
+      "q": "¿Qué mide el AP?",
+      "ok": "La precisión media a lo largo de todos los umbrales",
+      "mal": [
+       "El tiempo",
+       "El tamaño",
+       "Los aciertos totales"
+      ],
+      "exp": "Resumen de la curva."
+     },
+     {
+      "q": "¿Qué AP tiene el azar?",
+      "ok": "0,034",
+      "mal": [
+       "0,5",
+       "1",
+       "0,917"
+      ],
+      "exp": "La proporción de fallos."
+     },
+     {
+      "q": "¿Con qué datos se calcula la precisión al 80 % de recall?",
+      "ok": "Con la prueba",
+      "mal": [
+       "Con el entrenamiento",
+       "Con ninguno",
+       "Al azar"
+      ],
+      "exp": "Por eso es una referencia."
+     },
+     {
+      "q": "¿Qué lección deja este paso?",
+      "ok": "El tipo de modelo importa, y con datos físicos los árboles brillan",
+      "mal": [
+       "Que la logística es mejor",
+       "Que no hay datos",
+       "Nada"
+      ],
+      "exp": "Y hay que desconfiar de lo perfecto."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Incertidumbre y tipos de fallo",
+   "fuente": "Cuaderno de Colab · Fallo de máquina con pocos casos de avería (UCI nº 601)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Poner un margen de error al resultado y ver qué tipos de fallo se detectan."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "1.000 remuestreos de la prueba y revisión del 5 % de registros más sospechosos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Con 68 fallos en la prueba, el resultado podría cambiar con otra muestra."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "No prometer más de lo que hace el modelo."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Mejor modelo (Gradient Boosting)",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Precisión media (AP)",
+         "0,92"
+        ],
+        [
+         "Intervalo del 95 %",
+         "de 0,85 a 0,96"
+        ],
+        [
+         "Fallos en la prueba",
+         "68"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Tipo de fallo",
+        "En la prueba",
+        "Detectados revisando el 5 % más sospechoso"
+       ],
+       "filas": [
+        [
+         "Desgaste",
+         "10",
+         "5 (50 %)"
+        ],
+        [
+         "Disipación",
+         "29",
+         "29 (100 %)"
+        ],
+        [
+         "Potencia",
+         "13",
+         "13 (100 %)"
+        ],
+        [
+         "Sobrecarga",
+         "16",
+         "16 (100 %)"
+        ],
+        [
+         "Aleatorio",
+         "4",
+         "0 (0 %)"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El AP vale 0,92 y, con otra muestra de la misma máquina, estaría entre 0,85 y 0,96: incluso el extremo bajo está muy por encima del azar (0,034). Al revisar solo el 5 % de los registros más sospechosos (100 de 2.000), se encuentran todos los fallos de disipación, potencia y sobrecarga, la mitad de los de desgaste y ninguno de los aleatorios."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Hay fallos que no se pueden predecir",
+       "x": "Los fallos aleatorios, por definición, no dependen de nada medible: ningún modelo puede anticiparlos. El desgaste es difícil porque depende del tiempo exacto en que se alcanza el límite de la herramienta."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "mejor_modelo = max(res, key=lambda n: average_precision_score(y_test, res[n]))\npb = res[mejor_modelo]\nprint(\"Mejor modelo por precisión media:\", mejor_modelo)\n# 1) Incertidumbre: 1000 remuestreos de la prueba\nrng = np.random.RandomState(1)\naps = []\nfor _ in range(1000):\n    i = rng.randint(0, len(y_test), len(y_test))\n    if y_test.values[i].sum() > 0:\n        aps.append(average_precision_score(y_test.values[i], pb[i]))\nlo, hi = np.percentile(aps, [2.5, 97.5])\nprint(f\"Precisión media (AP) con intervalo del 95 %: {average_precision_score(y_test, pb):.2f}  (de {lo:.2f} a {hi:.2f}), con solo {int(y_test.sum())} fallos en la prueba\")\nprint()\n# 2) ¿Qué tipos de fallo se encuentran? (umbral que da el 5 % de avisos)\naviso = pb >= np.sort(pb)[::-1][int(0.05 * len(pb))]\nprint(\"Fallos detectados con un 5 % de avisos, según el tipo de fallo:\")\nfor m in [\"fallo_desgaste\", \"fallo_disipacion\", \"fallo_potencia\", \"fallo_sobrecarga\", \"fallo_aleatorio\"]:\n    idx = df.loc[y_test.index, m].values == 1\n    print(f\"   {m.replace('fallo_', ''):<11}{int(idx.sum()):>3} en la prueba, detectados {int((aviso & idx).sum()):>3}\" + (f\"  ({(aviso & idx).sum() / idx.sum():.0%})\" if idx.sum() else \"\"))\n\n# ===== Gráfico: Incertidumbre de la precisión media =====\nfig, ax = plt.subplots(figsize=(6.8, 3.8))\nn_, _, _ = ax.hist(aps, bins=30, color=PAL[0], alpha=.85)\nax.axvspan(lo, hi, color=PAL[2], alpha=.15); ax.set_ylim(0, n_.max() * 1.25)\nax.text((lo + hi) / 2, n_.max() * 1.12, f\"95 %: de {lo:.2f} a {hi:.2f}\", ha=\"center\")\nax.set_xlabel(\"Precisión media (AP)\"); ax.set_ylabel(\"Remuestreos\"); ax.set_title(\"Cuánto podría cambiar el AP con otra muestra\")\nplt.show()\n\n# ===== Gráfico: Qué tipos de fallo se detectan =====\ntipos = [\"fallo_desgaste\", \"fallo_disipacion\", \"fallo_potencia\", \"fallo_sobrecarga\", \"fallo_aleatorio\"]\ntot = [int((df.loc[y_test.index, t_] == 1).sum()) for t_ in tipos]; det = [int((aviso & (df.loc[y_test.index, t_].values == 1)).sum()) for t_ in tipos]\nx = np.arange(5); w = .38\nfig, ax = plt.subplots(figsize=(7.6, 4))\nax.bar(x - w / 2, tot, w, color=PAL[4], label=\"Fallos en la prueba\"); ax.bar(x + w / 2, det, w, color=PAL[2], label=\"Detectados\")\nfor i, (a_, b_) in enumerate(zip(tot, det)): ax.text(i + w / 2, b_ + .5, str(b_), ha=\"center\", fontsize=9)\nax.set_xticks(x); ax.set_xticklabels([t_.replace(\"fallo_\", \"\") for t_ in tipos]); ax.set_ylabel(\"Registros\"); ax.legend(); ax.set_title(\"Detección por tipo de fallo\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "rng.randint(0, len(y_test), len(y_test))",
+         "Remuestrea los registros de la prueba con reemplazo."
+        ],
+        [
+         "np.percentile(aps, [2.5, 97.5])",
+         "Intervalo del 95 % de las precisiones medias remuestreadas."
+        ],
+        [
+         "np.sort(pb)[::-1][int(0.05 * len(pb))]",
+         "Umbral que deja el 5 % de registros más sospechosos."
+        ],
+        [
+         "aviso & idx",
+         "Fallos de cada tipo que quedan dentro de los avisos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Mejor modelo por precisión media: Gradient Boosting\nPrecisión media (AP) con intervalo del 95 %: 0.92  (de 0.85 a 0.96), con solo 68 fallos en la prueba\n\nFallos detectados con un 5 % de avisos, según el tipo de fallo:\n   desgaste    10 en la prueba, detectados   5  (50%)\n   disipacion  29 en la prueba, detectados  29  (100%)\n   potencia    13 en la prueba, detectados  13  (100%)\n   sobrecarga  16 en la prueba, detectados  16  (100%)\n   aleatorio    4 en la prueba, detectados   0  (0%)"
+      },
+      {
+       "t": "h",
+       "x": "📈 Incertidumbre de la precisión media",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-1.png",
+       "x": "Con solo 68 fallos en la prueba, el resultado podría variar.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un histograma con 1.000 valores de precisión media, calculados remuestreando los registros de la prueba. La zona verde es el intervalo del 95 %."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más estrecha la zona verde, más fiable es el resultado. Si la zona incluyera el valor del azar, no podríamos fiarnos del modelo."
+        ],
+        [
+         "Si sale bien",
+         "Una zona estrecha y lejos del azar, como aquí (de 0,85 a 0,96, con el azar en 0,03)."
+        ],
+        [
+         "Si sale mal",
+         "Una zona ancha que llega a valores bajos: el resultado podría ser casualidad."
+        ],
+        [
+         "Para qué sirve",
+         "Contar el resultado con su margen de error."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué tipos de fallo se detectan",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-2.png",
+       "x": "Fallos detectados al revisar el 5 % de registros más sospechosos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Por cada tipo de fallo, dos barras: cuántos hubo en la prueba (gris) y cuántos detectó el modelo (verde)."
+        ],
+        [
+         "Cómo se lee",
+         "Si la barra verde iguala a la gris, ese tipo de fallo se detecta del todo. Una verde mucho menor indica un tipo que se escapa."
+        ],
+        [
+         "Si sale bien",
+         "Verdes iguales a grises: se detecta todo."
+        ],
+        [
+         "Si sale mal",
+         "Verdes pequeñas, como el desgaste (la mitad) y el aleatorio (ninguno): el modelo no puede con ellos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber qué fallos se cubren y cuáles no, para no prometer más de lo que hace."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Los fallos aleatorios",
+       "leer": "Mira el 0 de 4.",
+       "dice": "El modelo no detecta ninguno.",
+       "ojo": "No todos los fallos se pueden predecir; un buen informe lo dice."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "AP con intervalo",
+         "0,92 (0,85 a 0,96)"
+        ],
+        [
+         "Disipación detectada",
+         "29 de 29"
+        ],
+        [
+         "Aleatorio detectado",
+         "0 de 4"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué AP tiene el mejor modelo?",
+      "ok": "0,92",
+      "mal": [
+       "0,034",
+       "0,5",
+       "1"
+      ],
+      "exp": "Con intervalo 0,85 a 0,96."
+     },
+     {
+      "q": "¿Qué intervalo tiene el AP?",
+      "ok": "De 0,85 a 0,96",
+      "mal": [
+       "De 0 a 1",
+       "De 0,9 a 0,91",
+       "De 0,03 a 0,5"
+      ],
+      "exp": "Bastante estrecho."
+     },
+     {
+      "q": "¿Por qué hay un intervalo?",
+      "ok": "Porque la prueba tiene solo 68 fallos",
+      "mal": [
+       "Por un error",
+       "Por los sensores",
+       "Por las fechas"
+      ],
+      "exp": "Pocos casos."
+     },
+     {
+      "q": "¿Qué fallos se detectan todos?",
+      "ok": "Disipación, potencia y sobrecarga",
+      "mal": [
+       "Desgaste",
+       "Aleatorio",
+       "Ninguno"
+      ],
+      "exp": "Responden a reglas."
+     },
+     {
+      "q": "¿Cuántos fallos aleatorios se detectan?",
+      "ok": "Ninguno (0 de 4)",
+      "mal": [
+       "Todos",
+       "La mitad",
+       "3 de 4"
+      ],
+      "exp": "No dependen de nada medible."
+     },
+     {
+      "q": "¿Por qué no se pueden predecir los aleatorios?",
+      "ok": "Porque no dependen de ninguna medida",
+      "mal": [
+       "Por falta de datos",
+       "Por el modelo",
+       "Por la calidad"
+      ],
+      "exp": "Son azar."
+     },
+     {
+      "q": "¿Cuántos desgaste se detectan?",
+      "ok": "5 de 10",
+      "mal": [
+       "10 de 10",
+       "0 de 10",
+       "3 de 10"
+      ],
+      "exp": "La mitad."
+     },
+     {
+      "q": "¿Qué porcentaje de registros se revisa?",
+      "ok": "El 5 % más sospechoso",
+      "mal": [
+       "Todos",
+       "El 50 %",
+       "El 1 %"
+      ],
+      "exp": "100 de 2.000."
+     },
+     {
+      "q": "¿Qué hace el remuestreo de la prueba?",
+      "ok": "Mide cuánto cambiaría el AP con otra muestra parecida",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Entrena"
+      ],
+      "exp": "Intervalo."
+     },
+     {
+      "q": "¿Cuántos remuestreos se usan?",
+      "ok": "1.000",
+      "mal": [
+       "10",
+       "2",
+       "1"
+      ],
+      "exp": "1.000."
+     },
+     {
+      "q": "¿Incluye el intervalo el valor del azar?",
+      "ok": "No, está muy por encima",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Es un error"
+      ],
+      "exp": "0,85 frente a 0,034."
+     },
+     {
+      "q": "¿Qué lección deja este paso?",
+      "ok": "Decir también lo que el modelo no puede hacer",
+      "mal": [
+       "Que todo es predecible",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Honestidad técnica."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Una máquina nueva y resumen en cinco frases",
+   "fuente": "Cuaderno de Colab · Fallo de máquina con pocos casos de avería (UCI nº 601)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Puntuar una máquina nueva y escribir las conclusiones."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "predict_proba con el mejor modelo."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un informe honesto cuenta lo que funciona, lo que no y lo que faltaría."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Cerrar el proyecto con un texto listo para un informe."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Máquina de ejemplo",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Calidad",
+         "M"
+        ],
+        [
+         "Temperatura del aire / del proceso",
+         "301,5 K / 310,2 K"
+        ],
+        [
+         "Velocidad",
+         "1.360 rpm"
+        ],
+        [
+         "Par",
+         "58 Nm"
+        ],
+        [
+         "Desgaste",
+         "190 min"
+        ],
+        [
+         "Probabilidad de fallo",
+         "64 %"
+        ]
+       ],
+       "pie": "Media de la prueba: 3,4 % de fallos.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El modelo da un 64 % de probabilidad de fallo a esta máquina, frente a una media del 3,4 %: es una máquina muy sospechosa. Tiene velocidad baja, mucho par y mucho desgaste a la vez, y esa combinación es justo la que el modelo ha aprendido a reconocer. Aún así, es una probabilidad, no una certeza."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué faltaría para usarlo en una máquina real",
+       "x": "Datos reales de la propia máquina (no sintéticos), con sus fallos verdaderos y ruido. Conocer el coste de una parada frente al de una revisión para elegir el umbral. Y volver a evaluar el modelo cada vez que cambie la máquina, la herramienta o las condiciones."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "reg = pd.DataFrame([{\"tipo_L\": 0.0, \"tipo_M\": 1.0, \"temp_aire_k\": 301.5, \"temp_proceso_k\": 310.2,\n                    \"velocidad_rpm\": 1360.0, \"par_nm\": 58.0, \"desgaste_min\": 190.0}])[X.columns]\nregF = con_fisica(reg)[XF_ent.columns]\np = float(modelos[mejor_modelo].predict_proba(regF)[0, 1])\nprint(\"Máquina nueva: calidad M, temperatura del aire 301,5 K, de proceso 310,2 K, 1.360 rpm, par 58 Nm, desgaste 190 min\")\nprint(f\"Probabilidad de fallo según el modelo: {p:.0%}   (en la prueba, la media es {y_test.mean():.1%})\")\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿se pueden anticipar los fallos de una máquina cuando casi todos los registros son de funcionamiento normal?\")\nprint(f\"2. Datos: {len(df)} registros sintéticos de máquinas con 5 medidas y la calidad del producto; solo el {df['fallo'].mean():.1%} termina en fallo.\")\nprint(f\"3. Resultado: decir siempre «no falla» acierta el {(y_test == 0).mean():.1%} y no encuentra ningún fallo; con variables físicas y {mejor_modelo} la precisión media llega a {average_precision_score(y_test, pb):.2f} (azar: {y_test.mean():.2f}).\")\nprint(\"4. Limitaciones: son datos sintéticos, con solo %d fallos en la prueba; los fallos aleatorios no se pueden predecir.\" % int(y_test.sum()))\nprint(\"5. Conclusión: con clases desequilibradas la exactitud engaña; hay que mirar precisión, recall y precisión media, elegir el umbral según el coste de cada error y ayudar al modelo con variables físicas.\")\n\n# ===== Gráfico: La máquina nueva frente a los registros de la prueba =====\npb = res[mejor_modelo]\nfig, ax = plt.subplots(figsize=(7, 3.8))\nax.hist(pb[y_test.values == 0] * 100, bins=40, alpha=.7, color=PAL[4], label=\"sin fallo\")\nax.hist(pb[y_test.values == 1] * 100, bins=40, alpha=.8, color=PAL[1], label=\"con fallo\")\nax.set_yscale(\"log\"); ax.axvline(p * 100, color=\"black\", linewidth=2, label=\"máquina nueva\")\nax.set_xlabel(\"Probabilidad de fallo según el modelo (%)\"); ax.set_ylabel(\"Registros (escala logarítmica)\"); ax.legend(); ax.set_title(\"Probabilidades en la prueba\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "pd.DataFrame([{...}])[X.columns]",
+         "Una fila con la máquina nueva, con las columnas en el orden del modelo."
+        ],
+        [
+         "con_fisica(reg)",
+         "Le añade las tres variables físicas."
+        ],
+        [
+         "predict_proba(...)[0, 1]",
+         "Probabilidad de fallo."
+        ],
+        [
+         "print(...)",
+         "El resumen en cinco frases."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Máquina nueva: calidad M, temperatura del aire 301,5 K, de proceso 310,2 K, 1.360 rpm, par 58 Nm, desgaste 190 min\nProbabilidad de fallo según el modelo: 64%   (en la prueba, la media es 3.4%)\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿se pueden anticipar los fallos de una máquina cuando casi todos los registros son de funcionamiento normal?\n2. Datos: 10000 registros sintéticos de máquinas con 5 medidas y la calidad del producto; solo el 3.4% termina en fallo.\n3. Resultado: decir siempre «no falla» acierta el 96.6% y no encuentra ningún fallo; con variables físicas y Gradient Boosting la precisión media llega a 0.92 (azar: 0.03).\n4. Limitaciones: son datos sintéticos, con solo 68 fallos en la prueba; los fallos aleatorios no se pueden predecir.\n5. Conclusión: con clases desequilibradas la exactitud engaña; hay que mirar precisión, recall y precisión media, elegir el umbral según el coste de cada error y ayudar al modelo con variables físicas."
+      },
+      {
+       "t": "h",
+       "x": "📈 La máquina nueva frente a los registros de la prueba",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g10-1.png",
+       "x": "Probabilidad de fallo de la máquina nueva en el contexto de todas las probabilidades.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos montañas con las probabilidades que da el modelo a los registros de la prueba: gris para los que no fallaron y naranja para los que sí. El eje vertical es logarítmico, para ver los pocos fallos. La línea negra es la máquina nueva."
+        ],
+        [
+         "Cómo se lee",
+         "Si el modelo separa bien, lo gris queda a la izquierda y lo naranja a la derecha. Mira dónde cae la línea negra: de ese lado se parecen más las máquinas."
+        ],
+        [
+         "Si sale bien",
+         "Montañas bien separadas y la máquina en una zona clara."
+        ],
+        [
+         "Si sale mal",
+         "Montañas mezcladas: una probabilidad concreta no basta para decidir."
+        ],
+        [
+         "Para qué sirve",
+         "Interpretar la probabilidad de una máquina concreta con el resto de los casos delante."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Probabilidad de la máquina de ejemplo",
+         "64 %"
+        ],
+        [
+         "Mejor AP",
+         "0,92"
+        ],
+        [
+         "Media de fallos",
+         "3,4 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué probabilidad de fallo da el modelo a la máquina de ejemplo?",
+      "ok": "64 %",
+      "mal": [
+       "3,4 %",
+       "0 %",
+       "100 %"
+      ],
+      "exp": "Muy por encima de la media."
+     },
+     {
+      "q": "¿Cuál es la media de fallos?",
+      "ok": "3,4 %",
+      "mal": [
+       "64 %",
+       "50 %",
+       "20 %"
+      ],
+      "exp": "De la prueba."
+     },
+     {
+      "q": "¿Qué tiene de especial esa máquina?",
+      "ok": "Velocidad baja, mucho par y mucho desgaste",
+      "mal": [
+       "Nada",
+       "Todo normal",
+       "Mucha calidad"
+      ],
+      "exp": "La combinación peligrosa."
+     },
+     {
+      "q": "¿Es una probabilidad una certeza?",
+      "ok": "No, es una estimación",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Es una orden"
+      ],
+      "exp": "Hay que interpretarla."
+     },
+     {
+      "q": "¿Qué lección principal deja el proyecto?",
+      "ok": "Con pocos fallos hay que mirar más que la exactitud",
+      "mal": [
+       "Que el bosque es el mejor",
+       "Que no hay datos",
+       "Que sobran sensores"
+      ],
+      "exp": "Precisión, recall y AP."
+     },
+     {
+      "q": "¿Qué limitación importante tiene?",
+      "ok": "Los datos son sintéticos",
+      "mal": [
+       "Hay demasiados datos",
+       "Ninguna",
+       "Es fácil"
+      ],
+      "exp": "Máquinas reales serían peores."
+     },
+     {
+      "q": "¿Qué faltaría para usarlo en una máquina real?",
+      "ok": "Datos reales, costes de cada error y reevaluar el modelo",
+      "mal": [
+       "Nada",
+       "Un color",
+       "Más gráficos"
+      ],
+      "exp": "Y mantenerlo."
+     },
+     {
+      "q": "¿Qué es un buen resumen?",
+      "ok": "Pregunta, datos, resultado, límites y conclusión",
+      "mal": [
+       "Solo números",
+       "Solo gráficos",
+       "Un solo número"
+      ],
+      "exp": "Cinco frases."
+     },
+     {
+      "q": "¿Qué fallos no se pueden predecir?",
+      "ok": "Los aleatorios",
+      "mal": [
+       "Los de disipación",
+       "Los de potencia",
+       "Todos"
+      ],
+      "exp": "No dependen de nada."
+     },
+     {
+      "q": "¿Qué ayudó más al modelo?",
+      "ok": "Las variables físicas y un modelo de árboles",
+      "mal": [
+       "Más tiempo",
+       "Una gráfica",
+       "El azar"
+      ],
+      "exp": "Paso 7 y 8."
+     },
+     {
+      "q": "¿Qué decide el umbral final en la práctica?",
+      "ok": "El coste de cada error",
+      "mal": [
+       "El azar",
+       "Un sensor",
+       "El color"
+      ],
+      "exp": "Una decisión de negocio."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "Fallos en planchas de acero",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Otro caso de nivel medio."
+     }
+    ]
+   }
+  }
  }
 }
