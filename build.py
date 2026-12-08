@@ -2686,6 +2686,37 @@ class Sitio:
                 vistos.add(i); res.append(p)
         return res
 
+    def escribir_leeme(self, pid, nom_csv):
+        """README.txt de procedencia y licencia junto a cada CSV descargable (datos en licencias.json)."""
+        try:
+            lic = json.loads((RAIZ / "licencias.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return ""
+        e = lic.get(pid) or {}
+        if not e.get("autores"):
+            return ""
+        clara = bool(e.get("licencia_url"))
+        t = ["INFORMACIÓN DEL DATASET", f"Nombre: {e['nombre']}", f"Autor: {e['autores']}", f"Año: {e['anio']}", "",
+             "FUENTE ORIGINAL", e["fuente_origen"], e["url"], "",
+             "REFERENCIA BIBLIOGRÁFICA", e["referencia"], f"DOI: {e['doi']}", "",
+             "LICENCIA", e["licencia"]]
+        if clara:
+            t.append(e["licencia_url"])
+        t += ["", "DESCRIPCIÓN", e["descripcion"], "",
+              "MODIFICACIONES DEL CONJUNTO ORIGINAL", e.get("modificaciones_origen") or "Ninguna conocida.", "",
+              "USO EN MENTE MÁQUINA", e["uso"], "",
+              "MODIFICACIONES REALIZADAS EN ESTE PROYECTO", e["modificaciones"], "",
+              "ATRIBUCIÓN", f"Se reconoce la autoría de {e['autores']} y la procedencia de los datos de {e['fuente_origen']}."]
+        if clara:
+            t.append("El conjunto se utiliza y redistribuye bajo las condiciones de la licencia indicada arriba.")
+        else:
+            t.append("La ficha de origen no indica licencia: el conjunto se usa aquí con fines educativos y con atribución completa, a la espera de aclararlo con la fuente.")
+        t += ["", f"Datos de licencia comprobados en la ficha de origen el {e.get('fecha','')}.", "Mente Máquina · https://pj1967.github.io/vida_util/"]
+        nombre = Path(nom_csv).stem + "-LEEME.txt"
+        (self.salida / "datos").mkdir(parents=True, exist_ok=True)
+        (self.salida / "datos" / nombre).write_text("\n".join(t) + "\n", encoding="utf-8")
+        return nombre
+
     def pagina_licencias(self):
         """Datos y licencias: tabla de todas las fuentes de datos, con el estado de verificación (licencias.json)."""
         try:
@@ -3160,6 +3191,9 @@ class Sitio:
                     (self.salida / "datos").mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(f, self.salida / "datos" / nom)
                     dataset += f' · <a href="../datos/{esc(nom)}" download>⬇ descargar los datos (CSV)</a>'
+                    leeme = self.escribir_leeme(p["id"], nom)
+                    if leeme:
+                        dataset += f' · <a href="../datos/{esc(leeme)}" download>ℹ procedencia y licencia (TXT)</a>'
                     break
         herr = "".join(f'<span class="tag">{esc(h)}</span> ' for h in p.get("herramientas", []))
         est = p.get("estado", "idea")

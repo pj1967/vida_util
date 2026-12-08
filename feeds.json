@@ -3661,8 +3661,8 @@
           },
           {
             "k": "datos",
-            "e": "cumple",
-            "n": ""
+            "e": "parcial",
+            "n": "Falta la nota de licencia."
           },
           {
             "k": "preparacion",
@@ -3869,8 +3869,8 @@
           },
           {
             "k": "datos",
-            "e": "parcial",
-            "n": "Falta la nota de licencia."
+            "e": "cumple",
+            "n": ""
           },
           {
             "k": "preparacion",
@@ -3933,24 +3933,25 @@
     {
       "id": "fallos-planchas-acero",
       "titulo": "Fallos en planchas de acero",
-      "estado": "idea",
+      "estado": "proximo",
       "area": "ingeniería",
       "tipo": "Clasificación",
       "tecnica": "Random Forest y SVM",
-      "descripcion": "Clasificar el tipo de defecto de una plancha de acero a partir de medidas.",
+      "descripcion": "Clasificar el tipo de defecto de una plancha de acero entre siete posibles a partir de 27 medidas de inspección, y aprender a comparar modelos, escalar para el SVM y validar por grupos.",
       "dataset": {
-        "nombre": "Steel Plates Faults (UCI)",
+        "nombre": "Steel Plates Faults (UCI nº 198), Buscema, Terzi y Tastle (2010)",
         "url": "https://archive.ics.uci.edu/dataset/198/steel+plates+faults",
-        "verificado": false
+        "verificado": true
       },
-      "objetivo": "Clasificar con varias clases y comparar modelos.",
-      "datos": "Medidas reales de planchas de acero con siete tipos de defecto.",
+      "objetivo": "Clasificar con siete clases desiguales: comparar árbol, logística, vecinos, SVM y Random Forest, leer una matriz de confusión grande y validar por configuraciones de bobina.",
+      "datos": "1.941 planchas reales con 27 medidas de inspección (tamaño, forma, brillo, posición, tipo de acero, espesor) y siete tipos de defecto; la clase más frecuente (otros_fallos) es el 34,7 %.",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "Exactitud y matriz de confusión.",
+      "metrica": "Exactitud y F1 macro, recall por clase y matriz de confusión, frente a la línea base de decir siempre «otros_fallos» (34,7 %).",
       "esquema": [
         "Cargar y revisar las clases.",
         "Modelo de referencia.",
@@ -3958,10 +3959,12 @@
         "Comparar con validación cruzada.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Una sola fábrica y un solo tipo de acero.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "La línea base acierta el 34,7 % (F1 macro 0,07). El SVM sin escalar solo llega al 49,6 % y escalado al 75,1 %. El Random Forest logra el 79,7 % (F1 macro 0,81; intervalo del 95 %: 75,8 % a 83,5 %) y con pesos de clase el F1 macro sube a 0,84, con pastry de 50 % a 81 % de recall a costa de otros_fallos (84 % a 67 %). Validando por configuraciones de bobina, la exactitud baja del 77,5 % al 71,4 %.",
+      "limitaciones": "Una sola fábrica y un solo sistema de inspección. La clase otros_fallos mezcla defectos distintos. Longitud de cinta, tipo de acero y posición describen la bobina más que el defecto y pueden ser atajos. Dirtiness y stains tienen solo 11 y 14 planchas en la prueba. Antes de usarlo en una línea habría que validarlo con datos de esa línea.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallos-planchas-acero.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallos-planchas-acero.ipynb"
+      },
       "noticias_palabras": [
         "steel",
         "acero",
@@ -3969,8 +3972,172 @@
       ],
       "bloque": "clasificacion",
       "nivel": "medio",
-      "tiempo": "1 h 15 min",
-      "dificultad": 3
+      "tiempo": "2 h",
+      "dificultad": 3,
+      "csv": "fallos-planchas-acero.csv",
+      "metodo": "Árbol, regresión logística, vecinos, SVM con búsqueda de C y gamma y Random Forest con y sin pesos de clase, con reparto estratificado y validación cruzada por grupos.",
+      "flujo": {
+        "entrada": [
+          "🔍",
+          "27 medidas",
+          "entradas · tamaño, forma, brillo, acero"
+        ],
+        "modelo": [
+          "🌲",
+          "Random Forest",
+          "muchos árboles votan"
+        ],
+        "salida": [
+          "🏷️",
+          "Tipo de defecto",
+          "salida · una de siete clases"
+        ]
+      },
+      "registros": "1.941 planchas reales · UCI",
+      "conclusion": "Con siete clases desiguales, la exactitud no basta: hay que mirar el F1 macro y el recall de cada clase, escalar antes de usar un SVM y validar por configuraciones de bobina. Un Random Forest llega al 80 % en la prueba y al 71 % validando por grupos; antes de usarlo en una línea real habría que revisarlo con datos de esa línea.",
+      "graficos_texto": [],
+      "pasos": [
+        {
+          "titulo": "Siete tipos de defecto: clasificar con varias clases",
+          "que": "Entender qué se clasifica con siete tipos de defecto y por qué la exactitud no lo cuenta todo.",
+          "como": "Explicación sin código: clases desiguales, F1 macro, matriz de confusión, escalado y validación por grupos.",
+          "porque": "Hay que saber cómo se mide antes de comparar modelos.",
+          "para": "Llegar al código sabiendo qué esperar."
+        },
+        {
+          "titulo": "Cargar los datos y ver las siete clases",
+          "que": "Cargar las 1.941 planchas y ver las siete clases.",
+          "como": "pd.read_csv, value_counts y assert.",
+          "porque": "Hay que ver cuántas planchas tiene cada defecto.",
+          "para": "otros_fallos es el 34,7 % y dirtiness solo el 2,8 %."
+        },
+        {
+          "titulo": "Explorar: cómo se distinguen los defectos",
+          "que": "Ver qué medidas distinguen los defectos.",
+          "como": "groupby con medianas y gráficos por clase.",
+          "porque": "Para saber qué pistas hay y cuáles pueden ser atajos de la fábrica.",
+          "para": "k_scratch tiene área enorme y solo aparece en acero A400."
+        },
+        {
+          "titulo": "Separar y línea base",
+          "que": "Separar con stratify y fijar la línea base.",
+          "como": "train_test_split(stratify=y) y F1 macro.",
+          "porque": "Con clases pequeñas, un reparto sin cuidado deja la prueba sin ejemplos.",
+          "para": "Línea base 34,7 %, F1 macro 0,07."
+        },
+        {
+          "titulo": "Modelos sencillos: árbol, logística y vecinos",
+          "que": "Probar árbol, logística y vecinos.",
+          "como": "DecisionTreeClassifier, LogisticRegression y KNeighborsClassifier con escalado.",
+          "porque": "Antes de un modelo complejo hay que ver hasta dónde llegan los simples.",
+          "para": "Entre 51 % y 73 %; el árbol sin límite memoriza."
+        },
+        {
+          "titulo": "SVM: por qué hay que escalar",
+          "que": "Entrenar un SVM y ver por qué hay que escalar.",
+          "como": "SVC con y sin StandardScaler y cuadrícula de C y gamma.",
+          "porque": "Un SVM mide distancias y las medidas enormes aplastan a las demás.",
+          "para": "49,6 % sin escalar, 75,1 % escalado."
+        },
+        {
+          "titulo": "Random Forest y qué confunde",
+          "que": "Entrenar un Random Forest y leer la matriz de confusión.",
+          "como": "RandomForestClassifier, classification_report y confusion_matrix.",
+          "porque": "Ver en qué defectos se equivoca, no solo cuánto.",
+          "para": "79,7 % y F1 macro 0,81; pastry se confunde con otros_fallos."
+        },
+        {
+          "titulo": "Dar peso a las clases raras",
+          "que": "Dar más peso a las clases raras.",
+          "como": "class_weight='balanced'.",
+          "porque": "Con pocos ejemplos, el modelo descuida las clases pequeñas.",
+          "para": "F1 macro de 0,81 a 0,84; pastry de 50 % a 81 %."
+        },
+        {
+          "titulo": "Validar por bobinas y poner margen de error",
+          "que": "Validar por configuraciones de bobina y poner margen de error.",
+          "como": "GroupKFold y 1.000 remuestreos.",
+          "porque": "Las planchas de una misma bobina se parecen y un reparto al azar infla el resultado.",
+          "para": "77,5 % al azar frente a 71,4 % por grupos."
+        },
+        {
+          "titulo": "Una plancha nueva y resumen en cinco frases",
+          "que": "Clasificar una plancha nueva y resumir en cinco frases.",
+          "como": "predict_proba con el Random Forest con pesos.",
+          "porque": "La probabilidad dice cuándo fiarse del modelo.",
+          "para": "52 % para otros_fallos: revisión humana."
+        }
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "parcial",
+            "n": "Falta verificar la fuente o la licencia."
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Reparto estratificado, escalado dentro del pipeline, ajustes elegidos con validación cruzada del entrenamiento y comparación por grupos de configuración de bobina."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": "Cinco modelos frente a la línea base, con y sin pesos y con reparto al azar frente a por grupos."
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": "Dice que es una sola fábrica, que otros_fallos es una mezcla y que hay atajos de bobina y clases con 11 y 14 planchas de prueba."
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "cumple",
+            "n": "El paso final explica qué faltaría para usarlo en un caso real."
+          }
+        ]
+      }
     },
     {
       "id": "actividad-movil",

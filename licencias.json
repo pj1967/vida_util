@@ -1,0 +1,403 @@
+{
+ "potencia-central-regresion-simple": {
+  "fuente": "Central eléctrica de ciclo combinado (UCI)",
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "comprobada": true,
+  "fecha": "2026-12-08",
+  "nombre": "Combined Cycle Power Plant",
+  "autores": "Pınar Tüfekci y Heysem Kaya",
+  "anio": 2014,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant",
+  "referencia": "Tüfekci, P. y Kaya, H. (2014). Combined Cycle Power Plant [Dataset]. UCI Machine Learning Repository.",
+  "doi": "https://doi.org/10.24432/C5002N",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Medias horarias de una central eléctrica de ciclo combinado: temperatura ambiente (AT), vacío del escape (V), presión ambiente (AP), humedad relativa (RH) y potencia eléctrica neta (PE). 9.568 registros.",
+  "modificaciones_origen": "Ninguna conocida.",
+  "modificaciones": "Datos descargados de UCI y guardados como CSV, con las cinco columnas y los valores originales, sin filas eliminadas.",
+  "uso": "Prácticas de regresión lineal simple: predecir la potencia a partir de la temperatura ambiente."
+ },
+ "consumo-coche-peso": {
+  "fuente": "Auto MPG (UCI)",
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "comprobada": true,
+  "fecha": "2026-12-08",
+  "nombre": "Auto MPG",
+  "autores": "R. Quinlan",
+  "anio": 1993,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+  "referencia": "Quinlan, R. (1993). Auto MPG [Dataset]. UCI Machine Learning Repository.",
+  "doi": "https://doi.org/10.24432/C5859H",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Consumo de combustible de automóviles (millas por galón) y variables de cilindrada, cilindros, potencia, peso, aceleración, año del modelo y origen. 398 registros.",
+  "modificaciones_origen": "La versión publicada por UCI excluye ocho registros del conjunto original que no tenían valor conocido de MPG.",
+  "modificaciones": "Datos descargados de UCI y guardados como CSV con los valores originales. En el proyecto, el peso se convierte de libras a kilogramos y el consumo de millas por galón a litros cada 100 km; el CSV conserva las unidades originales.",
+  "uso": "Prácticas de análisis de datos y regresión para predecir el consumo de combustible a partir del peso."
+ },
+ "hormigon-cemento": {
+  "fuente": "Concrete Compressive Strength (UCI, I-Cheng Yeh)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "potencia-central-regresion-multiple": {
+  "fuente": "Combined Cycle Power Plant (UCI nº 294)",
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "comprobada": true,
+  "fecha": "2026-12-08",
+  "nombre": "Combined Cycle Power Plant",
+  "autores": "Pınar Tüfekci y Heysem Kaya",
+  "anio": 2014,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant",
+  "referencia": "Tüfekci, P. y Kaya, H. (2014). Combined Cycle Power Plant [Dataset]. UCI Machine Learning Repository.",
+  "doi": "https://doi.org/10.24432/C5002N",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Medias horarias de una central eléctrica de ciclo combinado: temperatura ambiente (AT), vacío del escape (V), presión ambiente (AP), humedad relativa (RH) y potencia eléctrica neta (PE). 9.568 registros.",
+  "modificaciones_origen": "Ninguna conocida.",
+  "modificaciones": "Datos descargados de UCI y guardados como CSV, con las cinco columnas y los valores originales, sin filas eliminadas.",
+  "uso": "Prácticas de regresión lineal múltiple: predecir la potencia a partir de cuatro variables ambientales."
+ },
+ "bateria-nasa": {
+  "fuente": "NASA ALT Battery Dataset (Fricke, Nascimento y Viana, 2023), batería nº 11",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "demanda-electrica": {
+  "fuente": "Demanda diaria de Red Eléctrica de España (REData) y temperatura de Open-Meteo, 2015-2024",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "ruido-perfil-aerodinamico": {
+  "fuente": "NASA Airfoil Self-Noise (UCI nº 291), Brooks, Pope y Marcolini (1989)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "motor-nasa": {
+  "fuente": "NASA C-MAPSS (Saxena y Goebel, 2008), subconjunto FD001",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "emisiones-turbina-gas": {
+  "fuente": "Gas Turbine CO and NOx Emission Data Set (UCI nº 551), Kaya, Tüfekci y Uzun (2019)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "iris-clasificacion": {
+  "fuente": "Iris (UCI)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "calidad-vino": {
+  "fuente": "Wine Quality (UCI)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "enfriador-hidraulico-binario": {
+  "fuente": "Condition monitoring of hydraulic systems (UCI)",
+  "licencia": "No indicada en la ficha de UCI (revisada el 08/12/2026). Uso educativo con atribución completa; pendiente de aclarar con la fuente.",
+  "comprobada": false,
+  "fecha": "2026-12-08",
+  "nombre": "Condition Monitoring of Hydraulic Systems",
+  "autores": "Nikolai Helwig, Eliseo Pignanelli y Andreas Schütze",
+  "anio": 2015,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
+  "referencia": "Helwig, N., Pignanelli, E. y Schütze, A. (2015). Condition Monitoring of Hydraulic Systems [Dataset]. UCI Machine Learning Repository.",
+  "doi": "https://doi.org/10.24432/C5CW21",
+  "licencia_url": "",
+  "descripcion": "2.205 ciclos de 60 segundos de un banco de pruebas hidráulico, con 17 sensores y el estado de enfriador, válvula, bomba y acumulador.",
+  "modificaciones_origen": "Ninguna conocida.",
+  "modificaciones": "Datos descargados de UCI. Cada serie temporal de cada sensor se resume en su media por ciclo y las etiquetas de estado se unen en una sola tabla CSV.",
+  "uso": "Prácticas de clasificación binaria: enfriador sano o degradado."
+ },
+ "fallo-maquina-clases-desequilibradas": {
+  "fuente": "AI4I 2020 Predictive Maintenance (UCI)",
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "comprobada": true,
+  "fecha": "2026-12-08",
+  "nombre": "AI4I 2020 Predictive Maintenance Dataset",
+  "autores": "S. Matzka",
+  "anio": 2020,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+  "referencia": "Matzka, S. (2020). AI4I 2020 Predictive Maintenance Dataset [Dataset]. UCI Machine Learning Repository.",
+  "doi": "https://doi.org/10.24432/C5HS5C",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "10.000 registros sintéticos de una máquina herramienta (calidad del producto, temperaturas, velocidad, par, desgaste) y si hubo fallo y de qué tipo. Son datos sintéticos, no medidas reales.",
+  "modificaciones_origen": "Ninguna conocida.",
+  "modificaciones": "Datos descargados de UCI y guardados como CSV con los nombres de las columnas traducidos al español; valores sin cambios.",
+  "uso": "Prácticas de clasificación con clases desequilibradas."
+ },
+ "fallos-planchas-acero": {
+  "fuente": "Steel Plates Faults (UCI)",
+  "licencia": "No indicada en la ficha de UCI (revisada el 08/12/2026). Uso educativo con atribución completa; pendiente de aclarar con la fuente.",
+  "comprobada": false,
+  "fecha": "2026-12-08",
+  "nombre": "Steel Plates Faults",
+  "autores": "M. Buscema, S. Terzi y W. Tastle",
+  "anio": 2010,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/198/steel+plates+faults",
+  "referencia": "Buscema, M., Terzi, S. y Tastle, W. (2010). Steel Plates Faults [Dataset]. UCI Machine Learning Repository.",
+  "doi": "https://doi.org/10.24432/C5J88N",
+  "licencia_url": "",
+  "descripcion": "1.941 planchas de acero con 27 medidas de inspección de sus defectos y siete tipos de defecto.",
+  "modificaciones_origen": "Ninguna conocida.",
+  "modificaciones": "Datos descargados de UCI y guardados como CSV con los nombres de las columnas traducidos al español; las siete columnas de tipo de defecto se unen en una sola columna («fallo»). Valores de las medidas sin cambios.",
+  "uso": "Prácticas de clasificación con varias clases."
+ },
+ "actividad-movil": {
+  "fuente": "Human Activity Recognition Using Smartphones (UCI)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "linea-base-anomalias": {
+  "fuente": "Datos públicos de rodamientos (por ejemplo, Case Western Reserve University)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "fallos-semiconductores": {
+  "fuente": "SECOM (UCI)",
+  "licencia": "No indicada en la ficha de UCI (revisada el 08/12/2026). Uso educativo con atribución completa; pendiente de aclarar con la fuente.",
+  "comprobada": false,
+  "fecha": "2026-12-08",
+  "nombre": "SECOM",
+  "autores": "Michael McCann y Adrian Johnston",
+  "anio": 2008,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/179/secom",
+  "referencia": "McCann, M. y Johnston, A. (2008). SECOM [Dataset]. UCI Machine Learning Repository.",
+  "doi": "https://doi.org/10.24432/C54305",
+  "licencia_url": "",
+  "descripcion": "1.567 lotes de un proceso de fabricación de semiconductores con 590 sensores anónimos, la fecha y el resultado de la prueba final.",
+  "modificaciones_origen": "Ninguna conocida.",
+  "modificaciones": "Datos descargados de UCI y guardados como CSV, con la fecha unida a cada registro, los sensores renombrados s000 a s589 y la etiqueta recodificada a 0 (superó la prueba) y 1 (la falló). Los valores vacíos se conservan.",
+  "uso": "Prácticas de clasificación con muchas variables, valores vacíos y clases desequilibradas."
+ },
+ "mlp-digitos": {
+  "fuente": "MNIST (por confirmar)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "lstm-vida-util": {
+  "fuente": "NASA C-MAPSS (los cuatro subconjuntos)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "temperatura-series-jena": {
+  "fuente": "Jena Climate (Instituto Max Planck, por confirmar)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "cnn-espectrogramas-rodamientos": {
+  "fuente": "Case Western Reserve University Bearing Data Center",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "cnn-defectos-acero": {
+  "fuente": "NEU Surface Defect Database (por verificar)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "cnn-plantas-incendios": {
+  "fuente": "Por elegir (PlantVillage u otro; por verificar)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "sensor-propio-esp32": {
+  "fuente": "Datos propios (grabados con el proyecto)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "gemelo-hibrido-motor": {
+  "fuente": "NASA C-MAPSS",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "refuerzo-control": {
+  "fuente": "Entornos de simulación Gymnasium (por confirmar)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "vision-en-el-borde": {
+  "fuente": "Defectos de superficie (por elegir y verificar)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "asistente-manuales-rag": {
+  "fuente": "Documentación pública (por elegir)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "pinguinos-aleta-masa": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "co2-mauna-loa": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "temperatura-global-nasa": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "viviendas-distancia-metro-precio": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "estudiantes-nota-g1-g3": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "abulon-diametro-anillos": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "bicicletas-temperatura-alquileres": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "superconductores-elementos-temperatura": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "viviendas-california-ingresos-valor": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "diabetes-imc-progresion": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "sensor-gas-benceno-respuesta": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "procesadores-memoria-rendimiento": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "acerera-reactiva-consumo": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "paises-pib-esperanza-vida": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "propinas-cuenta-propina": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "hogares-engel-ingreso-alimentacion": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "pasajeros-aereos-tiempo": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "geiser-espera-erupcion": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "ozono-temperatura-nueva-york": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "frenado-velocidad-distancia": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "diamantes-quilates-precio": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "rio-nilo-anio-caudal": {
+  "fuente": "(caso del juego)",
+  "licencia": "",
+  "comprobada": false,
+  "fecha": ""
+ },
+ "estado-circuito-hidraulico": {
+  "nombre": "Condition Monitoring of Hydraulic Systems",
+  "autores": "Nikolai Helwig, Eliseo Pignanelli y Andreas Schütze",
+  "anio": 2015,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
+  "referencia": "Helwig, N., Pignanelli, E. y Schütze, A. (2015). Condition Monitoring of Hydraulic Systems [Dataset]. UCI Machine Learning Repository.",
+  "doi": "https://doi.org/10.24432/C5CW21",
+  "licencia": "No indicada en la ficha de UCI (revisada el 08/12/2026). Uso educativo con atribución completa; pendiente de aclarar con la fuente.",
+  "licencia_url": "",
+  "descripcion": "2.205 ciclos de 60 segundos de un banco de pruebas hidráulico, con 17 sensores y el estado de enfriador, válvula, bomba y acumulador.",
+  "modificaciones_origen": "Ninguna conocida.",
+  "modificaciones": "Datos descargados de UCI. Cada serie temporal de cada sensor se resume en su media por ciclo y las etiquetas de estado se unen en una sola tabla CSV.",
+  "uso": "Prácticas de clasificación del estado de los componentes de un circuito hidráulico.",
+  "comprobada": false,
+  "fecha": "2026-12-08"
+ }
+}
