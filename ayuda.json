@@ -58529,5 +58529,3537 @@
     ]
    }
   }
+ },
+ "actividad-movil": {
+  "1": {
+   "titulo": "Reconocer qué hace una persona con los sensores de su móvil",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "Un móvil en la cintura registra cómo se mueve y cómo está inclinado. Con esas señales, un modelo puede decir si la persona camina, sube escaleras, está sentada, de pie o tumbada. Lo importante de este proyecto no es el modelo, sino cómo comprobar que funciona con personas que no ha visto nunca.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: ¿qué está haciendo esta persona?"
+    },
+    {
+     "t": "p",
+     "x": "Los móviles llevan un acelerómetro (mide aceleraciones) y un giroscopio (mide giros). Un grupo de investigadores pidió a 30 voluntarios, de 19 a 48 años, que hicieran seis actividades con un Samsung Galaxy S II en la cintura: caminar, subir escaleras, bajar escaleras, sentarse, estar de pie y tumbarse."
+    },
+    {
+     "t": "p",
+     "x": "La señal se corta en ventanas de 2,56 segundos que se solapan al 50 %, y de cada ventana se calculan medidas (medias, desviaciones, magnitudes). Son 10.299 ventanas y usaremos 66 medidas de cada una. El conjunto es Human Activity Recognition Using Smartphones (UCI nº 240; Reyes-Ortiz y otros, 2013), la ficha de UCI indica CC BY 4.0, pero el README del propio conjunto dice que no se admite uso comercial; aquí se usa solo con fines educativos y citando a los autores."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Actividad",
+      "Ventanas"
+     ],
+     "filas": [
+      [
+       "tumbado",
+       "1.944"
+      ],
+      [
+       "de_pie",
+       "1.906"
+      ],
+      [
+       "sentado",
+       "1.777"
+      ],
+      [
+       "caminar",
+       "1.722"
+      ],
+      [
+       "subir_escaleras",
+       "1.544"
+      ],
+      [
+       "bajar_escaleras",
+       "1.406"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. La idea clave: validar por personas"
+    },
+    {
+     "t": "p",
+     "x": "Cada persona se mueve a su manera. Si repartimos las ventanas al azar, el modelo ve a la misma persona en el entrenamiento y en la prueba, y además las ventanas consecutivas se solapan. El examen se parece demasiado al estudio. Lo que importa en la vida real es otra cosa: un móvil de alguien que el modelo nunca vio."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Reconocer seis actividades humanas con las señales de un móvil."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Logística, Random Forest y Gradient Boosting, validados por personas."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Con datos de personas, repartir al azar da un resultado demasiado optimista."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender a validar bien y a medir cuánto se puede esperar con una persona nueva."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Solo 30 voluntarios",
+     "x": "Un mismo modelo de móvil, en la cintura y con voluntarios adultos. El resultado puede no repetirse con otros móviles, otras posiciones o personas mayores."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Ideas nuevas en este proyecto",
+     "x": "Validación por grupos con personas; comparar «al azar» con «por personas»; exactitud persona a persona; cuántas personas hacen falta para entrenar; qué sensor aporta más; intervalo de confianza remuestreando personas."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar los datos y explorar qué distingue a cada actividad."
+      ],
+      [
+       "4",
+       "Separar por personas y fijar la línea base."
+      ],
+      [
+       "5 y 6",
+       "Tres modelos y matriz de confusión."
+      ],
+      [
+       "7",
+       "Repartir al azar frente a por personas: cuánto se infla el resultado."
+      ],
+      [
+       "8 y 9",
+       "Persona a persona, cuántas personas hacen falta y qué sensor importa."
+      ],
+      [
+       "10",
+       "Intervalo de confianza, una ventana nueva y resumen."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Gráficos",
+     "x": "Cada paso incluye gráficos del comportamiento del modelo, con una tabla que explica qué se ve, cómo se lee, qué significa que salga bien o mal y para qué sirve."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos voluntarios hay?",
+      "ok": "30",
+      "mal": [
+       "6",
+       "10.299",
+       "66"
+      ],
+      "exp": "De 19 a 48 años."
+     },
+     {
+      "q": "¿Cuántas actividades se reconocen?",
+      "ok": "Seis",
+      "mal": [
+       "Tres",
+       "Diez",
+       "Dos"
+      ],
+      "exp": "Caminar, escaleras, sentado, de pie y tumbado."
+     },
+     {
+      "q": "¿Qué sensores usa el móvil?",
+      "ok": "Acelerómetro y giroscopio",
+      "mal": [
+       "Cámara y micrófono",
+       "GPS",
+       "Ninguno"
+      ],
+      "exp": "Aceleración y giro."
+     },
+     {
+      "q": "¿Qué es una ventana?",
+      "ok": "Un trocito de señal de unos dos segundos y medio",
+      "mal": [
+       "Un voluntario",
+       "Una actividad",
+       "Un error"
+      ],
+      "exp": "De cada una se calculan medidas."
+     },
+     {
+      "q": "¿Cuántas ventanas hay?",
+      "ok": "10.299",
+      "mal": [
+       "30",
+       "66",
+       "1.944"
+      ],
+      "exp": "Unas 340 por persona."
+     },
+     {
+      "q": "¿Por qué no basta repartir las ventanas al azar?",
+      "ok": "Porque la misma persona estaría en entrenamiento y en prueba",
+      "mal": [
+       "Porque es lento",
+       "Porque es difícil",
+       "Sí basta"
+      ],
+      "exp": "El modelo «la conoce»."
+     },
+     {
+      "q": "¿Qué es validar por personas?",
+      "ok": "Dejar personas enteras fuera del entrenamiento para probar",
+      "mal": [
+       "Mezclar todo",
+       "Borrar personas",
+       "Medir a una sola persona"
+      ],
+      "exp": "Como en el uso real."
+     },
+     {
+      "q": "¿Qué advertencia hay sobre la licencia del conjunto?",
+      "ok": "La ficha de UCI dice CC BY 4.0 pero el README del conjunto prohíbe el uso comercial",
+      "mal": [
+       "Ninguna",
+       "Es privado",
+       "Es de pago"
+      ],
+      "exp": "Aquí se usa solo con fines educativos y citando a los autores."
+     },
+     {
+      "q": "¿Qué limitación tiene?",
+      "ok": "Solo 30 voluntarios y un mismo móvil",
+      "mal": [
+       "Es muy grande",
+       "Tiene errores",
+       "Ninguna"
+      ],
+      "exp": "Puede no generalizarse."
+     },
+     {
+      "q": "¿Qué mide el acelerómetro?",
+      "ok": "Aceleraciones",
+      "mal": [
+       "Giros",
+       "La temperatura",
+       "El sonido"
+      ],
+      "exp": "El giroscopio mide giros."
+     },
+     {
+      "q": "¿Qué es el F1 macro?",
+      "ok": "El F1 promedio de todas las clases, sin favorecer a las grandes",
+      "mal": [
+       "Un gráfico",
+       "La exactitud",
+       "Un sensor"
+      ],
+      "exp": "Cada clase pesa igual."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar los datos de los sensores del móvil",
+   "fuente": "Cuaderno de Colab · Reconocer actividades con sensores de un móvil (UCI nº 240)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cargar las 10.299 ventanas y mirar cuántas hay por actividad y por persona."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, value_counts, groupby y un assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Hay que comprobar que ninguna persona ni actividad domina."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de datos limpios y equilibrados."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Comprobación",
+        "Resultado"
+       ],
+       "filas": [
+        [
+         "Filas y columnas",
+         "10.299 × 69"
+        ],
+        [
+         "Valores vacíos y filas repetidas",
+         "0 y 0"
+        ],
+        [
+         "Personas",
+         "30"
+        ],
+        [
+         "Ventanas por persona",
+         "de 281 a 409"
+        ],
+        [
+         "Medidas por ventana",
+         "66"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Las seis actividades tienen entre 1.406 y 1.944 ventanas, así que están bastante equilibradas. Cada persona aporta unas 340 ventanas. Con datos así, la exactitud sí es una métrica razonable (no hay una clase minoritaria que se descuide)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Las columnas que no son medidas",
+       "x": "sujeto, actividad y conjunto_original no se usan como variables para predecir. «sujeto» solo servirá para agrupar a las personas y «conjunto_original» indica la separación entrenamiento/prueba de los autores, que ya es por personas."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/actividad-movil.csv\"\ndf = pd.read_csv(URL)\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Valores vacíos:\", int(df.isna().sum().sum()), \"   Filas repetidas:\", int(df.duplicated().sum()))\nprint(\"Personas (voluntarios):\", df[\"sujeto\"].nunique(), \"   Ventanas por persona: de\", df.groupby(\"sujeto\").size().min(), \"a\", df.groupby(\"sujeto\").size().max())\nprint()\nprint(\"Ventanas de cada actividad:\")\nprint(df[\"actividad\"].value_counts().to_string())\nprint()\nmedidas = [c for c in df.columns if c not in (\"sujeto\", \"actividad\", \"conjunto_original\")]\nprint(\"Medidas por ventana:\", len(medidas), \"(medias, desviaciones y magnitudes del acelerómetro y del giroscopio)\")\nassert df[\"sujeto\"].nunique() == 30 and df[\"actividad\"].nunique() == 6\nprint(\"Comprobación superada\")\n\n# ===== Gráfico: Ventanas por actividad y por persona =====\nfig, axs = plt.subplots(1, 2, figsize=(11, 3.8))\ncu = df[\"actividad\"].value_counts()\naxs[0].barh(cu.index[::-1], cu.values[::-1], color=PAL[0])\nfor i, v_ in enumerate(cu.values[::-1]): axs[0].text(v_ + 20, i, str(v_), va=\"center\")\naxs[0].set_xlim(0, 2300); axs[0].set_xlabel(\"Ventanas\"); axs[0].set_title(\"Actividades bastante equilibradas\")\npv = df.groupby(\"sujeto\").size()\naxs[1].bar(pv.index.astype(str), pv.values, color=PAL[3]); axs[1].set_xlabel(\"Persona\"); axs[1].set_ylabel(\"Ventanas\"); axs[1].set_title(\"Cada persona aporta 281 a 409 ventanas\")\naxs[1].set_xticks(range(0, 30, 3)); axs[1].set_xticklabels(pv.index.astype(str)[::3])\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df['sujeto'].nunique()",
+         "Número de personas distintas."
+        ],
+        [
+         "df.groupby('sujeto').size()",
+         "Ventanas que aporta cada persona."
+        ],
+        [
+         "df['actividad'].value_counts()",
+         "Ventanas de cada actividad."
+        ],
+        [
+         "assert ...",
+         "Detiene el programa si algo sale de rango."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Filas y columnas: (10299, 69)\nValores vacíos: 0    Filas repetidas: 0\nPersonas (voluntarios): 30    Ventanas por persona: de 281 a 409\n\nVentanas de cada actividad:\nactividad\ntumbado            1944\nde_pie             1906\nsentado            1777\ncaminar            1722\nsubir_escaleras    1544\nbajar_escaleras    1406\n\nMedidas por ventana: 66 (medias, desviaciones y magnitudes del acelerómetro y del giroscopio)\nComprobación superada"
+      },
+      {
+       "t": "h",
+       "x": "📈 Ventanas por actividad y por persona",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g2-1.png",
+       "x": "Seis actividades casi igual de frecuentes; unas 340 ventanas por persona.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, cuántas ventanas de datos hay de cada actividad. A la derecha, cuántas aporta cada una de las 30 personas."
+        ],
+        [
+         "Cómo se lee",
+         "Barras parecidas significan datos equilibrados. Una ventana es un trocito de unos 2,5 segundos de señal."
+        ],
+        [
+         "Si sale bien",
+         "Actividades y personas con cantidades parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Si una persona aportara muchísimas más ventanas que el resto, el modelo aprendería sobre todo su forma de moverse."
+        ],
+        [
+         "Para qué sirve",
+         "Comprobar que los datos están equilibrados antes de entrenar."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(10299, 69)"
+        ],
+        [
+         "Personas",
+         "30"
+        ],
+        [
+         "Medidas por ventana",
+         "66"
+        ],
+        [
+         "Comprobación",
+         "Comprobación superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas ventanas hay?",
+      "ok": "10.299",
+      "mal": [
+       "30",
+       "66",
+       "6"
+      ],
+      "exp": "Una fila por ventana."
+     },
+     {
+      "q": "¿Cuántas personas hay?",
+      "ok": "30",
+      "mal": [
+       "10.299",
+       "66",
+       "6"
+      ],
+      "exp": "Voluntarios."
+     },
+     {
+      "q": "¿Cuántas medidas por ventana usamos?",
+      "ok": "66",
+      "mal": [
+       "69",
+       "30",
+       "6"
+      ],
+      "exp": "Medias, desviaciones y magnitudes."
+     },
+     {
+      "q": "¿Cuál es la actividad con más ventanas?",
+      "ok": "tumbado (1.944)",
+      "mal": [
+       "bajar_escaleras",
+       "caminar",
+       "sentado"
+      ],
+      "exp": "Y la que menos, bajar escaleras (1.406)."
+     },
+     {
+      "q": "¿Están equilibradas las actividades?",
+      "ok": "Sí, bastante",
+      "mal": [
+       "No, nada",
+       "Solo una domina",
+       "Hay una vacía"
+      ],
+      "exp": "Entre 1.406 y 1.944."
+     },
+     {
+      "q": "¿Cuántas ventanas aporta cada persona?",
+      "ok": "De 281 a 409",
+      "mal": [
+       "Exactamente 343",
+       "De 1 a 10",
+       "Más de 1.000"
+      ],
+      "exp": "Unas 340."
+     },
+     {
+      "q": "¿Hay valores vacíos?",
+      "ok": "No",
+      "mal": [
+       "Muchos",
+       "Algunos",
+       "Todos"
+      ],
+      "exp": "Datos completos."
+     },
+     {
+      "q": "¿Para qué sirve la columna sujeto?",
+      "ok": "Para agrupar por persona",
+      "mal": [
+       "Para predecir",
+       "Para dibujar",
+       "Para nada"
+      ],
+      "exp": "No es una medida."
+     },
+     {
+      "q": "¿Por qué no se usa «sujeto» para predecir?",
+      "ok": "Porque identifica a la persona, no su actividad",
+      "mal": [
+       "Por estética",
+       "Por error",
+       "Es lenta"
+      ],
+      "exp": "Haría trampa."
+     },
+     {
+      "q": "¿Qué hace nunique()?",
+      "ok": "Cuenta los valores distintos",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "Personas distintas."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo no cuadra",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Suma"
+      ],
+      "exp": "Control de calidad."
+     },
+     {
+      "q": "¿Es útil la exactitud aquí?",
+      "ok": "Sí, porque las clases están equilibradas",
+      "mal": [
+       "No nunca",
+       "Solo el F1",
+       "Solo el recall"
+      ],
+      "exp": "Aunque se añade F1 macro."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: qué distingue a cada actividad",
+   "fuente": "Cuaderno de Colab · Reconocer actividades con sensores de un móvil (UCI nº 240)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver qué medidas separan unas actividades de otras."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "groupby, boxplot y nube de puntos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Para saber qué actividades serán fáciles y cuáles difíciles."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Entender los resultados del modelo antes de entrenarlo."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Actividad",
+        "Movimiento del cuerpo",
+        "Inclinación del móvil (gravedad X)"
+       ],
+       "filas": [
+        [
+         "tumbado",
+         "−0,96",
+         "−0,38"
+        ],
+        [
+         "sentado",
+         "−0,98",
+         "0,88"
+        ],
+        [
+         "de_pie",
+         "−0,98",
+         "0,94"
+        ],
+        [
+         "caminar",
+         "−0,31",
+         "0,93"
+        ],
+        [
+         "subir_escaleras",
+         "−0,24",
+         "0,88"
+        ],
+        [
+         "bajar_escaleras",
+         "0,10",
+         "0,93"
+        ]
+       ],
+       "pie": "Medias por actividad. Los valores están normalizados entre −1 y 1; lo importante es la diferencia entre actividades.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Quieto o en movimiento se separa muy bien: sentado, de pie y tumbado tienen un movimiento casi nulo (−0,96 a −0,98) y las tres actividades de caminar están claramente por encima. Tumbado se distingue por la inclinación del móvil. En cambio, de pie y sentado tienen casi el mismo movimiento y la misma inclinación, y las tres formas de caminar se parecen entre sí."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Prepara los resultados",
+       "x": "Ya se adivina dónde se equivocará el modelo: entre de pie y sentado, y entre subir, bajar y caminar. Lo comprobaremos con la matriz de confusión."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(\"Desviación típica de la aceleración del cuerpo (X), media por actividad: mide cuánto se mueve el móvil\")\nprint(df.groupby(\"actividad\")[\"tBodyAcc_std_X\"].mean().round(2).sort_values().to_string())\nprint()\nprint(\"Componente X de la gravedad, media por actividad: mide cómo está inclinado el móvil\")\nprint(df.groupby(\"actividad\")[\"tGravityAcc_mean_X\"].mean().round(2).sort_values().to_string())\n\n# ===== Gráfico: Cuánto se mueve el móvil en cada actividad =====\norden = df.groupby(\"actividad\")[\"tBodyAcc_std_X\"].median().sort_values().index\nfig, ax = plt.subplots(figsize=(8, 4))\nax.boxplot([df.loc[df[\"actividad\"] == c_, \"tBodyAcc_std_X\"] for c_ in orden], showfliers=False, patch_artist=True,\n           boxprops=dict(facecolor=\"#bfdbfe\"), medianprops=dict(color=PAL[1], linewidth=2))\nax.set_xticks(range(1, 7)); ax.set_xticklabels(orden, rotation=20)\nax.set_ylabel(\"Movimiento del cuerpo (normalizado)\"); ax.set_title(\"Quieto o en movimiento se separa muy bien\")\nplt.show()\n\n# ===== Gráfico: Inclinación del móvil frente al movimiento =====\nmu = df.sample(1500, random_state=0)\nfig, ax = plt.subplots(figsize=(7.5, 4.6))\ncols = dict(zip(sorted(df[\"actividad\"].unique()), [\"#2563eb\", \"#ea580c\", \"#16a34a\", \"#7c3aed\", \"#6b7280\", \"#0891b2\"]))\nfor c_, col in cols.items():\n    s_ = mu[mu[\"actividad\"] == c_]; ax.scatter(s_[\"tBodyAcc_std_X\"], s_[\"tGravityAcc_mean_X\"], s=9, alpha=.6, color=col, label=c_)\nax.set_xlabel(\"Movimiento del cuerpo (normalizado)\"); ax.set_ylabel(\"Inclinación del móvil (gravedad en X)\")\nax.legend(markerscale=2, fontsize=8, loc=\"center left\", bbox_to_anchor=(1, .5)); ax.set_title(\"Tumbado se separa por inclinación; de pie y sentado se mezclan\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "groupby('actividad')['tBodyAcc_std_X'].mean()",
+         "Movimiento medio de cada actividad."
+        ],
+        [
+         "tGravityAcc_mean_X",
+         "Cómo está inclinado el móvil."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Desviación típica de la aceleración del cuerpo (X), media por actividad: mide cuánto se mueve el móvil\nactividad\nsentado           -0.98\nde_pie            -0.98\ntumbado           -0.96\ncaminar           -0.31\nsubir_escaleras   -0.24\nbajar_escaleras    0.10\n\nComponente X de la gravedad, media por actividad: mide cómo está inclinado el móvil\nactividad\ntumbado           -0.38\nsentado            0.88\nsubir_escaleras    0.88\nbajar_escaleras    0.93\ncaminar            0.93\nde_pie             0.94"
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuánto se mueve el móvil en cada actividad",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-1.png",
+       "x": "Desviación de la aceleración del cuerpo (valores normalizados).",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una caja por actividad: cuánto varía la aceleración del cuerpo. La raya naranja es la mediana."
+        ],
+        [
+         "Cómo se lee",
+         "Las tres actividades quietas están pegadas abajo (casi sin movimiento); las tres de caminar, arriba y más dispersas."
+        ],
+        [
+         "Si sale bien",
+         "Dos grupos claramente separados: el modelo los distinguirá con facilidad."
+        ],
+        [
+         "Si sale mal",
+         "Cajas apiladas dentro del mismo grupo: esas actividades se confundirán entre sí."
+        ],
+        [
+         "Para qué sirve",
+         "Ver qué grupos de actividades son fáciles y cuáles serán difíciles."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Inclinación del móvil frente al movimiento",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-2.png",
+       "x": "Cada punto es una ventana; el color es la actividad.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una nube de puntos: a la derecha, más movimiento; arriba, el móvil está más vertical. Cada color es una actividad."
+        ],
+        [
+         "Cómo se lee",
+         "Busca racimos de un mismo color. Los racimos separados se distinguen fácilmente; los colores mezclados, no."
+        ],
+        [
+         "Si sale bien",
+         "Racimos limpios, uno por actividad."
+        ],
+        [
+         "Si sale mal",
+         "Colores revueltos (de_pie y sentado aquí) indican que hacen falta más medidas para separarlos."
+        ],
+        [
+         "Para qué sirve",
+         "Entender por qué unas actividades se confunden y otras no."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Las dos columnas",
+       "leer": "Compara de_pie con sentado.",
+       "dice": "Casi iguales en ambas medidas.",
+       "ojo": "Esas dos actividades serán las más difíciles de separar con estas medidas."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Movimiento de caminar",
+         "−0,31"
+        ],
+        [
+         "Movimiento de sentado",
+         "−0,98"
+        ],
+        [
+         "Inclinación de tumbado",
+         "−0,38"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué grupo de actividades se mueve casi nada?",
+      "ok": "Sentado, de pie y tumbado",
+      "mal": [
+       "Las escaleras",
+       "Caminar",
+       "Todas"
+      ],
+      "exp": "Valores cercanos a −0,98."
+     },
+     {
+      "q": "¿Qué distingue a tumbado de las demás actividades quietas?",
+      "ok": "La inclinación del móvil",
+      "mal": [
+       "El movimiento",
+       "El giro",
+       "Nada"
+      ],
+      "exp": "Gravedad en X de −0,38."
+     },
+     {
+      "q": "¿Qué actividades se parecen mucho en estas medidas?",
+      "ok": "De pie y sentado",
+      "mal": [
+       "Tumbado y caminar",
+       "Todas distintas",
+       "Solo las escaleras"
+      ],
+      "exp": "Misma inclinación y movimiento."
+     },
+     {
+      "q": "¿Qué otras actividades se parecen?",
+      "ok": "Caminar, subir y bajar escaleras",
+      "mal": [
+       "Tumbado y sentado",
+       "Ninguna",
+       "De pie y tumbado"
+      ],
+      "exp": "Todas son movimiento."
+     },
+     {
+      "q": "¿Qué mide la gravedad en X?",
+      "ok": "Cómo está inclinado el móvil",
+      "mal": [
+       "El movimiento",
+       "La temperatura",
+       "El giro"
+      ],
+      "exp": "La gravedad siempre está."
+     },
+     {
+      "q": "¿Qué significa que los valores estén normalizados?",
+      "ok": "Que están entre −1 y 1",
+      "mal": [
+       "Que son errores",
+       "Que son enteros",
+       "Que son porcentajes"
+      ],
+      "exp": "Misma escala."
+     },
+     {
+      "q": "¿Qué actividad tiene el movimiento medio más alto?",
+      "ok": "bajar_escaleras (0,10)",
+      "mal": [
+       "tumbado",
+       "sentado",
+       "de_pie"
+      ],
+      "exp": "Más movimiento."
+     },
+     {
+      "q": "¿Para qué sirve explorar?",
+      "ok": "Para anticipar en qué se confundirá el modelo",
+      "mal": [
+       "Por obligación",
+       "Por estética",
+       "No sirve"
+      ],
+      "exp": "Y no llevarse sorpresas."
+     },
+     {
+      "q": "¿Qué indica una nube con colores mezclados?",
+      "ok": "Que esas actividades no se separan con esas dos medidas",
+      "mal": [
+       "Que es perfecto",
+       "Un error",
+       "Nada"
+      ],
+      "exp": "Hacen falta más medidas."
+     },
+     {
+      "q": "¿Separa el movimiento a tumbado de sentado?",
+      "ok": "No, casi no",
+      "mal": [
+       "Sí",
+       "Totalmente",
+       "Solo en escaleras"
+      ],
+      "exp": "Los separa la inclinación."
+     },
+     {
+      "q": "¿Qué anticipa esta exploración?",
+      "ok": "Confusiones entre de pie y sentado, y entre tipos de caminar",
+      "mal": [
+       "Nada",
+       "Que todo es fácil",
+       "Que no hay datos"
+      ],
+      "exp": "Paso 6."
+     },
+     {
+      "q": "¿Qué hace groupby('actividad')?",
+      "ok": "Calcula por grupo de actividad",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Entrena"
+      ],
+      "exp": "Medias."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar por personas y línea base",
+   "fuente": "Cuaderno de Colab · Reconocer actividades con sensores de un móvil (UCI nº 240)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Reservar personas enteras para el examen y fijar el suelo que debe superar el modelo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "La separación entrenamiento/prueba de los autores, que es por personas, con un assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si una persona estuviera en los dos lados, el modelo la reconocería en vez de reconocer la actividad."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Que el examen sea con personas que el modelo nunca vio."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Ventanas",
+        "Personas"
+       ],
+       "filas": [
+        [
+         "Entrenamiento",
+         "7.352",
+         "21"
+        ],
+        [
+         "Prueba",
+         "2.947",
+         "9 distintas"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Referencia",
+        "Exactitud"
+       ],
+       "filas": [
+        [
+         "Adivinar al azar entre 6 actividades",
+         "16,7 %"
+        ],
+        [
+         "Decir siempre «tumbado»",
+         "18,2 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "El assert comprueba que ninguna persona está en los dos conjuntos. Un modelo útil debe superar con mucho el 18,2 %."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué cambiaría el reparto al azar",
+       "x": "Con un reparto al azar, las 30 personas estarían en los dos lados y las ventanas consecutivas, que se solapan, serían casi copias. El resultado parecería mucho mejor de lo que es. Lo mediremos en el paso 7."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = df[medidas]\ny = df[\"actividad\"]\ng = df[\"sujeto\"]\nent = df[\"conjunto_original\"] == \"train\"\nX_ent, X_test, y_ent, y_test = X[ent], X[~ent], y[ent], y[~ent]\n# La separación es por PERSONAS: nadie aparece en los dos lados\nassert set(g[ent]).isdisjoint(set(g[~ent]))\nprint(\"Entrenamiento:\", len(X_ent), \"ventanas de\", g[ent].nunique(), \"personas\")\nprint(\"Prueba:       \", len(X_test), \"ventanas de\", g[~ent].nunique(), \"personas distintas\")\nprint()\nmayor = y_ent.value_counts().index[0]\nprint(f\"Línea base: decir siempre «{mayor}» → exactitud {accuracy_score(y_test, np.full(len(y_test), mayor)):.1%}\")\nprint(f\"Adivinar al azar entre las 6 actividades: {1 / 6:.1%}\")\n\n# ===== Gráfico: Quién está en entrenamiento y quién en prueba =====\npv = df.groupby(\"sujeto\").size(); es_ent = df.groupby(\"sujeto\")[\"conjunto_original\"].first() == \"train\"\nfig, ax = plt.subplots(figsize=(10, 3.6))\nax.bar(pv.index.astype(str), pv.values, color=[PAL[0] if e_ else PAL[1] for e_ in es_ent.values])\nax.bar([0], [0], color=PAL[0], label=\"entrenamiento (21 personas)\"); ax.bar([0], [0], color=PAL[1], label=\"prueba (9 personas)\")\nax.set_xlabel(\"Persona\"); ax.set_ylabel(\"Ventanas\"); ax.set_ylim(0, 500); ax.legend(ncol=2); ax.set_title(\"Cada persona está solo en un lado\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "ent = df['conjunto_original'] == 'train'",
+         "Quién va a entrenamiento, según los autores."
+        ],
+        [
+         "assert set(g[ent]).isdisjoint(set(g[~ent]))",
+         "Comprueba que no se repite ninguna persona."
+        ],
+        [
+         "np.full(len(y_test), mayor)",
+         "Predicción de la línea base."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 7352 ventanas de 21 personas\nPrueba:        2947 ventanas de 9 personas distintas\n\nLínea base: decir siempre «tumbado» → exactitud 18.2%\nAdivinar al azar entre las 6 actividades: 16.7%"
+      },
+      {
+       "t": "h",
+       "x": "📈 Quién está en entrenamiento y quién en prueba",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g4-1.png",
+       "x": "Las personas no se mezclan entre los dos conjuntos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por persona, azul si está en entrenamiento y naranja si está en prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Comprueba que cada persona tiene un solo color: nadie aparece en los dos conjuntos."
+        ],
+        [
+         "Si sale bien",
+         "Cada persona de un solo color: el examen usa personas que el modelo nunca vio."
+        ],
+        [
+         "Si sale mal",
+         "Si una persona estuviera en los dos lados, el modelo «la reconocería» y el resultado saldría optimista."
+        ],
+        [
+         "Para qué sirve",
+         "Garantizar que el examen es con personas nuevas, como en el uso real."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento / prueba",
+         "7.352 / 2.947"
+        ],
+        [
+         "Personas",
+         "21 y 9"
+        ],
+        [
+         "Línea base",
+         "18,2 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas personas hay en la prueba?",
+      "ok": "9",
+      "mal": [
+       "21",
+       "30",
+       "3"
+      ],
+      "exp": "Distintas a las de entrenamiento."
+     },
+     {
+      "q": "¿Cuántas en el entrenamiento?",
+      "ok": "21",
+      "mal": [
+       "9",
+       "30",
+       "7.352"
+      ],
+      "exp": "Con 7.352 ventanas."
+     },
+     {
+      "q": "¿Qué comprueba el assert?",
+      "ok": "Que nadie está en los dos conjuntos",
+      "mal": [
+       "Que hay datos",
+       "Que no hay vacíos",
+       "Que el modelo acierta"
+      ],
+      "exp": "Separación por personas."
+     },
+     {
+      "q": "¿Cuánto acierta la línea base?",
+      "ok": "18,2 %",
+      "mal": [
+       "50 %",
+       "90 %",
+       "16,7 %"
+      ],
+      "exp": "Siempre «tumbado»."
+     },
+     {
+      "q": "¿Y adivinar al azar?",
+      "ok": "16,7 %",
+      "mal": [
+       "50 %",
+       "18,2 %",
+       "1 %"
+      ],
+      "exp": "Uno de seis."
+     },
+     {
+      "q": "¿Por qué separar por personas?",
+      "ok": "Para probar con personas nuevas",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Es más rápido"
+      ],
+      "exp": "Como en el uso real."
+     },
+     {
+      "q": "¿Qué pasaría con un reparto al azar?",
+      "ok": "Que la misma persona estaría en los dos lados",
+      "mal": [
+       "Nada",
+       "Menos datos",
+       "Mejor modelo real"
+      ],
+      "exp": "Resultado optimista."
+     },
+     {
+      "q": "¿Por qué se solapan las ventanas?",
+      "ok": "Porque se cortan con solapamiento sobre la misma señal",
+      "mal": [
+       "Por error",
+       "Por azar",
+       "No se solapan"
+      ],
+      "exp": "Casi copias."
+     },
+     {
+      "q": "¿Qué contiene X_test?",
+      "ok": "Las medidas de las ventanas de 9 personas no vistas",
+      "mal": [
+       "La etiqueta",
+       "Todas las personas",
+       "El error"
+      ],
+      "exp": "El examen."
+     },
+     {
+      "q": "¿Qué es la línea base?",
+      "ok": "El suelo que debe superar un modelo útil",
+      "mal": [
+       "Un modelo final",
+       "Un gráfico",
+       "Un error"
+      ],
+      "exp": "Referencia mínima."
+     },
+     {
+      "q": "¿Qué grupo se usa para elegir el modelo?",
+      "ok": "Ninguno todavía: el examen no se toca hasta evaluar",
+      "mal": [
+       "La prueba",
+       "Todos",
+       "El azar"
+      ],
+      "exp": "Se evita elegir mirando la prueba."
+     },
+     {
+      "q": "¿Qué viene en el paso 5?",
+      "ok": "Tres modelos con personas nuevas",
+      "mal": [
+       "Borrar datos",
+       "Cambiar de datos",
+       "Nada"
+      ],
+      "exp": "Logística, bosque y boosting."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Tres modelos con personas nuevas",
+   "fuente": "Cuaderno de Colab · Reconocer actividades con sensores de un móvil (UCI nº 240)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar tres modelos con 21 personas y examinarlos con otras 9."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LogisticRegression, RandomForestClassifier y HistGradientBoostingClassifier."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Para ver si un modelo más complejo compensa."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener la referencia de lo que se puede esperar con personas nuevas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "Exactitud",
+        "F1 macro"
+       ],
+       "filas": [
+        [
+         "Regresión logística",
+         "92,0 %",
+         "0,920"
+        ],
+        [
+         "Random Forest",
+         "92,9 %",
+         "0,927"
+        ],
+        [
+         "Gradient Boosting",
+         "90,4 %",
+         "0,903"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Con personas que no ha visto, el mejor modelo (Random Forest) acierta el 92,9 %, muy por encima de la línea base (18,2 %). Los tres modelos están entre el 90 % y el 93 %: la diferencia entre ellos es pequeña, y con solo 9 personas de prueba no es concluyente. Un modelo sencillo como la logística casi iguala a los complejos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El Gradient Boosting no gana",
+       "x": "Aunque es el modelo más potente, aquí queda el último. Un modelo potente aprende también las manías de cada persona del entrenamiento, y eso no ayuda con personas nuevas."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "modelos = {\n    \"Regresión logística\": make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)),\n    \"Random Forest\": RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1),\n    \"Gradient Boosting\": HistGradientBoostingClassifier(max_iter=150, random_state=0),\n}\nprint(f\"{'Modelo':<22}{'Exactitud':>10}{'F1 macro':>10}\")\npred = {}\nfor n, m in modelos.items():\n    m.fit(X_ent, y_ent); pred[n] = m.predict(X_test)\n    print(f\"{n:<22}{accuracy_score(y_test, pred[n]):>10.1%}{f1_score(y_test, pred[n], average='macro'):>10.3f}\")\nmejor = max(pred, key=lambda n: f1_score(y_test, pred[n], average=\"macro\"))\nprint()\nprint(\"Mejor modelo:\", mejor)\n\n# ===== Gráfico: Tres modelos con personas nuevas =====\nnom = [\"Línea base\"] + list(pred.keys())\nac_ = [accuracy_score(y_test, np.full(len(y_test), mayor))] + [accuracy_score(y_test, pred[n]) for n in pred]\nf1_ = [0.05] + [f1_score(y_test, pred[n], average=\"macro\") for n in pred]\nf1_[0] = f1_score(y_test, np.full(len(y_test), mayor), average=\"macro\", zero_division=0)\nx_ = np.arange(len(nom)); fig, ax = plt.subplots(figsize=(8.5, 4))\nax.bar(x_ - .2, ac_, .4, color=PAL[0], label=\"Exactitud\"); ax.bar(x_ + .2, f1_, .4, color=PAL[1], label=\"F1 macro\")\nfor i_, (a_, b_) in enumerate(zip(ac_, f1_)): ax.text(i_ - .2, a_ + .015, f\"{a_:.0%}\", ha=\"center\", fontsize=9); ax.text(i_ + .2, b_ + .015, f\"{b_:.2f}\", ha=\"center\", fontsize=9)\nax.set_xticks(x_); ax.set_xticklabels(nom, fontsize=9); ax.set_ylim(0, 1.08); ax.legend(loc=\"center left\"); ax.set_title(\"Los tres modelos rondan el 90-93 %\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "make_pipeline(StandardScaler(), LogisticRegression(...))",
+         "Escala las medidas y entrena la logística."
+        ],
+        [
+         "RandomForestClassifier(n_estimators=200)",
+         "200 árboles que votan."
+        ],
+        [
+         "HistGradientBoostingClassifier(max_iter=150)",
+         "Árboles en cadena, cada uno corrige al anterior."
+        ],
+        [
+         "max(pred, key=...)",
+         "El modelo con mayor F1 macro."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                 Exactitud  F1 macro\nRegresión logística        92.0%     0.920\nRandom Forest              92.9%     0.927\nGradient Boosting          90.4%     0.903\n\nMejor modelo: Random Forest"
+      },
+      {
+       "t": "h",
+       "x": "📈 Tres modelos con personas nuevas",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-1.png",
+       "x": "Exactitud y F1 macro en la prueba (9 personas no vistas).",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos barras por modelo: la exactitud (azul) y el F1 macro (naranja), medidas con personas que el modelo no vio."
+        ],
+        [
+         "Cómo se lee",
+         "Compara con la línea base: cualquier modelo útil debe estar muy por encima. Después, compara los modelos entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Barras muy por encima de la línea base y casi iguales entre modelos."
+        ],
+        [
+         "Si sale mal",
+         "Diferencias de un punto o dos entre modelos no son concluyentes con solo 9 personas de prueba."
+        ],
+        [
+         "Para qué sirve",
+         "Comparar modelos de forma justa y ver cuánto se puede esperar con personas nuevas."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres filas",
+       "leer": "Compara 92,0, 92,9 y 90,4.",
+       "dice": "Son parecidas.",
+       "ojo": "Con 9 personas, no se puede afirmar que uno sea mejor que otro."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Random Forest",
+         "92,9 %"
+        ],
+        [
+         "Regresión logística",
+         "92,0 %"
+        ],
+        [
+         "Gradient Boosting",
+         "90,4 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo acierta más en la prueba?",
+      "ok": "Random Forest (92,9 %)",
+      "mal": [
+       "Gradient Boosting",
+       "La línea base",
+       "Ninguno"
+      ],
+      "exp": "Por poco."
+     },
+     {
+      "q": "¿Qué exactitud tiene el Gradient Boosting?",
+      "ok": "90,4 %",
+      "mal": [
+       "92,9 %",
+       "98,8 %",
+       "50 %"
+      ],
+      "exp": "El más bajo de los tres."
+     },
+     {
+      "q": "¿Y la logística?",
+      "ok": "92,0 %",
+      "mal": [
+       "90,4 %",
+       "98 %",
+       "18 %"
+      ],
+      "exp": "Casi igual que el bosque."
+     },
+     {
+      "q": "¿Por qué no se puede afirmar que uno sea mejor?",
+      "ok": "Porque hay solo 9 personas de prueba",
+      "mal": [
+       "Porque son iguales",
+       "Por un error",
+       "Porque son lentos"
+      ],
+      "exp": "Diferencias pequeñas."
+     },
+     {
+      "q": "¿Qué indica el F1 macro?",
+      "ok": "El equilibrio de aciertos entre las seis actividades",
+      "mal": [
+       "La velocidad",
+       "El tamaño",
+       "Los errores"
+      ],
+      "exp": "Todas pesan igual."
+     },
+     {
+      "q": "¿Qué lección da que la logística rinda casi igual?",
+      "ok": "Un modelo sencillo puede bastar",
+      "mal": [
+       "Que el boosting no sirve nunca",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Y es más fácil de explicar."
+     },
+     {
+      "q": "¿Por qué puede fallar un modelo muy potente con personas nuevas?",
+      "ok": "Porque aprende las manías de las personas de entrenamiento",
+      "mal": [
+       "Por azar",
+       "Por estética",
+       "Porque es lento"
+      ],
+      "exp": "Memoriza personas."
+     },
+     {
+      "q": "¿Cuánto supera el mejor modelo a la línea base?",
+      "ok": "Mucho: 92,9 % frente a 18,2 %",
+      "mal": [
+       "Poco",
+       "Nada",
+       "Igual"
+      ],
+      "exp": "Es un buen modelo."
+     },
+     {
+      "q": "¿Qué es un Random Forest?",
+      "ok": "Muchos árboles que votan",
+      "mal": [
+       "Un árbol grande",
+       "Una recta",
+       "Un gráfico"
+      ],
+      "exp": "Conjunto de árboles."
+     },
+     {
+      "q": "¿Con qué datos se entrenan?",
+      "ok": "Con 21 personas",
+      "mal": [
+       "Con 9",
+       "Con 30",
+       "Con ninguna"
+      ],
+      "exp": "7.352 ventanas."
+     },
+     {
+      "q": "¿Y con qué se examinan?",
+      "ok": "Con 9 personas distintas",
+      "mal": [
+       "Con las mismas",
+       "Con 21",
+       "Con ninguna"
+      ],
+      "exp": "2.947 ventanas."
+     },
+     {
+      "q": "¿Qué viene en el paso 6?",
+      "ok": "Ver en qué actividades se equivoca",
+      "mal": [
+       "Borrar datos",
+       "Cambiar de datos",
+       "Nada"
+      ],
+      "exp": "Matriz de confusión."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Qué actividades se confunden",
+   "fuente": "Cuaderno de Colab · Reconocer actividades con sensores de un móvil (UCI nº 240)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver con qué actividad confunde el modelo a cada una."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "confusion_matrix y recall por actividad."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La exactitud no dice dónde falla."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber en qué actividades no fiarse tanto."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Actividad",
+        "Recall"
+       ],
+       "filas": [
+        [
+         "tumbado",
+         "100 %"
+        ],
+        [
+         "de_pie",
+         "95 %"
+        ],
+        [
+         "caminar",
+         "94 %"
+        ],
+        [
+         "subir_escaleras",
+         "92 %"
+        ],
+        [
+         "sentado",
+         "90 %"
+        ],
+        [
+         "bajar_escaleras",
+         "83 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Tumbado se reconoce perfectamente (537 de 537). Los errores están entre actividades parecidas, como habíamos anticipado: 54 ventanas de bajar escaleras se confunden con subir (de 420), y entre de pie y sentado hay 75 confusiones de 1.023 ventanas. Bajar escaleras es lo que peor se encuentra (83 %)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Un móvil en la cintura",
+       "x": "Con el móvil en la cintura, sentarse y estar de pie dan inclinaciones muy parecidas. Un móvil en el muslo, por ejemplo, las distinguiría mucho mejor: es una limitación de dónde está el sensor, no del algoritmo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "clases = sorted(y.unique())\ncm = confusion_matrix(y_test, pred[mejor], labels=clases)\nprint(\"Matriz de confusión (filas: real, columnas: lo que dice el modelo)\")\nprint(pd.DataFrame(cm, index=clases, columns=[c[:8] for c in clases]).to_string())\nprint()\nrec = cm.diagonal() / cm.sum(axis=1)\nprint(\"Recall por actividad:\", {c: f\"{r:.0%}\" for c, r in zip(clases, rec)})\nquieto = [\"de_pie\", \"sentado\"]\nconf = cm[[clases.index(c) for c in quieto]][:, [clases.index(c) for c in quieto]]\nprint(f\"Entre de_pie y sentado: {int(conf[0, 1] + conf[1, 0])} confusiones de {int(conf.sum())} ventanas\")\n\n# ===== Gráfico: Qué actividad confunde con cuál =====\ncmn = cm / cm.sum(axis=1, keepdims=True)\nfig, ax = plt.subplots(figsize=(6.8, 5.6))\nax.imshow(cmn, cmap=\"Blues\", vmin=0, vmax=1)\nax.set_xticks(range(6)); ax.set_xticklabels(clases, rotation=40, ha=\"right\"); ax.set_yticks(range(6)); ax.set_yticklabels(clases)\nfor i_ in range(6):\n    for j_ in range(6): ax.text(j_, i_, cm[i_, j_], ha=\"center\", va=\"center\", color=\"white\" if cmn[i_, j_] > .5 else \"black\")\nax.set_xlabel(\"Lo que dice el modelo\"); ax.set_ylabel(\"Actividad real\"); ax.grid(False); ax.set_title(\"Las confusiones están entre actividades parecidas\")\nplt.show()\n\n# ===== Gráfico: Qué parte de cada actividad se encuentra =====\nrec_ = cm.diagonal() / cm.sum(axis=1); o_ = np.argsort(rec_)\nfig, ax = plt.subplots(figsize=(7, 3.8))\nax.barh([clases[i_] for i_ in o_], rec_[o_], color=[PAL[1] if r_ < .9 else PAL[2] for r_ in rec_[o_]])\nfor k_, i_ in enumerate(o_): ax.text(rec_[i_] + .01, k_, f\"{rec_[i_]:.0%}\", va=\"center\")\nax.set_xlim(0, 1.1); ax.set_xlabel(\"Recall\"); ax.set_title(\"Bajar escaleras es lo más difícil de encontrar\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "confusion_matrix(y_test, pred[mejor], labels=clases)",
+         "Tabla de aciertos y confusiones."
+        ],
+        [
+         "cm.diagonal() / cm.sum(axis=1)",
+         "Recall: aciertos de cada fila entre su total."
+        ],
+        [
+         "conf.sum()",
+         "Total de ventanas de de_pie y sentado."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Matriz de confusión (filas: real, columnas: lo que dice el modelo)\n                 bajar_es  caminar  de_pie  sentado  subir_es  tumbado\nbajar_escaleras       350       16       0        0        54        0\ncaminar                 9      468       0        0        19        0\nde_pie                  0        0     507       25         0        0\nsentado                 0        0      50      441         0        0\nsubir_escaleras         9       27       0        0       435        0\ntumbado                 0        0       0        0         0      537\n\nRecall por actividad: {'bajar_escaleras': '83%', 'caminar': '94%', 'de_pie': '95%', 'sentado': '90%', 'subir_escaleras': '92%', 'tumbado': '100%'}\nEntre de_pie y sentado: 75 confusiones de 1023 ventanas"
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué actividad confunde con cuál",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-1.png",
+       "x": "Matriz de confusión del mejor modelo.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una tabla 6 × 6: filas, la actividad real; columnas, lo que dice el modelo. Los números son ventanas."
+        ],
+        [
+         "Cómo se lee",
+         "La diagonal son los aciertos. Fuera de ella, mira los bloques de números: de_pie con sentado y las tres de caminar entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Diagonal muy oscura y el resto casi vacío."
+        ],
+        [
+         "Si sale mal",
+         "Números altos fuera de la diagonal, como 54 bajar_escaleras clasificadas como subir_escaleras."
+        ],
+        [
+         "Para qué sirve",
+         "Ver qué pares de actividades hay que ayudar a separar."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué parte de cada actividad se encuentra",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-2.png",
+       "x": "Recall por actividad.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Para cada actividad, qué porcentaje de sus ventanas encuentra el modelo."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras cortas (naranja, por debajo del 90 %) son las actividades que el modelo pierde más."
+        ],
+        [
+         "Si sale bien",
+         "Todas las barras altas y verdes."
+        ],
+        [
+         "Si sale mal",
+         "Una barra naranja: esa actividad se está confundiendo con otra."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué actividades no fiarse tanto del modelo."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Las filas bajar_escaleras y sentado",
+       "leer": "Mira dónde caen sus errores.",
+       "dice": "Bajar escaleras se confunde con subir; sentado, con de pie.",
+       "ojo": "Los errores se dan entre actividades parecidas."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Recall de tumbado",
+         "100 %"
+        ],
+        [
+         "Recall de bajar_escaleras",
+         "83 %"
+        ],
+        [
+         "Confusiones de_pie/sentado",
+         "75 de 1.023"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué actividad se reconoce mejor?",
+      "ok": "Tumbado (100 %)",
+      "mal": [
+       "Sentado",
+       "Caminar",
+       "Bajar escaleras"
+      ],
+      "exp": "537 de 537."
+     },
+     {
+      "q": "¿Cuál se reconoce peor?",
+      "ok": "Bajar escaleras (83 %)",
+      "mal": [
+       "Tumbado",
+       "De pie",
+       "Caminar"
+      ],
+      "exp": "Se confunde con subir."
+     },
+     {
+      "q": "¿Con qué se confunde bajar escaleras?",
+      "ok": "Con subir escaleras",
+      "mal": [
+       "Con tumbado",
+       "Con sentado",
+       "Con nada"
+      ],
+      "exp": "54 ventanas."
+     },
+     {
+      "q": "¿Qué dos actividades quietas se confunden?",
+      "ok": "De pie y sentado",
+      "mal": [
+       "Tumbado y sentado",
+       "Tumbado y de pie",
+       "Ninguna"
+      ],
+      "exp": "75 confusiones."
+     },
+     {
+      "q": "¿Por qué se confunden de pie y sentado?",
+      "ok": "Porque con el móvil en la cintura el móvil se inclina casi igual",
+      "mal": [
+       "Por azar",
+       "Por un error",
+       "Por el modelo"
+      ],
+      "exp": "Una limitación del sensor."
+     },
+     {
+      "q": "¿Qué es el recall de una actividad?",
+      "ok": "De sus ventanas reales, cuántas encuentra",
+      "mal": [
+       "Los avisos ciertos",
+       "El tiempo",
+       "El tamaño"
+      ],
+      "exp": "Aciertos de su fila."
+     },
+     {
+      "q": "¿Qué es la diagonal de la matriz?",
+      "ok": "Los aciertos",
+      "mal": [
+       "Los errores",
+       "El total",
+       "Nada"
+      ],
+      "exp": "Real = predicho."
+     },
+     {
+      "q": "¿Por qué no basta la exactitud?",
+      "ok": "Porque no dice en qué actividades falla",
+      "mal": [
+       "Por lento",
+       "Por raro",
+       "Sí basta"
+      ],
+      "exp": "La matriz sí."
+     },
+     {
+      "q": "¿Cambiaría ubicar el móvil en el muslo?",
+      "ok": "Probablemente distinguiría mejor sentado y de pie",
+      "mal": [
+       "No",
+       "Empeoraría",
+       "Igual"
+      ],
+      "exp": "Cambia la inclinación."
+     },
+     {
+      "q": "¿Cuántas ventanas tiene la actividad tumbado en la prueba?",
+      "ok": "537",
+      "mal": [
+       "1.944",
+       "420",
+       "75"
+      ],
+      "exp": "Todas bien."
+     },
+     {
+      "q": "¿Esperábamos estas confusiones?",
+      "ok": "Sí, la exploración del paso 3 las anticipó",
+      "mal": [
+       "No",
+       "Son sorpresa",
+       "Son un error"
+      ],
+      "exp": "Actividades parecidas."
+     },
+     {
+      "q": "¿Qué lección deja este paso?",
+      "ok": "Mirar dónde falla el modelo, no solo cuánto",
+      "mal": [
+       "Que no falla",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Y entender por qué."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Repartir al azar frente a repartir por personas",
+   "fuente": "Cuaderno de Colab · Reconocer actividades con sensores de un móvil (UCI nº 240)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir cuánto se infla el resultado si se reparten las ventanas al azar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "StratifiedKFold frente a GroupKFold con las personas como grupos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Es el error más frecuente con datos de personas."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Aprender a no creerse una exactitud demasiado alta."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "Al azar",
+        "Por personas",
+        "Diferencia"
+       ],
+       "filas": [
+        [
+         "Regresión logística",
+         "95,1 %",
+         "92,6 %",
+         "2,5 puntos"
+        ],
+        [
+         "Random Forest",
+         "97,7 %",
+         "92,4 %",
+         "5,2 puntos"
+        ],
+        [
+         "Gradient Boosting",
+         "98,8 %",
+         "92,9 %",
+         "6,0 puntos"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Repartiendo al azar parece que el Gradient Boosting acierta el 98,8 %; dejando personas enteras fuera, el 92,9 %. Cuanto más potente es el modelo, más se infla: la logística pierde 2,5 puntos y el boosting, 6. Al azar, el modelo ve a la misma persona (y ventanas casi copias de sus vecinas) en el entrenamiento y en la prueba, así que aprende a reconocer personas además de actividades."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Con validación por personas, los tres modelos quedan empatados",
+       "x": "Todos rondan el 92,5 %. Lo que parecía ventaja del boosting era memorizar a las personas, no entender las actividades."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "rf_cv = RandomForestClassifier(n_estimators=100, random_state=0, n_jobs=-1)\nhgb_cv = HistGradientBoostingClassifier(max_iter=100, random_state=0)\nrl = StratifiedKFold(5, shuffle=True, random_state=0)\nprint(f\"{'Modelo':<22}{'Al azar':>10}{'Por personas':>14}{'Diferencia':>12}\")\nres7 = {}\nfor n, m in {\"Regresión logística\": modelos[\"Regresión logística\"], \"Random Forest\": rf_cv, \"Gradient Boosting\": hgb_cv}.items():\n    a_ = cross_val_score(m, X, y, cv=rl).mean(); b_ = cross_val_score(m, X, y, cv=GroupKFold(5), groups=g).mean()\n    res7[n] = (a_, b_)\n    print(f\"{n:<22}{a_:>10.1%}{b_:>14.1%}{(a_ - b_) * 100:>10.1f} pt\")\nprint()\nprint(\"Al azar, una misma persona está en entrenamiento y en prueba, con ventanas que se solapan: el modelo «la conoce».\")\n\n# ===== Gráfico: Repartir al azar frente a repartir por personas =====\nnom = list(res7.keys()); x_ = np.arange(3)\nfig, ax = plt.subplots(figsize=(8.5, 4))\nax.bar(x_ - .2, [res7[n][0] for n in nom], .4, color=PAL[0], label=\"Al azar\"); ax.bar(x_ + .2, [res7[n][1] for n in nom], .4, color=PAL[1], label=\"Por personas\")\nfor i_, n in enumerate(nom):\n    ax.text(i_ - .2, res7[n][0] + .005, f\"{res7[n][0]:.1%}\", ha=\"center\", fontsize=9); ax.text(i_ + .2, res7[n][1] + .005, f\"{res7[n][1]:.1%}\", ha=\"center\", fontsize=9)\nax.set_xticks(x_); ax.set_xticklabels(nom); ax.set_ylim(.8, 1.06); ax.legend(loc=\"upper left\", ncol=2); ax.set_title(\"Cuanto más potente el modelo, más se engaña con el azar\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StratifiedKFold(5, shuffle=True)",
+         "Reparto al azar en 5 trozos."
+        ],
+        [
+         "GroupKFold(5), groups=g",
+         "Cada persona entera va a un solo trozo."
+        ],
+        [
+         "cross_val_score(...)",
+         "Exactitud media de los 5 trozos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                   Al azar  Por personas  Diferencia\nRegresión logística        95.1%         92.6%       2.5 pt\nRandom Forest              97.7%         92.4%       5.2 pt\nGradient Boosting          98.8%         92.9%       6.0 pt\n\nAl azar, una misma persona está en entrenamiento y en prueba, con ventanas que se solapan: el modelo «la conoce»."
+      },
+      {
+       "t": "h",
+       "x": "📈 Repartir al azar frente a repartir por personas",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-1.png",
+       "x": "Validación cruzada de 5 trozos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Por cada modelo, dos barras: el resultado repartiendo las ventanas al azar y el resultado dejando personas enteras fuera."
+        ],
+        [
+         "Cómo se lee",
+         "La diferencia de altura es cuánto se infla el resultado. El eje empieza en 80 % para que se vea."
+        ],
+        [
+         "Si sale bien",
+         "Las dos barras casi iguales: el modelo generaliza a personas nuevas."
+        ],
+        [
+         "Si sale mal",
+         "Barra azul mucho más alta, como aquí en el Gradient Boosting: el modelo ha memorizado a las personas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir cómo validar: con personas, siempre por personas."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "La columna Diferencia",
+       "leer": "Compara 2,5 con 6,0.",
+       "dice": "El modelo más potente se infla más.",
+       "ojo": "Con personas, valida siempre por personas."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Gradient Boosting al azar",
+         "98,8 %"
+        ],
+        [
+         "Gradient Boosting por personas",
+         "92,9 %"
+        ],
+        [
+         "Diferencia mayor",
+         "6,0 puntos"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué exactitud da el Gradient Boosting al azar?",
+      "ok": "98,8 %",
+      "mal": [
+       "92,9 %",
+       "50 %",
+       "100 %"
+      ],
+      "exp": "Demasiado optimista."
+     },
+     {
+      "q": "¿Y por personas?",
+      "ok": "92,9 %",
+      "mal": [
+       "98,8 %",
+       "50 %",
+       "18 %"
+      ],
+      "exp": "Más realista."
+     },
+     {
+      "q": "¿Qué modelo se infla más?",
+      "ok": "El Gradient Boosting",
+      "mal": [
+       "La logística",
+       "Ninguno",
+       "Todos igual"
+      ],
+      "exp": "6 puntos."
+     },
+     {
+      "q": "¿Y el que menos?",
+      "ok": "La regresión logística",
+      "mal": [
+       "El Random Forest",
+       "El boosting",
+       "Ninguno"
+      ],
+      "exp": "2,5 puntos."
+     },
+     {
+      "q": "¿Por qué se infla el resultado al azar?",
+      "ok": "Porque la misma persona está en entrenamiento y en prueba",
+      "mal": [
+       "Por azar",
+       "Por un error",
+       "Por los datos"
+      ],
+      "exp": "Y las ventanas se solapan."
+     },
+     {
+      "q": "¿Qué aprende el modelo, además de actividades?",
+      "ok": "A reconocer a las personas",
+      "mal": [
+       "Nada",
+       "El nombre",
+       "La edad"
+      ],
+      "exp": "Sus manías."
+     },
+     {
+      "q": "¿Qué es GroupKFold?",
+      "ok": "Una validación que mantiene los grupos juntos",
+      "mal": [
+       "Un modelo",
+       "Un gráfico",
+       "Un error"
+      ],
+      "exp": "Una persona, un trozo."
+     },
+     {
+      "q": "¿Qué grupos usamos?",
+      "ok": "Las personas",
+      "mal": [
+       "Las actividades",
+       "Las ventanas",
+       "Los sensores"
+      ],
+      "exp": "groups=g."
+     },
+     {
+      "q": "¿Qué pasa con los tres modelos validando por personas?",
+      "ok": "Quedan casi empatados",
+      "mal": [
+       "Gana el boosting",
+       "Gana la logística",
+       "Fallan"
+      ],
+      "exp": "Alrededor del 92,5 %."
+     },
+     {
+      "q": "¿Qué resultado deberías comunicar?",
+      "ok": "El de validación por personas",
+      "mal": [
+       "El de al azar",
+       "El más alto",
+       "Ninguno"
+      ],
+      "exp": "Es el real."
+     },
+     {
+      "q": "¿Qué otros datos tienen este problema?",
+      "ok": "Cualquiera con grupos: pacientes, máquinas, bobinas",
+      "mal": [
+       "Ninguno",
+       "Solo móviles",
+       "Solo imágenes"
+      ],
+      "exp": "Datos con grupos."
+     },
+     {
+      "q": "¿Qué lección deja este paso?",
+      "ok": "Con personas, validar por personas",
+      "mal": [
+       "Que el azar es mejor",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Para no engañarse."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Persona a persona",
+   "fuente": "Cuaderno de Colab · Reconocer actividades con sensores de un móvil (UCI nº 240)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular la exactitud de cada persona cuando el modelo no la ha visto."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "cross_val_predict con GroupKFold(10) y groupby por persona."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La media esconde a las personas con las que el modelo falla."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber a cuántas personas les funcionaría peor."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Exactitud por persona",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Media",
+         "91,6 %"
+        ],
+        [
+         "Mínima",
+         "74,5 % (persona 10)"
+        ],
+        [
+         "Máxima",
+         "99,7 % (persona 11)"
+        ],
+        [
+         "Personas por debajo del 90 %",
+         "11 de 30"
+        ],
+        [
+         "Personas por encima del 95 %",
+         "14 de 30"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Con un 91,6 % de media, a unas personas el modelo les acierta casi siempre (99,7 %) y a otras bastante menos (74,5 %). A 11 de las 30 personas les acierta menos del 90 %. Un producto real tendría usuarios con esas dos experiencias."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué hacer con esto",
+       "x": "Se podría investigar qué tienen en común las personas con peor resultado (forma de caminar, cómo llevan el móvil) o recoger más datos de personas parecidas."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "pp = cross_val_predict(hgb_cv, X, y, cv=GroupKFold(10), groups=g)\npor_persona = (pd.Series(pp == y.values, index=df.index).groupby(g).mean() * 100).sort_values()\nprint(\"Exactitud de cada persona, cuando el modelo no la ha visto (validación por personas, 10 trozos):\")\nprint(f\"   Media {por_persona.mean():.1f} %   Mínima {por_persona.min():.1f} % (persona {por_persona.index[0]})   Máxima {por_persona.max():.1f} % (persona {por_persona.index[-1]})\")\nprint(f\"   Personas por debajo del 90 %: {int((por_persona < 90).sum())} de {len(por_persona)}\")\nprint(f\"   Personas por encima del 95 %: {int((por_persona > 95).sum())} de {len(por_persona)}\")\n\n# ===== Gráfico: Exactitud persona a persona =====\npp_ = por_persona.copy()\nfig, ax = plt.subplots(figsize=(10, 3.8))\nax.bar(range(30), pp_.values, color=[PAL[1] if v_ < 90 else PAL[2] for v_ in pp_.values])\nax.axhline(90, color=\"black\", linestyle=\"--\", linewidth=1); ax.set_xticks(range(30)); ax.set_xticklabels(pp_.index.astype(str), fontsize=8)\nax.set_xlabel(\"Persona (ordenadas de peor a mejor)\"); ax.set_ylabel(\"% de ventanas bien\"); ax.set_ylim(60, 102); ax.set_title(f\"Hay personas con {pp_.min():.1f} % y con {pp_.max():.1f} %\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "cross_val_predict(..., cv=GroupKFold(10), groups=g)",
+         "Predice cada ventana con un modelo que no vio a esa persona."
+        ],
+        [
+         "groupby(g).mean()",
+         "Porcentaje de aciertos de cada persona."
+        ],
+        [
+         "sort_values()",
+         "Ordena de peor a mejor."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Exactitud de cada persona, cuando el modelo no la ha visto (validación por personas, 10 trozos):\n   Media 91.6 %   Mínima 74.5 % (persona 10)   Máxima 99.7 % (persona 11)\n   Personas por debajo del 90 %: 11 de 30\n   Personas por encima del 95 %: 14 de 30"
+      },
+      {
+       "t": "h",
+       "x": "📈 Exactitud persona a persona",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-1.png",
+       "x": "Con validación por personas (10 trozos).",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por persona con su exactitud, cuando el modelo no la ha visto. La línea discontinua marca el 90 %."
+        ],
+        [
+         "Cómo se lee",
+         "Mira cuántas barras naranjas hay (por debajo del 90 %) y cuán bajas llegan."
+        ],
+        [
+         "Si sale bien",
+         "Todas las personas por encima del 90 %."
+        ],
+        [
+         "Si sale mal",
+         "Algunas personas bastante por debajo: la media oculta que el modelo falla más con ciertas formas de moverse."
+        ],
+        [
+         "Para qué sirve",
+         "No dar por buena la media: saber a quién le falla."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Mínima y máxima",
+       "leer": "Compara 74,5 % con 99,7 %.",
+       "dice": "Hay mucha diferencia entre personas.",
+       "ojo": "Un resultado medio puede ocultar usuarios para los que no funciona."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Media por persona",
+         "91,6 %"
+        ],
+        [
+         "Peor persona",
+         "74,5 %"
+        ],
+        [
+         "Personas por debajo del 90 %",
+         "11 de 30"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué media tiene la exactitud por persona?",
+      "ok": "91,6 %",
+      "mal": [
+       "74,5 %",
+       "99,7 %",
+       "50 %"
+      ],
+      "exp": "Validando por personas."
+     },
+     {
+      "q": "¿Y la peor persona?",
+      "ok": "74,5 %",
+      "mal": [
+       "91,6 %",
+       "99,7 %",
+       "90 %"
+      ],
+      "exp": "La persona 10."
+     },
+     {
+      "q": "¿Y la mejor?",
+      "ok": "99,7 %",
+      "mal": [
+       "74,5 %",
+       "91,6 %",
+       "90 %"
+      ],
+      "exp": "La persona 11."
+     },
+     {
+      "q": "¿A cuántas personas acierta menos del 90 %?",
+      "ok": "11 de 30",
+      "mal": [
+       "2 de 30",
+       "Ninguna",
+       "30 de 30"
+      ],
+      "exp": "Más de un tercio."
+     },
+     {
+      "q": "¿A cuántas acierta más del 95 %?",
+      "ok": "14 de 30",
+      "mal": [
+       "1 de 30",
+       "30 de 30",
+       "Ninguna"
+      ],
+      "exp": "Casi la mitad."
+     },
+     {
+      "q": "¿Por qué importa mirar persona a persona?",
+      "ok": "Porque la media esconde a quienes el modelo falla",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No importa"
+      ],
+      "exp": "Hay mucha dispersión."
+     },
+     {
+      "q": "¿Qué hace cross_val_predict?",
+      "ok": "Predice cada fila con un modelo que no la vio",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Suma"
+      ],
+      "exp": "Validación."
+     },
+     {
+      "q": "¿Por qué GroupKFold(10)?",
+      "ok": "Para que cada persona se prediga sin haberla visto",
+      "mal": [
+       "Para ir más rápido",
+       "Por estética",
+       "Para borrar"
+      ],
+      "exp": "Una persona, un trozo."
+     },
+     {
+      "q": "¿Qué se podría investigar?",
+      "ok": "Qué tienen en común las personas con peor resultado",
+      "mal": [
+       "Nada",
+       "El color",
+       "El nombre"
+      ],
+      "exp": "Para mejorar."
+     },
+     {
+      "q": "¿Sería un producto real igual para todos?",
+      "ok": "No, algunos usuarios tendrían peor experiencia",
+      "mal": [
+       "Sí",
+       "Igual",
+       "Todos perfecto"
+      ],
+      "exp": "Dispersión."
+     },
+     {
+      "q": "¿Qué es sort_values()?",
+      "ok": "Ordenar de menor a mayor",
+      "mal": [
+       "Borrar",
+       "Dibujar",
+       "Sumar"
+      ],
+      "exp": "De peor a mejor."
+     },
+     {
+      "q": "¿Qué lección deja este paso?",
+      "ok": "No fiarse solo de la media",
+      "mal": [
+       "Que la media basta",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Mirar la dispersión."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Cuántas personas hacen falta y qué sensor importa",
+   "fuente": "Cuaderno de Colab · Reconocer actividades con sensores de un móvil (UCI nº 240)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver cómo mejora el modelo con más personas de entrenamiento y qué sensor aporta más."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Entrenar con 3, 6, 9, 12, 15 y 21 personas, y con solo acelerómetro, solo giroscopio o los dos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Recoger datos cuesta dinero, y los sensores también."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir cuánto merece la pena invertir en datos y sensores."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Personas de entrenamiento",
+        "Exactitud en personas nuevas"
+       ],
+       "filas": [
+        [
+         "3",
+         "76,1 %"
+        ],
+        [
+         "6",
+         "84,7 %"
+        ],
+        [
+         "9",
+         "83,8 %"
+        ],
+        [
+         "12",
+         "89,1 %"
+        ],
+        [
+         "15",
+         "87,6 %"
+        ],
+        [
+         "21",
+         "90,5 %"
+        ]
+       ],
+       "pie": "Media de 3 elecciones al azar de personas; con 21 solo hay una elección posible.",
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Sensores",
+        "Medidas",
+        "Exactitud"
+       ],
+       "filas": [
+        [
+         "Solo acelerómetro",
+         "40",
+         "87,2 %"
+        ],
+        [
+         "Solo giroscopio",
+         "26",
+         "75,5 %"
+        ],
+        [
+         "Los dos",
+         "66",
+         "90,5 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Con 3 personas se acierta el 76 %; con 21, el 90,5 %. La curva sube de forma irregular (6 personas dan más que 9) porque depende de qué personas se elijan, y no se ha aplanado: con más voluntarios, probablemente el modelo mejoraría. Sobre los sensores, el acelerómetro solo llega al 87,2 % y el giroscopio solo al 75,5 %; juntos dan el 90,5 %."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una curva irregular también informa",
+       "x": "Con pocas personas, el resultado depende mucho de cuáles se eligen. Por eso los resultados con pocos voluntarios son poco fiables."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# 1) ¿Cuántas personas de entrenamiento hacen falta?\nrng = np.random.RandomState(0)\npersonas_ent = np.array(sorted(g[ent].unique()))\ntam, curva = [3, 6, 9, 12, 15, 21], []\nfor k in tam:\n    accs = []\n    for _ in range(3):\n        elegidas = rng.choice(personas_ent, k, replace=False)\n        sel = ent & g.isin(elegidas)\n        m = HistGradientBoostingClassifier(max_iter=100, random_state=0).fit(X[sel], y[sel])\n        accs.append(accuracy_score(y_test, m.predict(X_test)))\n    curva.append((np.mean(accs), np.std(accs)))\nprint(\"Personas de entrenamiento → exactitud en personas nuevas (media de 3 repeticiones)\")\nfor k, (mu, sd) in zip(tam, curva): print(f\"   {k:>2} personas: {mu:.1%}  (± {sd * 100:.1f})\")\nprint()\n# 2) ¿Qué sensor importa?\nacc_cols = [c for c in medidas if \"Acc\" in c]; gyro_cols = [c for c in medidas if \"Gyro\" in c]\nprint(f\"{'Sensores usados':<28}{'Medidas':>8}{'Exactitud':>11}\")\nres9 = {}\nfor nombre, cols in {\"Solo acelerómetro\": acc_cols, \"Solo giroscopio\": gyro_cols, \"Los dos\": medidas}.items():\n    m = HistGradientBoostingClassifier(max_iter=100, random_state=0).fit(X_ent[cols], y_ent)\n    res9[nombre] = accuracy_score(y_test, m.predict(X_test[cols]))\n    print(f\"{nombre:<28}{len(cols):>8}{res9[nombre]:>11.1%}\")\n\n# ===== Gráfico: Cuántas personas hacen falta para entrenar =====\nmu_ = np.array([c_[0] for c_ in curva]); sd_ = np.array([c_[1] for c_ in curva])\nfig, ax = plt.subplots(figsize=(7.5, 3.8))\nax.errorbar(tam, mu_, yerr=sd_, fmt=\"o-\", color=PAL[0], capsize=4)\nax.set_xlabel(\"Personas usadas para entrenar\"); ax.set_ylabel(\"Exactitud en la prueba\"); ax.set_ylim(.7, .96); ax.set_title(\"Más personas, mejor; pero sube de forma irregular\")\nplt.show()\n\n# ===== Gráfico: Qué sensor aporta más =====\nfig, ax = plt.subplots(figsize=(6, 3.8))\nnom = list(res9.keys()); vals = [res9[n] for n in nom]\nax.bar(nom, vals, color=[PAL[3], PAL[4], PAL[2]])\nfor i_, v_ in enumerate(vals): ax.text(i_, v_ + .01, f\"{v_:.1%}\", ha=\"center\", fontweight=\"bold\")\nax.set_ylim(.5, 1); ax.set_ylabel(\"Exactitud\"); ax.set_title(\"El acelerómetro aporta más; juntos, lo mejor\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "rng.choice(personas_ent, k, replace=False)",
+         "Elige k personas al azar para entrenar."
+        ],
+        [
+         "g.isin(elegidas)",
+         "Selecciona las ventanas de esas personas."
+        ],
+        [
+         "[c for c in medidas if 'Acc' in c]",
+         "Medidas del acelerómetro."
+        ],
+        [
+         "[c for c in medidas if 'Gyro' in c]",
+         "Medidas del giroscopio."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Personas de entrenamiento → exactitud en personas nuevas (media de 3 repeticiones)\n    3 personas: 76.1%  (± 0.8)\n    6 personas: 84.7%  (± 3.9)\n    9 personas: 83.8%  (± 1.1)\n   12 personas: 89.1%  (± 0.5)\n   15 personas: 87.6%  (± 0.5)\n   21 personas: 90.5%  (± 0.0)\n\nSensores usados              Medidas  Exactitud\nSolo acelerómetro                 40      87.2%\nSolo giroscopio                   26      75.5%\nLos dos                           66      90.5%"
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántas personas hacen falta para entrenar",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-1.png",
+       "x": "Exactitud con personas nuevas según cuántas se usan para entrenar.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una línea que sube: cada punto es la exactitud en personas nuevas entrenando con más o menos personas. Las rayitas son la variación entre 3 repeticiones."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si la línea sigue subiendo al final. Si sigue subiendo, más personas ayudarían; si se aplana, ya no."
+        ],
+        [
+         "Si sale bien",
+         "Una línea que se aplana: ya hay suficientes personas."
+        ],
+        [
+         "Si sale mal",
+         "Sigue subiendo al final, como aquí: con más voluntarios el modelo mejoraría."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si merece la pena recoger datos de más personas."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué sensor aporta más",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-2.png",
+       "x": "Exactitud con solo acelerómetro, solo giroscopio o los dos.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres barras: el mismo modelo entrenado con las medidas del acelerómetro, del giroscopio y de los dos."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la barra de «los dos» con las otras. El eje empieza en 50 %."
+        ],
+        [
+         "Si sale bien",
+         "«Los dos» claramente por encima: los sensores se complementan."
+        ],
+        [
+         "Si sale mal",
+         "Un sensor casi igual que los dos: el otro sobra, y se podría ahorrar batería o coste."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir qué sensores merece la pena instalar o usar."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "De 3 a 21 personas",
+       "leer": "Mira cómo sube la exactitud.",
+       "dice": "Pasa del 76 % al 90,5 % y no se aplana.",
+       "ojo": "Más voluntarios ayudarían."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Con 3 personas",
+         "76,1 %"
+        ],
+        [
+         "Con 21 personas",
+         "90,5 %"
+        ],
+        [
+         "Solo acelerómetro",
+         "87,2 %"
+        ],
+        [
+         "Los dos sensores",
+         "90,5 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué exactitud se logra con 3 personas?",
+      "ok": "76,1 %",
+      "mal": [
+       "90,5 %",
+       "50 %",
+       "18 %"
+      ],
+      "exp": "Muy poca información."
+     },
+     {
+      "q": "¿Y con 21?",
+      "ok": "90,5 %",
+      "mal": [
+       "76,1 %",
+       "50 %",
+       "100 %"
+      ],
+      "exp": "Todas las de entrenamiento."
+     },
+     {
+      "q": "¿Por qué la curva es irregular?",
+      "ok": "Porque depende de qué personas se elijan",
+      "mal": [
+       "Por un error",
+       "Por el modelo",
+       "Por los sensores"
+      ],
+      "exp": "Pocas personas, mucha variación."
+     },
+     {
+      "q": "¿Se ha aplanado la curva?",
+      "ok": "No, sigue subiendo",
+      "mal": [
+       "Sí",
+       "Totalmente",
+       "Baja"
+      ],
+      "exp": "Más voluntarios ayudarían."
+     },
+     {
+      "q": "¿Qué sensor aporta más solo?",
+      "ok": "El acelerómetro (87,2 %)",
+      "mal": [
+       "El giroscopio",
+       "Ninguno",
+       "El GPS"
+      ],
+      "exp": "Frente a 75,5 %."
+     },
+     {
+      "q": "¿Qué exactitud da el giroscopio solo?",
+      "ok": "75,5 %",
+      "mal": [
+       "87,2 %",
+       "90,5 %",
+       "50 %"
+      ],
+      "exp": "Aporta menos."
+     },
+     {
+      "q": "¿Y los dos juntos?",
+      "ok": "90,5 %",
+      "mal": [
+       "87,2 %",
+       "75,5 %",
+       "100 %"
+      ],
+      "exp": "Se complementan."
+     },
+     {
+      "q": "¿Cuántas medidas usa el acelerómetro?",
+      "ok": "40",
+      "mal": [
+       "26",
+       "66",
+       "6"
+      ],
+      "exp": "Y el giroscopio, 26."
+     },
+     {
+      "q": "¿Para qué sirve esta información?",
+      "ok": "Para decidir cuántos datos y sensores merece la pena",
+      "mal": [
+       "Para nada",
+       "Para dibujar",
+       "Para borrar"
+      ],
+      "exp": "Costes."
+     },
+     {
+      "q": "¿Por qué se repite 3 veces con 3 a 15 personas?",
+      "ok": "Para ver cuánto varía según las personas elegidas",
+      "mal": [
+       "Por obligación",
+       "Por estética",
+       "Para ir más rápido"
+      ],
+      "exp": "Estabilidad."
+     },
+     {
+      "q": "¿Por qué con 21 no hay variación?",
+      "ok": "Porque solo hay una forma de elegir las 21 personas de entrenamiento",
+      "mal": [
+       "Por azar",
+       "Por un error",
+       "Porque es perfecto"
+      ],
+      "exp": "Son todas."
+     },
+     {
+      "q": "¿Qué lección deja este paso?",
+      "ok": "Los datos y los sensores se pueden valorar con experimentos",
+      "mal": [
+       "Que sobran datos",
+       "Que no sirven",
+       "Nada"
+      ],
+      "exp": "Antes de invertir."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Una ventana nueva, intervalo y resumen en cinco frases",
+   "fuente": "Cuaderno de Colab · Reconocer actividades con sensores de un móvil (UCI nº 240)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Poner un margen de error al resultado, puntuar una ventana nueva y escribir las conclusiones."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Remuestrear personas 1.000 veces y predict_proba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Las ventanas de una persona se parecen entre sí, así que el margen de error se calcula con personas."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Cerrar el proyecto con un texto listo para un informe."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Resultado",
+        "Valor"
+       ],
+       "filas": [
+        [
+         "Exactitud en la prueba (Random Forest)",
+         "92,9 %"
+        ],
+        [
+         "Intervalo del 95 %",
+         "de 89,9 % a 95,6 %"
+        ],
+        [
+         "Personas de prueba",
+         "9"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Ventana de ejemplo (primera de la prueba)",
+        "Probabilidad"
+       ],
+       "filas": [
+        [
+         "de_pie",
+         "85 %"
+        ],
+        [
+         "sentado",
+         "12 %"
+        ],
+        [
+         "tumbado",
+         "4 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Con otras 9 personas parecidas, la exactitud estaría entre el 89,9 % y el 95,6 %. Se remuestrean personas, no ventanas, porque las ventanas de una misma persona no son independientes. Para la ventana de ejemplo, el modelo da un 85 % a de pie (acierta) y un 12 % a sentado, la confusión típica."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué faltaría para usarlo en un producto real",
+       "x": "Datos de más personas, edades y móviles distintos, otras posiciones del móvil, y comprobar a qué usuarios les falla peor (paso 8). Y decidir qué hacer con las ventanas dudosas."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Intervalo de confianza: se remuestrean PERSONAS, no ventanas (las ventanas de una persona no son independientes)\nmp = modelos[mejor]; ok = (pred[mejor] == y_test.values)\npers_test = g[~ent].values; unicas = np.unique(pers_test)\nrng = np.random.RandomState(1); acc = []\nfor _ in range(1000):\n    el = rng.choice(unicas, len(unicas), replace=True)\n    acc.append(np.mean(np.concatenate([ok[pers_test == p_] for p_ in el])))\nlo, hi = np.percentile(acc, [2.5, 97.5])\nprint(f\"Exactitud en la prueba ({mejor}): {ok.mean():.1%}, con intervalo del 95 % de {lo:.1%} a {hi:.1%} ({len(unicas)} personas)\")\nprint()\nnueva = X_test.iloc[[0]]\nprob = mp.predict_proba(nueva)[0] if hasattr(mp, \"predict_proba\") else None\norden = np.argsort(prob)[::-1]\nprint(\"Ventana nueva (primera de la prueba), probabilidad de cada actividad:\")\nfor k in orden[:3]: print(f\"   {mp.classes_[k]:<18}{prob[k]:.0%}\")\nprint(\"Actividad real:\", y_test.iloc[0])\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿se puede reconocer qué actividad hace una persona a partir de los sensores de su móvil?\")\nprint(f\"2. Datos: {len(df)} ventanas de {df['sujeto'].nunique()} voluntarios, con {len(medidas)} medidas y seis actividades casi igual de frecuentes.\")\nprint(f\"3. Resultado: con personas nuevas, {mejor} acierta el {ok.mean():.0%}; repartiendo al azar parecería el {res7[mejor][0]:.0%}.\")\nprint(f\"4. Limitaciones: solo {df['sujeto'].nunique()} voluntarios de 19 a 48 años con un mismo móvil en la cintura; de_pie y sentado se confunden.\")\nprint(\"5. Conclusión: con datos de personas, hay que validar por personas; el reparto al azar infla el resultado.\")\n\n# ===== Gráfico: Incertidumbre del resultado =====\naccs = np.array(acc)\nfig, ax = plt.subplots(figsize=(7, 3.8))\nax.hist(accs, bins=30, color=PAL[0], alpha=.8)\nax.axvline(lo, color=PAL[1], linestyle=\"--\"); ax.axvline(hi, color=PAL[1], linestyle=\"--\"); ax.axvline(ok.mean(), color=\"black\")\nax.set_xlabel(\"Exactitud\"); ax.set_ylabel(\"Veces\"); ax.set_title(f\"Intervalo del 95 %: de {lo:.1%} a {hi:.1%}\")\nplt.show()\n\n# ===== Gráfico: Probabilidad de cada actividad para una ventana nueva =====\nfig, ax = plt.subplots(figsize=(7, 3.6))\nordp = np.argsort(prob)\nax.barh([mp.classes_[k] for k in ordp], prob[ordp], color=[PAL[2] if mp.classes_[k] == y_test.iloc[0] else PAL[4] for k in ordp])\nfor i_, k in enumerate(ordp): ax.text(prob[k] + .01, i_, f\"{prob[k]:.0%}\", va=\"center\")\nax.set_xlim(0, 1.05); ax.set_xlabel(\"Probabilidad\"); ax.set_title(\"En verde, la actividad real\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "rng.choice(unicas, len(unicas), replace=True)",
+         "Remuestrea personas, no ventanas."
+        ],
+        [
+         "np.percentile(acc, [2.5, 97.5])",
+         "Intervalo del 95 %."
+        ],
+        [
+         "mp.predict_proba(nueva)[0]",
+         "Probabilidad de cada actividad."
+        ],
+        [
+         "print(...)",
+         "El resumen en cinco frases."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Exactitud en la prueba (Random Forest): 92.9%, con intervalo del 95 % de 89.9% a 95.6% (9 personas)\n\nVentana nueva (primera de la prueba), probabilidad de cada actividad:\n   de_pie            85%\n   sentado           12%\n   tumbado           4%\nActividad real: de_pie\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿se puede reconocer qué actividad hace una persona a partir de los sensores de su móvil?\n2. Datos: 10299 ventanas de 30 voluntarios, con 66 medidas y seis actividades casi igual de frecuentes.\n3. Resultado: con personas nuevas, Random Forest acierta el 93%; repartiendo al azar parecería el 98%.\n4. Limitaciones: solo 30 voluntarios de 19 a 48 años con un mismo móvil en la cintura; de_pie y sentado se confunden.\n5. Conclusión: con datos de personas, hay que validar por personas; el reparto al azar infla el resultado."
+      },
+      {
+       "t": "h",
+       "x": "📈 Incertidumbre del resultado",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g10-1.png",
+       "x": "Se remuestrean personas, no ventanas, 1.000 veces.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un histograma con las exactitudes que saldrían si repitiéramos la prueba con otras 9 personas parecidas. Las rayas naranjas marcan el 95 % central."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más ancho, menos fiable el número. Aquí se ha remuestreado por persona porque las ventanas de una misma persona se parecen mucho."
+        ],
+        [
+         "Si sale bien",
+         "Un intervalo estrecho."
+        ],
+        [
+         "Si sale mal",
+         "Un intervalo ancho: con solo 9 personas, otra muestra podría dar un resultado bastante distinto."
+        ],
+        [
+         "Para qué sirve",
+         "No prometer más de lo que justifican 9 personas."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Probabilidad de cada actividad para una ventana nueva",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g10-2.png",
+       "x": "Salida del modelo.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por actividad con la probabilidad que le da el modelo. La verde es la actividad real."
+        ],
+        [
+         "Cómo se lee",
+         "La barra más larga es la respuesta. Si hay dos barras largas, el modelo duda entre ellas."
+        ],
+        [
+         "Si sale bien",
+         "Una barra dominante y verde."
+        ],
+        [
+         "Si sale mal",
+         "Dos barras parecidas, como de_pie y sentado: el modelo duda y habría que confirmarlo."
+        ],
+        [
+         "Para qué sirve",
+         "Usar la confianza para decidir cuándo fiarse."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Exactitud",
+         "92,9 %"
+        ],
+        [
+         "Intervalo",
+         "89,9 % a 95,6 %"
+        ],
+        [
+         "Actividad más probable",
+         "de_pie (85 %)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué exactitud tiene el mejor modelo en la prueba?",
+      "ok": "92,9 %",
+      "mal": [
+       "98,8 %",
+       "50 %",
+       "100 %"
+      ],
+      "exp": "Con personas nuevas."
+     },
+     {
+      "q": "¿Qué intervalo del 95 % tiene?",
+      "ok": "De 89,9 % a 95,6 %",
+      "mal": [
+       "De 0 % a 100 %",
+       "De 92 % a 93 %",
+       "De 50 % a 60 %"
+      ],
+      "exp": "Con 9 personas."
+     },
+     {
+      "q": "¿Por qué se remuestrean personas y no ventanas?",
+      "ok": "Porque las ventanas de una persona no son independientes",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Por error"
+      ],
+      "exp": "Se parecen mucho."
+     },
+     {
+      "q": "¿Qué da el modelo a la ventana nueva?",
+      "ok": "de_pie, con un 85 %",
+      "mal": [
+       "tumbado",
+       "caminar",
+       "sentado"
+      ],
+      "exp": "Y acierta."
+     },
+     {
+      "q": "¿Con qué se confunde esa ventana?",
+      "ok": "Con sentado (12 %)",
+      "mal": [
+       "Con caminar",
+       "Con tumbado",
+       "Con nada"
+      ],
+      "exp": "La confusión típica."
+     },
+     {
+      "q": "¿Qué resultado habría parecido repartiendo al azar?",
+      "ok": "Un 98 %",
+      "mal": [
+       "92 %",
+       "50 %",
+       "18 %"
+      ],
+      "exp": "Demasiado optimista."
+     },
+     {
+      "q": "¿Qué faltaría para un producto real?",
+      "ok": "Más personas, otros móviles y otras posiciones",
+      "mal": [
+       "Nada",
+       "Un color",
+       "Más gráficos"
+      ],
+      "exp": "Y vigilar a los usuarios peor atendidos."
+     },
+     {
+      "q": "¿Qué limitación importante tiene?",
+      "ok": "Solo 30 voluntarios y un mismo móvil en la cintura",
+      "mal": [
+       "Es muy grande",
+       "Tiene errores",
+       "Ninguna"
+      ],
+      "exp": "Puede no generalizarse."
+     },
+     {
+      "q": "¿Qué es un buen resumen?",
+      "ok": "Pregunta, datos, resultado, límites y conclusión",
+      "mal": [
+       "Solo números",
+       "Solo gráficos",
+       "Un solo número"
+      ],
+      "exp": "Cinco frases."
+     },
+     {
+      "q": "¿Qué lección principal deja el proyecto?",
+      "ok": "Con datos de personas, validar por personas",
+      "mal": [
+       "Que el boosting es el mejor",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Para no engañarse."
+     },
+     {
+      "q": "¿Qué mejora al añadir personas de entrenamiento?",
+      "ok": "La exactitud con personas nuevas",
+      "mal": [
+       "Nada",
+       "El tiempo",
+       "Los sensores"
+      ],
+      "exp": "Paso 9."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "Una línea base de anomalías con rodamientos",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Otro caso de nivel avanzado."
+     }
+    ]
+   }
+  }
  }
 }

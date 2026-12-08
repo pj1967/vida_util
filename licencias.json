@@ -157,9 +157,21 @@
  },
  "actividad-movil": {
   "fuente": "Human Activity Recognition Using Smartphones (UCI)",
-  "licencia": "",
+  "licencia": "La ficha de UCI indica Creative Commons Attribution 4.0 (CC BY 4.0), pero el README del propio conjunto dice «Any commercial use is prohibited». Hasta aclararlo, se usa solo con fines educativos y no comerciales, citando a los autores.",
   "comprobada": false,
-  "fecha": ""
+  "fecha": "2026-12-08",
+  "nombre": "Human Activity Recognition Using Smartphones",
+  "autores": "Jorge Reyes-Ortiz, Davide Anguita, Alessandro Ghio, Luca Oneto y Xavier Parra",
+  "anio": 2013,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+  "referencia": "Reyes-Ortiz, J., Anguita, D., Ghio, A., Oneto, L. y Parra, X. (2013). Human Activity Recognition Using Smartphones [Dataset]. UCI Machine Learning Repository. Los autores piden citar: Anguita y otros (2013), A Public Domain Dataset for Human Activity Recognition Using Smartphones, ESANN.",
+  "doi": "https://doi.org/10.24432/C54S4K",
+  "licencia_url": "",
+  "descripcion": "10.299 ventanas de 2,56 segundos (solapadas al 50 %) de las señales del acelerómetro y el giroscopio de un Samsung Galaxy S II en la cintura de 30 voluntarios de 19 a 48 años, con seis actividades.",
+  "modificaciones_origen": "Ninguna conocida.",
+  "modificaciones": "Datos descargados de UCI y guardados como CSV: de las 561 medidas originales se conservan las 66 de media y desviación típica (las que llevan «mean()» o «std()» en su nombre), redondeadas a 4 decimales; se añaden la persona (sujeto), la actividad con nombres en español y la marca de la separación original entrenamiento/prueba.",
+  "uso": "Prácticas de clasificación con señales de sensores y validación por personas."
  },
  "linea-base-anomalias": {
   "fuente": "Datos públicos de rodamientos (por ejemplo, Case Western Reserve University)",

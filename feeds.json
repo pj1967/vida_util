@@ -3661,8 +3661,8 @@
           },
           {
             "k": "datos",
-            "e": "parcial",
-            "n": "Falta la nota de licencia."
+            "e": "cumple",
+            "n": ""
           },
           {
             "k": "preparacion",
@@ -3869,8 +3869,8 @@
           },
           {
             "k": "datos",
-            "e": "cumple",
-            "n": ""
+            "e": "parcial",
+            "n": "Falta la nota de licencia."
           },
           {
             "k": "preparacion",
@@ -4078,8 +4078,8 @@
           },
           {
             "k": "datos",
-            "e": "parcial",
-            "n": "Falta verificar la fuente o la licencia."
+            "e": "cumple",
+            "n": ""
           },
           {
             "k": "preparacion",
@@ -4142,24 +4142,25 @@
     {
       "id": "actividad-movil",
       "titulo": "Reconocer actividades con sensores de un móvil",
-      "estado": "idea",
+      "estado": "proximo",
       "area": "IA",
       "tipo": "Clasificación",
       "tecnica": "Gradient boosting y validación por persona",
-      "descripcion": "Distinguir andar, subir escaleras o estar sentado con el acelerómetro de un móvil.",
+      "descripcion": "Reconocer seis actividades humanas con los sensores de un móvil y aprender a validar por personas para no engañarse con un reparto al azar.",
       "dataset": {
-        "nombre": "Human Activity Recognition Using Smartphones (UCI)",
+        "nombre": "Human Activity Recognition Using Smartphones (UCI nº 240), Reyes-Ortiz, Anguita, Ghio, Oneto y Parra (2013)",
         "url": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
-        "verificado": false
+        "verificado": true
       },
-      "objetivo": "Trabajar con señales de sensores y validar por persona para no engañarse.",
-      "datos": "Medidas reales del acelerómetro y el giroscopio de varios voluntarios.",
+      "objetivo": "Trabajar con señales de sensores y validar por personas: medir cuánto se infla el resultado con un reparto al azar, ver persona a persona dónde falla el modelo y valorar cuántos datos y sensores hacen falta.",
+      "datos": "10.299 ventanas de unos dos segundos y medio con 66 medidas del acelerómetro y el giroscopio de un móvil en la cintura de 30 voluntarios de 19 a 48 años, que hacen seis actividades (caminar, subir y bajar escaleras, sentado, de pie y tumbado).",
       "herramientas": [
         "Python",
         "pandas",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metrica": "Exactitud por persona y matriz de confusión.",
+      "metrica": "Exactitud y F1 macro, matriz de confusión y exactitud por persona, frente a la línea base de decir siempre «tumbado» (18,2 %).",
       "esquema": [
         "Cargar las características ya calculadas.",
         "Separar por personas, no al azar.",
@@ -4167,10 +4168,12 @@
         "Evaluar con personas nuevas.",
         "Anotar límites."
       ],
-      "resultados": "Pendiente.",
-      "limitaciones": "Pocas personas; el resultado puede no generalizarse.",
-      "codigo": "",
-      "entrega": {},
+      "resultados": "Con personas nuevas, el Random Forest acierta el 92,9 % (intervalo del 95 %: 89,9 % a 95,6 %), la regresión logística el 92,0 % y el Gradient Boosting el 90,4 %. Repartiendo las ventanas al azar, el Gradient Boosting parecería llegar al 98,8 %; por personas, queda en el 92,9 %. Por persona, la exactitud va del 74,5 % al 99,7 %, con 11 de 30 por debajo del 90 %. Con 3 personas de entrenamiento se llega al 76 % y con 21, al 90,5 %. El acelerómetro solo da el 87,2 % y el giroscopio solo el 75,5 %. De pie y sentado se confunden (75 de 1.023 ventanas) y bajar escaleras es lo peor reconocido (83 %).",
+      "limitaciones": "Solo 30 voluntarios adultos, con el mismo modelo de móvil en la cintura. La prueba tiene 9 personas, así que las diferencias de uno o dos puntos entre modelos no son concluyentes. Las ventanas consecutivas se solapan. De pie y sentado se confunden por la posición del móvil. Antes de usarlo en un producto habría que validarlo con otros móviles, otras posiciones y más personas.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb"
+      },
       "noticias_palabras": [
         "sensor",
         "wearable",
@@ -4178,8 +4181,172 @@
       ],
       "bloque": "clasificacion",
       "nivel": "avanzado",
-      "tiempo": "2 h",
-      "dificultad": 1
+      "tiempo": "2 h 30 min",
+      "dificultad": 3,
+      "csv": "actividad-movil.csv",
+      "metodo": "Regresión logística, Random Forest y Gradient Boosting evaluados con personas no vistas (21 para entrenar y 9 para probar), validación cruzada por grupos de personas, recorte de personas y de sensores, y remuestreo de personas para el intervalo.",
+      "flujo": {
+        "entrada": [
+          "📱",
+          "66 medidas",
+          "entradas · acelerómetro y giroscopio"
+        ],
+        "modelo": [
+          "🌲",
+          "Random Forest",
+          "muchos árboles votan"
+        ],
+        "salida": [
+          "🚶",
+          "Actividad",
+          "salida · una de seis"
+        ]
+      },
+      "registros": "10.299 ventanas · 30 personas · UCI",
+      "conclusion": "Con datos de personas, lo importante es validar por personas: el mismo modelo parece acertar el 98,8 % repartiendo al azar y el 92,9 % con personas nuevas. Además, la media esconde diferencias grandes entre personas, y con solo 30 voluntarios y un móvil en la cintura el resultado no se puede dar por válido para otros contextos.",
+      "graficos_texto": [],
+      "pasos": [
+        {
+          "titulo": "Reconocer qué hace una persona con los sensores de su móvil",
+          "que": "Entender qué se clasifica y por qué hay que validar por personas.",
+          "como": "Explicación sin código: ventanas de señal, acelerómetro y giroscopio, validación por grupos.",
+          "porque": "Con datos de personas, un reparto al azar engaña.",
+          "para": "Llegar al código sabiendo qué esperar."
+        },
+        {
+          "titulo": "Cargar los datos de los sensores del móvil",
+          "que": "Cargar las 10.299 ventanas y ver personas y actividades.",
+          "como": "pd.read_csv, groupby y assert.",
+          "porque": "Comprobar que ninguna persona ni actividad domina.",
+          "para": "30 personas, seis actividades equilibradas."
+        },
+        {
+          "titulo": "Explorar: qué distingue a cada actividad",
+          "que": "Ver qué medidas distinguen cada actividad.",
+          "como": "groupby, boxplot y nube de puntos.",
+          "porque": "Anticipar qué actividades se confundirán.",
+          "para": "Quieto o en movimiento se separa; de pie y sentado se parecen."
+        },
+        {
+          "titulo": "Separar por personas y línea base",
+          "que": "Separar por personas y fijar la línea base.",
+          "como": "La separación de los autores, con un assert.",
+          "porque": "Si una persona estuviera en los dos lados, el modelo la reconocería.",
+          "para": "21 personas de entrenamiento, 9 de prueba; línea base 18,2 %."
+        },
+        {
+          "titulo": "Tres modelos con personas nuevas",
+          "que": "Probar tres modelos con personas nuevas.",
+          "como": "LogisticRegression, RandomForest y Gradient Boosting.",
+          "porque": "Ver si un modelo más complejo compensa.",
+          "para": "90,4 % a 92,9 %; poca diferencia."
+        },
+        {
+          "titulo": "Qué actividades se confunden",
+          "que": "Ver qué actividades se confunden.",
+          "como": "confusion_matrix y recall por actividad.",
+          "porque": "La exactitud no dice dónde falla.",
+          "para": "Bajar escaleras 83 %; de pie y sentado se confunden."
+        },
+        {
+          "titulo": "Repartir al azar frente a repartir por personas",
+          "que": "Repartir al azar frente a por personas.",
+          "como": "StratifiedKFold frente a GroupKFold.",
+          "porque": "Es el error más frecuente con datos de personas.",
+          "para": "98,8 % al azar frente a 92,9 % por personas."
+        },
+        {
+          "titulo": "Persona a persona",
+          "que": "Mirar la exactitud de cada persona.",
+          "como": "cross_val_predict con GroupKFold y groupby.",
+          "porque": "La media esconde a las personas con peor resultado.",
+          "para": "De 74,5 % a 99,7 %; 11 de 30 por debajo del 90 %."
+        },
+        {
+          "titulo": "Cuántas personas hacen falta y qué sensor importa",
+          "que": "Ver cuántas personas y qué sensor hacen falta.",
+          "como": "Entrenar con 3 a 21 personas y con distintos sensores.",
+          "porque": "Recoger datos y sensores cuesta dinero.",
+          "para": "76 % con 3 personas, 90,5 % con 21; el acelerómetro aporta más."
+        },
+        {
+          "titulo": "Una ventana nueva, intervalo y resumen en cinco frases",
+          "que": "Poner margen de error y puntuar una ventana nueva.",
+          "como": "Remuestreo de personas y predict_proba.",
+          "porque": "Las ventanas de una persona no son independientes.",
+          "para": "92,9 % (89,9 a 95,6 %)."
+        }
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": "Las 9 personas de prueba no aparecen en el entrenamiento, comprobado con un assert."
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "Separación por personas con un assert, validación cruzada por grupos de personas y comparación explícita con el reparto al azar."
+          },
+          {
+            "k": "metricas",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": "Tres modelos frente a la línea base, con reparto al azar frente a por personas."
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": "Dice que son 30 voluntarios con un mismo móvil, que hay 9 personas de prueba y que las ventanas se solapan."
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "cumple",
+            "n": "El paso final explica qué faltaría para usarlo en un caso real."
+          }
+        ]
+      }
     },
     {
       "id": "linea-base-anomalias",
