@@ -32,6 +32,7 @@ nav.menu>a:hover,.desplegable summary:hover{border-color:var(--acento);text-deco
 nav.menu>a.activo,.desplegable.activo summary{background:rgba(56,189,248,.14);border-color:var(--acento);
  color:var(--acento);font-weight:600}
 .desplegable{position:relative}
+.desplegable .sep{display:block;height:1px;background:var(--linea);margin:6px 8px}
 .desplegable summary::-webkit-details-marker{display:none}
 .desplegable summary::after{content:" \25BE";font-size:.8em}
 .panel{position:absolute;top:calc(100% + 8px);left:0;min-width:260px;display:flex;flex-direction:column;
