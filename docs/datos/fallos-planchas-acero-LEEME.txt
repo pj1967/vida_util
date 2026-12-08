@@ -1,0 +1,34 @@
+INFORMACIÓN DEL DATASET
+Nombre: Steel Plates Faults
+Autor: M. Buscema, S. Terzi y W. Tastle
+Año: 2010
+
+FUENTE ORIGINAL
+UCI Machine Learning Repository
+https://archive.ics.uci.edu/dataset/198/steel+plates+faults
+
+REFERENCIA BIBLIOGRÁFICA
+Buscema, M., Terzi, S. y Tastle, W. (2010). Steel Plates Faults [Dataset]. UCI Machine Learning Repository.
+DOI: https://doi.org/10.24432/C5J88N
+
+LICENCIA
+No indicada en la ficha de UCI (revisada el 08/12/2026). Uso educativo con atribución completa; pendiente de aclarar con la fuente.
+
+DESCRIPCIÓN
+1.941 planchas de acero con 27 medidas de inspección de sus defectos y siete tipos de defecto.
+
+MODIFICACIONES DEL CONJUNTO ORIGINAL
+Ninguna conocida.
+
+USO EN MENTE MÁQUINA
+Prácticas de clasificación con varias clases.
+
+MODIFICACIONES REALIZADAS EN ESTE PROYECTO
+Datos descargados de UCI y guardados como CSV con los nombres de las columnas traducidos al español; las siete columnas de tipo de defecto se unen en una sola columna («fallo»). Valores de las medidas sin cambios.
+
+ATRIBUCIÓN
+Se reconoce la autoría de M. Buscema, S. Terzi y W. Tastle y la procedencia de los datos de UCI Machine Learning Repository.
+La ficha de origen no indica licencia: el conjunto se usa aquí con fines educativos y con atribución completa, a la espera de aclararlo con la fuente.
+
+Datos de licencia comprobados en la ficha de origen el 2026-12-08.
+Mente Máquina · https://pj1967.github.io/vida_util/

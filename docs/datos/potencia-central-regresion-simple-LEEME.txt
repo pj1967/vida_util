@@ -1,0 +1,35 @@
+INFORMACIÓN DEL DATASET
+Nombre: Combined Cycle Power Plant
+Autor: Pınar Tüfekci y Heysem Kaya
+Año: 2014
+
+FUENTE ORIGINAL
+UCI Machine Learning Repository
+https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant
+
+REFERENCIA BIBLIOGRÁFICA
+Tüfekci, P. y Kaya, H. (2014). Combined Cycle Power Plant [Dataset]. UCI Machine Learning Repository.
+DOI: https://doi.org/10.24432/C5002N
+
+LICENCIA
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+DESCRIPCIÓN
+Medias horarias de una central eléctrica de ciclo combinado: temperatura ambiente (AT), vacío del escape (V), presión ambiente (AP), humedad relativa (RH) y potencia eléctrica neta (PE). 9.568 registros.
+
+MODIFICACIONES DEL CONJUNTO ORIGINAL
+Ninguna conocida.
+
+USO EN MENTE MÁQUINA
+Prácticas de regresión lineal simple: predecir la potencia a partir de la temperatura ambiente.
+
+MODIFICACIONES REALIZADAS EN ESTE PROYECTO
+Datos descargados de UCI y guardados como CSV, con las cinco columnas y los valores originales, sin filas eliminadas.
+
+ATRIBUCIÓN
+Se reconoce la autoría de Pınar Tüfekci y Heysem Kaya y la procedencia de los datos de UCI Machine Learning Repository.
+El conjunto se utiliza y redistribuye bajo las condiciones de la licencia indicada arriba.
+
+Datos de licencia comprobados en la ficha de origen el 2026-12-08.
+Mente Máquina · https://pj1967.github.io/vida_util/
