@@ -688,7 +688,158 @@ JUEGO_CSS = r"""
 .jg-pasos{counter-reset:p;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .jg-pasos li{counter-increment:p;background:var(--superficie);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;font-size:.92rem}
 .jg-pasos li:before{content:counter(p);display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:rgba(56,189,248,.18);color:var(--acento);font-weight:700;margin-right:8px}
+.cl-svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}.cl-bts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.jg-fila-yo td{background:rgba(56,189,248,.10)}.jg-tb td.num{text-align:right;font-family:monospace}
 @media(max-width:640px){.jg-val{grid-template-columns:1fr}.jg-nota{flex-direction:column;text-align:center}}
+"""
+
+JUEGO_CLAS_JS = r"""
+(function(){
+'use strict';
+var raiz=document.getElementById('jg'); if(!raiz) return;
+var CASOS=__CASOS__, CLAVE='mm-juego:clasificacion', CJ=CLAVE+':jugados';
+var W=600,H=400,ML=56,MR=14,MT=12,MB=48, S=null, cache={};
+function $(s,c){return (c||document).querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fmt(v,d){return v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pc(v){return fmt(v*100,1)+' %';}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function jugados(){try{return JSON.parse(localStorage.getItem(CJ)||'[]');}catch(e){return [];}}
+function marca(id){var j=jugados(); if(j.indexOf(id)<0) j.push(id); try{localStorage.setItem(CJ,JSON.stringify(j));}catch(e){}}
+function cargar(c){
+  if(!cache[c.id]) cache[c.id]=new Promise(function(ok,fail){
+    function porScript(){var s=document.createElement('script'); s.onload=function(){if(window.MMD&&window.MMD[c.id]) ok(window.MMD[c.id]); else fail(new Error('no'));}; s.onerror=function(){fail(new Error('no'));}; s.src=c.src.replace(/[.]json$/,'.js'); document.head.appendChild(s);}
+    if(location.protocol==='file:'){porScript();return;}
+    fetch(c.src).then(function(r){if(!r.ok) throw new Error('no'); return r.json();}).then(ok,porScript);
+  });
+  return cache[c.id];
+}
+function ticks(a,b,n){var paso=(b-a)/n,p=Math.pow(10,Math.floor(Math.log(paso)/Math.LN10)),f=paso/p,q=f<1.5?1:f<3?2:f<7?5:10; paso=q*p; var t=[],v=Math.ceil(a/paso)*paso; for(;v<=b+1e-9;v+=paso) t.push(v); return t;}
+function tdec(t){var d=0; if(t.length>1){var p=Math.abs(t[1]-t[0]); while(d<4&&Math.abs(p*Math.pow(10,d)-Math.round(p*Math.pow(10,d)))>1e-6) d++;} return d;}
+
+function nuevaRonda(){
+  var jug=jugados(), libres=CASOS.filter(function(c){return jug.indexOf(c.id)<0;}), c=null;
+  try{var qm=/[?&]caso=([^&]+)/.exec(location.search); if(qm){c=CASOS.filter(function(x){return x.id===decodeURIComponent(qm[1]);})[0]||null;}}catch(e){}
+  if(!c){ c=libres.length?libres[Math.floor(Math.random()*libres.length)]:CASOS[Math.floor(Math.random()*CASOS.length)]; }
+  c.libres=libres.length; raiz.innerHTML='<p class="jg-carga">Cargando el caso…</p>';
+  cargar(c).then(function(D){ S=prepara(c,D); pinta(); }).catch(function(){ raiz.innerHTML='<p class="vacio">No se han podido cargar los datos de este caso. Recarga la página.</p>'; });
+}
+function prepara(c,D){
+  var n=D.x.length, g=[[],[]], i;
+  for(i=0;i<n;i++) g[D.c[i]].push(i);
+  shuffle(g[0]); shuffle(g[1]);
+  var NT=Math.min(80,Math.round(n*0.6)), k1=Math.max(Math.min(3,g[1].length-1),Math.round(NT*g[1].length/n)), k0=NT-k1;
+  if(k0>g[0].length-1){k0=g[0].length-1;k1=NT-k0;}
+  var tr=[],te=[];
+  g[0].forEach(function(j,q){(q<k0?tr:te).push({x:D.x[j],y:D.y[j],c:0});});
+  g[1].forEach(function(j,q){(q<k1?tr:te).push({x:D.x[j],y:D.y[j],c:1});});
+  shuffle(tr); shuffle(te);
+  var xs=D.x,ys=D.y, x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+  var px=(x1-x0)*0.04||1, py=(y1-y0)*0.04||1; x0-=px;x1+=px;y0-=py;y1+=py;
+  var P={c:c,tr:tr,te:te,x0:x0,x1:x1,y0:y0,y1:y1,lado:1,fase:'jugar',ya:false};
+  P.sx=function(x){return ML+(x-x0)/(x1-x0)*(W-ML-MR);}; P.sy=function(y){return H-MB-(y-y0)/(y1-y0)*(H-MT-MB);};
+  var cx=(ML+W-MR)/2, cy=(MT+H-MB)/2, r=Math.min(W-ML-MR,H-MT-MB)*0.3;
+  P.a={x:cx-r,y:cy+r}; P.b={x:cx+r,y:cy-r};
+  return P;
+}
+function pred(p){var dx=S.b.x-S.a.x, dy=S.b.y-S.a.y, side=dx*(S.sy(p.y)-S.a.y)-dy*(S.sx(p.x)-S.a.x); return ((side>0)===(S.lado>0))?1:0;}
+function medir(L,f){var ok=0,fp=0,fn=0; L.forEach(function(p){var q=f(p); if(q===p.c) ok++; else if(q===1) fp++; else fn++;}); return {acc:ok/L.length,fp:fp,fn:fn,n:L.length};}
+// IA: regresión logística con las medidas estandarizadas
+function logistica(tr){
+  var n=tr.length,mx=0,my=0,sx=0,sy=0; tr.forEach(function(p){mx+=p.x;my+=p.y;}); mx/=n;my/=n;
+  tr.forEach(function(p){sx+=(p.x-mx)*(p.x-mx);sy+=(p.y-my)*(p.y-my);}); sx=Math.sqrt(sx/n)||1; sy=Math.sqrt(sy/n)||1;
+  var w1=0,w2=0,b=0,it,i; var Z=tr.map(function(p){return [(p.x-mx)/sx,(p.y-my)/sy,p.c];});
+  for(it=0;it<800;it++){var g1=0,g2=0,gb=0; for(i=0;i<n;i++){var z=Z[i],s=1/(1+Math.exp(-(w1*z[0]+w2*z[1]+b))),e=s-z[2]; g1+=e*z[0];g2+=e*z[1];gb+=e;} w1-=0.3*(g1/n+0.01*w1); w2-=0.3*(g2/n+0.01*w2); b-=0.3*gb/n;}
+  return {mx:mx,my:my,sx:sx,sy:sy,w1:w1,w2:w2,b:b,f:function(p){return (w1*(p.x-mx)/sx+w2*(p.y-my)/sy+b)>0?1:0;}};
+}
+function vecinos(tr,k,m){
+  return function(p){var d=tr.map(function(q){var a=(q.x-p.x)/m.sx,b=(q.y-p.y)/m.sy; return [a*a+b*b,q.c];}).sort(function(u,v){return u[0]-v[0];}),s=0,i; for(i=0;i<k;i++) s+=d[i][1]; return s*2>k?1:0;};
+}
+function colors(){return ['#60a5fa','#fb923c'];}
+function dibuja(){
+  var c=S.c, col=colors(), o='<svg viewBox="0 0 '+W+' '+H+'" class="cl-svg" id="cl-svg" role="img" aria-label="Nube de puntos de dos clases">';
+  o+='<defs><clipPath id="cl-rec"><rect x="'+ML+'" y="'+MT+'" width="'+(W-ML-MR)+'" height="'+(H-MT-MB)+'"/></clipPath></defs><rect x="'+ML+'" y="'+MT+'" width="'+(W-ML-MR)+'" height="'+(H-MT-MB)+'" fill="#0b1424" stroke="#22304a"/>';
+  var tx=ticks(S.x0,S.x1,6), dx=tdec(tx), ty=ticks(S.y0,S.y1,5), dy=tdec(ty);
+  tx.forEach(function(v){var x=S.sx(v); o+='<line x1="'+x+'" x2="'+x+'" y1="'+MT+'" y2="'+(H-MB)+'" stroke="#22304a" stroke-width=".5"/><text x="'+x+'" y="'+(H-MB+15)+'" text-anchor="middle" font-size="11" fill="#9aa8bf">'+fmt(v,dx)+'</text>';});
+  ty.forEach(function(v){var y=S.sy(v); o+='<line x1="'+ML+'" x2="'+(W-MR)+'" y1="'+y+'" y2="'+y+'" stroke="#22304a" stroke-width=".5"/><text x="'+(ML-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#9aa8bf">'+fmt(v,dy)+'</text>';});
+  o+='<text x="'+((ML+W-MR)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="#e6edf7">'+esc(c.xn)+(c.xu?' ('+esc(c.xu)+')':'')+'</text>';
+  o+='<text transform="rotate(-90)" x="'+(-(MT+H-MB)/2)+'" y="14" text-anchor="middle" font-size="12" fill="#e6edf7">'+esc(c.yn)+(c.yu?' ('+esc(c.yu)+')':'')+'</text>';
+  // zona que tu recta da como clase 1
+  var dxl=S.b.x-S.a.x, dyl=S.b.y-S.a.y, L=Math.sqrt(dxl*dxl+dyl*dyl)||1, ux=dxl/L, uy=dyl/L, K=3000, nx=-uy*S.lado, ny=ux*S.lado;
+  var A={x:S.a.x-ux*K,y:S.a.y-uy*K}, B={x:S.a.x+ux*K,y:S.a.y+uy*K};
+  o+='<g clip-path="url(#cl-rec)"><polygon points="'+A.x+','+A.y+' '+B.x+','+B.y+' '+(B.x+nx*K)+','+(B.y+ny*K)+' '+(A.x+nx*K)+','+(A.y+ny*K)+'" fill="'+col[1]+'" opacity=".14"/>';
+  o+='<polygon points="'+A.x+','+A.y+' '+B.x+','+B.y+' '+(B.x-nx*K)+','+(B.y-ny*K)+' '+(A.x-nx*K)+','+(A.y-ny*K)+'" fill="'+col[0]+'" opacity=".14"/>';
+  o+='<line x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'" stroke="#e6edf7" stroke-width="2"/>';
+  if(S.fase==='resultado'&&S.ia){var m=S.ia.m; var q0=S.x0,q1=S.x1; function yy(x){return m.my+m.sy*(-(m.b+m.w1*(x-m.mx)/m.sx)/m.w2);}
+    if(Math.abs(m.w2)>1e-6) o+='<line x1="'+S.sx(q0)+'" y1="'+S.sy(yy(q0))+'" x2="'+S.sx(q1)+'" y2="'+S.sy(yy(q1))+'" stroke="#4ade80" stroke-width="2" stroke-dasharray="7 5"/>';
+    else {var xv=m.mx+m.sx*(-m.b/m.w1); o+='<line x1="'+S.sx(xv)+'" y1="'+MT+'" x2="'+S.sx(xv)+'" y2="'+(H-MB)+'" stroke="#4ade80" stroke-width="2" stroke-dasharray="7 5"/>';}}
+  o+='</g>';
+  S.tr.forEach(function(p){var bien=pred(p)===p.c; o+='<circle cx="'+S.sx(p.x)+'" cy="'+S.sy(p.y)+'" r="'+(p.c?4.2:4.2)+'" fill="'+col[p.c]+'" fill-opacity=".9" stroke="'+(bien?'#0b1424':'#fb7185')+'" stroke-width="'+(bien?1:2)+'"/>';});
+  if(S.fase==='resultado') S.te.forEach(function(p){var bien=pred(p)===p.c; o+='<circle cx="'+S.sx(p.x)+'" cy="'+S.sy(p.y)+'" r="2.8" fill="'+col[p.c]+'" fill-opacity=".55" stroke="'+(bien?'none':'#fb7185')+'" stroke-width="1.5"/>';});
+  if(S.fase==='jugar'){[S.a,S.b].forEach(function(h,i){o+='<circle class="cl-h" data-i="'+i+'" cx="'+h.x+'" cy="'+h.y+'" r="10" fill="#38bdf8" fill-opacity=".35" stroke="#38bdf8" stroke-width="2" style="cursor:grab"/>';});}
+  return o+'</svg>';
+}
+function vivo(){
+  var m=medir(S.tr,pred), c=S.c;
+  $('#cl-vivo').innerHTML='Con los puntos que ves, tu recta acierta <b>'+pc(m.acc)+'</b> ('+(S.tr.length-m.fp-m.fn)+' de '+S.tr.length+'). Confunde <b>'+m.fp+'</b> de '+esc(c.c0)+' con '+esc(c.c1)+' y <b>'+m.fn+'</b> de '+esc(c.c1)+' con '+esc(c.c0)+'.';
+}
+function pinta(){
+  var c=S.c, jug=jugados().length;
+  var h='<p class="migas"><a href="../tu-contra-la-ia.html">← Tú contra la IA</a></p><h2>Clasificación <span class="estado publicado">Ronda de práctica</span></h2>';
+  h+='<div class="jg-card"><span class="jg-etq">'+esc(c.sector)+'</span><h2>'+esc(c.titulo)+'</h2><p>'+esc(c.contexto)+'</p>';
+  h+='<p class="jg-tarea"><b>Tu misión:</b> dibuja una recta que separe los <b style="color:#60a5fa">'+esc(c.c0)+'</b> de los <b style="color:#fb923c">'+esc(c.c1)+'</b>. Arrastra los dos círculos azules. La zona naranja es lo que tu recta daría por «'+esc(c.c1)+'».</p>';
+  h+='<p class="jg-datos">Ves <b>'+S.tr.length+'</b> puntos para practicar y la IA se entrena con esos mismos. Después se comparan con <b>'+S.te.length+'</b> puntos que no has visto.</p>';
+  h+='<div class="jg-cv" id="cl-cv"></div>';
+  h+='<p class="jg-leyenda"><span style="background:#60a5fa"></span>'+esc(c.c0)+' &nbsp; <span style="background:#fb923c"></span>'+esc(c.c1)+' &nbsp; <b style="color:#fb7185">○ rojo</b> = punto que tu recta clasifica mal</p>';
+  h+='<p id="cl-vivo" class="jg-datos"></p>';
+  h+='<div class="cl-bts"><button class="jg-btn" id="cl-ok">Comparar con la IA</button> <button class="jg-chip" id="cl-inv" type="button">⇄ Cambiar el lado</button> <button class="jg-chip" id="cl-rei" type="button">↺ Recolocar la recta</button></div></div>';
+  h+='<div id="cl-res"></div>';
+  h+='<p class="jg-nota-p">'+esc(c.nota)+' Fuente: '+esc(c.fuente)+'. Licencia: '+esc(c.licencia)+'</p>';
+  raiz.innerHTML=h; $('#cl-cv').innerHTML=dibuja(); vivo(); enlaza();
+}
+function enlaza(){
+  var svg=$('#cl-svg'); if(!svg) return; var cur=null;
+  function pos(e){var r=svg.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+  svg.addEventListener('pointerdown',function(e){var t=e.target; if(t.classList&&t.classList.contains('cl-h')){cur=+t.getAttribute('data-i'); try{svg.setPointerCapture(e.pointerId);}catch(x){} e.preventDefault();}});
+  svg.addEventListener('pointermove',function(e){if(cur===null) return; var p=pos(e); p.x=Math.max(ML,Math.min(W-MR,p.x)); p.y=Math.max(MT,Math.min(H-MB,p.y)); if(cur===0) S.a=p; else S.b=p; $('#cl-cv').innerHTML=dibuja(); vivo(); enlaza(); cur=cur;});
+  var fin=function(){cur=null;}; svg.addEventListener('pointerup',fin); svg.addEventListener('pointercancel',fin);
+  var ok=$('#cl-ok'); if(ok&&!ok.dataset.e){ok.dataset.e=1; ok.addEventListener('click',comparar);}
+  var inv=$('#cl-inv'); if(inv&&!inv.dataset.e){inv.dataset.e=1; inv.addEventListener('click',function(){S.lado=-S.lado; $('#cl-cv').innerHTML=dibuja(); vivo(); enlaza();});}
+  var rei=$('#cl-rei'); if(rei&&!rei.dataset.e){rei.dataset.e=1; rei.addEventListener('click',function(){var cx=(ML+W-MR)/2,cy=(MT+H-MB)/2,r=Math.min(W-ML-MR,H-MT-MB)*0.3; S.a={x:cx-r,y:cy+r}; S.b={x:cx+r,y:cy-r}; S.lado=1; $('#cl-cv').innerHTML=dibuja(); vivo(); enlaza();});}
+}
+function comparar(){
+  var c=S.c, tr=S.tr, te=S.te; S.fase='resultado';
+  var m=logistica(tr), kn=vecinos(tr,7,m);
+  var mayor=tr.filter(function(p){return p.c===1;}).length*2>=tr.length?1:0;
+  var rj=medir(te,pred), rt=medir(tr,pred), rl=medir(te,m.f), rk=medir(te,kn), rb=medir(te,function(){return mayor;});
+  S.ia={m:m};
+  var den=1-rb.acc, nota=den>0.0001?Math.round(100*Math.max(0,Math.min(1,(rj.acc-rb.acc)/den))):(rj.acc>=1?100:0);
+  var dif=rj.acc-rl.acc, vere=dif>=0.005?'<b class="jg-ok">¡Has ganado a la IA!</b>':(dif>-0.005?'<b>Empate con la IA.</b>':'<b class="jg-ko">Gana la IA.</b>');
+  var cn=[c.c0,c.c1];
+  function fila(t,r,cl){return '<tr'+(cl?' class="'+cl+'"':'')+'><td>'+t+'</td><td class="num">'+pc(r.acc)+'</td><td class="num">'+r.fp+'</td><td class="num">'+r.fn+'</td></tr>';}
+  var h='<div class="jg-card jg-nota"><div class="jg-n"><b>'+nota+'</b><small>nota sobre 100</small></div><div><h3 style="margin:0 0 6px">'+vere+'</h3><p style="margin:0">Tu recta acierta el <b>'+pc(rj.acc)+'</b> de los '+rj.n+' puntos que no habías visto; la IA, el <b>'+pc(rl.acc)+'</b>. La nota mide cuánto mejoras la referencia de decir siempre «'+esc(cn[mayor])+'» ('+pc(rb.acc)+').</p></div></div>';
+  h+='<div class="jg-card"><h3>Marcador con los '+rj.n+' puntos de prueba</h3><div class="jg-sc"><table class="jg-tb"><thead><tr><th>Método</th><th>Acierto</th><th>'+esc(c.c0)+' tomados por '+esc(c.c1)+'</th><th>'+esc(c.c1)+' tomados por '+esc(c.c0)+'</th></tr></thead><tbody>'
+    +fila('Referencia: decir siempre «'+esc(cn[mayor])+'»',rb)+fila('<b>Tu recta</b>',rj,'jg-fila-yo')+fila('IA · recta (regresión logística)',rl)+fila('IA · vecinos más cercanos (k = 7)',rk)+'</tbody></table></div>'
+    +'<p class="jg-nota-p">La línea verde discontinua del gráfico es la recta de la IA. Los puntos pequeños son los de prueba; con borde rojo, los que tu recta clasifica mal.</p></div>';
+  var v=[],q=[];
+  v.push('Con los puntos que veías tu recta acertaba el '+pc(rt.acc)+' y con los que no veías, el '+pc(rj.acc)+(rj.acc<rt.acc-0.03?'. Esa caída es normal: una recta ajustada a unos puntos no siempre sirve igual con otros.':'.'));
+  if(rb.acc>=0.9) q.push('La referencia de decir siempre «'+esc(cn[mayor])+'» ya acierta el '+pc(rb.acc)+' sin mirar nada: casi todos los puntos son de esa clase. Por eso el acierto solo no basta; mira cuántos «'+esc(c.c1)+'» tomas por «'+esc(c.c0)+'» ('+rj.fn+').');
+  if(rl.acc-rb.acc<0.05) q.push('Con estas dos medidas casi no se puede separar nada: ni la IA mejora mucho la referencia. A veces los datos no alcanzan, y saberlo también es un resultado.');
+  if(rk.acc>rl.acc+0.03) q.push('Los vecinos más cercanos ('+pc(rk.acc)+') mejoran a la recta ('+pc(rl.acc)+'): la frontera real no es recta. Una recta tiene un límite.');
+  if(rj.fn>rj.fp*2&&rj.fn>3) q.push('Tu recta deja pasar muchos «'+esc(c.c1)+'» como «'+esc(c.c0)+'» ('+rj.fn+'). Si fallar en ese sentido es lo más grave, conviene mover la recta aunque suba el otro error.');
+  if(rj.fp>rj.fn*2&&rj.fp>3) q.push('Tu recta da por «'+esc(c.c1)+'» muchos «'+esc(c.c0)+'» ('+rj.fp+'): son falsas alarmas.');
+  if(dif>=0.005) v.push('Tu recta supera a la de la IA, pero con '+rj.n+' puntos de prueba una diferencia pequeña puede ser casualidad.');
+  if(!q.length) q.push('Cuanto más se solapan las dos nubes, más errores son inevitables, sea quien sea el que trace la recta.');
+  h+='<div class="jg-card"><div class="jg-val"><div><h4>Lo que ha pasado</h4><ul>'+v.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div><div><h4>Qué mirar</h4><ul>'+q.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div></div>'
+    +'<p class="jg-nota-p">Repasa en los proyectos de clasificación: <a href="../proyectos/clasificacion-basico.html">básico</a> · <a href="../proyectos/clasificacion-medio.html">medio</a> · <a href="../proyectos/clasificacion-avanzado.html">avanzado</a>.</p>'
+    +'<p><button class="jg-btn" id="cl-otro">Otro caso →</button></p></div>';
+  $('#cl-res').innerHTML=h; $('#cl-cv').innerHTML=dibuja(); vivo(); marca(c.id);
+  var b=$('#cl-ok'); if(b) b.disabled=true; var iv=$('#cl-inv'); if(iv) iv.disabled=true; var rr=$('#cl-rei'); if(rr) rr.disabled=true;
+  $('#cl-otro').addEventListener('click',function(){ if(history.replaceState) history.replaceState(null,'',location.pathname); nuevaRonda(); window.scrollTo(0,0); });
+  $('#cl-res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+nuevaRonda();
+})();
 """
 
 JUEGO_JS = r"""
@@ -2171,7 +2322,7 @@ class Sitio:
         stats = ('<p class="stats-cab">'
                  f'<span><b>{len(self.proyectos)}</b> proyectos</span>'
                  f'<span><b>{n_guias}</b> con guía completa</span>'
-                 f'<span><b>{len(self.casos_juego()) if hasattr(self, "casos_juego") else 0}</b> casos reales en el juego</span></p>')
+                 f'<span><b>{(len(self.casos_juego()) + len(self.casos_clas())) if hasattr(self, "casos_juego") else 0}</b> casos reales en el juego</span></p>')
         lema = f'<p class="lema">{esc(self.lema)}</p>' if self.lema else ""
         sub = f'<p class="subtitulo">{esc(self.subtitulo)}</p>' if self.subtitulo else ""
         autor = f'<p class="autor">por <b>{esc(self.autor)}</b></p>' if self.autor else ""
@@ -2747,6 +2898,8 @@ class Sitio:
         fc = []
         for c in sorted(self.casos_juego(), key=lambda c: c["titulo"]):
             fc.append(fila(c["id"], c["fuente"], f'<a href="tu-contra-la-ia.html#catalogo">{esc(c["titulo"])}</a>', "", c.get("licencia", "")))
+        for c in sorted(self.casos_clas(), key=lambda c: c["titulo"]):
+            fc.append(fila("clas-" + c["id"], c["fuente"], f'<a href="tu-contra-la-ia.html#catalogo">{esc(c["titulo"])}</a>', "", c.get("licencia", "")))
         cab = "<thead><tr><th>Conjunto de datos</th><th>Se usa en</th><th>Fuente</th><th>Licencia</th><th>Estado</th></tr></thead>"
         n_ok = sum(1 for k, v in lic.items() if isinstance(v, dict) and v.get("comprobada"))
         total = len(fp) + len(fc)
@@ -2872,7 +3025,7 @@ class Sitio:
         n_guias = sum(1 for p in proyectos if self._tiene_guia(self.ayudas.get(p["id"])))
         n_pasos = sum(len(p.get("pasos", [])) for p in proyectos if self._tiene_guia(self.ayudas.get(p["id"])))
         try:
-            n_casos = len(self.casos_juego())
+            n_casos = len(self.casos_juego()) + len(self.casos_clas())
         except Exception:
             n_casos = 0
         primero = next((p for p in proyectos if self._tiene_guia(self.ayudas.get(p["id"]))), proyectos[0] if proyectos else None)
@@ -3435,7 +3588,7 @@ class Sitio:
                          f'<td class="num">{c["r"]:+.2f}<small>{fuerza(c["r"])}</small></td><td class="bts">{bt}</td></tr>')
         chips = ('<button type="button" class="jg-chip on" data-s="">Todos</button>'
                  + "".join(f'<button type="button" class="jg-chip" data-s="{esc(x)}">{esc(x)}</button>' for x in sectores))
-        pend = ("".join(f'<li><b>{n}</b> <span class="est est-planificado">Planificado</span></li>' for n in ("Clasificación", "Redes neuronales", "Experto")))
+        pend = ("".join(f'<li><b>{n}</b> <span class="est est-planificado">Planificado</span></li>' for n in (("Redes neuronales", "Experto") if self.casos_clas() else ("Clasificación", "Redes neuronales", "Experto"))))
         js = ('<script>(function(){var N=' + str(len(casos)) + ';var c=document.querySelectorAll(".jg-chip"),f=document.querySelectorAll(".jg-tabla tbody tr");'
               'c.forEach(function(b){b.addEventListener("click",function(){c.forEach(function(x){x.classList.remove("on")});b.classList.add("on");'
               'var s=b.getAttribute("data-s");f.forEach(function(r){r.style.display=(!s||r.getAttribute("data-sector")===s)?"":"none"})})});'
@@ -3458,7 +3611,50 @@ class Sitio:
                 f'<div class="jg-chips">{chips}</div>'
                 '<div class="jg-tabla"><table><thead><tr><th>Caso</th><th>Dificultad</th><th>Sector</th><th>Datos</th><th>Relación (r)</th><th>Jugar en</th></tr></thead>'
                 f'<tbody>{"".join(filas)}</tbody></table></div>'
+                + self.catalogo_clas() +
                 f'<h3 class="jg-h3">Otras familias</h3><ul class="ar-lista">{pend}</ul>' + js)
+
+    def casos_clas(self):
+        f = RAIZ / "casos_clasificacion.json"
+        if not f.exists():
+            return []
+        out = []
+        for c in json.loads(f.read_text(encoding="utf-8")):
+            d = RAIZ / f"clas--{c['id']}.json"
+            if d.exists():
+                D = json.loads(d.read_text(encoding="utf-8"))
+                n = len(D["c"]); pos = sum(D["c"]) / n
+                out.append(dict(c, src=f"../juego/clas-{c['id']}.json", n=n, base=round(max(pos, 1 - pos), 3)))
+        return out
+
+    def catalogo_clas(self):
+        casos = self.casos_clas()
+        if not casos:
+            return ""
+        sectores = sorted({c["sector"] for c in casos})
+        filas = []
+        for c in sorted(casos, key=lambda c: (c.get("dif", 2), c["titulo"])):
+            d = c.get("dif", 2)
+            filas.append(f'<tr data-sector="{esc(c["sector"])}"><td><b>{esc(c["titulo"])}</b><small>{esc(c["xn"])} · {esc(c["yn"])}</small></td>'
+                         f'<td><span class="jg-dif jgd{d}">{self.DIF_TXT[d]}</span></td><td>{esc(c["sector"])}</td><td class="num">' + f'{c["n"]:,}'.replace(",", ".") + '</td>'
+                         f'<td class="num">{c["base"] * 100:.0f} %</td><td class="bts"><a class="jg-b jg-bc" data-id="{esc(c["id"])}" href="tu-contra-la-ia/clasificacion.html?caso={esc(c["id"])}">Jugar</a></td></tr>')
+        chips = ('<button type="button" class="jg-chip on" data-s="">Todos</button>'
+                 + "".join(f'<button type="button" class="jg-chip" data-s="{esc(x)}">{esc(x)}</button>' for x in sectores))
+        js = ('<script>(function(){var N=' + str(len(casos)) + ';var c=document.querySelectorAll("#cl-chips .jg-chip"),f=document.querySelectorAll("#cl-tabla tbody tr");'
+              'c.forEach(function(b){b.addEventListener("click",function(){c.forEach(function(x){x.classList.remove("on")});b.classList.add("on");'
+              'var s=b.getAttribute("data-s");f.forEach(function(r){r.style.display=(!s||r.getAttribute("data-sector")===s)?"":"none"})})});'
+              'function leer(){try{return JSON.parse(localStorage.getItem("mm-juego:clasificacion:jugados")||"[]")}catch(e){return[]}}'
+              'function pinta(){var j=leer();document.querySelectorAll(".jg-bc").forEach(function(a){var h=j.indexOf(a.getAttribute("data-id"))>=0;a.classList.toggle("hecho",h);a.textContent=h?"✓ Jugar otra vez":"Jugar"});'
+              'var e=document.getElementById("cl-prog");if(e)e.innerHTML="Has jugado <b>"+j.length+"</b> de "+N+" casos"}'
+              'pinta();var r=document.getElementById("cl-reset");if(r)r.addEventListener("click",function(){if(!confirm("¿Borrar tu progreso en clasificación y volver a jugar todos los casos?"))return;'
+              'try{localStorage.removeItem("mm-juego:clasificacion:jugados")}catch(e){}pinta()})})();</script>')
+        return (f'<h3 class="jg-h3">Clasificación <span class="est est-disponible">{len(casos)} casos</span></h3>'
+                '<p class="desc">En cada caso dibujas una recta que separa dos clases con dos medidas, y la IA hace la suya. Se comparan con puntos que no has visto. '
+                'La columna «Referencia» es el acierto de decir siempre la clase más frecuente: si ya es muy alta, el acierto solo engaña.</p>'
+                '<div class="jg-prog"><span id="cl-prog"></span><button type="button" id="cl-reset" class="jg-chip">↺ Empezar de nuevo</button></div>'
+                f'<div class="jg-chips" id="cl-chips">{chips}</div>'
+                '<div class="jg-tabla"><table id="cl-tabla"><thead><tr><th>Caso</th><th>Dificultad</th><th>Sector</th><th>Datos</th><th>Referencia</th><th>Jugar</th></tr></thead>'
+                f'<tbody>{"".join(filas)}</tbody></table></div>' + js)
 
     def paginas_juego(self):
         niveles = [("Regresión", "regresion", "Predecir un número con datos reales: la recta, el error y el rango.", True),
@@ -3470,9 +3666,12 @@ class Sitio:
             subs = [("Básico", "🟢"), ("Medio", "🟡"), ("Avanzado", "🔴")] if clave != "experto" else [("Experto", "⚫")]
             for sub, ico in subs:
                 on = activo and sub in ("Básico", "Medio", "Avanzado")
+                if clave == "clasificacion":
+                    on = bool(self.casos_clas()) and sub == "Básico"
                 titulo = f"{ico} {nombre} · {sub}" if clave != "experto" else f"{ico} Experto"
                 if on:
-                    tarj.append(f'<a class="jg-nivel on" href="tu-contra-la-ia/regresion-{sub.lower().replace(chr(225), chr(97))}.html"><h3>{titulo}</h3><p>{esc(desc)}</p>'
+                    dest = "clasificacion" if clave == "clasificacion" else "regresion-" + sub.lower().replace(chr(225), chr(97))
+                    tarj.append(f'<a class="jg-nivel on" href="tu-contra-la-ia/{dest}.html"><h3>{titulo}</h3><p>{esc(desc)}</p>'
                                 f'<span class="estado publicado">Disponible · juega ahora</span></a>')
                 else:
                     tarj.append(f'<div class="jg-nivel off"><h3>{titulo}</h3><p>{esc(desc)}</p><span class="estado idea">Próximamente</span></div>')
@@ -3496,6 +3695,17 @@ class Sitio:
                        f'<script src="../juego-regresion-{niv}.js" defer></script>')
             self.escribir(f"tu-contra-la-ia/regresion-{niv}.html", self.pagina(f"Tú contra la IA · Regresión {niv}", cuerpo2, "../", "juego",
                           descripcion=f"Ronda de regresión ({niv}) contra la IA con datos reales."))
+        cc = self.casos_clas()
+        if cc:
+            cuerpo3 = ('<div id="jg" class="jg"><noscript><p class="vacio">Este juego necesita JavaScript.</p></noscript></div>'
+                       '<script src="../juego-clasificacion.js" defer></script>')
+            self.escribir("tu-contra-la-ia/clasificacion.html", self.pagina("Tú contra la IA · Clasificación", cuerpo3, "../", "juego",
+                          descripcion="Dibuja una recta que separe dos clases y compárala con la de una IA, con datos reales."))
+            self.escribir("juego-clasificacion.js", JUEGO_CLAS_JS.replace("__CASOS__", json.dumps(cc, ensure_ascii=False)))
+            for c in cc:
+                origen = RAIZ / f"clas--{c['id']}.json"
+                self.copiar(origen, f"juego/clas-{c['id']}.json")
+                self.escribir(f"juego/clas-{c['id']}.js", "window.MMD=window.MMD||{};window.MMD[" + json.dumps(c["id"]) + "]=" + origen.read_text(encoding="utf-8") + ";")
         for c in casos:
             origen = RAIZ / f"juego--{c['id']}.json"
             self.copiar(origen, f"juego/{c['id']}.json")

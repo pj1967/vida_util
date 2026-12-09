@@ -67,3 +67,28 @@ Se abren solo con fundamentos, ruta y al menos un proyecto útil.
 - **Logo:** red 2-3-1 con engranaje en el nodo de salida (hecho).
 - **Nombre:** mantener «Mente Máquina»; renombrar el repositorio (vida_util → mente-maquina) al cerrar clasificación.
 - **Licencias:** README de procedencia por CSV (hecho para 9 conjuntos); pendiente comprobar el resto.
+
+## Añadido el 9-12-2026 (clasificación en «Tú contra la IA», portada y laboratorio)
+
+**Hecho:** juego de clasificación (una ronda de práctica: dibujas una recta, la IA hace la suya y se comparan con puntos de prueba no vistos). 11 casos con datos ya incluidos; 9 más de UCI pendientes de ejecutar `preparar-casos-clasificacion.ipynb` en Colab y subir `clas-uci.zip`. Metadatos en `casos_clasificacion.json`.
+
+**Portada (pendiente, tras los proyectos):**
+- Frase emocional bajo el nombre: «Después de años trabajando en mantenimiento aeronáutico y análisis de datos, decidí construir el material que me habría gustado encontrar en español.»
+- Mini demo rotativa de «Tú contra la IA» entre el logo y el título, con tres casos que se alternan: regresión, clasificación y redes neuronales (las redes, cuando exista esa familia).
+
+**Laboratorio de pruebas (pendiente, tras los proyectos; hacerlo por fases y evaluar cada una):**
+1. Explorar datos: carga CSV/Excel, filas, columnas, tipos, perdidos, duplicados; nube de puntos, histogramas, correlaciones, boxplots.
+2. Limpieza elegida por el usuario: perdidos (eliminar, media, mediana, moda, KNN, interpolación), atípicos (ninguno, IQR, Z-score, Isolation Forest), escalado, variables categóricas.
+3. Elegir problema: regresión, clasificación, clustering, redes neuronales (luego series temporales y anomalías).
+4. División entrenamiento/prueba con deslizador (50/50 a 90/10) y semilla con «probar otra semilla»; modo de división por grupo o por tiempo (necesario para PHM y series).
+5. Modelos: lineal, Ridge, Lasso, ElasticNet, polinómica, Random Forest, boosting, MLP. Tabla R², MAE, RMSE.
+6. «Detective del modelo»: comentario automático (mejora pequeña, coste, mejor opción práctica).
+7. Validación cruzada con desviación; curva de aprendizaje; residuos; predicción frente a real; importancia de variables; radar (precisión, robustez, velocidad, interpretabilidad, coste).
+8. Modo experimento «Romper el modelo» (quitar datos, añadir ruido, atípicos); «Evaluar robustez» repitiendo 100 veces.
+9. Ayudante IA lateral con el contexto del experimento (sin inventar).
+10. Fase de datos nuevos: línea base trivial, estabilidad entre semillas, avisos de calidad (pocas filas, perdidos, constantes, desequilibrio, posible fuga) y lenguaje prudente en las conclusiones.
+
+**Retos (plan en dos fases):**
+- Fase 1: retos cerrados y tabulares, uno de regresión, uno de clasificación y uno de PHM. No alojar sus datos: el usuario los descarga de la plataforma y los carga. Los retos de competición tienen test oculto: reservar un test propio. Ficha de cada reto en la sección Retos (qué se pide, qué funcionó, qué se aprendió, qué falló). PHM: dividir por unidad o motor, no al azar.
+- Fase 2: datos nuevos, con criterios en lugar de puntuación de referencia.
+- «Probé mi laboratorio contra el reto X» es contenido de credibilidad en sí mismo.
