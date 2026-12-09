@@ -211,9 +211,9 @@
   "yd": 1,
   "c0": "semillas Kama",
   "c1": "semillas Canadian",
-  "nota": "Son semillas de dos de las tres variedades del conjunto Seeds.",
-  "fuente": "Seeds, Charytanowicz y otros, UCI nº 236",
-  "licencia": "Pendiente de comprobar en la ficha de UCI antes de cualquier uso comercial; uso educativo con atribución."
+  "nota": "Son 140 semillas, 70 de cada una de dos de las tres variedades del conjunto Seeds.",
+  "fuente": "Seeds, Charytanowicz y otros (2012), UCI nº 236",
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0). DOI 10.24432/C5H30K."
  },
  {
   "id": "pasas-kecimen-besni",
@@ -272,7 +272,7 @@
  {
   "id": "sala-ocupada",
   "sector": "Industria 4.0",
-  "dif": 2,
+  "dif": 1,
   "titulo": "¿Hay alguien en la sala?",
   "contexto": "Un sistema de edificio inteligente mide el CO₂ y la luz de una oficina y quiere saber si está ocupada.",
   "xn": "CO₂",
@@ -283,9 +283,9 @@
   "yd": 0,
   "c0": "sala vacía",
   "c1": "sala ocupada",
-  "nota": "Son medidas cada minuto de una oficina durante varios días; se muestran 500.",
+  "nota": "Son medidas cada minuto de una oficina, 20.560 en total; se muestran 500. Con la luz y el CO₂ casi se separa del todo, pero la referencia de decir «vacía» ya acierta el 79 %.",
   "fuente": "Occupancy Detection, Candanedo y Feldheim (2016), UCI nº 357",
-  "licencia": "Pendiente de comprobar en la ficha de UCI antes de cualquier uso comercial; uso educativo con atribución."
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0). DOI 10.24432/C5X01N."
  },
  {
   "id": "insuficiencia-cardiaca",
