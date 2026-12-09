@@ -3636,21 +3636,32 @@ class Sitio:
     def svg_flujo_hero(f):
         f = f or {"entrada": ["📥", "Datos", "entrada (x)"], "modelo": ["⚙️", "Modelo", "aprende de los datos"],
                   "salida": ["🎯", "Resultado", "salida (y)"]}
-        def caja(x, w, y, h, d, col, grande=False):
-            t = [esc(v) for v in d]
+        import textwrap
+        def caja(x, w, cy, d, col, grande=False):
+            n1 = max(6, int((w - 14) / 7.6)); n2 = max(8, int((w - 14) / 6.0))
+            l1 = textwrap.wrap(d[1], n1, break_long_words=False) or [""]; l2 = textwrap.wrap(d[2], n2, break_long_words=False) or [""]
+            f1 = max(9, min(13, int((w - 10) / (0.62 * max(len(x) for x in l1)))))
+            h = 46 + 17 * len(l1) + 14 * len(l2) + 8
+            y = cy - h // 2
             relleno = "#0f2747" if grande else "#16213a"
             grosor = ' stroke-width="2"' if grande else ""
-            return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{relleno}" stroke="{col}"{grosor}/>'
-                    f'<text x="{x + w // 2}" y="{y + 30}" text-anchor="middle" font-size="26">{t[0]}</text>'
-                    f'<text x="{x + w // 2}" y="{y + 54}" text-anchor="middle" fill="#e6edf7" font-size="13" font-weight="700">{t[1]}</text>'
-                    f'<text x="{x + w // 2}" y="{y + 72}" text-anchor="middle" fill="#9aa8bf" font-size="11">{t[2]}</text>')
-        return ('<svg viewBox="0 0 400 190" role="img" aria-label="Entrada, modelo, salida"><defs>'
+            cx = x + w // 2
+            o = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{relleno}" stroke="{col}"{grosor}/>'
+                 f'<text x="{cx}" y="{y + 30}" text-anchor="middle" font-size="24">{esc(d[0])}</text>')
+            yy = y + 50
+            for ln in l1:
+                o += f'<text x="{cx}" y="{yy}" text-anchor="middle" fill="#e6edf7" font-size="{f1}" font-weight="700">{esc(ln)}</text>'; yy += 17
+            yy -= 3
+            for ln in l2:
+                o += f'<text x="{cx}" y="{yy + 3}" text-anchor="middle" fill="#9aa8bf" font-size="11">{esc(ln)}</text>'; yy += 14
+            return o
+        return ('<svg viewBox="0 0 400 220" role="img" aria-label="Entrada, modelo, salida"><defs>'
                 '<marker id="fh" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#38bdf8"/></marker></defs>'
-                + caja(6, 104, 52, 86, f["entrada"], "#fbbf24")
-                + '<line x1="112" y1="95" x2="150" y2="95" stroke="#38bdf8" stroke-width="2" marker-end="url(#fh)"/>'
-                + caja(152, 96, 38, 114, f["modelo"], "#38bdf8", True)
-                + '<line x1="250" y1="95" x2="288" y2="95" stroke="#38bdf8" stroke-width="2" marker-end="url(#fh)"/>'
-                + caja(290, 104, 52, 86, f["salida"], "#4ade80") + '</svg>')
+                + caja(6, 104, 110, f["entrada"], "#fbbf24")
+                + '<line x1="112" y1="110" x2="150" y2="110" stroke="#38bdf8" stroke-width="2" marker-end="url(#fh)"/>'
+                + caja(152, 96, 110, f["modelo"], "#38bdf8", True)
+                + '<line x1="250" y1="110" x2="288" y2="110" stroke="#38bdf8" stroke-width="2" marker-end="url(#fh)"/>'
+                + caja(290, 104, 110, f["salida"], "#4ade80") + '</svg>')
 
     def resultado_final(self, p, titulo="Si completas este proyecto llegarás a esto", tag="Resultado esperado"):
         f = RAIZ / f"datos--{p['id']}.json"

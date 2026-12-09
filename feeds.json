@@ -3566,14 +3566,14 @@
           "entradas · presión, caudal, temperatura"
         ],
         "modelo": [
-          "🌳",
-          "Árbol",
-          "una regla legible"
+          "📈",
+          "Logística y árboles",
+          "comparan dos formas de decidir"
         ],
         "salida": [
           "🛠️",
-          "Sano o degradado",
-          "salida · estado del enfriador"
+          "Estado de 4 componentes",
+          "salida · enfriador, válvula, bomba y acumulador"
         ]
       },
       "registros": "2.205 ciclos reales · UCI",
@@ -4607,19 +4607,19 @@
       "metodo": "Pipeline (imputación, escalado, selección de 20 sensores) con regresión logística, Random Forest y Gradient Boosting, validado entrenando con el 70 % más antiguo y probando con el 30 % más reciente.",
       "flujo": {
         "entrada": [
-          "🌡️",
-          "17 sensores",
-          "entradas · presión, caudal, temperatura"
+          "🔬",
+          "590 sensores",
+          "entradas · medidas anónimas del proceso"
         ],
         "modelo": [
-          "🌳",
-          "Árbol",
-          "una regla legible"
+          "🌲",
+          "Random Forest",
+          "con 20 sensores elegidos"
         ],
         "salida": [
-          "🛠️",
-          "Sano o degradado",
-          "salida · estado del enfriador"
+          "⚠️",
+          "Lote falla o no",
+          "salida · prueba final"
         ]
       },
       "registros": "1.567 lotes reales · UCI",
