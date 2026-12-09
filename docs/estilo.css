@@ -620,4 +620,6 @@ table.glosa td:first-child{width:42%;font-family:ui-monospace,Menlo,Consolas,mon
 .jg-pasos{counter-reset:p;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .jg-pasos li{counter-increment:p;background:var(--superficie);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;font-size:.92rem}
 .jg-pasos li:before{content:counter(p);display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:rgba(56,189,248,.18);color:var(--acento);font-weight:700;margin-right:8px}
+.cl-svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}.cl-bts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.jg-fila-yo td{background:rgba(56,189,248,.10)}.jg-tb td.num{text-align:right;font-family:monospace}
 @media(max-width:640px){.jg-val{grid-template-columns:1fr}.jg-nota{flex-direction:column;text-align:center}}
