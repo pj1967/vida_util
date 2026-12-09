@@ -175,9 +175,21 @@
  },
  "linea-base-anomalias": {
   "fuente": "Datos públicos de rodamientos (por ejemplo, Case Western Reserve University)",
-  "licencia": "",
+  "licencia": "No se indican condiciones de uso ni licencia en las páginas del Bearing Data Center que se han revisado (09/12/2026). Uso educativo con atribución completa y citando el centro de datos; pendiente de aclarar con la fuente antes de cualquier uso comercial.",
   "comprobada": false,
-  "fecha": ""
+  "fecha": "2026-12-09",
+  "nombre": "Bearing Data Center (Case Western Reserve University)",
+  "autores": "Case Western Reserve University Bearing Data Center",
+  "anio": 2015,
+  "fuente_origen": "Case Western Reserve University Bearing Data Center",
+  "url": "https://engineering.case.edu/bearingdatacenter",
+  "referencia": "Case Western Reserve University Bearing Data Center. Smith, W. A. y Randall, R. B. (2015). Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study. Mechanical Systems and Signal Processing, 64-65, 100-131.",
+  "doi": "No indicado en la web de origen",
+  "licencia_url": "",
+  "descripcion": "Vibraciones de un motor de 2 hp medidas con acelerómetros en el lado del motor y del ventilador, con rodamientos sanos y con fallos introducidos en la pista interior, en la bola y en la pista exterior (diámetros de defecto de 0,007, 0,014 y 0,021 pulgadas), con cargas de 0 a 3 hp.",
+  "modificaciones_origen": "Archivos .mat de MATLAB, uno por condición, con señales de unas 120.000 muestras a 12.000 muestras por segundo.",
+  "modificaciones": "Se descargan 40 archivos .mat (97 a 100, 105 a 108, 118 a 121, 130 a 133, 169 a 172, 185 a 188, 197 a 200, 209 a 212, 222 a 225 y 234 a 237). De cada señal del lado del motor se hacen ventanas de 2.048 muestras (0,17 s) sin solapar y de cada una se calculan 12 medidas (RMS, pico, pico a pico, curtosis, asimetría, factores de cresta, forma e impulso y energía en cuatro bandas de frecuencia), más el RMS del sensor del ventilador. Se guarda un CSV con el archivo de origen, el estado, el diámetro del defecto y la carga. Las señales originales no se redistribuyen.",
+  "uso": "Prácticas de detección de anomalías con vibraciones: entrenar solo con datos sanos y validar por archivos."
  },
  "fallos-semiconductores": {
   "fuente": "SECOM (UCI)",

@@ -3661,8 +3661,8 @@
           },
           {
             "k": "datos",
-            "e": "cumple",
-            "n": ""
+            "e": "parcial",
+            "n": "Falta la nota de licencia."
           },
           {
             "k": "preparacion",
@@ -3869,8 +3869,8 @@
           },
           {
             "k": "datos",
-            "e": "parcial",
-            "n": "Falta la nota de licencia."
+            "e": "cumple",
+            "n": ""
           },
           {
             "k": "preparacion",
@@ -4078,8 +4078,8 @@
           },
           {
             "k": "datos",
-            "e": "cumple",
-            "n": ""
+            "e": "parcial",
+            "n": "Falta la nota de licencia."
           },
           {
             "k": "preparacion",
@@ -4141,11 +4141,11 @@
     },
     {
       "id": "actividad-movil",
-      "titulo": "Reconocer actividades con sensores de un móvil",
+      "titulo": "Reconocer actividades con los sensores de un móvil",
       "estado": "proximo",
       "area": "IA",
       "tipo": "Clasificación",
-      "tecnica": "Gradient boosting y validación por persona",
+      "tecnica": "Random Forest y validación por personas",
       "descripcion": "Reconocer seis actividades humanas con los sensores de un móvil y aprender a validar por personas para no engañarse con un reparto al azar.",
       "dataset": {
         "nombre": "Human Activity Recognition Using Smartphones (UCI nº 240), Reyes-Ortiz, Anguita, Ghio, Oneto y Parra (2013)",
@@ -4350,30 +4350,32 @@
     },
     {
       "id": "linea-base-anomalias",
-      "titulo": "Máquina sana frente a anómala",
-      "estado": "idea",
+      "titulo": "Rodamientos: detectar averías con solo datos sanos",
+      "estado": "proximo",
       "nivel": "avanzado",
       "area": "mantenimiento",
-      "descripcion": "Aprender cómo se comporta una máquina sana y avisar cuando se aleja de ello.",
+      "descripcion": "Aprender cómo vibra un rodamiento sano y avisar cuando algo se aleja, sin haber visto averías, y comprobar que el umbral aguanta con archivos nuevos.",
       "dataset": {
-        "nombre": "Datos públicos de rodamientos (por ejemplo, Case Western Reserve University)",
+        "nombre": "Bearing Data Center, Case Western Reserve University (40 archivos de vibración del lado del motor)",
         "url": "https://engineering.case.edu/bearingdatacenter",
-        "verificado": false
+        "verificado": true
       },
-      "objetivo": "Aprender qué es «normal» para una máquina sana y detectar desviaciones sin necesitar ejemplos de averías.",
-      "datos": "Vibraciones de rodamientos sanos y con fallos, medidas en banco de pruebas.",
+      "objetivo": "Aprender qué es normal en un rodamiento sano y detectar desviaciones sin ejemplos de avería, y entender que lo difícil es fijar el umbral y validar con archivos no vistos.",
+      "datos": "2.421 ventanas de 0,17 segundos de vibración de un motor de laboratorio (12 medidas por ventana): 296 de rodamientos sanos y 2.125 con fallo en la bola, en la pista interior o en la exterior, con tres tamaños de defecto y cargas de 0 a 3 hp.",
       "herramientas": [
         "Python",
         "pandas",
-        "SciPy",
+        "matplotlib",
         "scikit-learn"
       ],
-      "metodo": "Extraer características de la señal (energía, picos, frecuencias) y entrenar un detector de anomalías solo con datos sanos.",
-      "metrica": "Tasa de detección y falsas alarmas.",
-      "resultados": "Pendiente.",
-      "limitaciones": "Datos de banco de pruebas, no de máquinas en servicio.",
-      "codigo": "",
-      "entrega": {},
+      "metodo": "Una regla sencilla sobre el RMS y tres detectores (distancia de Mahalanobis, Isolation Forest y One-Class SVM) entrenados solo con tres archivos sanos, con el umbral en el 1 % más raro del entrenamiento; validación dejando fuera archivos y diámetros de defecto, y comparación con un Random Forest supervisado.",
+      "metrica": "AUC, falsas alarmas (sanas con alarma) y fallos detectados, frente a la referencia de decir siempre «anomalía» (97,3 % de acierto, 100 % de falsas alarmas).",
+      "resultados": "Cuatro medidas separan sano y fallo con AUC 1,0, y una regla sobre el RMS da 0 % de falsas alarmas y detecta el 99,3 % de los fallos. Los tres detectores tienen AUC 1,0, pero con el mismo criterio de umbral dan falsas alarmas del 71 % (Mahalanobis), 1,7 % (Isolation Forest) y 93 % (One-Class SVM). Si se deja fuera el archivo de 0 hp al entrenar, Mahalanobis y el SVM dan 100 % de falsas alarmas. Se detectan los fallos de las nueve combinaciones de tipo y diámetro. Con un tamaño de defecto nuevo, el tipo de fallo se acierta solo el 31 % al 33 %, aunque sano o dañado se distingue en el 99 % al 100 %. Repartiendo ventanas al azar un clasificador parece acertar el 99,5 %; por archivos, el 91,5 %.",
+      "limitaciones": "Datos de un banco de pruebas, con fallos grandes fabricados a propósito y sin ruido de una máquina en servicio. Solo hay un archivo sano de prueba (59 ventanas) y tres de entrenamiento. Las ventanas de un mismo archivo se parecen mucho. El umbral depende de las cargas vistas al entrenar. Las páginas del centro de datos no indican licencia, así que se usa con fines educativos y citando la fuente.",
+      "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+      "entrega": {
+        "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb"
+      },
       "noticias_palabras": [
         "anomaly detection",
         "detección de anomalías",
@@ -4383,7 +4385,7 @@
         "rodamiento"
       ],
       "tipo": "Anomalías",
-      "tecnica": "Detección de anomalías",
+      "tecnica": "Detección de anomalías: Isolation Forest, Mahalanobis y One-Class SVM",
       "esquema": [
         "Cargar señales de rodamientos sanos.",
         "Extraer características (energía, picos, frecuencias).",
@@ -4392,16 +4394,179 @@
         "Anotar límites."
       ],
       "bloque": "clasificacion",
-      "tiempo": "2 h",
-      "dificultad": 2
+      "tiempo": "2 h 30 min",
+      "dificultad": 3,
+      "csv": "rodamientos-cwru.csv",
+      "flujo": {
+        "entrada": [
+          "📳",
+          "12 medidas",
+          "entradas · vibración de un rodamiento"
+        ],
+        "modelo": [
+          "🌲",
+          "Isolation Forest",
+          "aprende lo normal"
+        ],
+        "salida": [
+          "🚨",
+          "Alarma",
+          "salida · normal o anómalo"
+        ]
+      },
+      "registros": "2.421 ventanas · 40 archivos · CWRU",
+      "conclusion": "Con estos datos detectar un fallo es casi trivial; lo difícil es fijar el umbral con datos sanos de todas las condiciones de trabajo y validar con archivos no vistos. Diagnosticar el tipo de fallo con un defecto de tamaño nuevo no funciona, y son datos de laboratorio que no se pueden trasladar tal cual a una máquina real.",
+      "graficos_texto": [],
+      "pasos": [
+        {
+          "titulo": "Avisar de que un rodamiento falla sin haber visto fallos",
+          "que": "Entender cómo se avisa de una avería sin haber visto averías.",
+          "como": "Explicación sin código: rodamientos, vibraciones y detección de anomalías.",
+          "porque": "En la vida real las averías son escasas y cada una es distinta.",
+          "para": "Llegar al código sabiendo qué esperar."
+        },
+        {
+          "titulo": "Cargar las vibraciones de los rodamientos",
+          "que": "Cargar las 2.421 ventanas y ver cuántas hay de cada estado.",
+          "como": "pd.read_csv, value_counts, groupby y assert.",
+          "porque": "Hay pocas ventanas sanas y hay que saberlo.",
+          "para": "40 archivos, 296 ventanas sanas, 0 vacíos."
+        },
+        {
+          "titulo": "Explorar: cómo vibra un rodamiento sano y uno dañado",
+          "que": "Ver cómo vibra cada estado.",
+          "como": "groupby y diagramas de caja.",
+          "porque": "Para anticipar qué será fácil y qué difícil.",
+          "para": "Un fallo vibra de 2 a 9 veces más y concentra la energía a 2–4 kHz."
+        },
+        {
+          "titulo": "Separar entrenamiento y prueba, y fijar la referencia",
+          "que": "Entrenar solo con sanos y fijar la prueba.",
+          "como": "isin por archivo y un assert.",
+          "porque": "El modelo no debe ver fallos ni el archivo de prueba.",
+          "para": "237 ventanas de entrenamiento, 2.184 de prueba; referencia tonta 97,3 %."
+        },
+        {
+          "titulo": "Qué medidas separan sano y fallo, y una regla sencilla",
+          "que": "Ver qué medidas separan sano y fallo y probar una regla sencilla.",
+          "como": "roc_auc_score y media sana más 3 desviaciones.",
+          "porque": "Un modelo complejo tiene que superar una referencia simple.",
+          "para": "Cuatro medidas con AUC 1,0; la regla del RMS da 0 % de falsas alarmas y 99,3 % de fallos."
+        },
+        {
+          "titulo": "Tres detectores de anomalías y el umbral",
+          "que": "Probar tres detectores con el umbral del 1 % más raro.",
+          "como": "Mahalanobis, Isolation Forest y One-Class SVM.",
+          "porque": "Un AUC perfecto no dice si el umbral sirve.",
+          "para": "Falsas alarmas: 71 %, 1,7 % y 93 %."
+        },
+        {
+          "titulo": "Qué pasa con un archivo sano que no se ha visto",
+          "que": "Probar el umbral con un archivo sano no visto.",
+          "como": "Dejar fuera cada archivo sano de entrenamiento.",
+          "porque": "En la vida real aparecerán condiciones nuevas.",
+          "para": "Sin el archivo de 0 hp, dos detectores dan 100 % de falsas alarmas."
+        },
+        {
+          "titulo": "Qué fallos pequeños se detectan",
+          "que": "Ver qué fallos pequeños se detectan.",
+          "como": "groupby por tipo y diámetro del defecto.",
+          "porque": "Saber hasta dónde llega el detector.",
+          "para": "100 % de las nueve combinaciones, incluso con vibración ×1,4."
+        },
+        {
+          "titulo": "Detectar frente a diagnosticar, y reparto al azar frente a por archivos",
+          "que": "Comparar detectar con diagnosticar y el reparto al azar con por archivos.",
+          "como": "StratifiedKFold, GroupKFold y un Random Forest.",
+          "porque": "Las ventanas del mismo archivo se parecen mucho.",
+          "para": "99,5 % al azar frente a 91,5 % por archivos; tipo con defecto nuevo 31 % a 33 %."
+        },
+        {
+          "titulo": "Un ejemplo concreto y resumen en cinco frases",
+          "que": "Ver un ejemplo y escribir el resumen.",
+          "como": "score_samples y el umbral.",
+          "porque": "Cerrar con los límites.",
+          "para": "Ventana sana 0,555; fallo más difícil 0,646; umbral 0,629."
+        }
+      ],
+      "validacion": {
+        "revisado": "2026-12-06",
+        "puntos": [
+          {
+            "k": "problema",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "datos",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "preparacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "metodo",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "referencia",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "separacion",
+            "e": "cumple",
+            "n": "El archivo sano de prueba (100) y los de fallo no aparecen en el entrenamiento, comprobado con un assert."
+          },
+          {
+            "k": "fugas",
+            "e": "cumple",
+            "n": "El detector se entrena solo con tres archivos sanos y se prueba con otro archivo sano y con los archivos de fallo; validación por archivos y comparación con el reparto al azar."
+          },
+          {
+            "k": "metricas",
+            "e": "parcial",
+            "n": ""
+          },
+          {
+            "k": "comparacion",
+            "e": "cumple",
+            "n": "Regla sencilla sobre el RMS, tres detectores y un clasificador supervisado, con reparto al azar frente a por archivos."
+          },
+          {
+            "k": "interpretacion",
+            "e": "cumple",
+            "n": ""
+          },
+          {
+            "k": "limitaciones",
+            "e": "cumple",
+            "n": "Dice que es un banco de pruebas, que solo hay un archivo sano de prueba, que los fallos son grandes y que el umbral depende de las cargas vistas."
+          },
+          {
+            "k": "reproducibilidad",
+            "e": "parcial",
+            "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+          },
+          {
+            "k": "aplicacion",
+            "e": "cumple",
+            "n": "El paso final explica qué faltaría para usarlo en un caso real."
+          }
+        ]
+      }
     },
     {
       "id": "fallos-semiconductores",
-      "titulo": "Fallos en fabricación de semiconductores",
+      "titulo": "Fallos en fabricación de semiconductores (590 sensores)",
       "estado": "proximo",
       "area": "ingeniería",
       "tipo": "Clasificación",
-      "tecnica": "Selección de variables y clases desequilibradas",
+      "tecnica": "Regresión logística, Random Forest y Gradient Boosting con selección de sensores",
       "descripcion": "Intentar anticipar qué lotes de chips fallarán a partir de 590 sensores, y aprender a no engañarse: selección de variables sin fugas, validación por fechas e incertidumbre.",
       "dataset": {
         "nombre": "SECOM (UCI nº 179), McCann y Johnston (2008)",

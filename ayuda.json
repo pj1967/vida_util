@@ -62061,5 +62061,3445 @@
     ]
    }
   }
+ },
+ "linea-base-anomalias": {
+  "1": {
+   "titulo": "Avisar de que un rodamiento falla sin haber visto fallos",
+   "fuente": "Presentación del proyecto · sin código en este paso",
+   "intro": "En una máquina real casi todo el tiempo está sana y las averías son raras. Por eso este proyecto parte de una idea distinta: aprender cómo vibra un rodamiento sano y dar la alarma cuando algo se aleja de ello, sin haber visto nunca una avería.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema: ¿se puede avisar sin ejemplos de avería?"
+    },
+    {
+     "t": "p",
+     "x": "Un rodamiento es la pieza que deja girar un eje con poco rozamiento. Cuando se daña, vibra de otra manera. Con un acelerómetro (un sensor que mide vibraciones) se puede escuchar esa vibración. El problema es que de averías suele haber muy pocos ejemplos y, además, cada avería es distinta."
+    },
+    {
+     "t": "p",
+     "x": "La alternativa es la detección de anomalías: se enseña al modelo solo cómo es lo normal y se le pide que avise de todo lo que se parezca poco a ello. Usaremos los datos del Bearing Data Center de la Case Western Reserve University: un motor de laboratorio con rodamientos sanos y con fallos fabricados a propósito. Son 40 archivos que, cortados en ventanas de 0,17 segundos, dan 2.421 ventanas; 296 son sanas."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Estado",
+      "Ventanas"
+     ],
+     "filas": [
+      [
+       "pista_interior",
+       "709"
+      ],
+      [
+       "bola",
+       "708"
+      ],
+      [
+       "pista_exterior",
+       "708"
+      ],
+      [
+       "normal (sano)",
+       "296"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "2. La idea clave: la dificultad no está donde se espera"
+    },
+    {
+     "t": "p",
+     "x": "Veremos que detectar un fallo es casi trivial con estos datos: una sola medida, el RMS (la intensidad de la vibración), ya separa sano de dañado. Lo difícil es otra cosa: elegir a partir de qué valor se da la alarma (el umbral) para que no salte con rodamientos sanos, y comprobarlo con archivos que el modelo no ha visto."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🎯 Qué hacemos",
+       "x": "Aprender cómo vibra un rodamiento sano y avisar cuando algo se aleja."
+      },
+      {
+       "t": "🔧 Cómo",
+       "x": "Una regla sencilla sobre el RMS, Mahalanobis, Isolation Forest y One-Class SVM."
+      },
+      {
+       "t": "💡 Por qué",
+       "x": "Las averías reales son escasas y cada una es distinta."
+      },
+      {
+       "t": "✅ Para qué",
+       "x": "Aprender a fijar umbrales y a validar por archivos."
+      }
+     ]
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Datos de laboratorio",
+     "x": "Son fallos grandes, fabricados en un banco de pruebas, sin ruido de una máquina en servicio. En una máquina real todo es más difícil y los resultados no se pueden trasladar tal cual."
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Licencia",
+     "x": "Las páginas del Bearing Data Center no indican condiciones de uso ni licencia. Se usan con fines educativos, citando al centro de datos, y habría que aclararlo antes de cualquier uso comercial."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Ideas nuevas en este proyecto",
+     "x": "Entrenar solo con datos sanos; umbral elegido con el 1 % más raro del entrenamiento; falsas alarmas frente a fallos detectados; dejar fuera archivos enteros; diferencia entre detectar y diagnosticar."
+    },
+    {
+     "t": "sec",
+     "x": "3. El plan de los diez pasos"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pasos",
+      "Qué haremos"
+     ],
+     "filas": [
+      [
+       "2 y 3",
+       "Cargar las ventanas y ver cómo vibra cada estado."
+      ],
+      [
+       "4",
+       "Separar entrenamiento (solo sano) y prueba, y fijar la referencia."
+      ],
+      [
+       "5",
+       "Qué medidas separan sano y fallo, y una regla sencilla."
+      ],
+      [
+       "6",
+       "Tres detectores de anomalías y el umbral."
+      ],
+      [
+       "7",
+       "Qué pasa con un archivo sano que no se ha visto."
+      ],
+      [
+       "8",
+       "Qué fallos pequeños se detectan."
+      ],
+      [
+       "9",
+       "Detectar frente a diagnosticar, y reparto al azar frente a por archivos."
+      ],
+      [
+       "10",
+       "Margen real, ejemplo y resumen en cinco frases."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "nota",
+     "titulo": "Gráficos",
+     "x": "Cada paso incluye gráficos con una tabla que explica qué se ve, cómo se lee, qué significa que salga bien o mal y para qué sirve."
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es un rodamiento?",
+      "ok": "La pieza que deja girar un eje con poco rozamiento",
+      "mal": [
+       "Un sensor",
+       "Un tipo de motor",
+       "Un programa"
+      ],
+      "exp": "Si se daña, vibra distinto."
+     },
+     {
+      "q": "¿Qué mide un acelerómetro?",
+      "ok": "Vibraciones",
+      "mal": [
+       "La temperatura",
+       "El sonido de la voz",
+       "La presión"
+      ],
+      "exp": "Aquí, las del motor."
+     },
+     {
+      "q": "¿Qué es la detección de anomalías?",
+      "ok": "Aprender lo normal y avisar de lo que se aleja",
+      "mal": [
+       "Aprender solo las averías",
+       "Borrar datos",
+       "Dibujar gráficos"
+      ],
+      "exp": "No hace falta haber visto averías."
+     },
+     {
+      "q": "¿Por qué suele ser difícil tener ejemplos de avería?",
+      "ok": "Porque son raras y cada una es distinta",
+      "mal": [
+       "Porque son baratas",
+       "Porque no vibran",
+       "Porque no existen"
+      ],
+      "exp": "Casi todo el tiempo la máquina está sana."
+     },
+     {
+      "q": "¿Cuántas ventanas hay en el conjunto?",
+      "ok": "2.421",
+      "mal": [
+       "296",
+       "40",
+       "709"
+      ],
+      "exp": "De 40 archivos."
+     },
+     {
+      "q": "¿Cuántas son de rodamientos sanos?",
+      "ok": "296",
+      "mal": [
+       "709",
+       "2.421",
+       "40"
+      ],
+      "exp": "El resto tiene fallo."
+     },
+     {
+      "q": "¿Cuántos tipos de fallo hay?",
+      "ok": "Tres: bola, pista interior y pista exterior",
+      "mal": [
+       "Uno",
+       "Diez",
+       "Ninguno"
+      ],
+      "exp": "Con tres tamaños de defecto."
+     },
+     {
+      "q": "¿De dónde vienen los datos?",
+      "ok": "De un banco de pruebas de la Case Western Reserve University",
+      "mal": [
+       "De aviones",
+       "De una fábrica real",
+       "De móviles"
+      ],
+      "exp": "Fallos fabricados a propósito."
+     },
+     {
+      "q": "¿Qué es el umbral?",
+      "ok": "El valor a partir del cual se da la alarma",
+      "mal": [
+       "Un tipo de fallo",
+       "Un archivo",
+       "Un gráfico"
+      ],
+      "exp": "Es la parte difícil."
+     },
+     {
+      "q": "¿Qué advertencia hay sobre la licencia?",
+      "ok": "No indican condiciones de uso; se usa solo con fines educativos",
+      "mal": [
+       "Es CC BY",
+       "Es de pago",
+       "Es privado"
+      ],
+      "exp": "Hay que aclararlo antes de monetizar."
+     },
+     {
+      "q": "¿Qué limitación tiene el conjunto?",
+      "ok": "Son datos de laboratorio, no de una máquina en servicio",
+      "mal": [
+       "Es muy pequeño",
+       "Tiene errores",
+       "No tiene sanos"
+      ],
+      "exp": "Sin el ruido de un caso real."
+     },
+     {
+      "q": "¿Cuántos pasos tiene el proyecto?",
+      "ok": "Diez",
+      "mal": [
+       "Tres",
+       "Cinco",
+       "Veinte"
+      ],
+      "exp": "Del problema a la conclusión."
+     }
+    ]
+   },
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…"
+  },
+  "2": {
+   "titulo": "Cargar las vibraciones de los rodamientos",
+   "fuente": "Cuaderno de Colab · Rodamientos: detectar averías con solo datos sanos (CWRU)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cargar las 2.421 ventanas y ver cuántas hay de cada estado y de cada archivo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, value_counts, groupby y un assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Hay que saber cuántos datos sanos hay."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de datos limpios y entender el desequilibrio."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Comprobación",
+        "Resultado"
+       ],
+       "filas": [
+        [
+         "Filas y columnas",
+         "2.421 × 19"
+        ],
+        [
+         "Valores vacíos y filas repetidas",
+         "0 y 0"
+        ],
+        [
+         "Archivos originales",
+         "40"
+        ],
+        [
+         "Ventanas por archivo",
+         "de 59 a 119"
+        ],
+        [
+         "Medidas por ventana",
+         "12"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Cada fila es un trocito de vibración de 0,17 segundos y las 12 medidas lo resumen: cuánta vibración hay, si hay golpes o picos y en qué frecuencias se concentra la energía. Hay muchas menos ventanas sanas (296) que dañadas (unas 708 por tipo)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Ventanas de un mismo archivo",
+       "x": "Las ventanas de un mismo archivo son trozos de una sola grabación, así que se parecen mucho. Por eso más adelante se separará por archivos y no por ventanas."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/rodamientos-cwru.csv\"\ndf = pd.read_csv(URL)\ndf[\"anomalo\"] = (df[\"estado\"] != \"normal\").astype(int)\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Valores vacíos:\", int(df.isna().sum().sum()), \"   Filas repetidas:\", int(df.duplicated().sum()))\nprint(\"Archivos originales:\", df[\"archivo\"].nunique(), \"   Ventanas por archivo: de\", df.groupby(\"archivo\").size().min(), \"a\", df.groupby(\"archivo\").size().max())\nprint()\nprint(\"Ventanas de cada estado:\")\nprint(df[\"estado\"].value_counts().to_string())\nprint()\nmedidas = [\"rms\", \"pico\", \"pico_a_pico\", \"factor_cresta\", \"curtosis\", \"asimetria\", \"factor_forma\", \"factor_impulso\", \"banda_0_1k\", \"banda_1_2k\", \"banda_2_4k\", \"banda_4_6k\"]\nprint(\"Medidas por ventana:\", len(medidas))\nassert df[\"archivo\"].nunique() == 40 and df[\"estado\"].nunique() == 4\nprint(\"Comprobación superada\")\n\n# ===== Gráfico: Ventanas por estado y por archivo =====\nfig, axs = plt.subplots(1, 2, figsize=(11, 3.8))\nce = df[\"estado\"].value_counts()\naxs[0].barh(ce.index[::-1], ce.values[::-1], color=[PAL[0], PAL[3], PAL[2], PAL[4]][::-1] if False else PAL[0])\nfor i, v_ in enumerate(ce.values[::-1]): axs[0].text(v_ + 8, i, str(v_), va=\"center\")\naxs[0].set_xlim(0, 880); axs[0].set_xlabel(\"Ventanas\"); axs[0].set_title(\"Hay muchas menos ventanas sanas\")\npa = df.groupby(\"archivo\")[\"estado\"].agg([\"size\", \"first\"]).reset_index()\naxs[1].bar(range(len(pa)), pa[\"size\"], color=[PAL[2] if e_ == \"normal\" else PAL[4] for e_ in pa[\"first\"]])\naxs[1].set_xlabel(\"Archivo (verde: sano)\"); axs[1].set_ylabel(\"Ventanas\"); axs[1].set_xticks([]); axs[1].set_title(\"40 archivos; el 97 tiene el doble\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df['estado'].value_counts()",
+         "Cuántas ventanas hay de cada estado."
+        ],
+        [
+         "df.groupby('archivo').size()",
+         "Ventanas de cada archivo original."
+        ],
+        [
+         "df['anomalo'] = ...",
+         "Marca 0 si el rodamiento está sano y 1 si tiene fallo."
+        ],
+        [
+         "assert ...",
+         "Detiene el programa si algo sale de rango."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Filas y columnas: (2421, 19)\nValores vacíos: 0    Filas repetidas: 0\nArchivos originales: 40    Ventanas por archivo: de 59 a 119\n\nVentanas de cada estado:\nestado\npista_interior    709\nbola              708\npista_exterior    708\nnormal            296\n\nMedidas por ventana: 12\nComprobación superada"
+      },
+      {
+       "t": "h",
+       "x": "📈 Ventanas por estado y por archivo",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g2-1.png",
+       "x": "Cuatro estados; entre 59 y 119 ventanas por archivo.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, cuántas ventanas hay de cada estado. A la derecha, cuántas aporta cada uno de los 40 archivos; los verdes son rodamientos sanos."
+        ],
+        [
+         "Cómo se lee",
+         "Compara el tamaño de las barras: las ventanas sanas son pocas (296) frente a las dañadas (unas 700 por tipo de fallo)."
+        ],
+        [
+         "Si sale bien",
+         "Datos suficientes de cada estado."
+        ],
+        [
+         "Si sale mal",
+         "Muy pocas ventanas sanas, como aquí: lo que el modelo aprenda de «normal» será frágil; es justo el punto débil de este enfoque."
+        ],
+        [
+         "Para qué sirve",
+         "Ver que lo normal es lo escaso y que cada archivo es una sola grabación larga."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(2421, 19)"
+        ],
+        [
+         "Archivos originales",
+         "40"
+        ],
+        [
+         "Ventanas sanas",
+         "296"
+        ],
+        [
+         "Comprobación",
+         "Comprobación superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas ventanas hay?",
+      "ok": "2.421",
+      "mal": [
+       "296",
+       "40",
+       "12"
+      ],
+      "exp": "Una fila por ventana."
+     },
+     {
+      "q": "¿Cuántos archivos originales hay?",
+      "ok": "40",
+      "mal": [
+       "12",
+       "296",
+       "2.421"
+      ],
+      "exp": "Cuatro sanos y 36 con fallo."
+     },
+     {
+      "q": "¿Cuántas medidas resumen cada ventana?",
+      "ok": "12",
+      "mal": [
+       "40",
+       "19",
+       "2"
+      ],
+      "exp": "RMS, picos, curtosis, bandas…"
+     },
+     {
+      "q": "¿Cuánto dura una ventana?",
+      "ok": "0,17 segundos",
+      "mal": [
+       "10 segundos",
+       "1 hora",
+       "1 milisegundo"
+      ],
+      "exp": "2.048 muestras a 12.000 por segundo."
+     },
+     {
+      "q": "¿Qué estado tiene menos ventanas?",
+      "ok": "normal (296)",
+      "mal": [
+       "bola",
+       "pista_interior",
+       "pista_exterior"
+      ],
+      "exp": "Lo sano es lo escaso."
+     },
+     {
+      "q": "¿Cuántas ventanas tiene cada tipo de fallo?",
+      "ok": "Unas 708",
+      "mal": [
+       "296",
+       "59",
+       "2.421"
+      ],
+      "exp": "709, 708 y 708."
+     },
+     {
+      "q": "¿Hay valores vacíos?",
+      "ok": "No",
+      "mal": [
+       "Muchos",
+       "Algunos",
+       "Todos"
+      ],
+      "exp": "Datos completos."
+     },
+     {
+      "q": "¿Por qué un archivo tiene el doble de ventanas que los demás?",
+      "ok": "Porque el archivo 97 es una grabación más larga",
+      "mal": [
+       "Por un error",
+       "Porque está dañado",
+       "Porque es de otro motor"
+      ],
+      "exp": "Tiene 119 ventanas."
+     },
+     {
+      "q": "¿Qué marca la columna anomalo?",
+      "ok": "0 si está sano y 1 si tiene fallo",
+      "mal": [
+       "La carga",
+       "El diámetro",
+       "El archivo"
+      ],
+      "exp": "Se usa en la prueba."
+     },
+     {
+      "q": "¿Qué hace value_counts()?",
+      "ok": "Cuenta cuántas veces aparece cada valor",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Borra"
+      ],
+      "exp": "Ventanas por estado."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo no cuadra",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Suma"
+      ],
+      "exp": "Control de calidad."
+     },
+     {
+      "q": "¿Por qué importa saber de qué archivo viene cada ventana?",
+      "ok": "Porque las ventanas de un archivo se parecen y habrá que separar por archivos",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No importa"
+      ],
+      "exp": "Evita fugas de información."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: cómo vibra un rodamiento sano y uno dañado",
+   "fuente": "Cuaderno de Colab · Rodamientos: detectar averías con solo datos sanos (CWRU)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver cuánto vibra cada estado y dónde se concentra la energía."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "groupby y diagramas de caja."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Para anticipar qué será fácil y qué difícil."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Entender qué huella deja un fallo."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Estado",
+        "RMS mediano",
+        "Energía en 2–4 kHz"
+       ],
+       "filas": [
+        [
+         "normal",
+         "0,062",
+         "0,10"
+        ],
+        [
+         "bola",
+         "0,134",
+         "0,84"
+        ],
+        [
+         "pista_interior",
+         "0,296",
+         "0,90"
+        ],
+        [
+         "pista_exterior",
+         "0,559",
+         "0,91"
+        ]
+       ],
+       "pie": "Medianas por estado. El RMS es la intensidad de la vibración; la banda 2–4 kHz es la parte de la energía en esas frecuencias.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Un rodamiento sano vibra poco y reparte la energía entre graves y agudos. Uno dañado vibra de 2 a 9 veces más y concentra casi toda la energía (del 84 al 91 %) entre 2 y 4 kHz, que es donde suenan los golpes del defecto. La carga del motor casi no cambia estos valores."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Prepara los resultados",
+       "x": "Si el RMS ya separa tanto, detectar será fácil. Lo que no sabemos aún es si un umbral elegido con pocos archivos sanos aguantará con otros."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(\"Mediana de algunas medidas según el estado del rodamiento:\")\nprint(df.groupby(\"estado\")[[\"rms\", \"curtosis\", \"banda_2_4k\", \"banda_4_6k\"]].median().round(3).to_string())\nprint()\nprint(\"RMS mediano según la carga del motor (hp):\")\nprint(df.groupby([\"estado\", \"carga_hp\"])[\"rms\"].median().unstack().round(3).to_string())\n\n# ===== Gráfico: Cuánto vibra cada estado =====\norden = [\"normal\", \"bola\", \"pista_interior\", \"pista_exterior\"]\nfig, ax = plt.subplots(figsize=(7.5, 4))\nax.boxplot([df.loc[df[\"estado\"] == e_, \"rms\"] for e_ in orden], showfliers=False, patch_artist=True,\n           boxprops=dict(facecolor=\"#bfdbfe\"), medianprops=dict(color=PAL[1], linewidth=2))\nax.set_yscale(\"log\"); ax.set_xticks(range(1, 5)); ax.set_xticklabels(orden); ax.set_ylabel(\"RMS de la vibración (escala log)\")\nax.set_title(\"Un rodamiento dañado vibra de 2 a 9 veces más\")\nplt.show()\n\n# ===== Gráfico: Dónde se concentra la energía de la vibración =====\nbands = [\"banda_0_1k\", \"banda_1_2k\", \"banda_2_4k\", \"banda_4_6k\"]\nmed = df.groupby(\"estado\")[bands].median().loc[[\"normal\", \"bola\", \"pista_interior\", \"pista_exterior\"]]\nfig, ax = plt.subplots(figsize=(8, 4))\nizq = np.zeros(4); cols = [PAL[0], PAL[3], PAL[1], PAL[2]]\nfor b_, c_ in zip(bands, cols):\n    ax.barh(med.index, med[b_].values, left=izq, color=c_, label=b_.replace(\"banda_\", \"\").replace(\"k\", \" kHz\").replace(\"_\", \"–\")); izq += med[b_].values\nax.set_xlabel(\"Parte de la energía\"); ax.legend(ncol=4, loc=\"upper center\", bbox_to_anchor=(.5, -.18), fontsize=8); ax.set_title(\"El fallo empuja la energía a 2–4 kHz\")\nax.invert_yaxis()\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df.groupby('estado')[...].median()",
+         "Mediana de cada medida por estado."
+        ],
+        [
+         "groupby(['estado','carga_hp'])",
+         "El RMS según la carga del motor."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Mediana de algunas medidas según el estado del rodamiento:\n                  rms  curtosis  banda_2_4k  banda_4_6k\nestado                                                 \nbola            0.134     0.298       0.842       0.008\nnormal          0.062    -0.075       0.104       0.270\npista_exterior  0.559     4.750       0.912       0.014\npista_interior  0.296     4.727       0.898       0.011\n\nRMS mediano según la carga del motor (hp):\ncarga_hp            0      1      2      3\nestado                                    \nbola            0.135  0.135  0.140  0.125\nnormal          0.074  0.061  0.061  0.057\npista_exterior  0.571  0.554  0.555  0.553\npista_interior  0.291  0.293  0.299  0.313"
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuánto vibra cada estado",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-1.png",
+       "x": "RMS (intensidad de la vibración) en escala logarítmica.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una caja por estado: cuánta vibración tienen sus ventanas. La raya naranja es la mediana. La escala es logarítmica."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si la caja de «normal» está separada de las demás. Aquí no se solapan."
+        ],
+        [
+         "Si sale bien",
+         "Cajas separadas: una medida sencilla ya distingue sano de dañado."
+        ],
+        [
+         "Si sale mal",
+         "Cajas solapadas: haría falta combinar medidas o usar un modelo."
+        ],
+        [
+         "Para qué sirve",
+         "Ver que, con estos fallos grandes, el problema es muy fácil."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde se concentra la energía de la vibración",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g3-2.png",
+       "x": "Reparto de la energía por bandas de frecuencia.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Para cada estado, una barra que se reparte entre cuatro bandas de frecuencia (graves a agudas)."
+        ],
+        [
+         "Cómo se lee",
+         "Mira el color naranja (2–4 kHz): en los rodamientos dañados ocupa casi toda la barra; en el sano, solo una décima parte."
+        ],
+        [
+         "Si sale bien",
+         "Un patrón distinto entre sano y dañado."
+        ],
+        [
+         "Si sale mal",
+         "Barras idénticas en todos los estados: esa medida no serviría para detectar nada."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué «huella» deja un fallo en la vibración."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Las dos tablas",
+       "leer": "Compara normal con cualquiera de los tres fallos.",
+       "dice": "El RMS y la energía a 2–4 kHz cambian mucho; la carga casi no.",
+       "ojo": "El motor sano a 0 hp (0,074) vibra algo más que con 1 o 2 hp (0,061)."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "RMS mediano sano",
+         "0,062"
+        ],
+        [
+         "RMS mediano pista exterior",
+         "0,559"
+        ],
+        [
+         "Energía 2–4 kHz sano",
+         "0,104"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué mide el RMS?",
+      "ok": "La intensidad de la vibración",
+      "mal": [
+       "La temperatura",
+       "La frecuencia",
+       "El tiempo"
+      ],
+      "exp": "A más RMS, más vibra."
+     },
+     {
+      "q": "¿Cuánto vibra más un rodamiento dañado que uno sano?",
+      "ok": "De 2 a 9 veces",
+      "mal": [
+       "Igual",
+       "Mil veces",
+       "Menos"
+      ],
+      "exp": "Según el tipo y el tamaño."
+     },
+     {
+      "q": "¿Qué tipo de fallo vibra más?",
+      "ok": "Pista exterior (RMS 0,559)",
+      "mal": [
+       "Bola",
+       "Sano",
+       "Todos igual"
+      ],
+      "exp": "Y el de bola es el que menos."
+     },
+     {
+      "q": "¿En qué banda se concentra la energía de un fallo?",
+      "ok": "2–4 kHz",
+      "mal": [
+       "0–1 kHz",
+       "4–6 kHz",
+       "En ninguna"
+      ],
+      "exp": "Entre el 84 y el 91 %."
+     },
+     {
+      "q": "¿Y en un rodamiento sano?",
+      "ok": "Repartida entre graves y agudos",
+      "mal": [
+       "Toda en 2–4 kHz",
+       "En ninguna",
+       "Toda en 4–6 kHz"
+      ],
+      "exp": "Solo el 10 % está en 2–4 kHz."
+     },
+     {
+      "q": "¿Cambia mucho el RMS con la carga del motor?",
+      "ok": "Poco",
+      "mal": [
+       "Muchísimo",
+       "Se duplica",
+       "Desaparece"
+      ],
+      "exp": "Entre 0,291 y 0,313 en pista interior."
+     },
+     {
+      "q": "¿Qué hace groupby('estado')?",
+      "ok": "Calcula por cada estado",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Entrena"
+      ],
+      "exp": "Medianas por grupo."
+     },
+     {
+      "q": "¿Por qué se usa la mediana?",
+      "ok": "Porque no la distorsionan los valores extremos",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "Es más lenta"
+      ],
+      "exp": "Es más robusta que la media."
+     },
+     {
+      "q": "¿Por qué conviene una escala logarítmica en el gráfico?",
+      "ok": "Porque los valores van de 0,06 a 0,7",
+      "mal": [
+       "Por moda",
+       "Para ocultar datos",
+       "Es obligatorio"
+      ],
+      "exp": "Se ven todos a la vez."
+     },
+     {
+      "q": "¿Qué anticipa esta exploración?",
+      "ok": "Que distinguir sano de dañado será fácil",
+      "mal": [
+       "Que será imposible",
+       "Que no hay datos",
+       "Nada"
+      ],
+      "exp": "Con estos fallos grandes."
+     },
+     {
+      "q": "¿Qué falta por comprobar?",
+      "ok": "Si el umbral aguanta con archivos sanos nuevos",
+      "mal": [
+       "Nada",
+       "El color",
+       "El nombre"
+      ],
+      "exp": "Es lo difícil."
+     },
+     {
+      "q": "¿Qué indica una caja de «normal» separada de las demás?",
+      "ok": "Que una medida sencilla ya distingue",
+      "mal": [
+       "Un error",
+       "Que faltan datos",
+       "Nada"
+      ],
+      "exp": "Se ve en el gráfico."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar entrenamiento y prueba, y fijar la referencia",
+   "fuente": "Cuaderno de Colab · Rodamientos: detectar averías con solo datos sanos (CWRU)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar solo con tres archivos sanos y probar con otro archivo sano y todos los de fallo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "isin sobre el número de archivo y un assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El modelo no debe ver nunca un fallo ni el archivo de prueba."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Que la prueba se parezca al uso real."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Contenido",
+        "Ventanas"
+       ],
+       "filas": [
+        [
+         "Entrenamiento",
+         "Archivos sanos 97, 98 y 99 (0, 1 y 2 hp)",
+         "237"
+        ],
+        [
+         "Prueba",
+         "Archivo sano 100 (3 hp) y los 36 con fallo",
+         "2.184"
+        ]
+       ],
+       "pie": "De las 2.184 de prueba, 59 son sanas y 2.125 tienen fallo.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "En detección de anomalías el entrenamiento solo lleva datos sanos. El examen tiene un archivo sano que el modelo nunca ha visto (la carga de 3 hp) y todos los fallos. Esa carga no vista es la que pone a prueba si el umbral es fiable."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La referencia tonta",
+       "x": "Decir siempre «anomalía» acierta el 97,3 % de las ventanas de prueba, pero da alarma en el 100 % de las sanas. Por eso no basta mirar el acierto: hay que mirar a la vez las falsas alarmas y los fallos detectados."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Los datos «normales» vienen en 4 archivos (uno por carga del motor). Aprendemos solo con 3 y guardamos 1 para el examen.\nent = df[\"archivo\"].isin([97, 98, 99])\nX_ent = df.loc[ent, medidas]\nprueba = df[~ent]\nn_norm, n_fallo = int((prueba[\"anomalo\"] == 0).sum()), int((prueba[\"anomalo\"] == 1).sum())\nprint(\"Entrenamiento: solo ventanas normales:\", len(X_ent), \"(archivos 97, 98 y 99, cargas 0, 1 y 2 hp)\")\nprint(\"Prueba:\", len(prueba), \"ventanas:\", n_norm, \"normales (archivo 100, carga 3 hp, nunca vista) y\", n_fallo, \"con fallo\")\nprint()\nprint(f\"Referencia tonta: decir siempre «anomalía» acierta el {n_fallo / len(prueba):.1%}, pero avisa en el 100 % de las ventanas sanas\")\n\n# ===== Gráfico: Qué ve el modelo al aprender y qué se le pide =====\nfig, ax = plt.subplots(figsize=(7.5, 4.6))\nm_f = prueba[\"anomalo\"] == 1\nax.scatter(prueba.loc[m_f, \"rms\"], prueba.loc[m_f, \"banda_2_4k\"], s=6, alpha=.35, color=PAL[1], label=\"fallo (prueba)\")\nax.scatter(X_ent[\"rms\"], X_ent[\"banda_2_4k\"], s=16, color=PAL[2], label=\"sano (entrenamiento)\")\nax.scatter(prueba.loc[~m_f, \"rms\"], prueba.loc[~m_f, \"banda_2_4k\"], s=16, color=PAL[0], marker=\"s\", label=\"sano nuevo (prueba)\")\nax.set_xscale(\"log\"); ax.set_xlabel(\"RMS (escala log)\"); ax.set_ylabel(\"Energía en 2–4 kHz\"); ax.legend(fontsize=8); ax.set_title(\"Lo sano forma una nube pequeña; los fallos, otra lejana\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df['archivo'].isin([97, 98, 99])",
+         "Selecciona los archivos de entrenamiento."
+        ],
+        [
+         "X_ent = df.loc[ent, medidas]",
+         "Solo medidas, sin el estado."
+        ],
+        [
+         "prueba = df[~ent]",
+         "Todo lo demás."
+        ],
+        [
+         "assert ...",
+         "Comprueba que no hay fallos en el entrenamiento."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: solo ventanas normales: 237 (archivos 97, 98 y 99, cargas 0, 1 y 2 hp)\nPrueba: 2184 ventanas: 59 normales (archivo 100, carga 3 hp, nunca vista) y 2125 con fallo\n\nReferencia tonta: decir siempre «anomalía» acierta el 97.3%, pero avisa en el 100 % de las ventanas sanas"
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué ve el modelo al aprender y qué se le pide",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g4-1.png",
+       "x": "Cada punto es una ventana de vibración.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una nube de puntos con dos medidas: vibración total (horizontal) y energía en 2–4 kHz (vertical). Verde, lo que aprende el modelo; azul, un archivo sano que no vio; naranja, los fallos."
+        ],
+        [
+         "Cómo se lee",
+         "El detector aprende solo la nube verde. Debe dar la alarma con los puntos naranjas y callarse con los azules."
+        ],
+        [
+         "Si sale bien",
+         "Los puntos azules caen dentro de la nube verde y los naranjas, fuera."
+        ],
+        [
+         "Si sale mal",
+         "Si los azules cayeran fuera de la verde, el modelo daría falsas alarmas con sanos que no ha visto."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué significa «aprender lo normal» y cómo se examina."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ventanas de entrenamiento",
+         "237"
+        ],
+        [
+         "Ventanas de prueba",
+         "2.184"
+        ],
+        [
+         "Referencia tonta",
+         "97,3 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Con qué se entrena el detector?",
+      "ok": "Solo con ventanas sanas",
+      "mal": [
+       "Con sanas y dañadas",
+       "Solo con dañadas",
+       "Con nada"
+      ],
+      "exp": "237 ventanas."
+     },
+     {
+      "q": "¿Cuántas ventanas tiene la prueba?",
+      "ok": "2.184",
+      "mal": [
+       "237",
+       "2.421",
+       "59"
+      ],
+      "exp": "59 sanas y 2.125 con fallo."
+     },
+     {
+      "q": "¿Qué archivo sano se guarda para la prueba?",
+      "ok": "El 100, con 3 hp de carga",
+      "mal": [
+       "El 97",
+       "El 98",
+       "Ninguno"
+      ],
+      "exp": "Una carga nunca vista."
+     },
+     {
+      "q": "¿Qué acierto tendría decir siempre «anomalía»?",
+      "ok": "97,3 %",
+      "mal": [
+       "50 %",
+       "10 %",
+       "0 %"
+      ],
+      "exp": "Porque casi todo es fallo."
+     },
+     {
+      "q": "¿Qué defecto tiene esa referencia?",
+      "ok": "Da alarma en todas las ventanas sanas",
+      "mal": [
+       "Ninguno",
+       "Es lenta",
+       "No acierta nunca"
+      ],
+      "exp": "100 % de falsas alarmas."
+     },
+     {
+      "q": "¿Por qué no basta el acierto?",
+      "ok": "Porque casi todo es fallo y engaña",
+      "mal": [
+       "Porque es difícil",
+       "Por estética",
+       "Sí basta"
+      ],
+      "exp": "Hay que mirar falsas alarmas y fallos detectados."
+     },
+     {
+      "q": "¿Qué es una falsa alarma?",
+      "ok": "Dar alarma con un rodamiento sano",
+      "mal": [
+       "No detectar un fallo",
+       "Un gráfico",
+       "Un archivo"
+      ],
+      "exp": "Cansa al técnico."
+     },
+     {
+      "q": "¿Qué es un fallo detectado?",
+      "ok": "Dar alarma con un rodamiento dañado",
+      "mal": [
+       "Dar alarma con uno sano",
+       "Un error",
+       "Un archivo"
+      ],
+      "exp": "Lo que se busca."
+     },
+     {
+      "q": "¿Por qué no se mezclan ventanas al azar?",
+      "ok": "Porque las del mismo archivo se parecen y habría fuga",
+      "mal": [
+       "Por lentitud",
+       "Por obligación",
+       "Sí se mezclan"
+      ],
+      "exp": "El examen sería demasiado fácil."
+     },
+     {
+      "q": "¿Qué hace ~ent?",
+      "ok": "Selecciona lo que no está en ent",
+      "mal": [
+       "Entrena",
+       "Dibuja",
+       "Suma"
+      ],
+      "exp": "La prueba."
+     },
+     {
+      "q": "¿Qué comprueba el assert?",
+      "ok": "Que el entrenamiento solo tiene ventanas sanas",
+      "mal": [
+       "Que hay fallos",
+       "El color",
+       "La carga"
+      ],
+      "exp": "Evita contaminar el entrenamiento."
+     },
+     {
+      "q": "¿Qué carga tiene el archivo de prueba sano?",
+      "ok": "3 hp",
+      "mal": [
+       "0 hp",
+       "1 hp",
+       "2 hp"
+      ],
+      "exp": "No vista al entrenar."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Qué medidas separan sano y fallo, y una regla sencilla",
+   "fuente": "Cuaderno de Colab · Rodamientos: detectar averías con solo datos sanos (CWRU)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir qué medidas separan sano de fallo y probar una regla de una línea."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "roc_auc_score por medida y la media sana más 3 desviaciones."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Antes de un modelo complejo, ver si basta algo simple."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener una referencia que superar."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "AUC"
+       ],
+       "filas": [
+        [
+         "rms, pico, pico_a_pico, banda_2_4k",
+         "1,000"
+        ],
+        [
+         "banda_0_1k",
+         "0,999"
+        ],
+        [
+         "banda_4_6k",
+         "0,945"
+        ],
+        [
+         "curtosis",
+         "0,843"
+        ],
+        [
+         "asimetria",
+         "0,614"
+        ]
+       ],
+       "pie": "El AUC es 1,0 si separa perfecto y 0,5 si es como tirar una moneda.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Cuatro medidas separan sano y fallo sin error. La regla más simple posible, «avisar si el RMS supera la media sana más 3 desviaciones», da 0 % de falsas alarmas y detecta el 99,3 % de los fallos. Sin ningún modelo."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué significa un AUC de 1,0",
+       "x": "Significa que hay un umbral que separa perfectamente en estos datos. No dice que sea fácil encontrarlo con datos sanos nuevos; eso se ve en los pasos siguientes."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "mu, sd = X_ent.mean(), X_ent.std()\nauc_ = {m: roc_auc_score(prueba[\"anomalo\"], ((prueba[m] - mu[m]).abs() / sd[m])) for m in medidas}\nprint(\"AUC de cada medida por separado (1,0 = separa perfecto; 0,5 = azar):\")\nfor m, v in sorted(auc_.items(), key=lambda t: -t[1]): print(f\"   {m:<16}{v:.3f}\")\nz = (prueba[\"rms\"] - mu[\"rms\"]) / sd[\"rms\"]\nalarma = z > 3\nprint()\nprint(\"Regla sencilla: avisar si el RMS supera la media sana + 3 desviaciones\")\nres5 = (alarma[prueba[\"anomalo\"] == 0].mean(), alarma[prueba[\"anomalo\"] == 1].mean())\nprint(f\"   falsas alarmas: {res5[0]:.1%}   fallos detectados: {res5[1]:.1%}\")\n\n# ===== Gráfico: Qué medidas separan sano y fallo =====\nau = pd.Series(auc_).sort_values()\nfig, ax = plt.subplots(figsize=(7.5, 4.4))\nax.barh(au.index, au.values, color=[PAL[2] if v_ > .99 else PAL[4] for v_ in au.values])\nfor i_, v_ in enumerate(au.values): ax.text(v_ + .005, i_, f\"{v_:.3f}\", va=\"center\", fontsize=8)\nax.set_xlim(.5, 1.08); ax.set_xlabel(\"AUC (1,0 separa perfecto; 0,5 es azar)\"); ax.set_title(\"Varias medidas separan solas; otras casi no\")\nplt.show()\n\n# ===== Gráfico: Una regla sencilla sobre el RMS =====\nfig, ax = plt.subplots(figsize=(7.5, 3.8))\nlim = mu[\"rms\"] + 3 * sd[\"rms\"]\nbins = np.logspace(np.log10(prueba[\"rms\"].min()), np.log10(prueba[\"rms\"].max()), 50)\nax.hist(prueba.loc[~m_f, \"rms\"], bins=bins, color=PAL[0], alpha=.85, label=\"sano (prueba)\")\nax.hist(prueba.loc[m_f, \"rms\"], bins=bins, color=PAL[1], alpha=.6, label=\"fallo (prueba)\")\nax.axvline(lim, color=\"black\", linestyle=\"--\"); ax.set_xscale(\"log\"); ax.set_xlabel(\"RMS (escala log)\"); ax.set_ylabel(\"Ventanas\")\nax.legend(); ax.set_title(\"El umbral deja los sanos a un lado y los fallos al otro\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "roc_auc_score(prueba['anomalo'], ...)",
+         "Cuánto separa cada medida sano de fallo."
+        ],
+        [
+         "(prueba[m] - mu[m]).abs() / sd[m]",
+         "Cuántas desviaciones se aleja del valor sano medio."
+        ],
+        [
+         "z > 3",
+         "Alarma si se aleja más de tres desviaciones."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "AUC de cada medida por separado (1,0 = separa perfecto; 0,5 = azar):\n   banda_2_4k      1.000\n   pico_a_pico     1.000\n   pico            1.000\n   rms             1.000\n   banda_0_1k      0.999\n   banda_4_6k      0.945\n   curtosis        0.843\n   factor_forma    0.839\n   factor_impulso  0.833\n   factor_cresta   0.827\n   banda_1_2k      0.814\n   asimetria       0.614\n\nRegla sencilla: avisar si el RMS supera la media sana + 3 desviaciones\n   falsas alarmas: 0.0%   fallos detectados: 99.3%"
+      },
+      {
+       "t": "h",
+       "x": "📈 Qué medidas separan sano y fallo",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-1.png",
+       "x": "AUC de cada medida por separado.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por medida: con qué perfección separa sano de fallo ella sola."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras verdes (AUC por encima de 0,99) son medidas que bastan. Las grises separan peor."
+        ],
+        [
+         "Si sale bien",
+         "Medidas físicas con AUC alto: tiene sentido, porque un rodamiento dañado vibra más."
+        ],
+        [
+         "Si sale mal",
+         "Una medida con AUC cercano a 0,5, como la asimetría (0,61): no aporta nada por sí sola."
+        ],
+        [
+         "Para qué sirve",
+         "Elegir qué medidas usar y entender por qué funciona la regla sencilla."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Una regla sencilla sobre el RMS",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g5-2.png",
+       "x": "Media sana + 3 desviaciones.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos montañas: cuántas ventanas hay en cada nivel de vibración, sanas (azul) y con fallo (naranja). La raya es el umbral."
+        ],
+        [
+         "Cómo se lee",
+         "Todo lo que queda a la derecha de la raya da alarma. Lo ideal es que las dos montañas no se toquen."
+        ],
+        [
+         "Si sale bien",
+         "Las montañas separadas y la raya entre ellas."
+        ],
+        [
+         "Si sale mal",
+         "Si se solaparan, cualquier umbral confundiría sanos con fallos."
+        ],
+        [
+         "Para qué sirve",
+         "Ver la regla más simple posible, que sirve de referencia para los demás detectores."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "La regla sencilla",
+       "leer": "Mira las falsas alarmas y los fallos detectados.",
+       "dice": "0,0 % y 99,3 %.",
+       "ojo": "Es una referencia muy fuerte: un modelo complejo tiene que aportar algo más para merecer la pena."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "AUC del RMS",
+         "1,000"
+        ],
+        [
+         "AUC de la asimetría",
+         "0,614"
+        ],
+        [
+         "Falsas alarmas de la regla",
+         "0,0 %"
+        ],
+        [
+         "Fallos detectados por la regla",
+         "99,3 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué indica un AUC de 1,0?",
+      "ok": "Que la medida separa perfecto sano y fallo",
+      "mal": [
+       "Que es inútil",
+       "Que es azar",
+       "Un error"
+      ],
+      "exp": "Hay un umbral perfecto."
+     },
+     {
+      "q": "¿Y uno de 0,5?",
+      "ok": "Que equivale a tirar una moneda",
+      "mal": [
+       "Que es perfecto",
+       "Un error",
+       "Nada"
+      ],
+      "exp": "No separa."
+     },
+     {
+      "q": "¿Qué medida separa peor?",
+      "ok": "La asimetría (0,614)",
+      "mal": [
+       "El RMS",
+       "El pico",
+       "La banda 2–4 kHz"
+      ],
+      "exp": "Casi no aporta."
+     },
+     {
+      "q": "¿Cuántas medidas tienen AUC de 1,000?",
+      "ok": "Cuatro",
+      "mal": [
+       "Una",
+       "Doce",
+       "Ninguna"
+      ],
+      "exp": "rms, pico, pico a pico y banda 2–4 kHz."
+     },
+     {
+      "q": "¿Qué regla sencilla se prueba?",
+      "ok": "Avisar si el RMS supera la media sana más 3 desviaciones",
+      "mal": [
+       "Avisar siempre",
+       "No avisar nunca",
+       "Avisar al azar"
+      ],
+      "exp": "Una línea."
+     },
+     {
+      "q": "¿Qué falsas alarmas da la regla?",
+      "ok": "0,0 %",
+      "mal": [
+       "71 %",
+       "93 %",
+       "50 %"
+      ],
+      "exp": "En el archivo de prueba."
+     },
+     {
+      "q": "¿Qué fallos detecta la regla?",
+      "ok": "El 99,3 %",
+      "mal": [
+       "El 50 %",
+       "El 10 %",
+       "Ninguno"
+      ],
+      "exp": "Casi todos."
+     },
+     {
+      "q": "¿Qué es una desviación típica?",
+      "ok": "Una medida de cuánto varían los datos",
+      "mal": [
+       "Un modelo",
+       "Un gráfico",
+       "Un archivo"
+      ],
+      "exp": "Mide la dispersión."
+     },
+     {
+      "q": "¿Por qué una referencia sencilla es útil?",
+      "ok": "Porque un modelo complejo tiene que superarla",
+      "mal": [
+       "Por estética",
+       "Por obligación",
+       "No sirve"
+      ],
+      "exp": "Si no la mejora, sobra."
+     },
+     {
+      "q": "¿Qué no garantiza un AUC de 1,0?",
+      "ok": "Que el umbral sea fácil de fijar con datos sanos nuevos",
+      "mal": [
+       "Nada",
+       "Que haya datos",
+       "Que sea rápido"
+      ],
+      "exp": "Eso se ve después."
+     },
+     {
+      "q": "¿Con qué datos se calculan la media y la desviación?",
+      "ok": "Solo con los sanos del entrenamiento",
+      "mal": [
+       "Con todos",
+       "Con los de prueba",
+       "Con los fallos"
+      ],
+      "exp": "Si no, habría fuga."
+     },
+     {
+      "q": "¿Por qué el AUC es mejor que el acierto aquí?",
+      "ok": "Porque no depende del umbral ni del desequilibrio",
+      "mal": [
+       "Porque es más grande",
+       "Por estética",
+       "No lo es"
+      ],
+      "exp": "Casi todo es fallo."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Tres detectores de anomalías y el umbral",
+   "fuente": "Cuaderno de Colab · Rodamientos: detectar averías con solo datos sanos (CWRU)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar tres detectores solo con datos sanos y fijar el umbral con el 1 % más raro del entrenamiento."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "EmpiricalCovariance (Mahalanobis), IsolationForest y OneClassSVM."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Cada uno mide la «rareza» de otra manera."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver que un buen AUC no basta si el umbral falla."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Detector",
+        "AUC",
+        "Falsas alarmas",
+        "Fallos detectados"
+       ],
+       "filas": [
+        [
+         "Distancia de Mahalanobis",
+         "1,000",
+         "71,2 %",
+         "100 %"
+        ],
+        [
+         "Isolation Forest",
+         "1,000",
+         "1,7 %",
+         "100 %"
+        ],
+        [
+         "One-Class SVM",
+         "1,000",
+         "93,2 %",
+         "100 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Los tres detectan todos los fallos y los tres tienen AUC 1,0. Pero con el mismo criterio para el umbral, Mahalanobis da falsas alarmas en el 71 % de las ventanas sanas, el SVM en el 93 % e Isolation Forest solo en el 1,7 %. Un sistema que avisa en falso casi siempre se acaba ignorando."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Por qué difieren",
+       "x": "El archivo de prueba tiene una carga (3 hp) que no se vio al entrenar. Mahalanobis y el SVM son muy estrictos con lo que se aparta de lo visto, y toman como «raro» un rodamiento sano pero ligeramente distinto."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "sc = StandardScaler().fit(X_ent)\nZ_ent, Z_prueba = sc.transform(X_ent), sc.transform(prueba[medidas])\ncov = EmpiricalCovariance().fit(Z_ent)\niso = IsolationForest(n_estimators=300, random_state=0).fit(Z_ent)\noc = OneClassSVM(gamma=\"scale\", nu=0.05).fit(Z_ent)\npun_ent = {\"Distancia de Mahalanobis\": cov.mahalanobis(Z_ent), \"Isolation Forest\": -iso.score_samples(Z_ent), \"One-Class SVM\": -oc.score_samples(Z_ent)}\npun_test = {\"Distancia de Mahalanobis\": cov.mahalanobis(Z_prueba), \"Isolation Forest\": -iso.score_samples(Z_prueba), \"One-Class SVM\": -oc.score_samples(Z_prueba)}\nsano = (prueba[\"anomalo\"] == 0).values\nprint(f\"{'Detector':<28}{'AUC':>7}{'Falsas alarmas':>16}{'Fallos detectados':>19}\")\nres6 = {}\nfor n_ in pun_test:\n    umbral = np.percentile(pun_ent[n_], 99)            # umbral: el 1 % más raro del entrenamiento\n    alerta = pun_test[n_] > umbral\n    res6[n_] = (roc_auc_score(prueba[\"anomalo\"], pun_test[n_]), alerta[sano].mean(), alerta[~sano].mean(), umbral)\n    print(f\"{n_:<28}{res6[n_][0]:>7.3f}{res6[n_][1]:>16.1%}{res6[n_][2]:>19.1%}\")\nprint()\nprint(\"Los tres separan sano y fallo a la perfección (AUC 1,0), pero con el mismo criterio para el umbral dan falsas alarmas muy distintas.\")\n\n# ===== Gráfico: Puntuación de rareza de cada ventana =====\nfig, ax = plt.subplots(figsize=(7.5, 3.8))\nf_ = pun_test[\"Isolation Forest\"]\nbins = np.linspace(f_.min(), f_.max(), 50)\nax.hist(f_[sano], bins=bins, weights=np.ones(sano.sum()) / sano.sum(), color=PAL[0], alpha=.85, label=\"sano (prueba)\"); ax.hist(f_[~sano], bins=bins, weights=np.ones((~sano).sum()) / (~sano).sum(), color=PAL[1], alpha=.6, label=\"fallo (prueba)\")\nax.axvline(res6[\"Isolation Forest\"][3], color=\"black\", linestyle=\"--\", label=\"umbral (1 % más raro del entrenamiento)\")\nax.set_xlabel(\"Puntuación de rareza\"); ax.set_ylabel(\"Parte de las ventanas de cada grupo\"); ax.legend(fontsize=8); ax.set_title(\"Los fallos puntúan como mucho más raros\")\nplt.show()\n\n# ===== Gráfico: Mismo criterio, tres resultados muy distintos =====\nnom = list(res6.keys()); fa = [res6[n][1] * 100 for n in nom]; de = [res6[n][2] * 100 for n in nom]\nx_ = np.arange(3); fig, ax = plt.subplots(figsize=(8.5, 4))\nax.bar(x_ - .2, fa, .4, color=PAL[1], label=\"Falsas alarmas (de las ventanas sanas)\"); ax.bar(x_ + .2, de, .4, color=PAL[2], label=\"Fallos detectados\")\nfor i_, (a_, b_) in enumerate(zip(fa, de)): ax.text(i_ - .2, a_ + 2, f\"{a_:.0f} %\", ha=\"center\"); ax.text(i_ + .2, b_ + 2, f\"{b_:.0f} %\", ha=\"center\")\nax.set_xticks(x_); ax.set_xticklabels(nom); ax.set_ylim(0, 128); ax.set_ylabel(\"%\"); ax.legend(loc=\"upper center\", fontsize=8); ax.set_title(\"Detectan lo mismo; avisan en falso de forma muy distinta\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StandardScaler().fit(X_ent)",
+         "Pone las medidas en la misma escala usando solo el entrenamiento."
+        ],
+        [
+         "EmpiricalCovariance / IsolationForest / OneClassSVM",
+         "Los tres detectores."
+        ],
+        [
+         "np.percentile(pun_ent[n_], 99)",
+         "Umbral: el 1 % más raro del entrenamiento."
+        ],
+        [
+         "alerta = pun_test[n_] > umbral",
+         "Alarma si la puntuación pasa del umbral."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Detector                        AUC  Falsas alarmas  Fallos detectados\nDistancia de Mahalanobis      1.000           71.2%             100.0%\nIsolation Forest              1.000            1.7%             100.0%\nOne-Class SVM                 1.000           93.2%             100.0%\n\nLos tres separan sano y fallo a la perfección (AUC 1,0), pero con el mismo criterio para el umbral dan falsas alarmas muy distintas."
+      },
+      {
+       "t": "h",
+       "x": "📈 Puntuación de rareza de cada ventana",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-1.png",
+       "x": "Isolation Forest: más alta, más rara.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada ventana recibe una puntuación de rareza. Las sanas (azul) puntúan bajo y las dañadas (naranja), alto. La raya es el umbral."
+        ],
+        [
+         "Cómo se lee",
+         "Mira qué parte de la montaña azul pasa de la raya: son falsas alarmas."
+        ],
+        [
+         "Si sale bien",
+         "Azules a la izquierda de la raya y naranjas a la derecha."
+        ],
+        [
+         "Si sale mal",
+         "Azules pasando la raya: el umbral está demasiado bajo y avisaría con rodamientos sanos."
+        ],
+        [
+         "Para qué sirve",
+         "Ver cómo un detector convierte una ventana en un número y el umbral en una decisión."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Mismo criterio, tres resultados muy distintos",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g6-2.png",
+       "x": "Falsas alarmas con el umbral del 99 %.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Para cada detector, dos barras: el porcentaje de ventanas sanas con alarma falsa (naranja) y el de fallos detectados (verde)."
+        ],
+        [
+         "Cómo se lee",
+         "La barra verde debe estar alta y la naranja, baja. Aquí la verde es del 100 % en los tres, pero la naranja cambia mucho."
+        ],
+        [
+         "Si sale bien",
+         "Barra naranja baja: casi no hay falsas alarmas."
+        ],
+        [
+         "Si sale mal",
+         "Naranja alta, como en Mahalanobis (71 %) y One-Class SVM (93 %): un técnico que recibe alarmas falsas casi siempre deja de hacer caso."
+        ],
+        [
+         "Para qué sirve",
+         "Mostrar que un AUC perfecto no basta: el umbral decide si el sistema se puede usar."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "AUC de los tres",
+         "1,000"
+        ],
+        [
+         "Falsas alarmas de Isolation Forest",
+         "1,7 %"
+        ],
+        [
+         "Falsas alarmas de Mahalanobis",
+         "71,2 %"
+        ],
+        [
+         "Falsas alarmas del SVM",
+         "93,2 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Con qué se entrenan los detectores?",
+      "ok": "Solo con datos sanos",
+      "mal": [
+       "Con sanos y fallos",
+       "Solo con fallos",
+       "Con nada"
+      ],
+      "exp": "237 ventanas."
+     },
+     {
+      "q": "¿Qué AUC tienen los tres?",
+      "ok": "1,000",
+      "mal": [
+       "0,5",
+       "0,8",
+       "0"
+      ],
+      "exp": "Separan perfecto."
+     },
+     {
+      "q": "¿Qué detector da menos falsas alarmas?",
+      "ok": "Isolation Forest (1,7 %)",
+      "mal": [
+       "Mahalanobis",
+       "One-Class SVM",
+       "Ninguno"
+      ],
+      "exp": "Casi no avisa en falso."
+     },
+     {
+      "q": "¿Qué falsas alarmas da el SVM?",
+      "ok": "93,2 %",
+      "mal": [
+       "1,7 %",
+       "10 %",
+       "0 %"
+      ],
+      "exp": "Casi todo lo sano."
+     },
+     {
+      "q": "¿Cuántos fallos detectan?",
+      "ok": "El 100 % los tres",
+      "mal": [
+       "La mitad",
+       "Ninguno",
+       "El 50 %"
+      ],
+      "exp": "Los fallos son grandes."
+     },
+     {
+      "q": "¿Cómo se fija el umbral?",
+      "ok": "Con el 1 % más raro del entrenamiento",
+      "mal": [
+       "Al azar",
+       "Con los fallos",
+       "Con la prueba"
+      ],
+      "exp": "Sin mirar la prueba."
+     },
+     {
+      "q": "¿Por qué no se fija el umbral con la prueba?",
+      "ok": "Porque sería hacer trampa",
+      "mal": [
+       "Por lentitud",
+       "Por obligación",
+       "Sí se hace"
+      ],
+      "exp": "La prueba es el examen."
+     },
+     {
+      "q": "¿Por qué un AUC alto no basta?",
+      "ok": "Porque el umbral puede dar muchas falsas alarmas",
+      "mal": [
+       "Por nada",
+       "Porque es mentira",
+       "Porque es lento"
+      ],
+      "exp": "El AUC no mira el umbral."
+     },
+     {
+      "q": "¿Qué es una puntuación de rareza?",
+      "ok": "Un número que dice cuánto se aleja de lo sano",
+      "mal": [
+       "Un archivo",
+       "Un color",
+       "Una carga"
+      ],
+      "exp": "Más alto, más raro."
+     },
+     {
+      "q": "¿Qué hace StandardScaler?",
+      "ok": "Pone las medidas en la misma escala",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Borra"
+      ],
+      "exp": "Con media 0 y desviación 1."
+     },
+     {
+      "q": "¿Qué pasaría con un sistema que avisa en falso casi siempre?",
+      "ok": "Que se acabaría ignorando",
+      "mal": [
+       "Sería perfecto",
+       "Nada",
+       "Se arreglaría solo"
+      ],
+      "exp": "Y no se oiría un fallo real."
+     },
+     {
+      "q": "¿Por qué falla Mahalanobis con la carga de 3 hp?",
+      "ok": "Porque toma como raro lo sano que no ha visto",
+      "mal": [
+       "Por un error",
+       "Porque no entrena",
+       "Porque es lento"
+      ],
+      "exp": "Es muy estricto."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Qué pasa con un archivo sano que no se ha visto",
+   "fuente": "Cuaderno de Colab · Rodamientos: detectar averías con solo datos sanos (CWRU)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar con dos archivos sanos y probar el umbral con el tercero, que no se ha visto."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle que deja fuera cada archivo."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "En la vida real aparecerán condiciones que no se vieron."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuántas condiciones sanas hay que ver al entrenar."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Falsas alarmas",
+        "Sin el 97 (0 hp)",
+        "Sin el 98 (1 hp)",
+        "Sin el 99 (2 hp)"
+       ],
+       "filas": [
+        [
+         "Distancia de Mahalanobis",
+         "100 %",
+         "2 %",
+         "2 %"
+        ],
+        [
+         "Isolation Forest",
+         "0 %",
+         "3 %",
+         "3 %"
+        ],
+        [
+         "One-Class SVM",
+         "100 %",
+         "2 %",
+         "2 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Si el detector no ha visto el archivo de 0 hp, Mahalanobis y el SVM dan alarma en el 100 % de sus ventanas sanas. En cambio, sin el 98 o el 99 casi no fallan. El archivo 97 es el que tiene más ventanas y el más distinto, así que quitarlo deja un entrenamiento que no representa lo sano."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué lección deja",
+       "x": "El umbral no es una propiedad del modelo: depende de qué condiciones sanas se hayan visto. Antes de poner un detector en una máquina hay que entrenarlo con datos sanos de todas sus condiciones de trabajo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Cómo se comportaría cada umbral con un archivo sano que el modelo no ha visto? Se prueba dejando fuera cada archivo de entrenamiento.\ndef entrena(nombre, Z):\n    if nombre == \"Distancia de Mahalanobis\": m = EmpiricalCovariance().fit(Z); return m.mahalanobis\n    if nombre == \"Isolation Forest\": m = IsolationForest(n_estimators=300, random_state=0).fit(Z); return lambda A: -m.score_samples(A)\n    m = OneClassSVM(gamma=\"scale\", nu=0.05).fit(Z); return lambda A: -m.score_samples(A)\nres7 = {}\nfor n_ in pun_test:\n    fa = []\n    for fuera in (97, 98, 99):\n        tr = df[df[\"archivo\"].isin([97, 98, 99]) & (df[\"archivo\"] != fuera)]; ho = df[df[\"archivo\"] == fuera]\n        s_ = StandardScaler().fit(tr[medidas]); f_ = entrena(n_, s_.transform(tr[medidas]))\n        u_ = np.percentile(f_(s_.transform(tr[medidas])), 99)\n        fa.append((f_(s_.transform(ho[medidas])) > u_).mean())\n    res7[n_] = fa\nprint(f\"{'Falsas alarmas con un archivo sano nuevo':<42}{'sin 97':>8}{'sin 98':>8}{'sin 99':>8}\")\nfor n_, fa in res7.items(): print(f\"{n_:<42}{fa[0]:>8.0%}{fa[1]:>8.0%}{fa[2]:>8.0%}\")\nprint()\nprint(\"El archivo 97 (carga 0 hp) tiene el doble de ventanas y es más distinto: si no se ve al entrenar, las alarmas se disparan.\")\n\n# ===== Gráfico: Probar el umbral con un archivo sano que no se ha visto =====\nx_ = np.arange(3); fig, ax = plt.subplots(figsize=(8.5, 4)); w_ = .26\nfor k_, (n_, col) in enumerate(zip(res7, [PAL[3], PAL[0], PAL[4]])):\n    vals = [v_ * 100 for v_ in res7[n_]]; ax.bar(x_ + (k_ - 1) * w_, vals, w_, color=col, label=n_)\n    for i_, v_ in enumerate(vals): ax.text(i_ + (k_ - 1) * w_, v_ + 2, f\"{v_:.0f}\", ha=\"center\", fontsize=8)\nax.set_xticks(x_); ax.set_xticklabels([\"sin el archivo 97\\n(0 hp)\", \"sin el archivo 98\\n(1 hp)\", \"sin el archivo 99\\n(2 hp)\"])\nax.set_ylim(0, 118); ax.set_ylabel(\"% de falsas alarmas\"); ax.legend(fontsize=8, loc=\"upper right\"); ax.set_title(\"Si no ve una carga al entrenar, el umbral puede fallar\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "for fuera in (97, 98, 99)",
+         "Cada vuelta deja un archivo fuera."
+        ],
+        [
+         "tr / ho",
+         "Entrenamiento con dos archivos y prueba con el que falta."
+        ],
+        [
+         "np.percentile(..., 99)",
+         "Umbral recalculado en cada vuelta."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Falsas alarmas con un archivo sano nuevo    sin 97  sin 98  sin 99\nDistancia de Mahalanobis                      100%      2%      2%\nIsolation Forest                                0%      3%      3%\nOne-Class SVM                                 100%      2%      2%\n\nEl archivo 97 (carga 0 hp) tiene el doble de ventanas y es más distinto: si no se ve al entrenar, las alarmas se disparan."
+      },
+      {
+       "t": "h",
+       "x": "📈 Probar el umbral con un archivo sano que no se ha visto",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g7-1.png",
+       "x": "Falsas alarmas dejando fuera cada archivo de entrenamiento.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Se entrena con dos de los tres archivos sanos y se prueba con el tercero, que no se ha visto. Cada grupo de barras es un archivo distinto; cada color, un detector."
+        ],
+        [
+         "Cómo se lee",
+         "Compara las barras: la altura es el porcentaje de ventanas sanas que dan alarma falsa."
+        ],
+        [
+         "Si sale bien",
+         "Barras bajas en todos los grupos: el umbral aguanta un sano nuevo."
+        ],
+        [
+         "Si sale mal",
+         "Barras al 100 % (Mahalanobis y SVM sin el archivo 97): el modelo toma como «raro» un rodamiento perfectamente sano porque trabaja con otra carga."
+        ],
+        [
+         "Para qué sirve",
+         "Saber con qué detector y con cuántas condiciones de trabajo se puede fiar el umbral."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla",
+       "leer": "Mira la columna «sin 97».",
+       "dice": "100 % de falsas alarmas en dos de los tres detectores.",
+       "ojo": "Isolation Forest resiste mejor, pero con solo tres archivos sanos no se puede asegurar."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Mahalanobis sin 97",
+         "100 %"
+        ],
+        [
+         "Isolation Forest sin 97",
+         "0 %"
+        ],
+        [
+         "One-Class SVM sin 98",
+         "2 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué se hace en este paso?",
+      "ok": "Dejar fuera un archivo sano y probar con él",
+      "mal": [
+       "Entrenar con fallos",
+       "Dibujar",
+       "Borrar datos"
+      ],
+      "exp": "Tres vueltas."
+     },
+     {
+      "q": "¿Qué pasa sin el archivo 97 con Mahalanobis?",
+      "ok": "100 % de falsas alarmas",
+      "mal": [
+       "0 %",
+       "2 %",
+       "50 %"
+      ],
+      "exp": "Toma lo sano como raro."
+     },
+     {
+      "q": "¿Y con Isolation Forest?",
+      "ok": "0 %",
+      "mal": [
+       "100 %",
+       "50 %",
+       "93 %"
+      ],
+      "exp": "Resiste mejor."
+     },
+     {
+      "q": "¿Por qué el archivo 97 es especial?",
+      "ok": "Tiene el doble de ventanas y es más distinto",
+      "mal": [
+       "Está dañado",
+       "No tiene datos",
+       "Es el último"
+      ],
+      "exp": "Carga de 0 hp."
+     },
+     {
+      "q": "¿Qué pasa sin el 98 o el 99?",
+      "ok": "Casi no hay falsas alarmas",
+      "mal": [
+       "Todo falla",
+       "Nada cambia",
+       "Se rompe"
+      ],
+      "exp": "Entre el 2 y el 3 %."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "El umbral depende de las condiciones sanas vistas",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "No es solo del modelo."
+     },
+     {
+      "q": "¿Qué habría que hacer antes de usarlo en una máquina real?",
+      "ok": "Entrenar con datos sanos de todas sus condiciones",
+      "mal": [
+       "Nada",
+       "Usar solo fallos",
+       "Borrar el 97"
+      ],
+      "exp": "Cargas, velocidades, temperaturas."
+     },
+     {
+      "q": "¿Qué es dejar un archivo fuera?",
+      "ok": "Entrenar sin él y probarlo después",
+      "mal": [
+       "Borrarlo",
+       "Duplicarlo",
+       "Dibujarlo"
+      ],
+      "exp": "Como un examen."
+     },
+     {
+      "q": "¿Por qué el umbral se recalcula en cada vuelta?",
+      "ok": "Porque el entrenamiento cambia",
+      "mal": [
+       "Por estética",
+       "Por error",
+       "No se recalcula"
+      ],
+      "exp": "Es otro conjunto."
+     },
+     {
+      "q": "¿Qué limitación hay en esta prueba?",
+      "ok": "Solo hay tres archivos sanos",
+      "mal": [
+       "Hay demasiados",
+       "No hay límites",
+       "Es perfecta"
+      ],
+      "exp": "Muy pocos para fiarse."
+     },
+     {
+      "q": "¿Qué detector se muestra más robusto?",
+      "ok": "Isolation Forest",
+      "mal": [
+       "Mahalanobis",
+       "One-Class SVM",
+       "Todos igual"
+      ],
+      "exp": "Pero con pocos datos."
+     },
+     {
+      "q": "¿Qué riesgo corre un detector con muchas falsas alarmas?",
+      "ok": "Que el técnico deje de hacerle caso",
+      "mal": [
+       "Ninguno",
+       "Que sea más rápido",
+       "Que mejore"
+      ],
+      "exp": "Efecto «que viene el lobo»."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Qué fallos pequeños se detectan",
+   "fuente": "Cuaderno de Colab · Rodamientos: detectar averías con solo datos sanos (CWRU)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ver, para cada tipo y diámetro de defecto, qué porcentaje de ventanas se detecta."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "groupby por estado y diámetro."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los defectos pequeños vibran poco más que un rodamiento sano."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber hasta dónde llega el detector."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Veces que vibra más que lo sano",
+        "0,007\"",
+        "0,014\"",
+        "0,021\""
+       ],
+       "filas": [
+        [
+         "bola",
+         "2,1",
+         "1,9",
+         "1,6"
+        ],
+        [
+         "pista_interior",
+         "4,2",
+         "2,5",
+         "6,6"
+        ],
+        [
+         "pista_exterior",
+         "8,4",
+         "1,4",
+         "8,0"
+        ]
+       ],
+       "pie": "Isolation Forest detecta el 100 % de las ventanas de las nueve combinaciones.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Incluso el caso que vibra solo 1,4 veces más que un rodamiento sano (pista exterior con 0,014\") se detecta en todas sus ventanas. Hay que notar que el diámetro del defecto no ordena la vibración: el de 0,014\" vibra menos que el de 0,007\", por la forma de medirlo."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Fallos grandes",
+       "x": "Un defecto de 0,007 pulgadas son menos de 0,2 mm, pero está hecho a propósito y las condiciones de laboratorio no tienen ruido. En una máquina en servicio un defecto incipiente es mucho más difícil de ver."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "u_iso = res6[\"Isolation Forest\"][3]\nalerta = pun_test[\"Isolation Forest\"] > u_iso\ntabla = prueba.assign(alerta=alerta)[prueba[\"anomalo\"] == 1].groupby([\"estado\", \"diametro_pulg\"])[\"alerta\"].mean().unstack() * 100\nprint(\"Porcentaje de ventanas con fallo detectadas por Isolation Forest (umbral del 99 %):\")\nprint(tabla.round(0).astype(int).to_string())\nprint()\nrazon = prueba[prueba[\"anomalo\"] == 1].groupby([\"estado\", \"diametro_pulg\"])[\"rms\"].median().unstack() / X_ent[\"rms\"].median()\nprint(\"RMS del fallo dividido entre el RMS sano (cuántas veces más vibra):\")\nprint(razon.round(1).to_string())\n\n# ===== Gráfico: Cuánto más vibra cada fallo, y si se detecta =====\nrz = razon.reindex(index=[\"bola\", \"pista_interior\", \"pista_exterior\"])\nfig, ax = plt.subplots(figsize=(7, 4))\nax.imshow(rz.values, cmap=\"Blues\", vmin=0, vmax=10)\nax.set_xticks(range(3)); ax.set_xticklabels([f'{c_:.3f}\"' for c_ in rz.columns]); ax.set_yticks(range(3)); ax.set_yticklabels(rz.index)\nfor i_ in range(3):\n    for j_ in range(3):\n        ax.text(j_, i_, f\"×{rz.values[i_, j_]:.1f}\\n({tabla.reindex(index=rz.index).values[i_, j_]:.0f} %)\", ha=\"center\", va=\"center\", color=\"white\" if rz.values[i_, j_] > 5 else \"black\")\nax.set_xlabel(\"Diámetro del defecto\"); ax.grid(False); ax.set_title(\"Todos detectados, incluso el que vibra 1,4 veces\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "groupby(['estado','diametro_pulg'])['alerta'].mean()",
+         "Porcentaje detectado por tipo y diámetro."
+        ],
+        [
+         "razon = ... / X_ent['rms'].median()",
+         "Veces que vibra más que un rodamiento sano."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Porcentaje de ventanas con fallo detectadas por Isolation Forest (umbral del 99 %):\ndiametro_pulg   0.007  0.014  0.021\nestado                             \nbola              100    100    100\npista_exterior    100    100    100\npista_interior    100    100    100\n\nRMS del fallo dividido entre el RMS sano (cuántas veces más vibra):\ndiametro_pulg   0.007  0.014  0.021\nestado                             \nbola              2.1    1.9    1.6\npista_exterior    8.4    1.4    8.0\npista_interior    4.2    2.5    6.6"
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuánto más vibra cada fallo, y si se detecta",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g8-1.png",
+       "x": "Veces que vibra más que un rodamiento sano; entre paréntesis, el % detectado.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una tabla de 3 × 3: tipo de fallo y diámetro. Cada casilla dice cuántas veces vibra más que un rodamiento sano y el porcentaje de ventanas detectadas."
+        ],
+        [
+         "Cómo se lee",
+         "Busca la casilla clara (poca vibración extra) y mira si se detecta. Aquí todas están al 100 %."
+        ],
+        [
+         "Si sale bien",
+         "Casillas con detección del 100 %."
+        ],
+        [
+         "Si sale mal",
+         "Si una casilla clara bajara del 100 %, ese defecto sería el límite del detector."
+        ],
+        [
+         "Para qué sirve",
+         "Saber hasta qué defecto pequeño llega la detección."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Detección en las nueve combinaciones",
+         "100 %"
+        ],
+        [
+         "Menor vibración extra",
+         "×1,4"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué porcentaje de ventanas con fallo detecta Isolation Forest?",
+      "ok": "El 100 % en todas las combinaciones",
+      "mal": [
+       "El 50 %",
+       "El 10 %",
+       "Ninguna"
+      ],
+      "exp": "Nueve combinaciones."
+     },
+     {
+      "q": "¿Qué fallo vibra menos respecto a lo sano?",
+      "ok": "Pista exterior de 0,014\" (×1,4)",
+      "mal": [
+       "Pista exterior de 0,007\"",
+       "Pista interior de 0,021\"",
+       "Bola de 0,007\""
+      ],
+      "exp": "Y se detecta igual."
+     },
+     {
+      "q": "¿Qué fallo vibra más?",
+      "ok": "Pista exterior de 0,007\" (×8,4)",
+      "mal": [
+       "Bola de 0,021\"",
+       "Pista interior de 0,014\"",
+       "Ninguno"
+      ],
+      "exp": "Casi 8 veces."
+     },
+     {
+      "q": "¿Cuántos tipos de fallo hay?",
+      "ok": "Tres",
+      "mal": [
+       "Uno",
+       "Diez",
+       "Cinco"
+      ],
+      "exp": "Bola, pista interior y pista exterior."
+     },
+     {
+      "q": "¿Cuántos tamaños de defecto hay?",
+      "ok": "Tres",
+      "mal": [
+       "Uno",
+       "Diez",
+       "Cinco"
+      ],
+      "exp": "0,007, 0,014 y 0,021 pulgadas."
+     },
+     {
+      "q": "¿Un defecto mayor vibra siempre más?",
+      "ok": "No",
+      "mal": [
+       "Sí siempre",
+       "Solo en bola",
+       "Siempre menos"
+      ],
+      "exp": "El de 0,014\" vibra menos."
+     },
+     {
+      "q": "¿Qué es una pulgada?",
+      "ok": "25,4 milímetros",
+      "mal": [
+       "1 metro",
+       "1 centímetro",
+       "10 milímetros"
+      ],
+      "exp": "0,007\" son unos 0,18 mm."
+     },
+     {
+      "q": "¿Por qué no hay que fiarse de que todo salga al 100 %?",
+      "ok": "Porque son fallos de laboratorio, grandes y sin ruido",
+      "mal": [
+       "Por nada",
+       "Porque es mentira",
+       "Porque es lento"
+      ],
+      "exp": "En real es más difícil."
+     },
+     {
+      "q": "¿Qué mide la razón de RMS?",
+      "ok": "Cuántas veces vibra más que un rodamiento sano",
+      "mal": [
+       "La carga",
+       "El diámetro",
+       "El tiempo"
+      ],
+      "exp": "Cociente de medianas."
+     },
+     {
+      "q": "¿Qué hace groupby con dos columnas?",
+      "ok": "Agrupa por cada combinación",
+      "mal": [
+       "Dibuja",
+       "Borra",
+       "Entrena"
+      ],
+      "exp": "Tipo y diámetro."
+     },
+     {
+      "q": "¿Qué pasaría con un fallo incipiente real?",
+      "ok": "Probablemente sería más difícil de detectar",
+      "mal": [
+       "Igual de fácil",
+       "Imposible",
+       "Nada"
+      ],
+      "exp": "Vibra poco más que lo sano."
+     },
+     {
+      "q": "¿Qué enseña este paso?",
+      "ok": "El detector llega muy lejos, pero con datos de laboratorio",
+      "mal": [
+       "Que es perfecto",
+       "Que no sirve",
+       "Nada"
+      ],
+      "exp": "Hay que ser cautos."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Detectar frente a diagnosticar, y reparto al azar frente a por archivos",
+   "fuente": "Cuaderno de Colab · Rodamientos: detectar averías con solo datos sanos (CWRU)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Comparar el reparto al azar con el reparto por archivos y probar qué pasa con un defecto de tamaño nuevo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "StratifiedKFold, GroupKFold y un Random Forest supervisado."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Las ventanas de un mismo archivo se parecen mucho."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "No prometer un diagnóstico que no se ha probado."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Prueba",
+        "Resultado"
+       ],
+       "filas": [
+        [
+         "Clasificador de cuatro estados, al azar",
+         "99,5 %"
+        ],
+        [
+         "Clasificador de cuatro estados, por archivos",
+         "91,5 %"
+        ],
+        [
+         "Defecto de tamaño nuevo: acierta el tipo",
+         "31 % a 33 %"
+        ],
+        [
+         "Defecto de tamaño nuevo: distingue sano de dañado",
+         "99 % a 100 %"
+        ],
+        [
+         "Tipo de fallo no visto: lo detecta",
+         "100 %"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Repartiendo las ventanas al azar el clasificador parece acertar el 99,5 %, porque ve trozos de los mismos archivos en el estudio y en el examen. Dejando archivos enteros fuera baja al 91,5 %. Y lo más importante: con un tamaño de defecto nuevo no sabe decir de qué tipo es (31 a 33 %, cerca del azar entre cuatro estados), pero sigue distinguiendo sano de dañado."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Detectar no es diagnosticar",
+       "x": "Saber que algo falla generaliza muy bien, incluso con un tipo de fallo nuevo. Saber qué falla, no: la huella del defecto cambia con su tamaño. Por eso no hay que prometer un diagnóstico del tipo sin haber visto datos de todos los tamaños."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X, y, g = df[medidas], df[\"estado\"], df[\"archivo\"]\nrf = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1)\nazar = cross_val_score(rf, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=0)).mean()\nporarch = cross_val_score(rf, X, y, cv=GroupKFold(5), groups=g).mean()\nprint(f\"Clasificador supervisado (cuatro estados): al azar {azar:.1%}   por archivos {porarch:.1%}\")\nprint()\nprint(\"Entrenar con dos diámetros de defecto y probar con el tercero (diagnóstico frente a detección):\")\nres9 = {}\nfor dm in (0.007, 0.014, 0.021):\n    tr, te = df[df[\"diametro_pulg\"] != dm], df[df[\"diametro_pulg\"] == dm]\n    m = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1).fit(tr[medidas], tr[\"estado\"])\n    p_ = m.predict(te[medidas])\n    res9[dm] = ((p_ == te[\"estado\"]).mean(), ((p_ != \"normal\") == (te[\"estado\"] != \"normal\")).mean())\n    print(f\"   defecto nuevo de {dm}\\\": acierta el tipo en el {res9[dm][0]:.0%}, distingue sano de dañado en el {res9[dm][1]:.0%}\")\nprint()\nprint(\"Entrenar sin ver un tipo de fallo (solo sano frente a dañado) y probarlo con ese tipo:\")\nres9b = {}\nfor tp in (\"bola\", \"pista_interior\", \"pista_exterior\"):\n    tr, te = df[df[\"estado\"] != tp], df[df[\"estado\"] == tp]\n    m = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1).fit(tr[medidas], tr[\"anomalo\"])\n    res9b[tp] = m.predict(te[medidas]).mean()\n    print(f\"   sin ver «{tp}»: lo detecta en el {res9b[tp]:.0%}\")\n\n# ===== Gráfico: Detectar es fácil, diagnosticar con un defecto nuevo, no =====\ndm = list(res9.keys()); x_ = np.arange(3); fig, ax = plt.subplots(figsize=(8, 4))\nax.bar(x_ - .2, [res9[d_][1] * 100 for d_ in dm], .4, color=PAL[2], label=\"Distingue sano de dañado\"); ax.bar(x_ + .2, [res9[d_][0] * 100 for d_ in dm], .4, color=PAL[1], label=\"Acierta el tipo de fallo\")\nfor i_, d_ in enumerate(dm): ax.text(i_ - .2, res9[d_][1] * 100 + 2, f\"{res9[d_][1]:.0%}\", ha=\"center\"); ax.text(i_ + .2, res9[d_][0] * 100 + 2, f\"{res9[d_][0]:.0%}\", ha=\"center\")\nax.set_xticks(x_); ax.set_xticklabels([f'defecto nuevo\\nde {d_}\"' for d_ in dm]); ax.set_ylim(0, 145); ax.set_ylabel(\"%\"); ax.legend(loc=\"upper center\", ncol=2, fontsize=8); ax.set_title(\"Con un defecto de tamaño nuevo, el tipo falla\")\nplt.show()\n\n# ===== Gráfico: Cuánto se infla el resultado si se reparte al azar =====\nfig, ax = plt.subplots(figsize=(6, 3.8))\nvals = [azar * 100, porarch * 100]; ax.bar([\"Al azar\", \"Por archivos\"], vals, color=[PAL[0], PAL[1]])\nfor i_, v_ in enumerate(vals): ax.text(i_, v_ + .4, f\"{v_:.1f} %\", ha=\"center\", fontweight=\"bold\")\nax.set_ylim(80, 102); ax.set_ylabel(\"Exactitud\"); ax.set_title(\"Las ventanas del mismo archivo se parecen mucho\", fontsize=10)\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StratifiedKFold(5, shuffle=True)",
+         "Reparto al azar."
+        ],
+        [
+         "GroupKFold(5), groups=g",
+         "Reparto por archivos: cada archivo está entero en un lado."
+        ],
+        [
+         "df[df['diametro_pulg'] != dm]",
+         "Entrena sin un diámetro y lo prueba después."
+        ],
+        [
+         "(p_ != 'normal') == (te['estado'] != 'normal')",
+         "Acierta si distingue sano de dañado, sin importar el tipo."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Clasificador supervisado (cuatro estados): al azar 99.5%   por archivos 91.5%\n\nEntrenar con dos diámetros de defecto y probar con el tercero (diagnóstico frente a detección):\n   defecto nuevo de 0.007\": acierta el tipo en el 33%, distingue sano de dañado en el 100%\n   defecto nuevo de 0.014\": acierta el tipo en el 31%, distingue sano de dañado en el 99%\n   defecto nuevo de 0.021\": acierta el tipo en el 31%, distingue sano de dañado en el 100%\n\nEntrenar sin ver un tipo de fallo (solo sano frente a dañado) y probarlo con ese tipo:\n   sin ver «bola»: lo detecta en el 100%\n   sin ver «pista_interior»: lo detecta en el 100%\n   sin ver «pista_exterior»: lo detecta en el 100%"
+      },
+      {
+       "t": "h",
+       "x": "📈 Detectar es fácil, diagnosticar con un defecto nuevo, no",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-1.png",
+       "x": "Entrenar con dos diámetros y probar con el tercero.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Se entrena con dos tamaños de defecto y se prueba con el tercero. Verde, si distingue sano de dañado; naranja, si acierta además el tipo de fallo."
+        ],
+        [
+         "Cómo se lee",
+         "La barra verde alta significa que detectar generaliza. La naranja es el diagnóstico del tipo."
+        ],
+        [
+         "Si sale bien",
+         "Las dos altas: se puede detectar y diagnosticar con tamaños nuevos."
+        ],
+        [
+         "Si sale mal",
+         "Verde alta y naranja baja (como aquí, 31-33 %): detectar funciona, pero el tipo de fallo cambia con el tamaño del defecto."
+        ],
+        [
+         "Para qué sirve",
+         "No prometer un diagnóstico del tipo de fallo si solo se ha visto un tamaño."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuánto se infla el resultado si se reparte al azar",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g9-2.png",
+       "x": "Clasificador de cuatro estados.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos barras: la exactitud repartiendo las ventanas al azar y dejando archivos enteros fuera. El eje empieza en 80 %."
+        ],
+        [
+         "Cómo se lee",
+         "La diferencia es lo que se infla el resultado, porque ventanas consecutivas de un mismo archivo son casi copias."
+        ],
+        [
+         "Si sale bien",
+         "Barras casi iguales."
+        ],
+        [
+         "Si sale mal",
+         "Barra al azar mucho más alta: el modelo ha memorizado archivos y no ha aprendido fallos."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que con grabaciones largas se valida por archivos."
+        ]
+       ],
+       "gr": 1
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres pruebas",
+       "leer": "Compara 99,5 % con 91,5 %, y 100 % con 31 %.",
+       "dice": "El reparto al azar infla el resultado; el diagnóstico falla con tamaños nuevos.",
+       "ojo": "Un resultado excelente en una prueba puede esconder una debilidad en otra."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Al azar",
+         "99,5 %"
+        ],
+        [
+         "Por archivos",
+         "91,5 %"
+        ],
+        [
+         "Tipo con defecto nuevo",
+         "31 % a 33 %"
+        ],
+        [
+         "Detección con tipo nuevo",
+         "100 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué exactitud parece tener el clasificador repartiendo al azar?",
+      "ok": "99,5 %",
+      "mal": [
+       "91,5 %",
+       "50 %",
+       "31 %"
+      ],
+      "exp": "Demasiado optimista."
+     },
+     {
+      "q": "¿Y por archivos?",
+      "ok": "91,5 %",
+      "mal": [
+       "99,5 %",
+       "100 %",
+       "31 %"
+      ],
+      "exp": "Más realista."
+     },
+     {
+      "q": "¿Por qué el reparto al azar infla el resultado?",
+      "ok": "Porque ventanas del mismo archivo están en entrenamiento y prueba",
+      "mal": [
+       "Por azar",
+       "Por un error",
+       "Por lentitud"
+      ],
+      "exp": "Son casi copias."
+     },
+     {
+      "q": "¿Qué es el diagnóstico?",
+      "ok": "Decir de qué tipo es el fallo",
+      "mal": [
+       "Detectar si hay fallo",
+       "Dibujar",
+       "Borrar"
+      ],
+      "exp": "Bola, pista interior o exterior."
+     },
+     {
+      "q": "¿Qué es la detección?",
+      "ok": "Decir si hay o no fallo",
+      "mal": [
+       "Decir el tipo",
+       "Medir la carga",
+       "Dibujar"
+      ],
+      "exp": "Sano o dañado."
+     },
+     {
+      "q": "¿Qué pasa con el tipo de fallo en un tamaño de defecto nuevo?",
+      "ok": "Acierta solo el 31 % al 33 %",
+      "mal": [
+       "El 100 %",
+       "El 99 %",
+       "El 50 %"
+      ],
+      "exp": "Casi azar entre cuatro estados."
+     },
+     {
+      "q": "¿Y distinguir sano de dañado con un tamaño nuevo?",
+      "ok": "Lo hace en el 99 % al 100 %",
+      "mal": [
+       "31 %",
+       "50 %",
+       "0 %"
+      ],
+      "exp": "Esa señal sí generaliza."
+     },
+     {
+      "q": "¿Qué pasa con un tipo de fallo que no se ha visto al entrenar?",
+      "ok": "Se detecta en el 100 %",
+      "mal": [
+       "No se detecta",
+       "Se detecta al 50 %",
+       "Se rompe"
+      ],
+      "exp": "Es lo bueno de entrenar con lo sano."
+     },
+     {
+      "q": "¿Qué lección deja sobre el diagnóstico?",
+      "ok": "No prometerlo sin datos de todos los tamaños",
+      "mal": [
+       "Que es fácil",
+       "Que no sirve",
+       "Nada"
+      ],
+      "exp": "La huella cambia con el tamaño."
+     },
+     {
+      "q": "¿Qué hace GroupKFold?",
+      "ok": "Mantiene cada archivo entero en un lado",
+      "mal": [
+       "Mezcla",
+       "Borra",
+       "Dibuja"
+      ],
+      "exp": "Evita la fuga."
+     },
+     {
+      "q": "¿Cuál sería la exactitud de adivinar entre cuatro estados?",
+      "ok": "Un 25 %",
+      "mal": [
+       "Un 90 %",
+       "Un 0 %",
+       "Un 100 %"
+      ],
+      "exp": "Por eso 31 % es casi azar."
+     },
+     {
+      "q": "¿Por qué importa esto en mantenimiento?",
+      "ok": "Porque un diagnóstico erróneo lleva a reparar lo que no es",
+      "mal": [
+       "No importa",
+       "Por estética",
+       "Porque es caro dibujar"
+      ],
+      "exp": "Detectar y diagnosticar son decisiones distintas."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Un ejemplo concreto y resumen en cinco frases",
+   "fuente": "Cuaderno de Colab · Rodamientos: detectar averías con solo datos sanos (CWRU)",
+   "intro": "Sigue las secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Puntuar una ventana sana y la ventana con el fallo más difícil, y escribir las conclusiones."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "score_samples y el umbral."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Ver cómo se decide una alarma."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Cerrar el proyecto con sus límites."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Ventana",
+        "Puntuación",
+        "Resultado"
+       ],
+       "filas": [
+        [
+         "Sana (archivo 100)",
+         "0,555",
+         "Normal"
+        ],
+        [
+         "Fallo de bola de 0,007\"",
+         "0,646",
+         "Alarma"
+        ]
+       ],
+       "pie": "Umbral de alarma: 0,629.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "La ventana sana queda claramente por debajo del umbral y la de fallo lo supera, pero por poco: 0,646 frente a 0,629. Con ruido real, esa ventana podría pasar desapercibida. En la práctica no se decide por una sola ventana, sino por varias seguidas."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué faltaría para usarlo en un caso real",
+       "x": "Datos sanos de todas las condiciones de trabajo de la máquina; datos con ruido de una máquina en servicio; fallos incipientes y no solo grandes; decidir con varias ventanas seguidas y no con una; y acordar con el técnico cuántas falsas alarmas tolera."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "f_iso = pun_test[\"Isolation Forest\"]\nsano_i = np.where(sano)[0]; fallo_i = np.where(~sano)[0]\nprint(\"Alarma si la puntuación supera\", round(u_iso, 3))\nprint(f\"   ventana sana del archivo 100:  puntuación {f_iso[sano_i[0]]:.3f} → {'ALARMA' if f_iso[sano_i[0]] > u_iso else 'normal'}\")\nprint(f\"   ventana con fallo (bola 0,007\\\"): puntuación {f_iso[(~sano) & (prueba['estado'].values == 'bola') & (prueba['diametro_pulg'].values == 0.007)][0]:.3f} → ALARMA\")\nprint()\nprint(\"--- Resumen en cinco frases ---\")\nprint(\"1. Pregunta: ¿se puede avisar de que un rodamiento falla aprendiendo solo cómo vibra uno sano?\")\nprint(f\"2. Datos: {len(df)} ventanas de vibración de {df['archivo'].nunique()} archivos reales de laboratorio, con tres tipos de fallo y tres tamaños de defecto.\")\nprint(f\"3. Resultado: con solo 3 archivos sanos, tres detectores separan sano y fallo con AUC {min(v[0] for v in res6.values()):.1f}; un umbral sencillo sobre el RMS ya detecta el {res5[1]:.1%} de los fallos sin falsas alarmas.\")\nprint(f\"4. Limitaciones: un solo archivo sano de prueba, fallos grandes, laboratorio sin ruido y alarmas muy sensibles a qué cargas se vieron al entrenar (hasta {max(max(v) for v in res7.values()):.0%} de falsas alarmas).\")\nprint(\"5. Conclusión: detectar es fácil; lo difícil es fijar el umbral con datos sanos de todas las condiciones de trabajo, y diagnosticar el tipo con un defecto nuevo.\")\n\n# ===== Gráfico: La ventana sana y la ventana con fallo más difícil =====\nfig, ax = plt.subplots(figsize=(6.5, 3.8))\ni_f = np.where((~sano) & (prueba[\"estado\"].values == \"bola\") & (prueba[\"diametro_pulg\"].values == 0.007))[0][0]\nvals = [f_iso[sano_i[0]], f_iso[i_f]]\nax.bar([\"Ventana sana\\n(archivo 100)\", 'Ventana con fallo\\n(bola 0,007\")'], vals, color=[PAL[0], PAL[1]])\nax.axhline(u_iso, color=\"black\", linestyle=\"--\"); ax.text(-.45, u_iso + .004, \"umbral\", ha=\"left\")\nfor i_, v_ in enumerate(vals): ax.text(i_, v_ + .004, f\"{v_:.3f}\", ha=\"center\", fontweight=\"bold\")\nax.set_ylim(.4, .7); ax.set_ylabel(\"Puntuación de rareza\"); ax.set_title(\"Alarma solo si pasa la raya\")\nplt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "f_iso[sano_i[0]]",
+         "Puntuación de una ventana sana."
+        ],
+        [
+         "u_iso",
+         "Umbral de alarma."
+        ],
+        [
+         "print(...)",
+         "El resumen en cinco frases."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10.",
+        "Compara lo que sale con el resultado de abajo."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que debe salir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Alarma si la puntuación supera 0.629\n   ventana sana del archivo 100:  puntuación 0.555 → normal\n   ventana con fallo (bola 0,007\"): puntuación 0.646 → ALARMA\n\n--- Resumen en cinco frases ---\n1. Pregunta: ¿se puede avisar de que un rodamiento falla aprendiendo solo cómo vibra uno sano?\n2. Datos: 2421 ventanas de vibración de 40 archivos reales de laboratorio, con tres tipos de fallo y tres tamaños de defecto.\n3. Resultado: con solo 3 archivos sanos, tres detectores separan sano y fallo con AUC 1.0; un umbral sencillo sobre el RMS ya detecta el 99.3% de los fallos sin falsas alarmas.\n4. Limitaciones: un solo archivo sano de prueba, fallos grandes, laboratorio sin ruido y alarmas muy sensibles a qué cargas se vieron al entrenar (hasta 100% de falsas alarmas).\n5. Conclusión: detectar es fácil; lo difícil es fijar el umbral con datos sanos de todas las condiciones de trabajo, y diagnosticar el tipo con un defecto nuevo."
+      },
+      {
+       "t": "h",
+       "x": "📈 La ventana sana y la ventana con fallo más difícil",
+       "gr": 1
+      },
+      {
+       "t": "img",
+       "archivo": "g10-1.png",
+       "x": "Puntuación frente al umbral.",
+       "gr": 1
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos ventanas: una sana y una con el fallo más pequeño que hay (bola de 0,007 pulgadas). Se compara su puntuación con el umbral."
+        ],
+        [
+         "Cómo se lee",
+         "La ventana sana debe quedar por debajo de la raya, y la dañada, por encima."
+        ],
+        [
+         "Si sale bien",
+         "Sana debajo y dañada claramente por encima."
+        ],
+        [
+         "Si sale mal",
+         "La dañada por encima pero rozando el umbral, como aquí: en un caso real, con ruido, esta ventana podría pasar desapercibida."
+        ],
+        [
+         "Para qué sirve",
+         "Ver un ejemplo concreto de cómo se decide una alarma."
+        ]
+       ],
+       "gr": 1
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "debe coincidir",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Umbral",
+         "0,629"
+        ],
+        [
+         "Ventana sana",
+         "0,555 → normal"
+        ],
+        [
+         "Ventana con fallo",
+         "0,646 → alarma"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué decide si hay alarma?",
+      "ok": "Que la puntuación supere el umbral",
+      "mal": [
+       "El color",
+       "El archivo",
+       "Un humano"
+      ],
+      "exp": "0,629 en el ejemplo."
+     },
+     {
+      "q": "¿Qué puntuación tiene la ventana sana?",
+      "ok": "0,555",
+      "mal": [
+       "0,646",
+       "0,629",
+       "1,000"
+      ],
+      "exp": "Por debajo del umbral."
+     },
+     {
+      "q": "¿Y la ventana con fallo?",
+      "ok": "0,646",
+      "mal": [
+       "0,555",
+       "0,100",
+       "0,000"
+      ],
+      "exp": "Por encima, pero por poco."
+     },
+     {
+      "q": "¿Qué indica que la puntuación casi roce el umbral?",
+      "ok": "Que ese caso es delicado",
+      "mal": [
+       "Que es perfecto",
+       "Un error",
+       "Nada"
+      ],
+      "exp": "Podría pasar desapercibido."
+     },
+     {
+      "q": "¿Cuál es la lección principal del proyecto?",
+      "ok": "Detectar es fácil; fijar bien el umbral es lo difícil",
+      "mal": [
+       "Que el boosting es el mejor",
+       "Que sobran datos",
+       "Nada"
+      ],
+      "exp": "Con datos sanos de todas las condiciones."
+     },
+     {
+      "q": "¿Qué falsas alarmas puede dar un detector sin ver una carga?",
+      "ok": "Hasta el 100 %",
+      "mal": [
+       "0 %",
+       "1 %",
+       "Ninguna"
+      ],
+      "exp": "Paso 7."
+     },
+     {
+      "q": "¿Qué pasa al diagnosticar con un tamaño de defecto nuevo?",
+      "ok": "Falla (31 % a 33 %)",
+      "mal": [
+       "Acierta",
+       "Es perfecto",
+       "Se detecta"
+      ],
+      "exp": "Paso 9."
+     },
+     {
+      "q": "¿Qué limitación importante tiene el proyecto?",
+      "ok": "Datos de laboratorio, un solo archivo sano de prueba y fallos grandes",
+      "mal": [
+       "Es muy grande",
+       "Tiene errores",
+       "Ninguna"
+      ],
+      "exp": "No se traslada tal cual."
+     },
+     {
+      "q": "¿Qué faltaría para un producto real?",
+      "ok": "Datos de todas las condiciones, ruido real y decidir con varias ventanas",
+      "mal": [
+       "Nada",
+       "Un color",
+       "Más gráficos"
+      ],
+      "exp": "Y acordar el nivel de falsas alarmas."
+     },
+     {
+      "q": "¿Qué es un buen resumen?",
+      "ok": "Pregunta, datos, resultado, límites y conclusión",
+      "mal": [
+       "Solo números",
+       "Solo gráficos",
+       "Un solo número"
+      ],
+      "exp": "Cinco frases."
+     },
+     {
+      "q": "¿Qué referencia ganó a muchos modelos?",
+      "ok": "Una regla sencilla sobre el RMS",
+      "mal": [
+       "Nada",
+       "Un modelo enorme",
+       "Un azar"
+      ],
+      "exp": "0 % de falsas alarmas y 99,3 % detectados."
+     },
+     {
+      "q": "¿Qué viene después en el curso?",
+      "ok": "Cerrar la clasificación y volver a la regresión",
+      "mal": [
+       "Nada",
+       "Volver al 1",
+       "Una receta"
+      ],
+      "exp": "Con todo lo aprendido sobre validación."
+     }
+    ]
+   }
+  }
  }
 }
