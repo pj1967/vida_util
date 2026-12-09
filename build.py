@@ -701,7 +701,7 @@ var CASOS=__CASOS__, CLAVE='mm-juego:clasificacion', CJ=CLAVE+':jugados';
 var W=600,H=400,ML=56,MR=14,MT=12,MB=48, S=null, cache={};
 function $(s,c){return (c||document).querySelector(s);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function fmt(v,d){return v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmt(v,d){if(Math.abs(v)<1e-9) v=0; return v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});}
 function pc(v){return fmt(v*100,1)+' %';}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function jugados(){try{return JSON.parse(localStorage.getItem(CJ)||'[]');}catch(e){return [];}}

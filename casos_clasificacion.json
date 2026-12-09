@@ -230,8 +230,8 @@
   "c0": "pasas Kecimen",
   "c1": "pasas Besni",
   "nota": "Son 900 pasas medidas con imágenes; se muestran 500.",
-  "fuente": "Raisin Dataset, Çınar, Koklu y Taşdemir (2020), UCI nº 850",
-  "licencia": "Pendiente de comprobar en la ficha de UCI antes de cualquier uso comercial; uso educativo con atribución."
+  "fuente": "Raisin, Çinar, Koklu y Tasdemir (2020), UCI nº 850",
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0). DOI 10.24432/C5660T."
  },
  {
   "id": "arroz-cammeo-osmancik",
@@ -249,7 +249,7 @@
   "c1": "arroz Osmancik",
   "nota": "Son 3.810 granos; se muestran 500.",
   "fuente": "Rice (Cammeo and Osmancik), Cinar y Koklu (2019), UCI nº 545",
-  "licencia": "Pendiente de comprobar en la ficha de UCI antes de cualquier uso comercial; uso educativo con atribución."
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0). DOI 10.24432/C5MW4Z."
  },
  {
   "id": "judias-dermason-sira",
@@ -266,8 +266,8 @@
   "c0": "judías Dermason",
   "c1": "judías Sira",
   "nota": "Son dos de las siete variedades del conjunto Dry Bean; se parecen mucho.",
-  "fuente": "Dry Bean Dataset, Koklu y Ozkan (2020), UCI nº 602",
-  "licencia": "Pendiente de comprobar en la ficha de UCI antes de cualquier uso comercial; uso educativo con atribución."
+  "fuente": "Dry Bean Dataset, Koklu y Özkan (2020), UCI nº 602",
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0). DOI 10.24432/C50S4B."
  },
  {
   "id": "sala-ocupada",
@@ -303,7 +303,7 @@
   "c1": "pacientes que fallecen",
   "nota": "Son solo 299 pacientes. Es un caso para pensar, no para decidir nada clínico: los falsos negativos son muy graves.",
   "fuente": "Heart Failure Clinical Records, Chicco y Jurman (2020), UCI nº 519",
-  "licencia": "Pendiente de comprobar en la ficha de UCI antes de cualquier uso comercial; uso educativo con atribución."
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0). DOI 10.24432/C5Z89R."
  },
  {
   "id": "cirugia-mama-haberman",
@@ -321,7 +321,7 @@
   "c1": "pacientes que mueren antes de 5 años",
   "nota": "Son 306 pacientes de un hospital de Chicago, operadas entre 1958 y 1970.",
   "fuente": "Haberman's Survival, Haberman (1976), UCI nº 43",
-  "licencia": "Pendiente de comprobar en la ficha de UCI antes de cualquier uso comercial; uso educativo con atribución."
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0). DOI 10.24432/C5XK51."
  },
  {
   "id": "donaciones-de-sangre",
@@ -338,8 +338,8 @@
   "c0": "donantes que no vuelven",
   "c1": "donantes que vuelven",
   "nota": "Son 748 donantes de Taiwán.",
-  "fuente": "Blood Transfusion Service Center, Yeh y otros (2009), UCI nº 176",
-  "licencia": "Pendiente de comprobar en la ficha de UCI antes de cualquier uso comercial; uso educativo con atribución."
+  "fuente": "Blood Transfusion Service Center, Yeh (2008), UCI nº 176",
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0). DOI 10.24432/C5GS39."
  },
  {
   "id": "vidrio-flotado",
@@ -356,7 +356,7 @@
   "c0": "vidrio flotado",
   "c1": "vidrio no flotado",
   "nota": "Son 146 fragmentos de dos tipos de vidrio de ventana.",
-  "fuente": "Glass Identification, Evett y Spiehler, UCI nº 42",
-  "licencia": "Pendiente de comprobar en la ficha de UCI antes de cualquier uso comercial; uso educativo con atribución."
+  "fuente": "Glass Identification, German (1987), UCI nº 42",
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0). DOI 10.24432/C5WW2P."
  }
 ]
