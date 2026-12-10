@@ -98,3 +98,8 @@ Se abren solo con fundamentos, ruta y al menos un proyecto útil.
 - Código fuente: `p3/diag_kit.py` (gráficos), `p3/diag_insert.py` (inserta en los cuadernos, idempotente), `p3/diag_guia.py` (imágenes y tablas en `ayuda.json`).
 - Aviso: si se vuelve a generar un cuaderno con su `mk*.py`, hay que ejecutar otra vez `python3 p3/diag_insert.py` para recuperar la sección.
 - Pendiente: los proyectos nuevos de regresión nacen con esta plantilla; añadir la guía «Cómo elegir el mejor modelo».
+
+## Añadido el 10-12-2026 (diagnóstico completo en los 9 proyectos de clasificación y limpieza de repeticiones)
+- Cada cuaderno de clasificación lleva la sección «Extra · Diagnóstico completo»: reparto de clases, histogramas por clase con media/mediana/mín/máx, correlación, matriz de confusión entrenamiento y prueba, precisión/recall/F1 por clase, seguridad del modelo, ROC y precisión-recall, umbral (dos clases), errores por clase, curva de aprendizaje (respeta los grupos del proyecto), importancia de variables y tabla de aciertos con línea base. Código: `p3/diag_clas_kit.py`, `p3/diag_clas_insert.py`, `p3/diag_clas_guia.py`.
+- Guía: los gráficos cuyo tipo ya se explicó en otro paso aparecen solo con su pie y un aviso, sin repetir «qué se ve / cómo se lee».
+- Regresión: quitadas las imágenes estáticas del cuaderno y las explicaciones duplicadas del paso de evaluación; `p3/dedup_guia.py` elimina bloques idénticos repetidos en cualquier sección.

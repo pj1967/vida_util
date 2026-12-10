@@ -2844,33 +2844,6 @@
      "c": "#4ade80",
      "bloques": [
       {
-       "t": "h",
-       "x": "Las gráficas que dibuja tu código en Colab"
-      },
-      {
-       "t": "img",
-       "archivo": "cuaderno-recta.png",
-       "x": "Salida real: datos de prueba (puntos) y la recta de regresión (línea)."
-      },
-      {
-       "t": "leer",
-       "ver": "Los puntos son datos de prueba (los que el modelo no vio al entrenar) y la línea es la recta y = m·x + b calculada con los datos de entrenamiento.",
-       "leer": "Si la línea atraviesa la nube por el medio, de punta a punta, el modelo capta la tendencia. Si los puntos se alejan mucho de la línea, hay más error.",
-       "dice": "La recta baja con la nube y deja puntos por encima y por debajo: la recta resume bien la relación temperatura-potencia incluso con datos que no usó."
-      },
-      {
-       "t": "img",
-       "archivo": "cuaderno-residuos.png",
-       "x": "Salida real de plt.scatter(y_pred, residuos): análisis de residuos."
-      },
-      {
-       "t": "leer",
-       "ver": "Cada punto es un error: residuo = potencia real − potencia predicha. La línea discontinua es el error cero (acierto exacto).",
-       "leer": "Busca una nube sin forma, repartida alrededor de la línea de cero. Si dibujara una curva, un abanico o una pendiente, la recta se dejaría algo sin explicar.",
-       "dice": "Los errores se reparten alrededor de 0, casi todos entre −10 y +10 MW. Hay una ligera tendencia a errores positivos en potencias bajas, y un par de valores atípicos (−30 y −24 MW).",
-       "ojo": "Dos puntos muy alejados no invalidan el modelo, pero conviene preguntarse si son fallos de medida."
-      },
-      {
        "t": "etq",
        "k": "sencilla",
        "titulo": "Cómo se lee",
@@ -3121,43 +3094,13 @@
       },
       {
        "t": "h",
-       "x": "📈 Recta, entrenamiento y prueba",
+       "x": "📈 Recta, entrenamiento y prueba (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d8-4.png",
-       "x": "Los mismos puntos de entrenamiento y de prueba sobre la recta.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Los puntos azules (entrenamiento) y ámbar (prueba) con la recta ajustada encima."
-        ],
-        [
-         "Cómo se lee",
-         "Compara si los ámbar se reparten alrededor de la recta igual que los azules."
-        ],
-        [
-         "Si sale bien",
-         "Ámbar y azules mezclados alrededor de la recta con la misma dispersión."
-        ],
-        [
-         "Si sale mal",
-         "Ámbar sistemáticamente por encima o por debajo: la recta no sirve igual con datos nuevos."
-        ],
-        [
-         "Para qué sirve",
-         "Comprobar visualmente que la recta generaliza."
-        ]
-       ],
+       "x": "Los mismos puntos de entrenamiento y de prueba sobre la recta. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -3203,84 +3146,24 @@
       },
       {
        "t": "h",
-       "x": "📈 Gráfico de residuos",
+       "x": "📈 Gráfico de residuos (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d8-6.png",
-       "x": "Error (real − predicho) frente al valor predicho.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
-        ],
-        [
-         "Cómo se lee",
-         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
-        ],
-        [
-         "Si sale bien",
-         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
-        ],
-        [
-         "Si sale mal",
-         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
-        ],
-        [
-         "Para qué sirve",
-         "Detectar patrones que las medidas de resumen esconden."
-        ]
-       ],
+       "x": "Error (real − predicho) frente al valor predicho. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
        "t": "h",
-       "x": "📈 Histograma de los errores (la campana)",
+       "x": "📈 Histograma de los errores (la campana) (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d8-7.png",
-       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
-        ],
-        [
-         "Cómo se lee",
-         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
-        ],
-        [
-         "Si sale bien",
-         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
-        ],
-        [
-         "Si sale mal",
-         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
-        ],
-        [
-         "Para qué sirve",
-         "Conocer el error típico, el peor caso y si hay sesgo."
-        ]
-       ],
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -3792,62 +3675,6 @@
        "x": "Si aplicáramos la ecuación a 45 °C saldría ≈ 399 MW, un valor por debajo de cualquier potencia observada (mínimo 420 MW): una señal de que extrapolar es peligroso."
       },
       {
-       "t": "salida",
-       "x": "Temperatura: 25 °C\nPotencia estimada: 442.7 MW\nRango del 95 %:    de 432.1 a 453.4 MW\n\n===============================================================================\n                  coef    std err          t      P>|t|      [0.025      0.975]\n-------------------------------------------------------------------------------\nconst         497.1542      0.175   2833.564      0.000     496.810     497.498\nTemperatura    -2.1771      0.008   -260.392      0.000      -2.193      -2.161\n===============================================================================\n\nRango de temperaturas con datos: 1.8 a 37.1 °C\n¿25 °C está dentro del rango? True"
-      },
-      {
-       "t": "kpis",
-       "items": [
-        {
-         "v": "442,7 MW",
-         "x": "potencia estimada a 25 °C",
-         "c": "#4ade80"
-        },
-        {
-         "v": "432,1 MW",
-         "x": "límite inferior (95 %)",
-         "c": "#fbbf24"
-        },
-        {
-         "v": "453,4 MW",
-         "x": "límite superior (95 %)",
-         "c": "#fbbf24"
-        }
-       ]
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Coeficiente",
-        "Valor",
-        "Intervalo del 95 %"
-       ],
-       "filas": [
-        [
-         "Intercepto (const)",
-         "497,1542",
-         "496,810 a 497,498"
-        ],
-        [
-         "Pendiente (Temperatura)",
-         "−2,1771",
-         "−2,193 a −2,161"
-        ]
-       ]
-      },
-      {
-       "t": "etq",
-       "k": "sencilla",
-       "titulo": "Cómo se lee",
-       "x": "A 25 °C esperamos unos 443 MW, y el 95 % de las veces la potencia real debería quedar entre 432 y 453 MW. La mitad de la anchura del rango (≈ 10,6 MW) es aproximadamente el doble del RMSE. P>|t| = 0,000 indica que la relación con la temperatura es estadísticamente significativa."
-      },
-      {
-       "t": "etq",
-       "k": "atencion",
-       "titulo": "Fuera de rango",
-       "x": "Si aplicáramos la ecuación a 45 °C saldría ≈ 399 MW, un valor por debajo de cualquier potencia observada (mínimo 420 MW): una señal de que extrapolar es peligroso."
-      },
-      {
        "t": "graf",
        "modo": "banda",
        "x": "Mueve la temperatura: la predicción es el punto blanco y su rango del 95 %, la barra amarilla. Prueba con 45 °C."
@@ -4193,22 +4020,6 @@
      "sub": "tu informe de 5 frases",
      "c": "#4ade80",
      "bloques": [
-      {
-       "t": "salida",
-       "x": "1. Pregunta: ¿cuánta potencia produce la central según la temperatura ambiente?\n2. Datos: 9568 registros reales de una central de ciclo combinado, con temperaturas entre 1.8 y 37.1 °C.\n3. Resultado: por cada grado más de temperatura, la potencia baja unos 2.18 MW (R² = 0.90: la temperatura explica el 90 % de la variación).\n4. Limitaciones: solo es fiable entre 2 y 37 °C; con una sola variable y una sola central no explica todo (presión, humedad…).\n5. Conclusión: a 25 °C estimamos 443 MW, con un error típico de unos 4.3 MW (MAE)."
-      },
-      {
-       "t": "etq",
-       "k": "atencion",
-       "titulo": "Frase que no debes escribir",
-       "x": "«La temperatura es la única causa de la potencia.» La regresión simple muestra una relación, no prueba la causa única."
-      },
-      {
-       "t": "etq",
-       "k": "nota",
-       "titulo": "Retos para consolidar",
-       "x": "1) Básico: cambia 25 °C por 15, 20, 30 y 35 °C y compara las predicciones. 2) Intermedio: cambia test_size (0.30, 0.10) y mira cómo cambian R², RMSE y MAE. 3) Avanzado: añade presión, humedad y vacío como entradas: es la regresión múltiple, el siguiente proyecto."
-      },
       {
        "t": "salida",
        "x": "1. Pregunta: ¿cuánta potencia produce la central según la temperatura ambiente?\n2. Datos: 9568 registros reales de una central de ciclo combinado, con temperaturas entre 1.8 y 37.1 °C.\n3. Resultado: por cada grado más de temperatura, la potencia baja unos 2.18 MW (R² = 0.90: la temperatura explica el 90 % de la variación).\n4. Limitaciones: solo es fiable entre 2 y 37 °C; con una sola variable y una sola central no explica todo (presión, humedad…).\n5. Conclusión: a 25 °C estimamos 443 MW, con un error típico de unos 4.3 MW (MAE)."
@@ -7879,43 +7690,13 @@
       },
       {
        "t": "h",
-       "x": "📈 Recta, entrenamiento y prueba",
+       "x": "📈 Recta, entrenamiento y prueba (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d8-4.png",
-       "x": "Los mismos puntos de entrenamiento y de prueba sobre la recta.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Los puntos azules (entrenamiento) y ámbar (prueba) con la recta ajustada encima."
-        ],
-        [
-         "Cómo se lee",
-         "Compara si los ámbar se reparten alrededor de la recta igual que los azules."
-        ],
-        [
-         "Si sale bien",
-         "Ámbar y azules mezclados alrededor de la recta con la misma dispersión."
-        ],
-        [
-         "Si sale mal",
-         "Ámbar sistemáticamente por encima o por debajo: la recta no sirve igual con datos nuevos."
-        ],
-        [
-         "Para qué sirve",
-         "Comprobar visualmente que la recta generaliza."
-        ]
-       ],
+       "x": "Los mismos puntos de entrenamiento y de prueba sobre la recta. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -7961,84 +7742,24 @@
       },
       {
        "t": "h",
-       "x": "📈 Gráfico de residuos",
+       "x": "📈 Gráfico de residuos (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d8-6.png",
-       "x": "Error (real − predicho) frente al valor predicho.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
-        ],
-        [
-         "Cómo se lee",
-         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
-        ],
-        [
-         "Si sale bien",
-         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
-        ],
-        [
-         "Si sale mal",
-         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
-        ],
-        [
-         "Para qué sirve",
-         "Detectar patrones que las medidas de resumen esconden."
-        ]
-       ],
+       "x": "Error (real − predicho) frente al valor predicho. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
        "t": "h",
-       "x": "📈 Histograma de los errores (la campana)",
+       "x": "📈 Histograma de los errores (la campana) (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d8-7.png",
-       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
-        ],
-        [
-         "Cómo se lee",
-         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
-        ],
-        [
-         "Si sale bien",
-         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
-        ],
-        [
-         "Si sale mal",
-         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
-        ],
-        [
-         "Para qué sirve",
-         "Conocer el error típico, el peor caso y si hay sesgo."
-        ]
-       ],
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -12710,43 +12431,13 @@
       },
       {
        "t": "h",
-       "x": "📈 Recta, entrenamiento y prueba",
+       "x": "📈 Recta, entrenamiento y prueba (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d8-4.png",
-       "x": "Los mismos puntos de entrenamiento y de prueba sobre la recta.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Los puntos azules (entrenamiento) y ámbar (prueba) con la recta ajustada encima."
-        ],
-        [
-         "Cómo se lee",
-         "Compara si los ámbar se reparten alrededor de la recta igual que los azules."
-        ],
-        [
-         "Si sale bien",
-         "Ámbar y azules mezclados alrededor de la recta con la misma dispersión."
-        ],
-        [
-         "Si sale mal",
-         "Ámbar sistemáticamente por encima o por debajo: la recta no sirve igual con datos nuevos."
-        ],
-        [
-         "Para qué sirve",
-         "Comprobar visualmente que la recta generaliza."
-        ]
-       ],
+       "x": "Los mismos puntos de entrenamiento y de prueba sobre la recta. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -12792,84 +12483,24 @@
       },
       {
        "t": "h",
-       "x": "📈 Gráfico de residuos",
+       "x": "📈 Gráfico de residuos (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d8-6.png",
-       "x": "Error (real − predicho) frente al valor predicho.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
-        ],
-        [
-         "Cómo se lee",
-         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
-        ],
-        [
-         "Si sale bien",
-         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
-        ],
-        [
-         "Si sale mal",
-         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
-        ],
-        [
-         "Para qué sirve",
-         "Detectar patrones que las medidas de resumen esconden."
-        ]
-       ],
+       "x": "Error (real − predicho) frente al valor predicho. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
        "t": "h",
-       "x": "📈 Histograma de los errores (la campana)",
+       "x": "📈 Histograma de los errores (la campana) (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d8-7.png",
-       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
-        ],
-        [
-         "Cómo se lee",
-         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
-        ],
-        [
-         "Si sale bien",
-         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
-        ],
-        [
-         "Si sale mal",
-         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
-        ],
-        [
-         "Para qué sirve",
-         "Conocer el error típico, el peor caso y si hay sesgo."
-        ]
-       ],
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -17435,43 +17066,13 @@
       },
       {
        "t": "h",
-       "x": "📈 Histograma de los errores (la campana)",
+       "x": "📈 Histograma de los errores (la campana) (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d9-5.png",
-       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
-        ],
-        [
-         "Cómo se lee",
-         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
-        ],
-        [
-         "Si sale bien",
-         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
-        ],
-        [
-         "Si sale mal",
-         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
-        ],
-        [
-         "Para qué sirve",
-         "Conocer el error típico, el peor caso y si hay sesgo."
-        ]
-       ],
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -25017,43 +24618,13 @@
       },
       {
        "t": "h",
-       "x": "📈 Histograma de los errores (la campana)",
+       "x": "📈 Histograma de los errores (la campana) (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d9-5.png",
-       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
-        ],
-        [
-         "Cómo se lee",
-         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
-        ],
-        [
-         "Si sale bien",
-         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
-        ],
-        [
-         "Si sale mal",
-         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
-        ],
-        [
-         "Para qué sirve",
-         "Conocer el error típico, el peor caso y si hay sesgo."
-        ]
-       ],
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -32647,43 +32218,13 @@
       },
       {
        "t": "h",
-       "x": "📈 Histograma de los errores (la campana)",
+       "x": "📈 Histograma de los errores (la campana) (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d9-5.png",
-       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
-        ],
-        [
-         "Cómo se lee",
-         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
-        ],
-        [
-         "Si sale bien",
-         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
-        ],
-        [
-         "Si sale mal",
-         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
-        ],
-        [
-         "Para qué sirve",
-         "Conocer el error típico, el peor caso y si hay sesgo."
-        ]
-       ],
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -36549,43 +36090,13 @@
       },
       {
        "t": "h",
-       "x": "📈 Histograma de los errores (la campana)",
+       "x": "📈 Histograma de los errores (la campana) (entrenamiento y prueba)",
        "gr": 2
       },
       {
        "t": "img",
        "archivo": "d9-5.png",
-       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
-       "gr": 2
-      },
-      {
-       "t": "tabla",
-       "cab": [
-        "Pregunta",
-        "Respuesta"
-       ],
-       "filas": [
-        [
-         "Qué se ve",
-         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
-        ],
-        [
-         "Cómo se lee",
-         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
-        ],
-        [
-         "Si sale bien",
-         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
-        ],
-        [
-         "Si sale mal",
-         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
-        ],
-        [
-         "Para qué sirve",
-         "Conocer el error típico, el peor caso y si hay sesgo."
-        ]
-       ],
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo. Se explica en el gráfico interactivo de más arriba; aquí se comparan entrenamiento y prueba.",
        "gr": 2
       },
       {
@@ -39416,6 +38927,569 @@
        "leer": "Mira las tres columnas.",
        "dice": "8 bien y 2 clasificadas como versicolor.",
        "ojo": "El modelo no inventa errores al azar: se equivoca donde las especies se parecen."
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Por qué tantos gráficos",
+       "x": "Una sola cifra (la exactitud) puede engañar: un modelo que dice siempre «no falla» acierta casi siempre y no sirve de nada. Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno y responden a preguntas distintas: cuántos hay de cada clase, qué variables separan, dónde se confunde el modelo, con qué seguridad responde y si entrenamiento y prueba se parecen.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos hay de cada clase y cómo se reparten (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-1.png",
+       "x": "Entrenamiento y prueba, con la línea base. Este tipo de gráfico ya se explicó en el paso 2; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas por clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-2.png",
+       "x": "Las variables que más separan las clases, con la media de cada clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una pequeña gráfica por variable con un histograma de cada clase en su color y una línea vertical en la media de cada clase. Debajo del gráfico, en el cuaderno, sale la tabla con media, mediana, mínimo, máximo y desviación de cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más separadas estén las montañas de colores (y sus líneas), más fácil es distinguir las clases con esa variable. Si se montan una encima de otra, esa variable no ayuda."
+        ],
+        [
+         "Si sale bien",
+         "Variables con montañas bien separadas: hay señal suficiente para que el modelo acierte."
+        ],
+        [
+         "Si sale mal",
+         "Montañas casi iguales en todas las variables: los datos apenas distinguen las clases y ningún modelo lo arreglará."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué variables delatan cada clase antes de entrenar, y detectar valores atípicos o con unidades raras."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "variable",
+        "clase",
+        "n",
+        "media",
+        "mediana",
+        "mínimo",
+        "máximo",
+        "desv. típica"
+       ],
+       "filas": [
+        [
+         "petalo_largo_cm",
+         "setosa",
+         "50",
+         "1,462",
+         "1,500",
+         "1",
+         "1,900",
+         "0,174"
+        ],
+        [
+         "petalo_largo_cm",
+         "versicolor",
+         "50",
+         "4,260",
+         "4,350",
+         "3",
+         "5,100",
+         "0,470"
+        ],
+        [
+         "petalo_largo_cm",
+         "virginica",
+         "50",
+         "5,552",
+         "5,550",
+         "4,500",
+         "6,900",
+         "0,552"
+        ],
+        [
+         "petalo_ancho_cm",
+         "setosa",
+         "50",
+         "0,246",
+         "0,200",
+         "0,100",
+         "0,600",
+         "0,105"
+        ],
+        [
+         "petalo_ancho_cm",
+         "versicolor",
+         "50",
+         "1,326",
+         "1,300",
+         "1",
+         "1,800",
+         "0,198"
+        ],
+        [
+         "petalo_ancho_cm",
+         "virginica",
+         "50",
+         "2,026",
+         "2",
+         "1,400",
+         "2,500",
+         "0,275"
+        ],
+        [
+         "sepalo_largo_cm",
+         "setosa",
+         "50",
+         "5,006",
+         "5",
+         "4,300",
+         "5,800",
+         "0,352"
+        ],
+        [
+         "sepalo_largo_cm",
+         "versicolor",
+         "50",
+         "5,936",
+         "5,900",
+         "4,900",
+         "7",
+         "0,516"
+        ],
+        [
+         "sepalo_largo_cm",
+         "virginica",
+         "50",
+         "6,588",
+         "6,500",
+         "4,900",
+         "7,900",
+         "0,636"
+        ],
+        [
+         "sepalo_ancho_cm",
+         "setosa",
+         "50",
+         "3,428",
+         "3,400",
+         "2,300",
+         "4,400",
+         "0,379"
+        ],
+        [
+         "sepalo_ancho_cm",
+         "versicolor",
+         "50",
+         "2,770",
+         "2,800",
+         "2",
+         "3,400",
+         "0,314"
+        ],
+        [
+         "sepalo_ancho_cm",
+         "virginica",
+         "50",
+         "2,974",
+         "3",
+         "2,200",
+         "3,800",
+         "0,322"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación entre variables",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-3.png",
+       "x": "Qué variables dicen lo mismo.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un cuadro de colores donde cada casilla indica cuánto se parecen dos variables (rojo: suben juntas; azul: una sube y la otra baja; blanco: nada que ver)."
+        ],
+        [
+         "Cómo se lee",
+         "Busca bloques de rojo intenso fuera de la diagonal: son variables casi repetidas."
+        ],
+        [
+         "Si sale bien",
+         "Pocas parejas muy correlacionadas, o conscientes de que lo están."
+        ],
+        [
+         "Si sale mal",
+         "Muchas variables que repiten lo mismo: el modelo se reparte el mérito entre ellas, y los coeficientes o las importancias engañan."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar redundancia y elegir qué variables conservar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: entrenamiento y prueba (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-4.png",
+       "x": "Dónde acierta y dónde se confunde, con recuento y porcentaje por fila. Este tipo de gráfico ya se explicó en el paso 7; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Precisión, recall y F1 de cada clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-5.png",
+       "x": "Entrenamiento y prueba, clase por clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres paneles con barras: precisión (de lo que anuncia, cuánto es cierto), recall (de lo que existe, cuánto encuentra) y F1 (el equilibrio de ambos), para cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Una exactitud global alta puede esconder una clase con recall bajo. Compara las barras azules con las ámbar y las clases entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Todas las clases con barras altas y parecidas entre entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con barras bajas: el modelo la ignora o la confunde. Es la que hay que mejorar, aunque la media salga bien."
+        ],
+        [
+         "Para qué sirve",
+         "Juzgar el modelo clase por clase y no solo con un número global."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "clase",
+        "n entren.",
+        "recall entren.",
+        "n prueba",
+        "precisión prueba",
+        "recall prueba",
+        "F1 prueba"
+       ],
+       "filas": [
+        [
+         "setosa",
+         "40",
+         "1",
+         "10",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "versicolor",
+         "40",
+         "0,975",
+         "10",
+         "0,833",
+         "1",
+         "0,909"
+        ],
+        [
+         "virginica",
+         "40",
+         "0,900",
+         "10",
+         "1",
+         "0,800",
+         "0,889"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Seguridad del modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-6.png",
+       "x": "Probabilidades de los aciertos y de los fallos. Este tipo de gráfico ya se explicó en el paso 10; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas ROC y de precisión-recall",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-7.png",
+       "x": "Entrenamiento (punteada) y prueba (continua).",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la curva ROC: casos encontrados frente a falsas alarmas. A la derecha, precisión frente a recall. Con varias clases, una curva por clase frente al resto. La leyenda da el área (AUC) y la precisión media (AP)."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegada a la esquina superior izquierda la ROC, mejor. En precisión-recall, cuanto más arriba y a la derecha, mejor; la línea de puntos es lo que daría el azar."
+        ],
+        [
+         "Si sale bien",
+         "Curvas altas y casi iguales en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Con clases muy desequilibradas la ROC parece buena aunque no lo sea: mira la curva de precisión-recall. Curvas de prueba mucho peores que las de entrenamiento: sobreajuste."
+        ],
+        [
+         "Para qué sirve",
+         "Medir cuánto separa el modelo las clases sin depender de un umbral concreto."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde falla más el modelo",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-8.png",
+       "x": "Porcentaje de fallos por clase y confusiones más frecuentes.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, qué porcentaje de cada clase falla el modelo en la prueba. A la derecha, las seis confusiones más frecuentes (clase real → clase predicha)."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras largas son las clases que peor se reconocen; el gráfico de la derecha dice con qué se confunden."
+        ],
+        [
+         "Si sale bien",
+         "Fallos repartidos de forma pareja y pequeños."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con muchos más fallos o una confusión que se repite: pista de qué variable falta o de qué clases son casi iguales."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir en qué clase y con qué datos mejorar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva de aprendizaje",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-9.png",
+       "x": "¿Mejora el modelo con más datos?",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "El acierto con datos de entrenamiento (azul) y de validación (ámbar) al ir usando más registros, con su banda de variación. La línea roja es la línea base."
+        ],
+        [
+         "Cómo se lee",
+         "Si la curva ámbar sigue subiendo al final, más datos ayudarían. Si ya es plana, hace falta otro modelo u otras variables. Una brecha grande entre las dos curvas indica sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Las dos curvas se acercan y quedan altas."
+        ],
+        [
+         "Si sale mal",
+         "Entrenamiento muy alto y validación baja: sobreajuste. Las dos bajas: el modelo es demasiado simple o los datos no bastan."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si conviene conseguir más datos o cambiar de modelo."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Importancia de las variables",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-10.png",
+       "x": "Cuánto empeora el modelo al barajar cada variable.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras con los puntos de exactitud que pierde el modelo en la prueba cuando se baraja una variable (se rompe su relación con la clase). Las líneas finas son la variación entre repeticiones."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras largas son las variables de las que depende el modelo; las que valen casi cero apenas se usan."
+        ],
+        [
+         "Si sale bien",
+         "Unas pocas variables con sentido físico destacan sobre el resto."
+        ],
+        [
+         "Si sale mal",
+         "Una variable sospechosa que domina (por ejemplo, un identificador o algo que solo se sabe después) puede ser una fuga de datos."
+        ],
+        [
+         "Para qué sirve",
+         "Explicar en qué se fija el modelo y detectar fugas."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de aciertos: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "Exactitud (aciertos / total)",
+         "0,958",
+         "0,933"
+        ],
+        [
+         "Exactitud equilibrada (media de recalls)",
+         "0,958",
+         "0,933"
+        ],
+        [
+         "F1 medio de las clases",
+         "0,958",
+         "0,933"
+        ],
+        [
+         "Coeficiente de Matthews (−1 a 1)",
+         "0,938",
+         "0,906"
+        ],
+        [
+         "Kappa de Cohen (−1 a 1)",
+         "0,938",
+         "0,900"
+        ],
+        [
+         "Línea base: decir siempre la clase más frecuente",
+         "0,333",
+         "0,333"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el entrenamiento es mucho mejor que la prueba, el modelo memoriza. Compara siempre con la línea base: un modelo que no la supera por mucho no ha aprendido nada útil. El coeficiente de Matthews y el kappa valen 0 para el azar y 1 para la perfección, y no se dejan engañar por las clases desiguales. Entrenamiento − prueba = 2,5 puntos de exactitud. Se parecen: no hay señales claras de sobreajuste. Frente a la línea base, el modelo gana 60,0 puntos de exactitud en la prueba.",
+       "gr": 3
       }
      ]
     },
@@ -43028,6 +43102,481 @@
        "leer": "Compara el recall y las falsas alarmas.",
        "dice": "El recall pasa de 30,9 % a 68,6 %, y las falsas alarmas se multiplican por casi cuatro (175 a 660).",
        "ojo": "No hay umbral gratis: mejorar una cosa cuesta otra."
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Por qué tantos gráficos",
+       "x": "Una sola cifra (la exactitud) puede engañar: un modelo que dice siempre «no falla» acierta casi siempre y no sirve de nada. Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno y responden a preguntas distintas: cuántos hay de cada clase, qué variables separan, dónde se confunde el modelo, con qué seguridad responde y si entrenamiento y prueba se parecen.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos hay de cada clase y cómo se reparten (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-1.png",
+       "x": "Entrenamiento y prueba, con la línea base. Este tipo de gráfico ya se explicó en el paso 3; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas por clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-2.png",
+       "x": "Las variables que más separan las clases, con la media de cada clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una pequeña gráfica por variable con un histograma de cada clase en su color y una línea vertical en la media de cada clase. Debajo del gráfico, en el cuaderno, sale la tabla con media, mediana, mínimo, máximo y desviación de cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más separadas estén las montañas de colores (y sus líneas), más fácil es distinguir las clases con esa variable. Si se montan una encima de otra, esa variable no ayuda."
+        ],
+        [
+         "Si sale bien",
+         "Variables con montañas bien separadas: hay señal suficiente para que el modelo acierte."
+        ],
+        [
+         "Si sale mal",
+         "Montañas casi iguales en todas las variables: los datos apenas distinguen las clases y ningún modelo lo arreglará."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué variables delatan cada clase antes de entrenar, y detectar valores atípicos o con unidades raras."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "variable",
+        "clase",
+        "n",
+        "media",
+        "mediana",
+        "mínimo",
+        "máximo",
+        "desv. típica"
+       ],
+       "filas": [
+        [
+         "alcohol",
+         "normal",
+         "4.311",
+         "10,3",
+         "10,1",
+         "8",
+         "14,9",
+         "1,068"
+        ],
+        [
+         "alcohol",
+         "bueno",
+         "1.009",
+         "11,6",
+         "11,6",
+         "8,500",
+         "14,2",
+         "1,119"
+        ],
+        [
+         "density",
+         "normal",
+         "4.311",
+         "0,995",
+         "0,995",
+         "0,987",
+         "1,039",
+         "0,003"
+        ],
+        [
+         "density",
+         "bueno",
+         "1.009",
+         "0,993",
+         "0,992",
+         "0,987",
+         "1,003",
+         "0,003"
+        ],
+        [
+         "chlorides",
+         "normal",
+         "4.311",
+         "0,060",
+         "0,049",
+         "0,009",
+         "0,611",
+         "0,039"
+        ],
+        [
+         "chlorides",
+         "bueno",
+         "1.009",
+         "0,044",
+         "0,038",
+         "0,012",
+         "0,358",
+         "0,022"
+        ],
+        [
+         "volatile_acidity",
+         "normal",
+         "4.311",
+         "0,356",
+         "0,300",
+         "0,080",
+         "1,580",
+         "0,176"
+        ],
+        [
+         "volatile_acidity",
+         "bueno",
+         "1.009",
+         "0,294",
+         "0,280",
+         "0,080",
+         "0,915",
+         "0,117"
+        ],
+        [
+         "residual_sugar",
+         "normal",
+         "4.311",
+         "5,233",
+         "2,800",
+         "0,600",
+         "65,8",
+         "4,687"
+        ],
+        [
+         "residual_sugar",
+         "bueno",
+         "1.009",
+         "4,259",
+         "2,700",
+         "0,800",
+         "19,2",
+         "3,485"
+        ],
+        [
+         "color_white",
+         "normal",
+         "4.311",
+         "0,727",
+         "1",
+         "0,000",
+         "1",
+         "0,445"
+        ],
+        [
+         "color_white",
+         "bueno",
+         "1.009",
+         "0,818",
+         "1",
+         "0,000",
+         "1",
+         "0,386"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación entre variables (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-3.png",
+       "x": "Qué variables dicen lo mismo. Este tipo de gráfico ya se explicó en el paso 3; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: entrenamiento y prueba (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-4.png",
+       "x": "Dónde acierta y dónde se confunde, con recuento y porcentaje por fila. Este tipo de gráfico ya se explicó en el paso 5; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Precisión, recall y F1 de cada clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-5.png",
+       "x": "Entrenamiento y prueba, clase por clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres paneles con barras: precisión (de lo que anuncia, cuánto es cierto), recall (de lo que existe, cuánto encuentra) y F1 (el equilibrio de ambos), para cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Una exactitud global alta puede esconder una clase con recall bajo. Compara las barras azules con las ámbar y las clases entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Todas las clases con barras altas y parecidas entre entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con barras bajas: el modelo la ignora o la confunde. Es la que hay que mejorar, aunque la media salga bien."
+        ],
+        [
+         "Para qué sirve",
+         "Juzgar el modelo clase por clase y no solo con un número global."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "clase",
+        "n entren.",
+        "recall entren.",
+        "n prueba",
+        "precisión prueba",
+        "recall prueba",
+        "F1 prueba"
+       ],
+       "filas": [
+        [
+         "normal",
+         "3.449",
+         "0,948",
+         "862",
+         "0,849",
+         "0,932",
+         "0,888"
+        ],
+        [
+         "bueno",
+         "807",
+         "0,311",
+         "202",
+         "0,500",
+         "0,292",
+         "0,369"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Seguridad del modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-6.png",
+       "x": "Probabilidades de los aciertos y de los fallos. Este tipo de gráfico ya se explicó en el paso 8; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas ROC y de precisión-recall (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-7.png",
+       "x": "Entrenamiento (punteada) y prueba (continua). Este tipo de gráfico ya se explicó en el paso 6; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 El umbral de decisión (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-8.png",
+       "x": "Precisión, recall, F1 y falsas alarmas al mover el umbral. Este tipo de gráfico ya se explicó en el paso 7; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde falla más el modelo",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-9.png",
+       "x": "Porcentaje de fallos por clase y confusiones más frecuentes.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, qué porcentaje de cada clase falla el modelo en la prueba. A la derecha, las seis confusiones más frecuentes (clase real → clase predicha)."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras largas son las clases que peor se reconocen; el gráfico de la derecha dice con qué se confunden."
+        ],
+        [
+         "Si sale bien",
+         "Fallos repartidos de forma pareja y pequeños."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con muchos más fallos o una confusión que se repite: pista de qué variable falta o de qué clases son casi iguales."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir en qué clase y con qué datos mejorar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva de aprendizaje",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-10.png",
+       "x": "¿Mejora el modelo con más datos?",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "El acierto con datos de entrenamiento (azul) y de validación (ámbar) al ir usando más registros, con su banda de variación. La línea roja es la línea base."
+        ],
+        [
+         "Cómo se lee",
+         "Si la curva ámbar sigue subiendo al final, más datos ayudarían. Si ya es plana, hace falta otro modelo u otras variables. Una brecha grande entre las dos curvas indica sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Las dos curvas se acercan y quedan altas."
+        ],
+        [
+         "Si sale mal",
+         "Entrenamiento muy alto y validación baja: sobreajuste. Las dos bajas: el modelo es demasiado simple o los datos no bastan."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si conviene conseguir más datos o cambiar de modelo."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Importancia de las variables (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-11.png",
+       "x": "Cuánto empeora el modelo al barajar cada variable. Este tipo de gráfico ya se explicó en el paso 5; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de aciertos: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "Exactitud (aciertos / total)",
+         "0,828",
+         "0,810"
+        ],
+        [
+         "Exactitud equilibrada (media de recalls)",
+         "0,630",
+         "0,612"
+        ],
+        [
+         "F1 medio de las clases",
+         "0,653",
+         "0,629"
+        ],
+        [
+         "Coeficiente de Matthews (−1 a 1)",
+         "0,338",
+         "0,279"
+        ],
+        [
+         "Kappa de Cohen (−1 a 1)",
+         "0,316",
+         "0,266"
+        ],
+        [
+         "Línea base: decir siempre la clase más frecuente",
+         "0,810",
+         "0,810"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el entrenamiento es mucho mejor que la prueba, el modelo memoriza. Compara siempre con la línea base: un modelo que no la supera por mucho no ha aprendido nada útil. El coeficiente de Matthews y el kappa valen 0 para el azar y 1 para la perfección, y no se dejan engañar por las clases desiguales. Entrenamiento − prueba = 1,7 puntos de exactitud. Se parecen: no hay señales claras de sobreajuste. Frente a la línea base, el modelo gana 0,0 puntos de exactitud en la prueba.",
+       "gr": 3
       }
      ]
     },
@@ -46264,6 +46813,481 @@
         ]
        ],
        "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Por qué tantos gráficos",
+       "x": "Una sola cifra (la exactitud) puede engañar: un modelo que dice siempre «no falla» acierta casi siempre y no sirve de nada. Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno y responden a preguntas distintas: cuántos hay de cada clase, qué variables separan, dónde se confunde el modelo, con qué seguridad responde y si entrenamiento y prueba se parecen.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos hay de cada clase y cómo se reparten (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-1.png",
+       "x": "Entrenamiento y prueba, con la línea base. Este tipo de gráfico ya se explicó en el paso 2; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas por clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-2.png",
+       "x": "Las variables que más separan las clases, con la media de cada clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una pequeña gráfica por variable con un histograma de cada clase en su color y una línea vertical en la media de cada clase. Debajo del gráfico, en el cuaderno, sale la tabla con media, mediana, mínimo, máximo y desviación de cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más separadas estén las montañas de colores (y sus líneas), más fácil es distinguir las clases con esa variable. Si se montan una encima de otra, esa variable no ayuda."
+        ],
+        [
+         "Si sale bien",
+         "Variables con montañas bien separadas: hay señal suficiente para que el modelo acierte."
+        ],
+        [
+         "Si sale mal",
+         "Montañas casi iguales en todas las variables: los datos apenas distinguen las clases y ningún modelo lo arreglará."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué variables delatan cada clase antes de entrenar, y detectar valores atípicos o con unidades raras."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "variable",
+        "clase",
+        "n",
+        "media",
+        "mediana",
+        "mínimo",
+        "máximo",
+        "desv. típica"
+       ],
+       "filas": [
+        [
+         "CE_media",
+         "sano",
+         "741",
+         "46,9",
+         "46,9",
+         "35,7",
+         "47,9",
+         "0,558"
+        ],
+        [
+         "CE_media",
+         "degradado",
+         "1.464",
+         "23,4",
+         "25,9",
+         "17,6",
+         "39,6",
+         "3,911"
+        ],
+        [
+         "CP_media",
+         "sano",
+         "741",
+         "2,165",
+         "2,158",
+         "2,110",
+         "2,840",
+         "0,064"
+        ],
+        [
+         "CP_media",
+         "degradado",
+         "1.464",
+         "1,628",
+         "1,690",
+         "1,062",
+         "2,156",
+         "0,132"
+        ],
+        [
+         "PS6_media",
+         "sano",
+         "741",
+         "9,772",
+         "9,774",
+         "9,089",
+         "9,857",
+         "0,064"
+        ],
+        [
+         "PS6_media",
+         "degradado",
+         "1.464",
+         "8,729",
+         "8,793",
+         "8,322",
+         "9,728",
+         "0,294"
+        ],
+        [
+         "PS5_media",
+         "sano",
+         "741",
+         "9,890",
+         "9,892",
+         "9,178",
+         "9,979",
+         "0,067"
+        ],
+        [
+         "PS5_media",
+         "degradado",
+         "1.464",
+         "8,796",
+         "8,864",
+         "8,366",
+         "9,842",
+         "0,309"
+        ],
+        [
+         "TS4_media",
+         "sano",
+         "741",
+         "31,0",
+         "30,9",
+         "30,4",
+         "38,4",
+         "0,529"
+        ],
+        [
+         "TS4_media",
+         "degradado",
+         "1.464",
+         "45,7",
+         "44,2",
+         "31,7",
+         "53,1",
+         "5,109"
+        ],
+        [
+         "TS2_media",
+         "sano",
+         "741",
+         "41,6",
+         "41,5",
+         "40,9",
+         "49,7",
+         "0,701"
+        ],
+        [
+         "TS2_media",
+         "degradado",
+         "1.464",
+         "54,8",
+         "53,5",
+         "41,0",
+         "62,0",
+         "4,828"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación entre variables (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-3.png",
+       "x": "Qué variables dicen lo mismo. Este tipo de gráfico ya se explicó en el paso 3; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: entrenamiento y prueba (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-4.png",
+       "x": "Dónde acierta y dónde se confunde, con recuento y porcentaje por fila. Este tipo de gráfico ya se explicó en el paso 6; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Precisión, recall y F1 de cada clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-5.png",
+       "x": "Entrenamiento y prueba, clase por clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres paneles con barras: precisión (de lo que anuncia, cuánto es cierto), recall (de lo que existe, cuánto encuentra) y F1 (el equilibrio de ambos), para cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Una exactitud global alta puede esconder una clase con recall bajo. Compara las barras azules con las ámbar y las clases entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Todas las clases con barras altas y parecidas entre entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con barras bajas: el modelo la ignora o la confunde. Es la que hay que mejorar, aunque la media salga bien."
+        ],
+        [
+         "Para qué sirve",
+         "Juzgar el modelo clase por clase y no solo con un número global."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "clase",
+        "n entren.",
+        "recall entren.",
+        "n prueba",
+        "precisión prueba",
+        "recall prueba",
+        "F1 prueba"
+       ],
+       "filas": [
+        [
+         "sano",
+         "593",
+         "1",
+         "148",
+         "0,993",
+         "1",
+         "0,997"
+        ],
+        [
+         "degradado",
+         "1.171",
+         "1",
+         "293",
+         "1",
+         "0,997",
+         "0,998"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Seguridad del modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-6.png",
+       "x": "Probabilidades de los aciertos y de los fallos. Este tipo de gráfico ya se explicó en el paso 10; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas ROC y de precisión-recall",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-7.png",
+       "x": "Entrenamiento (punteada) y prueba (continua).",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la curva ROC: casos encontrados frente a falsas alarmas. A la derecha, precisión frente a recall. Con varias clases, una curva por clase frente al resto. La leyenda da el área (AUC) y la precisión media (AP)."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegada a la esquina superior izquierda la ROC, mejor. En precisión-recall, cuanto más arriba y a la derecha, mejor; la línea de puntos es lo que daría el azar."
+        ],
+        [
+         "Si sale bien",
+         "Curvas altas y casi iguales en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Con clases muy desequilibradas la ROC parece buena aunque no lo sea: mira la curva de precisión-recall. Curvas de prueba mucho peores que las de entrenamiento: sobreajuste."
+        ],
+        [
+         "Para qué sirve",
+         "Medir cuánto separa el modelo las clases sin depender de un umbral concreto."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 El umbral de decisión (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-8.png",
+       "x": "Precisión, recall, F1 y falsas alarmas al mover el umbral. Este tipo de gráfico ya se explicó en el paso 10; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde falla más el modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-9.png",
+       "x": "Porcentaje de fallos por clase y confusiones más frecuentes. Este tipo de gráfico ya se explicó en el paso 9; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva de aprendizaje",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-10.png",
+       "x": "¿Mejora el modelo con más datos?",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "El acierto con datos de entrenamiento (azul) y de validación (ámbar) al ir usando más registros, con su banda de variación. La línea roja es la línea base."
+        ],
+        [
+         "Cómo se lee",
+         "Si la curva ámbar sigue subiendo al final, más datos ayudarían. Si ya es plana, hace falta otro modelo u otras variables. Una brecha grande entre las dos curvas indica sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Las dos curvas se acercan y quedan altas."
+        ],
+        [
+         "Si sale mal",
+         "Entrenamiento muy alto y validación baja: sobreajuste. Las dos bajas: el modelo es demasiado simple o los datos no bastan."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si conviene conseguir más datos o cambiar de modelo."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Importancia de las variables (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-11.png",
+       "x": "Cuánto empeora el modelo al barajar cada variable. Este tipo de gráfico ya se explicó en el paso 6; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de aciertos: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "Exactitud (aciertos / total)",
+         "1,000",
+         "0,998"
+        ],
+        [
+         "Exactitud equilibrada (media de recalls)",
+         "1,000",
+         "0,998"
+        ],
+        [
+         "F1 medio de las clases",
+         "1,000",
+         "0,997"
+        ],
+        [
+         "Coeficiente de Matthews (−1 a 1)",
+         "1,000",
+         "0,995"
+        ],
+        [
+         "Kappa de Cohen (−1 a 1)",
+         "1,000",
+         "0,995"
+        ],
+        [
+         "Línea base: decir siempre la clase más frecuente",
+         "0,664",
+         "0,664"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el entrenamiento es mucho mejor que la prueba, el modelo memoriza. Compara siempre con la línea base: un modelo que no la supera por mucho no ha aprendido nada útil. El coeficiente de Matthews y el kappa valen 0 para el azar y 1 para la perfección, y no se dejan engañar por las clases desiguales. Entrenamiento − prueba = 0,2 puntos de exactitud. Se parecen: no hay señales claras de sobreajuste. Frente a la línea base, el modelo gana 33,3 puntos de exactitud en la prueba.",
+       "gr": 3
       }
      ]
     },
@@ -50412,6 +51436,519 @@
        "leer": "Compara con la del azar.",
        "dice": "AUC 0,490 y AP 0,060: indistinguible del azar.",
        "ojo": "El modelo más complejo no encuentra señal que el simple no vea."
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Por qué tantos gráficos",
+       "x": "Una sola cifra (la exactitud) puede engañar: un modelo que dice siempre «no falla» acierta casi siempre y no sirve de nada. Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno y responden a preguntas distintas: cuántos hay de cada clase, qué variables separan, dónde se confunde el modelo, con qué seguridad responde y si entrenamiento y prueba se parecen.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos hay de cada clase y cómo se reparten (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-1.png",
+       "x": "Entrenamiento y prueba, con la línea base. Este tipo de gráfico ya se explicó en el paso 2; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas por clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-2.png",
+       "x": "Las variables que más separan las clases, con la media de cada clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una pequeña gráfica por variable con un histograma de cada clase en su color y una línea vertical en la media de cada clase. Debajo del gráfico, en el cuaderno, sale la tabla con media, mediana, mínimo, máximo y desviación de cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más separadas estén las montañas de colores (y sus líneas), más fácil es distinguir las clases con esa variable. Si se montan una encima de otra, esa variable no ayuda."
+        ],
+        [
+         "Si sale bien",
+         "Variables con montañas bien separadas: hay señal suficiente para que el modelo acierte."
+        ],
+        [
+         "Si sale mal",
+         "Montañas casi iguales en todas las variables: los datos apenas distinguen las clases y ningún modelo lo arreglará."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué variables delatan cada clase antes de entrenar, y detectar valores atípicos o con unidades raras."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "variable",
+        "clase",
+        "n",
+        "media",
+        "mediana",
+        "mínimo",
+        "máximo",
+        "desv. típica"
+       ],
+       "filas": [
+        [
+         "s059",
+         "0",
+         "1.456",
+         "2,563",
+         "0,722",
+         "-29,0",
+         "168,1",
+         "9,313"
+        ],
+        [
+         "s059",
+         "1",
+         "104",
+         "8,515",
+         "5,522",
+         "-12,2",
+         "53,7",
+         "10,8"
+        ],
+        [
+         "s103",
+         "0",
+         "1.461",
+         "-0,010",
+         "-0,010",
+         "-0,033",
+         "0,020",
+         "0,003"
+        ],
+        [
+         "s103",
+         "1",
+         "104",
+         "-0,008",
+         "-0,008",
+         "-0,016",
+         "0,006",
+         "0,003"
+        ],
+        [
+         "s510",
+         "0",
+         "1.461",
+         "54,4",
+         "46,4",
+         "0,000",
+         "451,5",
+         "35,8"
+        ],
+        [
+         "s510",
+         "1",
+         "104",
+         "74,3",
+         "58,2",
+         "18,0",
+         "400",
+         "55,3"
+        ],
+        [
+         "s348",
+         "0",
+         "1.439",
+         "0,024",
+         "0,022",
+         "0,010",
+         "0,125",
+         "0,010"
+        ],
+        [
+         "s348",
+         "1",
+         "104",
+         "0,030",
+         "0,025",
+         "0,011",
+         "0,220",
+         "0,024"
+        ],
+        [
+         "s431",
+         "0",
+         "1.462",
+         "21,2",
+         "16,2",
+         "0,000",
+         "400",
+         "31,8"
+        ],
+        [
+         "s431",
+         "1",
+         "103",
+         "38,9",
+         "18,4",
+         "3,336",
+         "400",
+         "74,1"
+        ],
+        [
+         "s434",
+         "0",
+         "1.462",
+         "13,7",
+         "10,1",
+         "0,000",
+         "400",
+         "29,2"
+        ],
+        [
+         "s434",
+         "1",
+         "103",
+         "29,1",
+         "11,4",
+         "2,579",
+         "400",
+         "73,4"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación entre variables",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-3.png",
+       "x": "Qué variables dicen lo mismo.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un cuadro de colores donde cada casilla indica cuánto se parecen dos variables (rojo: suben juntas; azul: una sube y la otra baja; blanco: nada que ver)."
+        ],
+        [
+         "Cómo se lee",
+         "Busca bloques de rojo intenso fuera de la diagonal: son variables casi repetidas."
+        ],
+        [
+         "Si sale bien",
+         "Pocas parejas muy correlacionadas, o conscientes de que lo están."
+        ],
+        [
+         "Si sale mal",
+         "Muchas variables que repiten lo mismo: el modelo se reparte el mérito entre ellas, y los coeficientes o las importancias engañan."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar redundancia y elegir qué variables conservar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-4.png",
+       "x": "Dónde acierta y dónde se confunde, con recuento y porcentaje por fila.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos tablas: filas = clase real, columnas = clase predicha. Cada casilla trae el número de casos y el porcentaje de su fila. La diagonal son los aciertos."
+        ],
+        [
+         "Cómo se lee",
+         "Mira la diagonal (cuanto más oscura, mejor) y las casillas fuera de la diagonal: cada una es una confusión concreta, de qué clase a qué clase."
+        ],
+        [
+         "Si sale bien",
+         "Diagonal oscura y parecida en las dos tablas."
+        ],
+        [
+         "Si sale mal",
+         "Una fila con poca diagonal es una clase que el modelo no encuentra; si la prueba es mucho peor que el entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Para qué sirve",
+         "Ver cuál es el error concreto, no solo cuánto se falla."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Precisión, recall y F1 de cada clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-5.png",
+       "x": "Entrenamiento y prueba, clase por clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres paneles con barras: precisión (de lo que anuncia, cuánto es cierto), recall (de lo que existe, cuánto encuentra) y F1 (el equilibrio de ambos), para cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Una exactitud global alta puede esconder una clase con recall bajo. Compara las barras azules con las ámbar y las clases entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Todas las clases con barras altas y parecidas entre entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con barras bajas: el modelo la ignora o la confunde. Es la que hay que mejorar, aunque la media salga bien."
+        ],
+        [
+         "Para qué sirve",
+         "Juzgar el modelo clase por clase y no solo con un número global."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "clase",
+        "n entren.",
+        "recall entren.",
+        "n prueba",
+        "precisión prueba",
+        "recall prueba",
+        "F1 prueba"
+       ],
+       "filas": [
+        [
+         "0",
+         "1.018",
+         "0,746",
+         "445",
+         "0,959",
+         "0,901",
+         "0,929"
+        ],
+        [
+         "1",
+         "78",
+         "0,692",
+         "26",
+         "0,170",
+         "0,346",
+         "0,228"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Seguridad del modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-6.png",
+       "x": "Probabilidades de los aciertos y de los fallos. Este tipo de gráfico ya se explicó en el paso 10; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas ROC y de precisión-recall (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-7.png",
+       "x": "Entrenamiento (punteada) y prueba (continua). Este tipo de gráfico ya se explicó en el paso 6; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 El umbral de decisión",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-8.png",
+       "x": "Precisión, recall, F1 y falsas alarmas al mover el umbral.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuatro curvas según el umbral desde el que el modelo dice «positivo». Líneas verticales: el umbral 0,5 y el que da el mejor F1."
+        ],
+        [
+         "Cómo se lee",
+         "Subir el umbral reduce las falsas alarmas pero deja escapar casos; bajarlo encuentra más casos pero con más falsas alarmas. La elección depende de qué error cuesta más."
+        ],
+        [
+         "Si sale bien",
+         "Una zona amplia de umbrales con precisión y recall altos."
+        ],
+        [
+         "Si sale mal",
+         "Si precisión y recall nunca son altos a la vez, no hay umbral que lo arregle: faltan datos o variables."
+        ],
+        [
+         "Para qué sirve",
+         "Elegir el umbral según el coste real de cada error."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde falla más el modelo",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-9.png",
+       "x": "Porcentaje de fallos por clase y confusiones más frecuentes.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, qué porcentaje de cada clase falla el modelo en la prueba. A la derecha, las seis confusiones más frecuentes (clase real → clase predicha)."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras largas son las clases que peor se reconocen; el gráfico de la derecha dice con qué se confunden."
+        ],
+        [
+         "Si sale bien",
+         "Fallos repartidos de forma pareja y pequeños."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con muchos más fallos o una confusión que se repite: pista de qué variable falta o de qué clases son casi iguales."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir en qué clase y con qué datos mejorar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de aciertos: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "Exactitud (aciertos / total)",
+         "0,742",
+         "0,870"
+        ],
+        [
+         "Exactitud equilibrada (media de recalls)",
+         "0,719",
+         "0,624"
+        ],
+        [
+         "F1 medio de las clases",
+         "0,560",
+         "0,579"
+        ],
+        [
+         "Coeficiente de Matthews (−1 a 1)",
+         "0,249",
+         "0,179"
+        ],
+        [
+         "Kappa de Cohen (−1 a 1)",
+         "0,183",
+         "0,166"
+        ],
+        [
+         "Línea base: decir siempre la clase más frecuente",
+         "0,929",
+         "0,945"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el entrenamiento es mucho mejor que la prueba, el modelo memoriza. Compara siempre con la línea base: un modelo que no la supera por mucho no ha aprendido nada útil. El coeficiente de Matthews y el kappa valen 0 para el azar y 1 para la perfección, y no se dejan engañar por las clases desiguales. Entrenamiento − prueba = -12,9 puntos de exactitud. Se parecen: no hay señales claras de sobreajuste. Frente a la línea base, el modelo gana -7,4 puntos de exactitud en la prueba.",
+       "gr": 3
       }
      ]
     },
@@ -53674,6 +55211,571 @@
        "leer": "Mira el 1,4 % de recall.",
        "dice": "El modelo casi nunca lo reconoce.",
        "ojo": "La exactitud total no lo mostraba."
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Por qué tantos gráficos",
+       "x": "Una sola cifra (la exactitud) puede engañar: un modelo que dice siempre «no falla» acierta casi siempre y no sirve de nada. Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno y responden a preguntas distintas: cuántos hay de cada clase, qué variables separan, dónde se confunde el modelo, con qué seguridad responde y si entrenamiento y prueba se parecen.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos hay de cada clase y cómo se reparten (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-1.png",
+       "x": "Entrenamiento y prueba, con la línea base. Este tipo de gráfico ya se explicó en el paso 2; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas por clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-2.png",
+       "x": "Las variables que más separan las clases, con la media de cada clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una pequeña gráfica por variable con un histograma de cada clase en su color y una línea vertical en la media de cada clase. Debajo del gráfico, en el cuaderno, sale la tabla con media, mediana, mínimo, máximo y desviación de cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más separadas estén las montañas de colores (y sus líneas), más fácil es distinguir las clases con esa variable. Si se montan una encima de otra, esa variable no ayuda."
+        ],
+        [
+         "Si sale bien",
+         "Variables con montañas bien separadas: hay señal suficiente para que el modelo acierte."
+        ],
+        [
+         "Si sale mal",
+         "Montañas casi iguales en todas las variables: los datos apenas distinguen las clases y ningún modelo lo arreglará."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué variables delatan cada clase antes de entrenar, y detectar valores atípicos o con unidades raras."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "variable",
+        "clase",
+        "n",
+        "media",
+        "mediana",
+        "mínimo",
+        "máximo",
+        "desv. típica"
+       ],
+       "filas": [
+        [
+         "SE_media",
+         "0",
+         "1.125",
+         "57,4",
+         "59,5",
+         "20,3",
+         "60,8",
+         "6,849"
+        ],
+        [
+         "SE_media",
+         "1",
+         "1.080",
+         "53,1",
+         "56,7",
+         "18,3",
+         "60,4",
+         "10,3"
+        ],
+        [
+         "FS1_media",
+         "0",
+         "1.125",
+         "6,410",
+         "6,631",
+         "2,124",
+         "6,723",
+         "0,789"
+        ],
+        [
+         "FS1_media",
+         "1",
+         "1.080",
+         "5,979",
+         "6,451",
+         "2,019",
+         "6,709",
+         "1,198"
+        ],
+        [
+         "EPS1_media",
+         "0",
+         "1.125",
+         "2.481,7",
+         "2.465,4",
+         "2.361,7",
+         "2.716,9",
+         "67,8"
+        ],
+        [
+         "EPS1_media",
+         "1",
+         "1.080",
+         "2.509,9",
+         "2.495,6",
+         "2.365,9",
+         "2.740,6",
+         "77,1"
+        ],
+        [
+         "PS3_media",
+         "0",
+         "1.125",
+         "1,797",
+         "1,787",
+         "0,848",
+         "2,023",
+         "0,205"
+        ],
+        [
+         "PS3_media",
+         "1",
+         "1.080",
+         "1,707",
+         "1,757",
+         "0,840",
+         "2,017",
+         "0,286"
+        ],
+        [
+         "PS1_media",
+         "0",
+         "1.125",
+         "159,7",
+         "158,6",
+         "155,4",
+         "180,9",
+         "3,672"
+        ],
+        [
+         "PS1_media",
+         "1",
+         "1.080",
+         "161,3",
+         "159,2",
+         "155,5",
+         "180,7",
+         "5,459"
+        ],
+        [
+         "PS4_media",
+         "0",
+         "1.125",
+         "1,933",
+         "0,000",
+         "0,000",
+         "10,2",
+         "3,736"
+        ],
+        [
+         "PS4_media",
+         "1",
+         "1.080",
+         "3,295",
+         "0,000",
+         "0,000",
+         "10,2",
+         "4,682"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación entre variables",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-3.png",
+       "x": "Qué variables dicen lo mismo.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un cuadro de colores donde cada casilla indica cuánto se parecen dos variables (rojo: suben juntas; azul: una sube y la otra baja; blanco: nada que ver)."
+        ],
+        [
+         "Cómo se lee",
+         "Busca bloques de rojo intenso fuera de la diagonal: son variables casi repetidas."
+        ],
+        [
+         "Si sale bien",
+         "Pocas parejas muy correlacionadas, o conscientes de que lo están."
+        ],
+        [
+         "Si sale mal",
+         "Muchas variables que repiten lo mismo: el modelo se reparte el mérito entre ellas, y los coeficientes o las importancias engañan."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar redundancia y elegir qué variables conservar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: entrenamiento y prueba (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-4.png",
+       "x": "Dónde acierta y dónde se confunde, con recuento y porcentaje por fila. Este tipo de gráfico ya se explicó en el paso 5; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Precisión, recall y F1 de cada clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-5.png",
+       "x": "Entrenamiento y prueba, clase por clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres paneles con barras: precisión (de lo que anuncia, cuánto es cierto), recall (de lo que existe, cuánto encuentra) y F1 (el equilibrio de ambos), para cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Una exactitud global alta puede esconder una clase con recall bajo. Compara las barras azules con las ámbar y las clases entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Todas las clases con barras altas y parecidas entre entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con barras bajas: el modelo la ignora o la confunde. Es la que hay que mejorar, aunque la media salga bien."
+        ],
+        [
+         "Para qué sirve",
+         "Juzgar el modelo clase por clase y no solo con un número global."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "clase",
+        "n entren.",
+        "recall entren.",
+        "n prueba",
+        "precisión prueba",
+        "recall prueba",
+        "F1 prueba"
+       ],
+       "filas": [
+        [
+         "0",
+         "786",
+         "1",
+         "339",
+         "0,842",
+         "0,847",
+         "0,844"
+        ],
+        [
+         "1",
+         "880",
+         "1",
+         "200",
+         "0,737",
+         "0,730",
+         "0,734"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Seguridad del modelo",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-6.png",
+       "x": "Probabilidades de los aciertos y de los fallos.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la probabilidad que el modelo asigna a su respuesta cuando acierta (verde) y cuando falla (rojo). A la derecha, con dos clases, cómo se reparte la probabilidad según la clase real; con más clases, si su seguridad coincide con su acierto real."
+        ],
+        [
+         "Cómo se lee",
+         "Lo deseable: los aciertos concentrados cerca de 1 y los fallos con probabilidades bajas. Con dos clases, las montañas de cada clase deben quedar a lados opuestos del umbral."
+        ],
+        [
+         "Si sale bien",
+         "Fallos con poca seguridad (se pueden detectar y revisar) y clases bien separadas."
+        ],
+        [
+         "Si sale mal",
+         "Fallos con mucha seguridad: el modelo se equivoca sin dudar, y su probabilidad no se puede usar para decidir cuándo fiarse."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir cuándo fiarse de una predicción y cuándo revisarla a mano."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas ROC y de precisión-recall",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-7.png",
+       "x": "Entrenamiento (punteada) y prueba (continua).",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la curva ROC: casos encontrados frente a falsas alarmas. A la derecha, precisión frente a recall. Con varias clases, una curva por clase frente al resto. La leyenda da el área (AUC) y la precisión media (AP)."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegada a la esquina superior izquierda la ROC, mejor. En precisión-recall, cuanto más arriba y a la derecha, mejor; la línea de puntos es lo que daría el azar."
+        ],
+        [
+         "Si sale bien",
+         "Curvas altas y casi iguales en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Con clases muy desequilibradas la ROC parece buena aunque no lo sea: mira la curva de precisión-recall. Curvas de prueba mucho peores que las de entrenamiento: sobreajuste."
+        ],
+        [
+         "Para qué sirve",
+         "Medir cuánto separa el modelo las clases sin depender de un umbral concreto."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 El umbral de decisión",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-8.png",
+       "x": "Precisión, recall, F1 y falsas alarmas al mover el umbral.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuatro curvas según el umbral desde el que el modelo dice «positivo». Líneas verticales: el umbral 0,5 y el que da el mejor F1."
+        ],
+        [
+         "Cómo se lee",
+         "Subir el umbral reduce las falsas alarmas pero deja escapar casos; bajarlo encuentra más casos pero con más falsas alarmas. La elección depende de qué error cuesta más."
+        ],
+        [
+         "Si sale bien",
+         "Una zona amplia de umbrales con precisión y recall altos."
+        ],
+        [
+         "Si sale mal",
+         "Si precisión y recall nunca son altos a la vez, no hay umbral que lo arregle: faltan datos o variables."
+        ],
+        [
+         "Para qué sirve",
+         "Elegir el umbral según el coste real de cada error."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde falla más el modelo",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-9.png",
+       "x": "Porcentaje de fallos por clase y confusiones más frecuentes.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, qué porcentaje de cada clase falla el modelo en la prueba. A la derecha, las seis confusiones más frecuentes (clase real → clase predicha)."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras largas son las clases que peor se reconocen; el gráfico de la derecha dice con qué se confunden."
+        ],
+        [
+         "Si sale bien",
+         "Fallos repartidos de forma pareja y pequeños."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con muchos más fallos o una confusión que se repite: pista de qué variable falta o de qué clases son casi iguales."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir en qué clase y con qué datos mejorar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva de aprendizaje (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-10.png",
+       "x": "¿Mejora el modelo con más datos? Este tipo de gráfico ya se explicó en el paso 9; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Importancia de las variables (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-11.png",
+       "x": "Cuánto empeora el modelo al barajar cada variable. Este tipo de gráfico ya se explicó en el paso 3; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de aciertos: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "Exactitud (aciertos / total)",
+         "1,000",
+         "0,803"
+        ],
+        [
+         "Exactitud equilibrada (media de recalls)",
+         "1,000",
+         "0,788"
+        ],
+        [
+         "F1 medio de las clases",
+         "1,000",
+         "0,789"
+        ],
+        [
+         "Coeficiente de Matthews (−1 a 1)",
+         "1,000",
+         "0,578"
+        ],
+        [
+         "Kappa de Cohen (−1 a 1)",
+         "1,000",
+         "0,578"
+        ],
+        [
+         "Línea base: decir siempre la clase más frecuente",
+         "0,528",
+         "0,629"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el entrenamiento es mucho mejor que la prueba, el modelo memoriza. Compara siempre con la línea base: un modelo que no la supera por mucho no ha aprendido nada útil. El coeficiente de Matthews y el kappa valen 0 para el azar y 1 para la perfección, y no se dejan engañar por las clases desiguales. Entrenamiento − prueba = 19,7 puntos de exactitud. Mucho mejor en entrenamiento: el modelo memoriza (sobreajuste) o la prueba es distinta. Frente a la línea base, el modelo gana 17,4 puntos de exactitud en la prueba.",
+       "gr": 3
       }
      ]
     },
@@ -57807,6 +59909,541 @@
        "leer": "Compara 0,43 con 0,92.",
        "dice": "Los árboles multiplican por dos la precisión media.",
        "ojo": "Con las mismas variables, el tipo de modelo marca una gran diferencia."
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Por qué tantos gráficos",
+       "x": "Una sola cifra (la exactitud) puede engañar: un modelo que dice siempre «no falla» acierta casi siempre y no sirve de nada. Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno y responden a preguntas distintas: cuántos hay de cada clase, qué variables separan, dónde se confunde el modelo, con qué seguridad responde y si entrenamiento y prueba se parecen.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos hay de cada clase y cómo se reparten",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-1.png",
+       "x": "Entrenamiento y prueba, con la línea base.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, cuántos registros de cada clase hay en entrenamiento (azul) y en prueba (ámbar). A la derecha, el porcentaje de cada clase en cada reparto y la línea roja de la línea base."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras azul y ámbar de cada clase deben tener casi la misma altura relativa. La línea roja es lo que acertaría un modelo que dijera siempre la clase más frecuente."
+        ],
+        [
+         "Si sale bien",
+         "Las proporciones de entrenamiento y prueba coinciden: la prueba es un buen espejo del entrenamiento."
+        ],
+        [
+         "Si sale mal",
+         "Una clase casi ausente de la prueba (o con muy pocos casos) hace que sus medidas sean poco fiables; si el reparto no coincide, la prueba no mide lo mismo que se entrenó."
+        ],
+        [
+         "Para qué sirve",
+         "Saber cuánto hay que superar (la línea base) y confirmar que el examen es justo."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas por clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-2.png",
+       "x": "Las variables que más separan las clases, con la media de cada clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una pequeña gráfica por variable con un histograma de cada clase en su color y una línea vertical en la media de cada clase. Debajo del gráfico, en el cuaderno, sale la tabla con media, mediana, mínimo, máximo y desviación de cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más separadas estén las montañas de colores (y sus líneas), más fácil es distinguir las clases con esa variable. Si se montan una encima de otra, esa variable no ayuda."
+        ],
+        [
+         "Si sale bien",
+         "Variables con montañas bien separadas: hay señal suficiente para que el modelo acierte."
+        ],
+        [
+         "Si sale mal",
+         "Montañas casi iguales en todas las variables: los datos apenas distinguen las clases y ningún modelo lo arreglará."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué variables delatan cada clase antes de entrenar, y detectar valores atípicos o con unidades raras."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "variable",
+        "clase",
+        "n",
+        "media",
+        "mediana",
+        "mínimo",
+        "máximo",
+        "desv. típica"
+       ],
+       "filas": [
+        [
+         "par_nm",
+         "sin fallo",
+         "9.661",
+         "39,6",
+         "39,9",
+         "12,6",
+         "70",
+         "9,472"
+        ],
+        [
+         "par_nm",
+         "fallo",
+         "339",
+         "50,2",
+         "53,7",
+         "3,800",
+         "76,6",
+         "16,4"
+        ],
+        [
+         "esfuerzo",
+         "sin fallo",
+         "9.661",
+         "4.213,8",
+         "3.952,8",
+         "0,000",
+         "11.919,8",
+         "2.709,7"
+        ],
+        [
+         "esfuerzo",
+         "fallo",
+         "339",
+         "7.187,9",
+         "7.681,8",
+         "0,000",
+         "16.497",
+         "4.234,0"
+        ],
+        [
+         "potencia_w",
+         "sin fallo",
+         "9.661",
+         "6.244,5",
+         "6.243,0",
+         "3.515,0",
+         "8.998,0",
+         "1.011,4"
+        ],
+        [
+         "potencia_w",
+         "fallo",
+         "339",
+         "7.282,8",
+         "7.611,4",
+         "1.148,4",
+         "10.469,9",
+         "1.851,1"
+        ],
+        [
+         "dif_temp",
+         "sin fallo",
+         "9.661",
+         "10,0",
+         "9,800",
+         "7,600",
+         "12,1",
+         "0,988"
+        ],
+        [
+         "dif_temp",
+         "fallo",
+         "339",
+         "9,404",
+         "9,300",
+         "7,600",
+         "12",
+         "1,164"
+        ],
+        [
+         "desgaste_min",
+         "sin fallo",
+         "9.661",
+         "106,7",
+         "107",
+         "0,000",
+         "246",
+         "62,9"
+        ],
+        [
+         "desgaste_min",
+         "fallo",
+         "339",
+         "143,8",
+         "165",
+         "0,000",
+         "253",
+         "72,8"
+        ],
+        [
+         "temp_aire_k",
+         "sin fallo",
+         "9.661",
+         "300,0",
+         "300",
+         "295,3",
+         "304,5",
+         "1,991"
+        ],
+        [
+         "temp_aire_k",
+         "fallo",
+         "339",
+         "300,9",
+         "301,6",
+         "295,6",
+         "304,4",
+         "2,071"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación entre variables",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-3.png",
+       "x": "Qué variables dicen lo mismo.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un cuadro de colores donde cada casilla indica cuánto se parecen dos variables (rojo: suben juntas; azul: una sube y la otra baja; blanco: nada que ver)."
+        ],
+        [
+         "Cómo se lee",
+         "Busca bloques de rojo intenso fuera de la diagonal: son variables casi repetidas."
+        ],
+        [
+         "Si sale bien",
+         "Pocas parejas muy correlacionadas, o conscientes de que lo están."
+        ],
+        [
+         "Si sale mal",
+         "Muchas variables que repiten lo mismo: el modelo se reparte el mérito entre ellas, y los coeficientes o las importancias engañan."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar redundancia y elegir qué variables conservar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: entrenamiento y prueba (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-4.png",
+       "x": "Dónde acierta y dónde se confunde, con recuento y porcentaje por fila. Este tipo de gráfico ya se explicó en el paso 5; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Precisión, recall y F1 de cada clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-5.png",
+       "x": "Entrenamiento y prueba, clase por clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres paneles con barras: precisión (de lo que anuncia, cuánto es cierto), recall (de lo que existe, cuánto encuentra) y F1 (el equilibrio de ambos), para cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Una exactitud global alta puede esconder una clase con recall bajo. Compara las barras azules con las ámbar y las clases entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Todas las clases con barras altas y parecidas entre entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con barras bajas: el modelo la ignora o la confunde. Es la que hay que mejorar, aunque la media salga bien."
+        ],
+        [
+         "Para qué sirve",
+         "Juzgar el modelo clase por clase y no solo con un número global."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "clase",
+        "n entren.",
+        "recall entren.",
+        "n prueba",
+        "precisión prueba",
+        "recall prueba",
+        "F1 prueba"
+       ],
+       "filas": [
+        [
+         "sin fallo",
+         "7.729",
+         "0,848",
+         "1.932",
+         "0,995",
+         "0,858",
+         "0,922"
+        ],
+        [
+         "fallo",
+         "271",
+         "0,856",
+         "68",
+         "0,180",
+         "0,882",
+         "0,299"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Seguridad del modelo",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-6.png",
+       "x": "Probabilidades de los aciertos y de los fallos.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la probabilidad que el modelo asigna a su respuesta cuando acierta (verde) y cuando falla (rojo). A la derecha, con dos clases, cómo se reparte la probabilidad según la clase real; con más clases, si su seguridad coincide con su acierto real."
+        ],
+        [
+         "Cómo se lee",
+         "Lo deseable: los aciertos concentrados cerca de 1 y los fallos con probabilidades bajas. Con dos clases, las montañas de cada clase deben quedar a lados opuestos del umbral."
+        ],
+        [
+         "Si sale bien",
+         "Fallos con poca seguridad (se pueden detectar y revisar) y clases bien separadas."
+        ],
+        [
+         "Si sale mal",
+         "Fallos con mucha seguridad: el modelo se equivoca sin dudar, y su probabilidad no se puede usar para decidir cuándo fiarse."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir cuándo fiarse de una predicción y cuándo revisarla a mano."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas ROC y de precisión-recall (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-7.png",
+       "x": "Entrenamiento (punteada) y prueba (continua). Este tipo de gráfico ya se explicó en el paso 6; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 El umbral de decisión (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-8.png",
+       "x": "Precisión, recall, F1 y falsas alarmas al mover el umbral. Este tipo de gráfico ya se explicó en el paso 6; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde falla más el modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-9.png",
+       "x": "Porcentaje de fallos por clase y confusiones más frecuentes. Este tipo de gráfico ya se explicó en el paso 9; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva de aprendizaje",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-10.png",
+       "x": "¿Mejora el modelo con más datos?",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "El acierto con datos de entrenamiento (azul) y de validación (ámbar) al ir usando más registros, con su banda de variación. La línea roja es la línea base."
+        ],
+        [
+         "Cómo se lee",
+         "Si la curva ámbar sigue subiendo al final, más datos ayudarían. Si ya es plana, hace falta otro modelo u otras variables. Una brecha grande entre las dos curvas indica sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Las dos curvas se acercan y quedan altas."
+        ],
+        [
+         "Si sale mal",
+         "Entrenamiento muy alto y validación baja: sobreajuste. Las dos bajas: el modelo es demasiado simple o los datos no bastan."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si conviene conseguir más datos o cambiar de modelo."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Importancia de las variables (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e8-11.png",
+       "x": "Cuánto empeora el modelo al barajar cada variable. Este tipo de gráfico ya se explicó en el paso 8; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de aciertos: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "Exactitud (aciertos / total)",
+         "0,848",
+         "0,859"
+        ],
+        [
+         "Exactitud equilibrada (media de recalls)",
+         "0,852",
+         "0,870"
+        ],
+        [
+         "F1 medio de las clases",
+         "0,596",
+         "0,610"
+        ],
+        [
+         "Coeficiente de Matthews (−1 a 1)",
+         "0,334",
+         "0,360"
+        ],
+        [
+         "Kappa de Cohen (−1 a 1)",
+         "0,232",
+         "0,257"
+        ],
+        [
+         "Línea base: decir siempre la clase más frecuente",
+         "0,966",
+         "0,966"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el entrenamiento es mucho mejor que la prueba, el modelo memoriza. Compara siempre con la línea base: un modelo que no la supera por mucho no ha aprendido nada útil. El coeficiente de Matthews y el kappa valen 0 para el azar y 1 para la perfección, y no se dejan engañar por las clases desiguales. Entrenamiento − prueba = -1,1 puntos de exactitud. Se parecen: no hay señales claras de sobreajuste. Frente a la línea base, el modelo gana -10,7 puntos de exactitud en la prueba.",
+       "gr": 3
       }
      ]
     },
@@ -61214,6 +63851,695 @@
        "leer": "Mira la fila de la matriz de confusión.",
        "dice": "De 32 planchas, 16 bien y 13 como otros_fallos.",
        "ojo": "Los defectos poco definidos se confunden con la clase «mezcla»."
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Por qué tantos gráficos",
+       "x": "Una sola cifra (la exactitud) puede engañar: un modelo que dice siempre «no falla» acierta casi siempre y no sirve de nada. Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno y responden a preguntas distintas: cuántos hay de cada clase, qué variables separan, dónde se confunde el modelo, con qué seguridad responde y si entrenamiento y prueba se parecen.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos hay de cada clase y cómo se reparten (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-1.png",
+       "x": "Entrenamiento y prueba, con la línea base. Este tipo de gráfico ya se explicó en el paso 2; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas por clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-2.png",
+       "x": "Las variables que más separan las clases, con la media de cada clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una pequeña gráfica por variable con un histograma de cada clase en su color y una línea vertical en la media de cada clase. Debajo del gráfico, en el cuaderno, sale la tabla con media, mediana, mínimo, máximo y desviación de cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más separadas estén las montañas de colores (y sus líneas), más fácil es distinguir las clases con esa variable. Si se montan una encima de otra, esa variable no ayuda."
+        ],
+        [
+         "Si sale bien",
+         "Variables con montañas bien separadas: hay señal suficiente para que el modelo acierte."
+        ],
+        [
+         "Si sale mal",
+         "Montañas casi iguales en todas las variables: los datos apenas distinguen las clases y ningún modelo lo arreglará."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué variables delatan cada clase antes de entrenar, y detectar valores atípicos o con unidades raras."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "variable",
+        "clase",
+        "n",
+        "media",
+        "mediana",
+        "mínimo",
+        "máximo",
+        "desv. típica"
+       ],
+       "filas": [
+        [
+         "log_x",
+         "bumps",
+         "402",
+         "1,149",
+         "1,097",
+         "0,699",
+         "2,724",
+         "0,240"
+        ],
+        [
+         "log_x",
+         "dirtiness",
+         "55",
+         "0,996",
+         "1",
+         "0,602",
+         "1,556",
+         "0,211"
+        ],
+        [
+         "log_x",
+         "k_scratch",
+         "391",
+         "2,041",
+         "2,190",
+         "0,301",
+         "2,938",
+         "0,425"
+        ],
+        [
+         "log_x",
+         "otros_fallos",
+         "673",
+         "1,235",
+         "1,146",
+         "0,477",
+         "3,074",
+         "0,338"
+        ],
+        [
+         "log_x",
+         "pastry",
+         "158",
+         "1,015",
+         "1",
+         "0,699",
+         "1,556",
+         "0,152"
+        ],
+        [
+         "log_x",
+         "stains",
+         "72",
+         "0,815",
+         "0,778",
+         "0,477",
+         "1,398",
+         "0,164"
+        ],
+        [
+         "log_x",
+         "z_scratch",
+         "190",
+         "1,198",
+         "1,176",
+         "0,778",
+         "2,130",
+         "0,234"
+        ],
+        [
+         "log_areas",
+         "bumps",
+         "402",
+         "2,143",
+         "2,081",
+         "1,398",
+         "3,924",
+         "0,363"
+        ],
+        [
+         "log_areas",
+         "dirtiness",
+         "55",
+         "2,334",
+         "2,161",
+         "1,716",
+         "3,307",
+         "0,452"
+        ],
+        [
+         "log_areas",
+         "k_scratch",
+         "391",
+         "3,599",
+         "3,798",
+         "0,301",
+         "5,184",
+         "0,704"
+        ],
+        [
+         "log_areas",
+         "otros_fallos",
+         "673",
+         "2,283",
+         "2,164",
+         "1,176",
+         "4,572",
+         "0,519"
+        ],
+        [
+         "log_areas",
+         "pastry",
+         "158",
+         "2,380",
+         "2,320",
+         "1,477",
+         "4,038",
+         "0,477"
+        ],
+        [
+         "log_areas",
+         "stains",
+         "72",
+         "1,236",
+         "1,217",
+         "0,778",
+         "1,935",
+         "0,214"
+        ],
+        [
+         "log_areas",
+         "z_scratch",
+         "190",
+         "2,311",
+         "2,164",
+         "1,708",
+         "3,880",
+         "0,514"
+        ],
+        [
+         "indice_bordes_y",
+         "bumps",
+         "402",
+         "0,919",
+         "1",
+         "0,105",
+         "1",
+         "0,160"
+        ],
+        [
+         "indice_bordes_y",
+         "dirtiness",
+         "55",
+         "0,946",
+         "1",
+         "0,444",
+         "1",
+         "0,126"
+        ],
+        [
+         "indice_bordes_y",
+         "k_scratch",
+         "391",
+         "0,527",
+         "0,474",
+         "0,228",
+         "1",
+         "0,184"
+        ],
+        [
+         "indice_bordes_y",
+         "otros_fallos",
+         "673",
+         "0,834",
+         "0,938",
+         "0,048",
+         "1",
+         "0,219"
+        ],
+        [
+         "indice_bordes_y",
+         "pastry",
+         "158",
+         "0,994",
+         "1",
+         "0,857",
+         "1",
+         "0,019"
+        ],
+        [
+         "indice_bordes_y",
+         "stains",
+         "72",
+         "0,928",
+         "1",
+         "0,571",
+         "1",
+         "0,112"
+        ],
+        [
+         "indice_bordes_y",
+         "z_scratch",
+         "190",
+         "0,876",
+         "0,931",
+         "0,356",
+         "1",
+         "0,150"
+        ],
+        [
+         "indice_exterior_x",
+         "bumps",
+         "402",
+         "0,012",
+         "0,008",
+         "0,004",
+         "0,388",
+         "0,021"
+        ],
+        [
+         "indice_exterior_x",
+         "dirtiness",
+         "55",
+         "0,008",
+         "0,007",
+         "0,003",
+         "0,022",
+         "0,004"
+        ],
+        [
+         "indice_exterior_x",
+         "k_scratch",
+         "391",
+         "0,107",
+         "0,113",
+         "0,002",
+         "0,623",
+         "0,074"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación entre variables",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-3.png",
+       "x": "Qué variables dicen lo mismo.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un cuadro de colores donde cada casilla indica cuánto se parecen dos variables (rojo: suben juntas; azul: una sube y la otra baja; blanco: nada que ver)."
+        ],
+        [
+         "Cómo se lee",
+         "Busca bloques de rojo intenso fuera de la diagonal: son variables casi repetidas."
+        ],
+        [
+         "Si sale bien",
+         "Pocas parejas muy correlacionadas, o conscientes de que lo están."
+        ],
+        [
+         "Si sale mal",
+         "Muchas variables que repiten lo mismo: el modelo se reparte el mérito entre ellas, y los coeficientes o las importancias engañan."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar redundancia y elegir qué variables conservar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: entrenamiento y prueba (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-4.png",
+       "x": "Dónde acierta y dónde se confunde, con recuento y porcentaje por fila. Este tipo de gráfico ya se explicó en el paso 7; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Precisión, recall y F1 de cada clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-5.png",
+       "x": "Entrenamiento y prueba, clase por clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres paneles con barras: precisión (de lo que anuncia, cuánto es cierto), recall (de lo que existe, cuánto encuentra) y F1 (el equilibrio de ambos), para cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Una exactitud global alta puede esconder una clase con recall bajo. Compara las barras azules con las ámbar y las clases entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Todas las clases con barras altas y parecidas entre entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con barras bajas: el modelo la ignora o la confunde. Es la que hay que mejorar, aunque la media salga bien."
+        ],
+        [
+         "Para qué sirve",
+         "Juzgar el modelo clase por clase y no solo con un número global."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "clase",
+        "n entren.",
+        "recall entren.",
+        "n prueba",
+        "precisión prueba",
+        "recall prueba",
+        "F1 prueba"
+       ],
+       "filas": [
+        [
+         "bumps",
+         "321",
+         "1",
+         "81",
+         "0,737",
+         "0,691",
+         "0,713"
+        ],
+        [
+         "dirtiness",
+         "44",
+         "1",
+         "11",
+         "0,900",
+         "0,818",
+         "0,857"
+        ],
+        [
+         "k_scratch",
+         "313",
+         "1",
+         "78",
+         "0,973",
+         "0,910",
+         "0,940"
+        ],
+        [
+         "otros_fallos",
+         "538",
+         "1",
+         "135",
+         "0,713",
+         "0,844",
+         "0,773"
+        ],
+        [
+         "pastry",
+         "126",
+         "1",
+         "32",
+         "0,652",
+         "0,469",
+         "0,545"
+        ],
+        [
+         "stains",
+         "58",
+         "1",
+         "14",
+         "0,923",
+         "0,857",
+         "0,889"
+        ],
+        [
+         "z_scratch",
+         "152",
+         "1",
+         "38",
+         "0,971",
+         "0,868",
+         "0,917"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Seguridad del modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-6.png",
+       "x": "Probabilidades de los aciertos y de los fallos. Este tipo de gráfico ya se explicó en el paso 10; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas ROC y de precisión-recall",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-7.png",
+       "x": "Entrenamiento (punteada) y prueba (continua).",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la curva ROC: casos encontrados frente a falsas alarmas. A la derecha, precisión frente a recall. Con varias clases, una curva por clase frente al resto. La leyenda da el área (AUC) y la precisión media (AP)."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegada a la esquina superior izquierda la ROC, mejor. En precisión-recall, cuanto más arriba y a la derecha, mejor; la línea de puntos es lo que daría el azar."
+        ],
+        [
+         "Si sale bien",
+         "Curvas altas y casi iguales en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Con clases muy desequilibradas la ROC parece buena aunque no lo sea: mira la curva de precisión-recall. Curvas de prueba mucho peores que las de entrenamiento: sobreajuste."
+        ],
+        [
+         "Para qué sirve",
+         "Medir cuánto separa el modelo las clases sin depender de un umbral concreto."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde falla más el modelo",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-8.png",
+       "x": "Porcentaje de fallos por clase y confusiones más frecuentes.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, qué porcentaje de cada clase falla el modelo en la prueba. A la derecha, las seis confusiones más frecuentes (clase real → clase predicha)."
+        ],
+        [
+         "Cómo se lee",
+         "Las barras largas son las clases que peor se reconocen; el gráfico de la derecha dice con qué se confunden."
+        ],
+        [
+         "Si sale bien",
+         "Fallos repartidos de forma pareja y pequeños."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con muchos más fallos o una confusión que se repite: pista de qué variable falta o de qué clases son casi iguales."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir en qué clase y con qué datos mejorar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva de aprendizaje",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-9.png",
+       "x": "¿Mejora el modelo con más datos?",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "El acierto con datos de entrenamiento (azul) y de validación (ámbar) al ir usando más registros, con su banda de variación. La línea roja es la línea base."
+        ],
+        [
+         "Cómo se lee",
+         "Si la curva ámbar sigue subiendo al final, más datos ayudarían. Si ya es plana, hace falta otro modelo u otras variables. Una brecha grande entre las dos curvas indica sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Las dos curvas se acercan y quedan altas."
+        ],
+        [
+         "Si sale mal",
+         "Entrenamiento muy alto y validación baja: sobreajuste. Las dos bajas: el modelo es demasiado simple o los datos no bastan."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si conviene conseguir más datos o cambiar de modelo."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Importancia de las variables (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e7-10.png",
+       "x": "Cuánto empeora el modelo al barajar cada variable. Este tipo de gráfico ya se explicó en el paso 7; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de aciertos: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "Exactitud (aciertos / total)",
+         "1,000",
+         "0,797"
+        ],
+        [
+         "Exactitud equilibrada (media de recalls)",
+         "1,000",
+         "0,780"
+        ],
+        [
+         "F1 medio de las clases",
+         "1,000",
+         "0,805"
+        ],
+        [
+         "Coeficiente de Matthews (−1 a 1)",
+         "1,000",
+         "0,737"
+        ],
+        [
+         "Kappa de Cohen (−1 a 1)",
+         "1,000",
+         "0,734"
+        ],
+        [
+         "Línea base: decir siempre la clase más frecuente",
+         "0,347",
+         "0,347"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el entrenamiento es mucho mejor que la prueba, el modelo memoriza. Compara siempre con la línea base: un modelo que no la supera por mucho no ha aprendido nada útil. El coeficiente de Matthews y el kappa valen 0 para el azar y 1 para la perfección, y no se dejan engañar por las clases desiguales. Entrenamiento − prueba = 20,3 puntos de exactitud. Mucho mejor en entrenamiento: el modelo memoriza (sobreajuste) o la prueba es distinta. Frente a la línea base, el modelo gana 45,0 puntos de exactitud en la prueba.",
+       "gr": 3
       }
      ]
     },
@@ -64387,6 +67713,656 @@
        "leer": "Mira dónde caen sus errores.",
        "dice": "Bajar escaleras se confunde con subir; sentado, con de pie.",
        "ojo": "Los errores se dan entre actividades parecidas."
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Por qué tantos gráficos",
+       "x": "Una sola cifra (la exactitud) puede engañar: un modelo que dice siempre «no falla» acierta casi siempre y no sirve de nada. Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno y responden a preguntas distintas: cuántos hay de cada clase, qué variables separan, dónde se confunde el modelo, con qué seguridad responde y si entrenamiento y prueba se parecen.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos hay de cada clase y cómo se reparten (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-1.png",
+       "x": "Entrenamiento y prueba, con la línea base. Este tipo de gráfico ya se explicó en el paso 6; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas por clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-2.png",
+       "x": "Las variables que más separan las clases, con la media de cada clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una pequeña gráfica por variable con un histograma de cada clase en su color y una línea vertical en la media de cada clase. Debajo del gráfico, en el cuaderno, sale la tabla con media, mediana, mínimo, máximo y desviación de cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más separadas estén las montañas de colores (y sus líneas), más fácil es distinguir las clases con esa variable. Si se montan una encima de otra, esa variable no ayuda."
+        ],
+        [
+         "Si sale bien",
+         "Variables con montañas bien separadas: hay señal suficiente para que el modelo acierte."
+        ],
+        [
+         "Si sale mal",
+         "Montañas casi iguales en todas las variables: los datos apenas distinguen las clases y ningún modelo lo arreglará."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué variables delatan cada clase antes de entrenar, y detectar valores atípicos o con unidades raras."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "variable",
+        "clase",
+        "n",
+        "media",
+        "mediana",
+        "mínimo",
+        "máximo",
+        "desv. típica"
+       ],
+       "filas": [
+        [
+         "tGravityAcc_mean_X",
+         "bajar_escaleras",
+         "1.406",
+         "0,926",
+         "0,935",
+         "0,759",
+         "0,985",
+         "0,036"
+        ],
+        [
+         "tGravityAcc_mean_X",
+         "caminar",
+         "1.722",
+         "0,935",
+         "0,944",
+         "0,763",
+         "0,986",
+         "0,037"
+        ],
+        [
+         "tGravityAcc_mean_X",
+         "de_pie",
+         "1.906",
+         "0,941",
+         "0,954",
+         "0,774",
+         "0,984",
+         "0,034"
+        ],
+        [
+         "tGravityAcc_mean_X",
+         "sentado",
+         "1.777",
+         "0,880",
+         "0,929",
+         "0,173",
+         "1",
+         "0,135"
+        ],
+        [
+         "tGravityAcc_mean_X",
+         "subir_escaleras",
+         "1.544",
+         "0,875",
+         "0,895",
+         "0,575",
+         "0,988",
+         "0,070"
+        ],
+        [
+         "tGravityAcc_mean_X",
+         "tumbado",
+         "1.944",
+         "-0,375",
+         "-0,368",
+         "-1",
+         "0,263",
+         "0,190"
+        ],
+        [
+         "tBodyAcc_std_X",
+         "bajar_escaleras",
+         "1.406",
+         "0,101",
+         "0,110",
+         "-0,494",
+         "1",
+         "0,224"
+        ],
+        [
+         "tBodyAcc_std_X",
+         "caminar",
+         "1.722",
+         "-0,315",
+         "-0,330",
+         "-0,710",
+         "0,180",
+         "0,143"
+        ],
+        [
+         "tBodyAcc_std_X",
+         "de_pie",
+         "1.906",
+         "-0,984",
+         "-0,994",
+         "-1,000",
+         "-0,744",
+         "0,024"
+        ],
+        [
+         "tBodyAcc_std_X",
+         "sentado",
+         "1.777",
+         "-0,983",
+         "-0,994",
+         "-1,000",
+         "-0,647",
+         "0,032"
+        ],
+        [
+         "tBodyAcc_std_X",
+         "subir_escaleras",
+         "1.544",
+         "-0,238",
+         "-0,256",
+         "-0,631",
+         "0,257",
+         "0,146"
+        ],
+        [
+         "tBodyAcc_std_X",
+         "tumbado",
+         "1.944",
+         "-0,961",
+         "-0,982",
+         "-1",
+         "-0,057",
+         "0,077"
+        ],
+        [
+         "fBodyAcc_std_X",
+         "bajar_escaleras",
+         "1.406",
+         "0,122",
+         "0,117",
+         "-0,479",
+         "1",
+         "0,242"
+        ],
+        [
+         "fBodyAcc_std_X",
+         "caminar",
+         "1.722",
+         "-0,323",
+         "-0,343",
+         "-0,726",
+         "0,212",
+         "0,146"
+        ],
+        [
+         "fBodyAcc_std_X",
+         "de_pie",
+         "1.906",
+         "-0,986",
+         "-0,994",
+         "-1,000",
+         "-0,736",
+         "0,023"
+        ],
+        [
+         "fBodyAcc_std_X",
+         "sentado",
+         "1.777",
+         "-0,984",
+         "-0,994",
+         "-1,000",
+         "-0,618",
+         "0,034"
+        ],
+        [
+         "fBodyAcc_std_X",
+         "subir_escaleras",
+         "1.544",
+         "-0,219",
+         "-0,242",
+         "-0,635",
+         "0,352",
+         "0,151"
+        ],
+        [
+         "fBodyAcc_std_X",
+         "tumbado",
+         "1.944",
+         "-0,959",
+         "-0,982",
+         "-1",
+         "0,029",
+         "0,081"
+        ],
+        [
+         "tBodyAccMag_mean",
+         "bajar_escaleras",
+         "1.406",
+         "0,101",
+         "0,113",
+         "-0,403",
+         "1",
+         "0,210"
+        ],
+        [
+         "tBodyAccMag_mean",
+         "caminar",
+         "1.722",
+         "-0,168",
+         "-0,177",
+         "-0,529",
+         "0,295",
+         "0,134"
+        ],
+        [
+         "tBodyAccMag_mean",
+         "de_pie",
+         "1.906",
+         "-0,954",
+         "-0,976",
+         "-1,000",
+         "-0,287",
+         "0,062"
+        ],
+        [
+         "tBodyAccMag_mean",
+         "sentado",
+         "1.777",
+         "-0,955",
+         "-0,984",
+         "-1",
+         "-0,123",
+         "0,087"
+        ],
+        [
+         "tBodyAccMag_mean",
+         "subir_escaleras",
+         "1.544",
+         "-0,100",
+         "-0,119",
+         "-0,469",
+         "0,353",
+         "0,144"
+        ],
+        [
+         "tBodyAccMag_mean",
+         "tumbado",
+         "1.944",
+         "-0,941",
+         "-0,979",
+         "-1,000",
+         "0,715",
+         "0,145"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación entre variables",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-3.png",
+       "x": "Qué variables dicen lo mismo.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un cuadro de colores donde cada casilla indica cuánto se parecen dos variables (rojo: suben juntas; azul: una sube y la otra baja; blanco: nada que ver)."
+        ],
+        [
+         "Cómo se lee",
+         "Busca bloques de rojo intenso fuera de la diagonal: son variables casi repetidas."
+        ],
+        [
+         "Si sale bien",
+         "Pocas parejas muy correlacionadas, o conscientes de que lo están."
+        ],
+        [
+         "Si sale mal",
+         "Muchas variables que repiten lo mismo: el modelo se reparte el mérito entre ellas, y los coeficientes o las importancias engañan."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar redundancia y elegir qué variables conservar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-4.png",
+       "x": "Dónde acierta y dónde se confunde, con recuento y porcentaje por fila.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos tablas: filas = clase real, columnas = clase predicha. Cada casilla trae el número de casos y el porcentaje de su fila. La diagonal son los aciertos."
+        ],
+        [
+         "Cómo se lee",
+         "Mira la diagonal (cuanto más oscura, mejor) y las casillas fuera de la diagonal: cada una es una confusión concreta, de qué clase a qué clase."
+        ],
+        [
+         "Si sale bien",
+         "Diagonal oscura y parecida en las dos tablas."
+        ],
+        [
+         "Si sale mal",
+         "Una fila con poca diagonal es una clase que el modelo no encuentra; si la prueba es mucho peor que el entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Para qué sirve",
+         "Ver cuál es el error concreto, no solo cuánto se falla."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Precisión, recall y F1 de cada clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-5.png",
+       "x": "Entrenamiento y prueba, clase por clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres paneles con barras: precisión (de lo que anuncia, cuánto es cierto), recall (de lo que existe, cuánto encuentra) y F1 (el equilibrio de ambos), para cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Una exactitud global alta puede esconder una clase con recall bajo. Compara las barras azules con las ámbar y las clases entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Todas las clases con barras altas y parecidas entre entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con barras bajas: el modelo la ignora o la confunde. Es la que hay que mejorar, aunque la media salga bien."
+        ],
+        [
+         "Para qué sirve",
+         "Juzgar el modelo clase por clase y no solo con un número global."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "clase",
+        "n entren.",
+        "recall entren.",
+        "n prueba",
+        "precisión prueba",
+        "recall prueba",
+        "F1 prueba"
+       ],
+       "filas": [
+        [
+         "bajar_escaleras",
+         "986",
+         "1",
+         "420",
+         "0,951",
+         "0,833",
+         "0,888"
+        ],
+        [
+         "caminar",
+         "1.226",
+         "1",
+         "496",
+         "0,916",
+         "0,944",
+         "0,929"
+        ],
+        [
+         "de_pie",
+         "1.374",
+         "1",
+         "532",
+         "0,910",
+         "0,953",
+         "0,931"
+        ],
+        [
+         "sentado",
+         "1.286",
+         "1",
+         "491",
+         "0,946",
+         "0,898",
+         "0,922"
+        ],
+        [
+         "subir_escaleras",
+         "1.073",
+         "1",
+         "471",
+         "0,856",
+         "0,924",
+         "0,889"
+        ],
+        [
+         "tumbado",
+         "1.407",
+         "1",
+         "537",
+         "1",
+         "1",
+         "1"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Seguridad del modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-6.png",
+       "x": "Probabilidades de los aciertos y de los fallos. Este tipo de gráfico ya se explicó en el paso 10; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas ROC y de precisión-recall",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-7.png",
+       "x": "Entrenamiento (punteada) y prueba (continua).",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la curva ROC: casos encontrados frente a falsas alarmas. A la derecha, precisión frente a recall. Con varias clases, una curva por clase frente al resto. La leyenda da el área (AUC) y la precisión media (AP)."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegada a la esquina superior izquierda la ROC, mejor. En precisión-recall, cuanto más arriba y a la derecha, mejor; la línea de puntos es lo que daría el azar."
+        ],
+        [
+         "Si sale bien",
+         "Curvas altas y casi iguales en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Con clases muy desequilibradas la ROC parece buena aunque no lo sea: mira la curva de precisión-recall. Curvas de prueba mucho peores que las de entrenamiento: sobreajuste."
+        ],
+        [
+         "Para qué sirve",
+         "Medir cuánto separa el modelo las clases sin depender de un umbral concreto."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde falla más el modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-8.png",
+       "x": "Porcentaje de fallos por clase y confusiones más frecuentes. Este tipo de gráfico ya se explicó en el paso 6; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curva de aprendizaje (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-9.png",
+       "x": "¿Mejora el modelo con más datos? Este tipo de gráfico ya se explicó en el paso 9; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Importancia de las variables (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-10.png",
+       "x": "Cuánto empeora el modelo al barajar cada variable. Este tipo de gráfico ya se explicó en el paso 9; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de aciertos: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "Exactitud (aciertos / total)",
+         "1,000",
+         "0,929"
+        ],
+        [
+         "Exactitud equilibrada (media de recalls)",
+         "1,000",
+         "0,925"
+        ],
+        [
+         "F1 medio de las clases",
+         "1,000",
+         "0,927"
+        ],
+        [
+         "Coeficiente de Matthews (−1 a 1)",
+         "1,000",
+         "0,915"
+        ],
+        [
+         "Kappa de Cohen (−1 a 1)",
+         "1,000",
+         "0,915"
+        ],
+        [
+         "Línea base: decir siempre la clase más frecuente",
+         "0,191",
+         "0,182"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el entrenamiento es mucho mejor que la prueba, el modelo memoriza. Compara siempre con la línea base: un modelo que no la supera por mucho no ha aprendido nada útil. El coeficiente de Matthews y el kappa valen 0 para el azar y 1 para la perfección, y no se dejan engañar por las clases desiguales. Entrenamiento − prueba = 7,1 puntos de exactitud. Algo mejor en entrenamiento: vigila el sobreajuste. Frente a la línea base, el modelo gana 74,7 puntos de exactitud en la prueba.",
+       "gr": 3
       }
      ]
     },
@@ -67938,6 +71914,530 @@
         ]
        ],
        "gr": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Por qué tantos gráficos",
+       "x": "Una sola cifra (la exactitud) puede engañar: un modelo que dice siempre «no falla» acierta casi siempre y no sirve de nada. Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno y responden a preguntas distintas: cuántos hay de cada clase, qué variables separan, dónde se confunde el modelo, con qué seguridad responde y si entrenamiento y prueba se parecen.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Cuántos hay de cada clase y cómo se reparten (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-1.png",
+       "x": "Entrenamiento y prueba, con la línea base. Este tipo de gráfico ya se explicó en el paso 6; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas por clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-2.png",
+       "x": "Las variables que más separan las clases, con la media de cada clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una pequeña gráfica por variable con un histograma de cada clase en su color y una línea vertical en la media de cada clase. Debajo del gráfico, en el cuaderno, sale la tabla con media, mediana, mínimo, máximo y desviación de cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más separadas estén las montañas de colores (y sus líneas), más fácil es distinguir las clases con esa variable. Si se montan una encima de otra, esa variable no ayuda."
+        ],
+        [
+         "Si sale bien",
+         "Variables con montañas bien separadas: hay señal suficiente para que el modelo acierte."
+        ],
+        [
+         "Si sale mal",
+         "Montañas casi iguales en todas las variables: los datos apenas distinguen las clases y ningún modelo lo arreglará."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué variables delatan cada clase antes de entrenar, y detectar valores atípicos o con unidades raras."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "variable",
+        "clase",
+        "n",
+        "media",
+        "mediana",
+        "mínimo",
+        "máximo",
+        "desv. típica"
+       ],
+       "filas": [
+        [
+         "banda_2_4k",
+         "sano",
+         "296",
+         "0,098",
+         "0,104",
+         "0,036",
+         "0,238",
+         "0,047"
+        ],
+        [
+         "banda_2_4k",
+         "con fallo",
+         "2.125",
+         "0,853",
+         "0,880",
+         "0,276",
+         "0,984",
+         "0,099"
+        ],
+        [
+         "banda_0_1k",
+         "sano",
+         "296",
+         "0,422",
+         "0,436",
+         "0,280",
+         "0,555",
+         "0,064"
+        ],
+        [
+         "banda_0_1k",
+         "con fallo",
+         "2.125",
+         "0,074",
+         "0,055",
+         "0,004",
+         "0,395",
+         "0,056"
+        ],
+        [
+         "banda_4_6k",
+         "sano",
+         "296",
+         "0,195",
+         "0,270",
+         "0,001",
+         "0,430",
+         "0,163"
+        ],
+        [
+         "banda_4_6k",
+         "con fallo",
+         "2.125",
+         "0,019",
+         "0,011",
+         "0,001",
+         "0,122",
+         "0,023"
+        ],
+        [
+         "banda_1_2k",
+         "sano",
+         "296",
+         "0,286",
+         "0,113",
+         "0,040",
+         "0,669",
+         "0,256"
+        ],
+        [
+         "banda_1_2k",
+         "con fallo",
+         "2.125",
+         "0,054",
+         "0,027",
+         "0,002",
+         "0,357",
+         "0,058"
+        ],
+        [
+         "rms",
+         "sano",
+         "296",
+         "0,065",
+         "0,062",
+         "0,054",
+         "0,079",
+         "0,007"
+        ],
+        [
+         "rms",
+         "con fallo",
+         "2.125",
+         "0,291",
+         "0,185",
+         "0,078",
+         "0,715",
+         "0,194"
+        ],
+        [
+         "factor_cresta",
+         "sano",
+         "296",
+         "3,443",
+         "3,396",
+         "2,647",
+         "4,963",
+         "0,373"
+        ],
+        [
+         "factor_cresta",
+         "con fallo",
+         "2.125",
+         "5,609",
+         "5,032",
+         "2,897",
+         "11,7",
+         "2,020"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Correlación entre variables",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-3.png",
+       "x": "Qué variables dicen lo mismo.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Un cuadro de colores donde cada casilla indica cuánto se parecen dos variables (rojo: suben juntas; azul: una sube y la otra baja; blanco: nada que ver)."
+        ],
+        [
+         "Cómo se lee",
+         "Busca bloques de rojo intenso fuera de la diagonal: son variables casi repetidas."
+        ],
+        [
+         "Si sale bien",
+         "Pocas parejas muy correlacionadas, o conscientes de que lo están."
+        ],
+        [
+         "Si sale mal",
+         "Muchas variables que repiten lo mismo: el modelo se reparte el mérito entre ellas, y los coeficientes o las importancias engañan."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar redundancia y elegir qué variables conservar."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Matriz de confusión: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-4.png",
+       "x": "Dónde acierta y dónde se confunde, con recuento y porcentaje por fila.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Dos tablas: filas = clase real, columnas = clase predicha. Cada casilla trae el número de casos y el porcentaje de su fila. La diagonal son los aciertos."
+        ],
+        [
+         "Cómo se lee",
+         "Mira la diagonal (cuanto más oscura, mejor) y las casillas fuera de la diagonal: cada una es una confusión concreta, de qué clase a qué clase."
+        ],
+        [
+         "Si sale bien",
+         "Diagonal oscura y parecida en las dos tablas."
+        ],
+        [
+         "Si sale mal",
+         "Una fila con poca diagonal es una clase que el modelo no encuentra; si la prueba es mucho peor que el entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Para qué sirve",
+         "Ver cuál es el error concreto, no solo cuánto se falla."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Precisión, recall y F1 de cada clase",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-5.png",
+       "x": "Entrenamiento y prueba, clase por clase.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Tres paneles con barras: precisión (de lo que anuncia, cuánto es cierto), recall (de lo que existe, cuánto encuentra) y F1 (el equilibrio de ambos), para cada clase."
+        ],
+        [
+         "Cómo se lee",
+         "Una exactitud global alta puede esconder una clase con recall bajo. Compara las barras azules con las ámbar y las clases entre sí."
+        ],
+        [
+         "Si sale bien",
+         "Todas las clases con barras altas y parecidas entre entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Una clase con barras bajas: el modelo la ignora o la confunde. Es la que hay que mejorar, aunque la media salga bien."
+        ],
+        [
+         "Para qué sirve",
+         "Juzgar el modelo clase por clase y no solo con un número global."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "clase",
+        "n entren.",
+        "recall entren.",
+        "n prueba",
+        "precisión prueba",
+        "recall prueba",
+        "F1 prueba"
+       ],
+       "filas": [
+        [
+         "sano",
+         "237",
+         "0,992",
+         "59",
+         "1",
+         "0,983",
+         "0,991"
+        ],
+        [
+         "con fallo",
+         "0,000",
+         "0,000",
+         "2.125",
+         "1,000",
+         "1",
+         "1,000"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Seguridad del modelo",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-6.png",
+       "x": "Probabilidades de los aciertos y de los fallos.",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la probabilidad que el modelo asigna a su respuesta cuando acierta (verde) y cuando falla (rojo). A la derecha, con dos clases, cómo se reparte la probabilidad según la clase real; con más clases, si su seguridad coincide con su acierto real."
+        ],
+        [
+         "Cómo se lee",
+         "Lo deseable: los aciertos concentrados cerca de 1 y los fallos con probabilidades bajas. Con dos clases, las montañas de cada clase deben quedar a lados opuestos del umbral."
+        ],
+        [
+         "Si sale bien",
+         "Fallos con poca seguridad (se pueden detectar y revisar) y clases bien separadas."
+        ],
+        [
+         "Si sale mal",
+         "Fallos con mucha seguridad: el modelo se equivoca sin dudar, y su probabilidad no se puede usar para decidir cuándo fiarse."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir cuándo fiarse de una predicción y cuándo revisarla a mano."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Curvas ROC y de precisión-recall",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-7.png",
+       "x": "Entrenamiento (punteada) y prueba (continua).",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, la curva ROC: casos encontrados frente a falsas alarmas. A la derecha, precisión frente a recall. Con varias clases, una curva por clase frente al resto. La leyenda da el área (AUC) y la precisión media (AP)."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegada a la esquina superior izquierda la ROC, mejor. En precisión-recall, cuanto más arriba y a la derecha, mejor; la línea de puntos es lo que daría el azar."
+        ],
+        [
+         "Si sale bien",
+         "Curvas altas y casi iguales en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Con clases muy desequilibradas la ROC parece buena aunque no lo sea: mira la curva de precisión-recall. Curvas de prueba mucho peores que las de entrenamiento: sobreajuste."
+        ],
+        [
+         "Para qué sirve",
+         "Medir cuánto separa el modelo las clases sin depender de un umbral concreto."
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 El umbral de decisión (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-8.png",
+       "x": "Precisión, recall, F1 y falsas alarmas al mover el umbral. Este tipo de gráfico ya se explicó en el paso 7; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Dónde falla más el modelo (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-9.png",
+       "x": "Porcentaje de fallos por clase y confusiones más frecuentes. Este tipo de gráfico ya se explicó en el paso 9; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "📈 Importancia de las variables (entrenamiento y prueba)",
+       "gr": 3
+      },
+      {
+       "t": "img",
+       "archivo": "e6-10.png",
+       "x": "Cuánto empeora el modelo al barajar cada variable. Este tipo de gráfico ya se explicó en el paso 5; aquí se comparan entrenamiento y prueba con el modelo final.",
+       "gr": 3
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de aciertos: entrenamiento y prueba",
+       "gr": 3
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "Exactitud (aciertos / total)",
+         "0,992",
+         "1,000"
+        ],
+        [
+         "Exactitud equilibrada (media de recalls)",
+         "0,992",
+         "0,992"
+        ],
+        [
+         "F1 medio de las clases",
+         "0,498",
+         "0,996"
+        ],
+        [
+         "Coeficiente de Matthews (−1 a 1)",
+         "0,000",
+         "0,991"
+        ],
+        [
+         "Kappa de Cohen (−1 a 1)",
+         "0,000",
+         "0,991"
+        ],
+        [
+         "Línea base: decir siempre la clase más frecuente",
+         "1,000",
+         "0,973"
+        ]
+       ],
+       "gr": 3
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el entrenamiento es mucho mejor que la prueba, el modelo memoriza. Compara siempre con la línea base: un modelo que no la supera por mucho no ha aprendido nada útil. El coeficiente de Matthews y el kappa valen 0 para el azar y 1 para la perfección, y no se dejan engañar por las clases desiguales. Entrenamiento − prueba = -0,8 puntos de exactitud. Se parecen: no hay señales claras de sobreajuste. Frente a la línea base, el modelo gana 2,7 puntos de exactitud en la prueba.",
+       "gr": 3
       }
      ]
     },
