@@ -380,6 +380,9 @@ li.hecho .hecho-marca{display:inline-block}
 .tabla-libro td.num,.tabla-libro th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tabla-libro tfoot td{font-weight:600;border-top:2px solid var(--linea)}
 .tabla-nota{font-size:.88rem;color:var(--suave);margin:2px 0 10px}
+details.desp-diag{margin:14px 0;border:1px solid var(--linea);border-radius:10px;background:var(--superficie);padding:0 14px 6px}
+details.desp-diag>summary{cursor:pointer;padding:12px 0;font-weight:700;color:#38bdf8}
+details.desp-diag>summary small{font-weight:400;color:var(--tenue,#94a3b8)}
 details.codigo{margin:10px 0;border:1px solid var(--linea);border-radius:8px;background:var(--superficie)}
 details.codigo summary{cursor:pointer;padding:8px 12px;font-size:.88rem;font-weight:600;color:#38bdf8}
 pre.cod{margin:0;padding:12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.5;border-top:1px solid var(--linea);
@@ -424,6 +427,8 @@ figure.fig figcaption{font-size:.84rem;color:var(--suave);margin-top:8px}
  .copiar,.boton,.nav-pasos{display:none!important}
  .fig-svg text{fill:#000!important}.fig-svg line{stroke:#555!important}.fig-svg circle{fill:#999!important;stroke:#000!important}
  details.codigo>summary{display:none}
+ details.desp-diag{border:none;padding:0}
+ details.desp-diag>summary{color:#000}
  pre.cod,pre.salida{white-space:pre-wrap;border:1px solid #bbb!important}
 }
 .labr{margin:16px 0;padding:18px;border-radius:16px;border:1px solid #4ade8066;
@@ -4118,6 +4123,9 @@ class Sitio:
             elif t == "glosa":
                 out.append('<table class="glosa"><tbody>' + "".join(
                     f'<tr><td>{esc(a)}</td><td>{esc(c)}</td></tr>' for a, c in b.get("filas", [])) + "</tbody></table>")
+            elif t == "desp":
+                ab = " open" if b.get("abierto") else ""
+                out.append(f'<details class="desp-diag"{ab}><summary>{esc(b.get("titulo",""))} <small>{esc(b.get("sub",""))}</small></summary>' + self.bloques_html(b.get("bloques", []), pid) + '</details>')
             elif t == "img":
                 nombre = b.get("archivo", "")
                 origen = RAIZ / f"img--{pid}--{nombre}"
@@ -4216,7 +4224,7 @@ class Sitio:
                    '<div class="labr-kpis"><div class="labr-kpi"><small>Puntos</small><strong class="k-n">–</strong></div>'
                    '<div class="labr-kpi"><small>Error medio</small><strong class="k-rm" style="font-size:.95rem">–</strong></div>'
                    '<div class="labr-kpi"><small>Desviación σ</small><strong class="k-rs" style="font-size:.95rem">–</strong></div>'
-                   '<div class="labr-kpi"><small>Error máximo</small><strong class="k-rx" style="font-size:.95rem">–</strong></div></div>')
+                   '<div class="labr-kpi"><small>Mayor error absoluto</small><strong class="k-rx" style="font-size:.95rem">–</strong></div></div>')
         elif modo == "nube":
             ctl = ('<label style="display:block">Datos que se ven<select><option value="todos">Todos</option>'
                    '<option value="train">Entrenamiento (80 %)</option><option value="test">Prueba (20 %)</option></select></label>'

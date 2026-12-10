@@ -103,3 +103,9 @@ Se abren solo con fundamentos, ruta y al menos un proyecto útil.
 - Cada cuaderno de clasificación lleva la sección «Extra · Diagnóstico completo»: reparto de clases, histogramas por clase con media/mediana/mín/máx, correlación, matriz de confusión entrenamiento y prueba, precisión/recall/F1 por clase, seguridad del modelo, ROC y precisión-recall, umbral (dos clases), errores por clase, curva de aprendizaje (respeta los grupos del proyecto), importancia de variables y tabla de aciertos con línea base. Código: `p3/diag_clas_kit.py`, `p3/diag_clas_insert.py`, `p3/diag_clas_guia.py`.
 - Guía: los gráficos cuyo tipo ya se explicó en otro paso aparecen solo con su pie y un aviso, sin repetir «qué se ve / cómo se lee».
 - Regresión: quitadas las imágenes estáticas del cuaderno y las explicaciones duplicadas del paso de evaluación; `p3/dedup_guia.py` elimina bloques idénticos repetidos en cualquier sección.
+
+## 10-12-2026 · Revisión de gráficos: niveles y rótulos
+- "Error máximo" pasa a "Mayor error absoluto"; con signo: "Error más negativo / más positivo" (error = real − predicho).
+- Un único veredicto sobre los residuos por proyecto; quitados los bloques repetidos (residuos, curvatura, abanico).
+- Gráficos de diagnóstico por niveles, en la web y en Colab: Esencial (visible), Medio y Avanzado (desplegables `desp`; abiertos según el nivel del proyecto).
+- Si se regenera un cuaderno: `diag_insert.py` / `diag_clas_insert.py`; guías: `diag_guia.py` / `diag_clas_guia.py`.
