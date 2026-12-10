@@ -2983,6 +2983,501 @@
        "titulo": "En tu gráfico",
        "x": "Compara tu gráfico con estas cuatro situaciones. En este proyecto, la forma que más se parece a la tuya te dice si la recta es suficiente.",
        "exp": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo usar estos gráficos",
+       "x": "Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno de Colab. Todos comparan el entrenamiento (azul) con la prueba (ámbar): si se parecen, el modelo generaliza; si la prueba es mucho peor, el modelo ha memorizado en vez de aprender.",
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas con media, mediana, mínimo y máximo",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-1.png",
+       "x": "Cómo se reparten los valores de cada variable.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por tramo de valores: cuántos registros caen en cada uno. La línea roja es la media, la verde discontinua la mediana, y las grises punteadas el mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si el montón es simétrico (media y mediana juntas) o se estira hacia un lado (la media se separa de la mediana). Los números de la leyenda dan el rango exacto."
+        ],
+        [
+         "Si sale bien",
+         "Valores repartidos sin saltos raros, y media y mediana parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Un montón aislado, valores imposibles o una cola muy larga: hay que revisar los datos o transformarlos antes de modelar."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer los datos antes de modelar y detectar errores de unidades o valores atípicos."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto entre entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-2.png",
+       "x": "Cada cuadradito es un registro.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "200 cuadraditos que representan la tabla: azules para los datos de entrenamiento y ámbar para los de prueba. Debajo, la barra con las proporciones reales."
+        ],
+        [
+         "Cómo se lee",
+         "Los azules sirven para aprender; los ámbar no se tocan hasta el examen final."
+        ],
+        [
+         "Si sale bien",
+         "Aproximadamente 4 azules por cada ámbar (80 / 20) y mezclados, sin bloques."
+        ],
+        [
+         "Si sale mal",
+         "Un bloque entero de ámbar (por ejemplo, solo los datos más recientes) no es un fallo si se hace a propósito, pero hay que saberlo: cambia lo que mide el examen."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que el modelo se evalúa con datos que no ha visto."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 La recta con sus dos piezas",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-3.png",
+       "x": "El punto de partida b y el escalón de la pendiente m.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "La recta sobre los datos. El punto rosa es b, el valor cuando x vale 0. El escalón ámbar es m: cuánto sube o baja la recta cuando x avanza un tramo."
+        ],
+        [
+         "Cómo se lee",
+         "Para predecir: empieza en b y suma m por cada unidad de x."
+        ],
+        [
+         "Si sale bien",
+         "Una recta que atraviesa la nube de puntos por el medio."
+        ],
+        [
+         "Si sale mal",
+         "Una recta alejada de la nube o con la pendiente contraria a lo esperado: revisa unidades y datos."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué significan b y m y leer la predicción a mano."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Recta, entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-4.png",
+       "x": "Los mismos puntos de entrenamiento y de prueba sobre la recta.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los puntos azules (entrenamiento) y ámbar (prueba) con la recta ajustada encima."
+        ],
+        [
+         "Cómo se lee",
+         "Compara si los ámbar se reparten alrededor de la recta igual que los azules."
+        ],
+        [
+         "Si sale bien",
+         "Ámbar y azules mezclados alrededor de la recta con la misma dispersión."
+        ],
+        [
+         "Si sale mal",
+         "Ámbar sistemáticamente por encima o por debajo: la recta no sirve igual con datos nuevos."
+        ],
+        [
+         "Para qué sirve",
+         "Comprobar visualmente que la recta generaliza."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Real frente a predicho, con tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-5.png",
+       "x": "Cada punto es un registro: su valor real y lo que predijo el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, los datos de entrenamiento; a la derecha, los de prueba. La línea roja es la predicción perfecta y la banda verde la tolerancia elegida. El título dice qué porcentaje cae dentro de la banda."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados a la línea roja, mejor. Los puntos fuera de la banda verde son las predicciones que se pasan de la tolerancia."
+        ],
+        [
+         "Si sale bien",
+         "Una nube estrecha sobre la línea, parecida en las dos gráficas, con un porcentaje alto dentro de la banda."
+        ],
+        [
+         "Si sale mal",
+         "Una nube curvada, abierta como un abanico o mucho más ancha en prueba: el modelo se equivoca de forma sistemática o memoriza."
+        ],
+        [
+         "Para qué sirve",
+         "Ver de un vistazo cuánto y dónde se equivoca, y traducirlo a un porcentaje dentro de una tolerancia."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico de residuos",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-6.png",
+       "x": "Error (real − predicho) frente al valor predicho.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
+        ],
+        [
+         "Cómo se lee",
+         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
+        ],
+        [
+         "Si sale bien",
+         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
+        ],
+        [
+         "Si sale mal",
+         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar patrones que las medidas de resumen esconden."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histograma de los errores (la campana)",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-7.png",
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
+        ],
+        [
+         "Si sale mal",
+         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer el error típico, el peor caso y si hay sesgo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de predicciones dentro de una tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-8.png",
+       "x": "Qué parte de las predicciones queda a menos de cada distancia del valor real. El 28,4 % de las predicciones de prueba queda a menos de 2,0 MW del valor real. El 64,6 % de las predicciones de prueba queda a menos de 5,0 MW del valor real. El 93,9 % de las predicciones de prueba queda a menos de 10 MW del valor real. El 99,8 % de las predicciones de prueba queda a menos de 20 MW del valor real.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras para varias tolerancias, de entrenamiento (azul) y de prueba (ámbar). Debajo se escribe la frase con el porcentaje de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Elige la tolerancia que importa en tu problema y lee el porcentaje: por ejemplo, «el 64 % de las predicciones queda a menos de 5 unidades del valor real»."
+        ],
+        [
+         "Si sale bien",
+         "Porcentajes altos y parecidos en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Porcentajes bajos en la tolerancia que necesitas: el modelo no es lo bastante preciso para ese uso, aunque el R² parezca bueno."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el error a una frase que entienda cualquiera y decidir si el modelo sirve."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico Q-Q de los errores",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-9.png",
+       "x": "¿Los errores se comportan como una campana normal?",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto compara un error con el que tendría una campana perfecta. La línea roja es la campana ideal."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+        ],
+        [
+         "Si sale bien",
+         "Puntos pegados a la línea roja, con desviaciones solo en los extremos."
+        ],
+        [
+         "Si sale mal",
+         "Puntos que se curvan: hay errores grandes más frecuentes de lo normal. Los rangos de predicción serían demasiado optimistas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden fiar los intervalos de predicción."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Error según el tramo del valor real",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-10.png",
+       "x": "Dónde se equivoca más el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los datos de prueba se reparten en cinco tramos de valor real; cada caja resume los errores absolutos de su tramo (la línea roja es la mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las cajas: dónde son más altas, el modelo se equivoca más."
+        ],
+        [
+         "Si sale bien",
+         "Cajas de altura parecida en todos los tramos."
+        ],
+        [
+         "Si sale mal",
+         "Una caja mucho más alta en un extremo: el modelo falla justo en los casos más altos o más bajos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué situaciones no conviene fiarse del modelo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de errores: entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,899",
+         "0,900"
+        ],
+        [
+         "RMSE (MW)",
+         "5,437",
+         "5,377"
+        ],
+        [
+         "Error absoluto medio (MW)",
+         "4,289",
+         "4,277"
+        ],
+        [
+         "Error medio con signo (MW)",
+         "0,0000",
+         "-0,0331"
+        ],
+        [
+         "Error mínimo (MW)",
+         "-46,03",
+         "-29,89"
+        ],
+        [
+         "Error máximo (MW)",
+         "23,32",
+         "18,09"
+        ],
+        [
+         "Mayor error absoluto (MW)",
+         "46,03",
+         "29,89"
+        ],
+        [
+         "Mediana del error absoluto (MW)",
+         "3,689",
+         "3,574"
+        ],
+        [
+         "El 90 % de los errores es menor que (MW)",
+         "8,605",
+         "8,528"
+        ],
+        [
+         "El 95 % de los errores es menor que (MW)",
+         "10,48",
+         "10,26"
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el error de prueba es mucho mayor, el modelo no generaliza. El «error medio con signo» debe estar cerca de cero; si no, el modelo se equivoca siempre hacia el mismo lado. El 64,6 % de las predicciones de prueba queda a menos de 5,0 MW del valor real.",
+       "gr": 2
       }
      ]
     },
@@ -7246,6 +7741,501 @@
        "titulo": "En tu gráfico",
        "x": "Compara tu gráfico con estas cuatro situaciones.",
        "exp": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo usar estos gráficos",
+       "x": "Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno de Colab. Todos comparan el entrenamiento (azul) con la prueba (ámbar): si se parecen, el modelo generaliza; si la prueba es mucho peor, el modelo ha memorizado en vez de aprender.",
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas con media, mediana, mínimo y máximo",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-1.png",
+       "x": "Cómo se reparten los valores de cada variable.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por tramo de valores: cuántos registros caen en cada uno. La línea roja es la media, la verde discontinua la mediana, y las grises punteadas el mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si el montón es simétrico (media y mediana juntas) o se estira hacia un lado (la media se separa de la mediana). Los números de la leyenda dan el rango exacto."
+        ],
+        [
+         "Si sale bien",
+         "Valores repartidos sin saltos raros, y media y mediana parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Un montón aislado, valores imposibles o una cola muy larga: hay que revisar los datos o transformarlos antes de modelar."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer los datos antes de modelar y detectar errores de unidades o valores atípicos."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto entre entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-2.png",
+       "x": "Cada cuadradito es un registro.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "200 cuadraditos que representan la tabla: azules para los datos de entrenamiento y ámbar para los de prueba. Debajo, la barra con las proporciones reales."
+        ],
+        [
+         "Cómo se lee",
+         "Los azules sirven para aprender; los ámbar no se tocan hasta el examen final."
+        ],
+        [
+         "Si sale bien",
+         "Aproximadamente 4 azules por cada ámbar (80 / 20) y mezclados, sin bloques."
+        ],
+        [
+         "Si sale mal",
+         "Un bloque entero de ámbar (por ejemplo, solo los datos más recientes) no es un fallo si se hace a propósito, pero hay que saberlo: cambia lo que mide el examen."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que el modelo se evalúa con datos que no ha visto."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 La recta con sus dos piezas",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-3.png",
+       "x": "El punto de partida b y el escalón de la pendiente m.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "La recta sobre los datos. El punto rosa es b, el valor cuando x vale 0. El escalón ámbar es m: cuánto sube o baja la recta cuando x avanza un tramo."
+        ],
+        [
+         "Cómo se lee",
+         "Para predecir: empieza en b y suma m por cada unidad de x."
+        ],
+        [
+         "Si sale bien",
+         "Una recta que atraviesa la nube de puntos por el medio."
+        ],
+        [
+         "Si sale mal",
+         "Una recta alejada de la nube o con la pendiente contraria a lo esperado: revisa unidades y datos."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué significan b y m y leer la predicción a mano."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Recta, entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-4.png",
+       "x": "Los mismos puntos de entrenamiento y de prueba sobre la recta.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los puntos azules (entrenamiento) y ámbar (prueba) con la recta ajustada encima."
+        ],
+        [
+         "Cómo se lee",
+         "Compara si los ámbar se reparten alrededor de la recta igual que los azules."
+        ],
+        [
+         "Si sale bien",
+         "Ámbar y azules mezclados alrededor de la recta con la misma dispersión."
+        ],
+        [
+         "Si sale mal",
+         "Ámbar sistemáticamente por encima o por debajo: la recta no sirve igual con datos nuevos."
+        ],
+        [
+         "Para qué sirve",
+         "Comprobar visualmente que la recta generaliza."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Real frente a predicho, con tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-5.png",
+       "x": "Cada punto es un registro: su valor real y lo que predijo el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, los datos de entrenamiento; a la derecha, los de prueba. La línea roja es la predicción perfecta y la banda verde la tolerancia elegida. El título dice qué porcentaje cae dentro de la banda."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados a la línea roja, mejor. Los puntos fuera de la banda verde son las predicciones que se pasan de la tolerancia."
+        ],
+        [
+         "Si sale bien",
+         "Una nube estrecha sobre la línea, parecida en las dos gráficas, con un porcentaje alto dentro de la banda."
+        ],
+        [
+         "Si sale mal",
+         "Una nube curvada, abierta como un abanico o mucho más ancha en prueba: el modelo se equivoca de forma sistemática o memoriza."
+        ],
+        [
+         "Para qué sirve",
+         "Ver de un vistazo cuánto y dónde se equivoca, y traducirlo a un porcentaje dentro de una tolerancia."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico de residuos",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-6.png",
+       "x": "Error (real − predicho) frente al valor predicho.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
+        ],
+        [
+         "Cómo se lee",
+         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
+        ],
+        [
+         "Si sale bien",
+         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
+        ],
+        [
+         "Si sale mal",
+         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar patrones que las medidas de resumen esconden."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histograma de los errores (la campana)",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-7.png",
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
+        ],
+        [
+         "Si sale mal",
+         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer el error típico, el peor caso y si hay sesgo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de predicciones dentro de una tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-8.png",
+       "x": "Qué parte de las predicciones queda a menos de cada distancia del valor real. El 26,2 % de las predicciones de prueba queda a menos de 0,50 L/100 km del valor real. El 53,8 % de las predicciones de prueba queda a menos de 1,0 L/100 km del valor real. El 82,5 % de las predicciones de prueba queda a menos de 2,0 L/100 km del valor real. El 97,5 % de las predicciones de prueba queda a menos de 5,0 L/100 km del valor real.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras para varias tolerancias, de entrenamiento (azul) y de prueba (ámbar). Debajo se escribe la frase con el porcentaje de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Elige la tolerancia que importa en tu problema y lee el porcentaje: por ejemplo, «el 64 % de las predicciones queda a menos de 5 unidades del valor real»."
+        ],
+        [
+         "Si sale bien",
+         "Porcentajes altos y parecidos en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Porcentajes bajos en la tolerancia que necesitas: el modelo no es lo bastante preciso para ese uso, aunque el R² parezca bueno."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el error a una frase que entienda cualquiera y decidir si el modelo sirve."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico Q-Q de los errores",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-9.png",
+       "x": "¿Los errores se comportan como una campana normal?",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto compara un error con el que tendría una campana perfecta. La línea roja es la campana ideal."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+        ],
+        [
+         "Si sale bien",
+         "Puntos pegados a la línea roja, con desviaciones solo en los extremos."
+        ],
+        [
+         "Si sale mal",
+         "Puntos que se curvan: hay errores grandes más frecuentes de lo normal. Los rangos de predicción serían demasiado optimistas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden fiar los intervalos de predicción."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Error según el tramo del valor real",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-10.png",
+       "x": "Dónde se equivoca más el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los datos de prueba se reparten en cinco tramos de valor real; cada caja resume los errores absolutos de su tramo (la línea roja es la mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las cajas: dónde son más altas, el modelo se equivoca más."
+        ],
+        [
+         "Si sale bien",
+         "Cajas de altura parecida en todos los tramos."
+        ],
+        [
+         "Si sale mal",
+         "Una caja mucho más alta en un extremo: el modelo falla justo en los casos más altos o más bajos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué situaciones no conviene fiarse del modelo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de errores: entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,778",
+         "0,805"
+        ],
+        [
+         "RMSE (L/100 km)",
+         "1,833",
+         "1,729"
+        ],
+        [
+         "Error absoluto medio (L/100 km)",
+         "1,385",
+         "1,249"
+        ],
+        [
+         "Error medio con signo (L/100 km)",
+         "0,0000",
+         "0,106"
+        ],
+        [
+         "Error mínimo (L/100 km)",
+         "-5,435",
+         "-4,767"
+        ],
+        [
+         "Error máximo (L/100 km)",
+         "7,738",
+         "7,355"
+        ],
+        [
+         "Mayor error absoluto (L/100 km)",
+         "7,738",
+         "7,355"
+        ],
+        [
+         "Mediana del error absoluto (L/100 km)",
+         "1,182",
+         "0,962"
+        ],
+        [
+         "El 90 % de los errores es menor que (L/100 km)",
+         "2,770",
+         "2,302"
+        ],
+        [
+         "El 95 % de los errores es menor que (L/100 km)",
+         "3,726",
+         "2,749"
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el error de prueba es mucho mayor, el modelo no generaliza. El «error medio con signo» debe estar cerca de cero; si no, el modelo se equivoca siempre hacia el mismo lado. El 53,8 % de las predicciones de prueba queda a menos de 1,0 L/100 km del valor real.",
+       "gr": 2
       }
      ]
     },
@@ -11582,6 +12572,501 @@
        "titulo": "En tu gráfico",
        "x": "Compara tu gráfico con estas cuatro situaciones.",
        "exp": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo usar estos gráficos",
+       "x": "Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno de Colab. Todos comparan el entrenamiento (azul) con la prueba (ámbar): si se parecen, el modelo generaliza; si la prueba es mucho peor, el modelo ha memorizado en vez de aprender.",
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas con media, mediana, mínimo y máximo",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-1.png",
+       "x": "Cómo se reparten los valores de cada variable.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por tramo de valores: cuántos registros caen en cada uno. La línea roja es la media, la verde discontinua la mediana, y las grises punteadas el mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si el montón es simétrico (media y mediana juntas) o se estira hacia un lado (la media se separa de la mediana). Los números de la leyenda dan el rango exacto."
+        ],
+        [
+         "Si sale bien",
+         "Valores repartidos sin saltos raros, y media y mediana parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Un montón aislado, valores imposibles o una cola muy larga: hay que revisar los datos o transformarlos antes de modelar."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer los datos antes de modelar y detectar errores de unidades o valores atípicos."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto entre entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-2.png",
+       "x": "Cada cuadradito es un registro.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "200 cuadraditos que representan la tabla: azules para los datos de entrenamiento y ámbar para los de prueba. Debajo, la barra con las proporciones reales."
+        ],
+        [
+         "Cómo se lee",
+         "Los azules sirven para aprender; los ámbar no se tocan hasta el examen final."
+        ],
+        [
+         "Si sale bien",
+         "Aproximadamente 4 azules por cada ámbar (80 / 20) y mezclados, sin bloques."
+        ],
+        [
+         "Si sale mal",
+         "Un bloque entero de ámbar (por ejemplo, solo los datos más recientes) no es un fallo si se hace a propósito, pero hay que saberlo: cambia lo que mide el examen."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que el modelo se evalúa con datos que no ha visto."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 La recta con sus dos piezas",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-3.png",
+       "x": "El punto de partida b y el escalón de la pendiente m.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "La recta sobre los datos. El punto rosa es b, el valor cuando x vale 0. El escalón ámbar es m: cuánto sube o baja la recta cuando x avanza un tramo."
+        ],
+        [
+         "Cómo se lee",
+         "Para predecir: empieza en b y suma m por cada unidad de x."
+        ],
+        [
+         "Si sale bien",
+         "Una recta que atraviesa la nube de puntos por el medio."
+        ],
+        [
+         "Si sale mal",
+         "Una recta alejada de la nube o con la pendiente contraria a lo esperado: revisa unidades y datos."
+        ],
+        [
+         "Para qué sirve",
+         "Entender qué significan b y m y leer la predicción a mano."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Recta, entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-4.png",
+       "x": "Los mismos puntos de entrenamiento y de prueba sobre la recta.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los puntos azules (entrenamiento) y ámbar (prueba) con la recta ajustada encima."
+        ],
+        [
+         "Cómo se lee",
+         "Compara si los ámbar se reparten alrededor de la recta igual que los azules."
+        ],
+        [
+         "Si sale bien",
+         "Ámbar y azules mezclados alrededor de la recta con la misma dispersión."
+        ],
+        [
+         "Si sale mal",
+         "Ámbar sistemáticamente por encima o por debajo: la recta no sirve igual con datos nuevos."
+        ],
+        [
+         "Para qué sirve",
+         "Comprobar visualmente que la recta generaliza."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Real frente a predicho, con tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-5.png",
+       "x": "Cada punto es un registro: su valor real y lo que predijo el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, los datos de entrenamiento; a la derecha, los de prueba. La línea roja es la predicción perfecta y la banda verde la tolerancia elegida. El título dice qué porcentaje cae dentro de la banda."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados a la línea roja, mejor. Los puntos fuera de la banda verde son las predicciones que se pasan de la tolerancia."
+        ],
+        [
+         "Si sale bien",
+         "Una nube estrecha sobre la línea, parecida en las dos gráficas, con un porcentaje alto dentro de la banda."
+        ],
+        [
+         "Si sale mal",
+         "Una nube curvada, abierta como un abanico o mucho más ancha en prueba: el modelo se equivoca de forma sistemática o memoriza."
+        ],
+        [
+         "Para qué sirve",
+         "Ver de un vistazo cuánto y dónde se equivoca, y traducirlo a un porcentaje dentro de una tolerancia."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico de residuos",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-6.png",
+       "x": "Error (real − predicho) frente al valor predicho.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
+        ],
+        [
+         "Cómo se lee",
+         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
+        ],
+        [
+         "Si sale bien",
+         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
+        ],
+        [
+         "Si sale mal",
+         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar patrones que las medidas de resumen esconden."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histograma de los errores (la campana)",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-7.png",
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
+        ],
+        [
+         "Si sale mal",
+         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer el error típico, el peor caso y si hay sesgo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de predicciones dentro de una tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-8.png",
+       "x": "Qué parte de las predicciones queda a menos de cada distancia del valor real. El 24,8 % de las predicciones de prueba queda a menos de 5,0 MPa del valor real. El 48,1 % de las predicciones de prueba queda a menos de 10 MPa del valor real. El 83,5 % de las predicciones de prueba queda a menos de 20 MPa del valor real. El 100,0 % de las predicciones de prueba queda a menos de 50 MPa del valor real.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras para varias tolerancias, de entrenamiento (azul) y de prueba (ámbar). Debajo se escribe la frase con el porcentaje de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Elige la tolerancia que importa en tu problema y lee el porcentaje: por ejemplo, «el 64 % de las predicciones queda a menos de 5 unidades del valor real»."
+        ],
+        [
+         "Si sale bien",
+         "Porcentajes altos y parecidos en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Porcentajes bajos en la tolerancia que necesitas: el modelo no es lo bastante preciso para ese uso, aunque el R² parezca bueno."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el error a una frase que entienda cualquiera y decidir si el modelo sirve."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico Q-Q de los errores",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-9.png",
+       "x": "¿Los errores se comportan como una campana normal?",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto compara un error con el que tendría una campana perfecta. La línea roja es la campana ideal."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+        ],
+        [
+         "Si sale bien",
+         "Puntos pegados a la línea roja, con desviaciones solo en los extremos."
+        ],
+        [
+         "Si sale mal",
+         "Puntos que se curvan: hay errores grandes más frecuentes de lo normal. Los rangos de predicción serían demasiado optimistas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden fiar los intervalos de predicción."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Error según el tramo del valor real",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-10.png",
+       "x": "Dónde se equivoca más el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los datos de prueba se reparten en cinco tramos de valor real; cada caja resume los errores absolutos de su tramo (la línea roja es la mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las cajas: dónde son más altas, el modelo se equivoca más."
+        ],
+        [
+         "Si sale bien",
+         "Cajas de altura parecida en todos los tramos."
+        ],
+        [
+         "Si sale mal",
+         "Una caja mucho más alta en un extremo: el modelo falla justo en los casos más altos o más bajos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué situaciones no conviene fiarse del modelo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de errores: entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,247",
+         "0,252"
+        ],
+        [
+         "RMSE (MPa)",
+         "14,63",
+         "13,88"
+        ],
+        [
+         "Error absoluto medio (MPa)",
+         "11,92",
+         "11,56"
+        ],
+        [
+         "Error medio con signo (MPa)",
+         "-0,0000",
+         "0,655"
+        ],
+        [
+         "Error mínimo (MPa)",
+         "-40,09",
+         "-26,97"
+        ],
+        [
+         "Error máximo (MPa)",
+         "43,43",
+         "33,41"
+        ],
+        [
+         "Mayor error absoluto (MPa)",
+         "43,43",
+         "33,41"
+        ],
+        [
+         "Mediana del error absoluto (MPa)",
+         "10,57",
+         "10,60"
+        ],
+        [
+         "El 90 % de los errores es menor que (MPa)",
+         "23,43",
+         "22,03"
+        ],
+        [
+         "El 95 % de los errores es menor que (MPa)",
+         "27,42",
+         "25,41"
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el error de prueba es mucho mayor, el modelo no generaliza. El «error medio con signo» debe estar cerca de cero; si no, el modelo se equivoca siempre hacia el mismo lado. El 48,1 % de las predicciones de prueba queda a menos de 10 MPa del valor real.",
+       "gr": 2
       }
      ]
     },
@@ -15771,6 +17256,419 @@
        "titulo": "En tu gráfico",
        "x": "Compara tu gráfico con estas cuatro situaciones.",
        "exp": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo usar estos gráficos",
+       "x": "Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno de Colab. Todos comparan el entrenamiento (azul) con la prueba (ámbar): si se parecen, el modelo generaliza; si la prueba es mucho peor, el modelo ha memorizado en vez de aprender.",
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas con media, mediana, mínimo y máximo",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-1.png",
+       "x": "Cómo se reparten los valores de cada variable.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por tramo de valores: cuántos registros caen en cada uno. La línea roja es la media, la verde discontinua la mediana, y las grises punteadas el mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si el montón es simétrico (media y mediana juntas) o se estira hacia un lado (la media se separa de la mediana). Los números de la leyenda dan el rango exacto."
+        ],
+        [
+         "Si sale bien",
+         "Valores repartidos sin saltos raros, y media y mediana parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Un montón aislado, valores imposibles o una cola muy larga: hay que revisar los datos o transformarlos antes de modelar."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer los datos antes de modelar y detectar errores de unidades o valores atípicos."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto entre entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-2.png",
+       "x": "Cada cuadradito es un registro.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "200 cuadraditos que representan la tabla: azules para los datos de entrenamiento y ámbar para los de prueba. Debajo, la barra con las proporciones reales."
+        ],
+        [
+         "Cómo se lee",
+         "Los azules sirven para aprender; los ámbar no se tocan hasta el examen final."
+        ],
+        [
+         "Si sale bien",
+         "Aproximadamente 4 azules por cada ámbar (80 / 20) y mezclados, sin bloques."
+        ],
+        [
+         "Si sale mal",
+         "Un bloque entero de ámbar (por ejemplo, solo los datos más recientes) no es un fallo si se hace a propósito, pero hay que saberlo: cambia lo que mide el examen."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que el modelo se evalúa con datos que no ha visto."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Real frente a predicho, con tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-3.png",
+       "x": "Cada punto es un registro: su valor real y lo que predijo el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, los datos de entrenamiento; a la derecha, los de prueba. La línea roja es la predicción perfecta y la banda verde la tolerancia elegida. El título dice qué porcentaje cae dentro de la banda."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados a la línea roja, mejor. Los puntos fuera de la banda verde son las predicciones que se pasan de la tolerancia."
+        ],
+        [
+         "Si sale bien",
+         "Una nube estrecha sobre la línea, parecida en las dos gráficas, con un porcentaje alto dentro de la banda."
+        ],
+        [
+         "Si sale mal",
+         "Una nube curvada, abierta como un abanico o mucho más ancha en prueba: el modelo se equivoca de forma sistemática o memoriza."
+        ],
+        [
+         "Para qué sirve",
+         "Ver de un vistazo cuánto y dónde se equivoca, y traducirlo a un porcentaje dentro de una tolerancia."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico de residuos",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-4.png",
+       "x": "Error (real − predicho) frente al valor predicho.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
+        ],
+        [
+         "Cómo se lee",
+         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
+        ],
+        [
+         "Si sale bien",
+         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
+        ],
+        [
+         "Si sale mal",
+         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar patrones que las medidas de resumen esconden."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histograma de los errores (la campana)",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-5.png",
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
+        ],
+        [
+         "Si sale mal",
+         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer el error típico, el peor caso y si hay sesgo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de predicciones dentro de una tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-6.png",
+       "x": "Qué parte de las predicciones queda a menos de cada distancia del valor real. El 32,4 % de las predicciones de prueba queda a menos de 2,0 MW del valor real. El 73,4 % de las predicciones de prueba queda a menos de 5,0 MW del valor real. El 98,1 % de las predicciones de prueba queda a menos de 10 MW del valor real. El 99,8 % de las predicciones de prueba queda a menos de 20 MW del valor real.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras para varias tolerancias, de entrenamiento (azul) y de prueba (ámbar). Debajo se escribe la frase con el porcentaje de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Elige la tolerancia que importa en tu problema y lee el porcentaje: por ejemplo, «el 64 % de las predicciones queda a menos de 5 unidades del valor real»."
+        ],
+        [
+         "Si sale bien",
+         "Porcentajes altos y parecidos en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Porcentajes bajos en la tolerancia que necesitas: el modelo no es lo bastante preciso para ese uso, aunque el R² parezca bueno."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el error a una frase que entienda cualquiera y decidir si el modelo sirve."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico Q-Q de los errores",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-7.png",
+       "x": "¿Los errores se comportan como una campana normal?",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto compara un error con el que tendría una campana perfecta. La línea roja es la campana ideal."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+        ],
+        [
+         "Si sale bien",
+         "Puntos pegados a la línea roja, con desviaciones solo en los extremos."
+        ],
+        [
+         "Si sale mal",
+         "Puntos que se curvan: hay errores grandes más frecuentes de lo normal. Los rangos de predicción serían demasiado optimistas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden fiar los intervalos de predicción."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Error según el tramo del valor real",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-8.png",
+       "x": "Dónde se equivoca más el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los datos de prueba se reparten en cinco tramos de valor real; cada caja resume los errores absolutos de su tramo (la línea roja es la mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las cajas: dónde son más altas, el modelo se equivoca más."
+        ],
+        [
+         "Si sale bien",
+         "Cajas de altura parecida en todos los tramos."
+        ],
+        [
+         "Si sale mal",
+         "Una caja mucho más alta en un extremo: el modelo falla justo en los casos más altos o más bajos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué situaciones no conviene fiarse del modelo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de errores: entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,928",
+         "0,930"
+        ],
+        [
+         "RMSE (MW)",
+         "4,571",
+         "4,503"
+        ],
+        [
+         "Error absoluto medio (MW)",
+         "3,630",
+         "3,596"
+        ],
+        [
+         "Error medio con signo (MW)",
+         "0,0000",
+         "-0,0394"
+        ],
+        [
+         "Error mínimo (MW)",
+         "-43,50",
+         "-28,46"
+        ],
+        [
+         "Error máximo (MW)",
+         "17,78",
+         "15,81"
+        ],
+        [
+         "Mayor error absoluto (MW)",
+         "43,50",
+         "28,46"
+        ],
+        [
+         "Mediana del error absoluto (MW)",
+         "3,194",
+         "3,120"
+        ],
+        [
+         "El 90 % de los errores es menor que (MW)",
+         "6,993",
+         "7,147"
+        ],
+        [
+         "El 95 % de los errores es menor que (MW)",
+         "8,322",
+         "8,319"
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el error de prueba es mucho mayor, el modelo no generaliza. El «error medio con signo» debe estar cerca de cero; si no, el modelo se equivoca siempre hacia el mismo lado. El 73,4 % de las predicciones de prueba queda a menos de 5,0 MW del valor real.",
+       "gr": 2
       }
      ]
     },
@@ -19146,6 +21044,419 @@
        "titulo": "Series temporales",
        "x": "Cuando los datos están ordenados en el tiempo, los errores consecutivos suelen parecerse. Mira si los residuos van agrupados (varios positivos seguidos y luego varios negativos): es la variante D y sugiere que el modelo no sigue bien la evolución con el tiempo.",
        "exp": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo usar estos gráficos",
+       "x": "Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno de Colab. Todos comparan el entrenamiento (azul) con la prueba (ámbar): si se parecen, el modelo generaliza; si la prueba es mucho peor, el modelo ha memorizado en vez de aprender.",
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas con media, mediana, mínimo y máximo",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-1.png",
+       "x": "Cómo se reparten los valores de cada variable.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por tramo de valores: cuántos registros caen en cada uno. La línea roja es la media, la verde discontinua la mediana, y las grises punteadas el mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si el montón es simétrico (media y mediana juntas) o se estira hacia un lado (la media se separa de la mediana). Los números de la leyenda dan el rango exacto."
+        ],
+        [
+         "Si sale bien",
+         "Valores repartidos sin saltos raros, y media y mediana parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Un montón aislado, valores imposibles o una cola muy larga: hay que revisar los datos o transformarlos antes de modelar."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer los datos antes de modelar y detectar errores de unidades o valores atípicos."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto entre entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-2.png",
+       "x": "Cada cuadradito es un registro.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "200 cuadraditos que representan la tabla: azules para los datos de entrenamiento y ámbar para los de prueba. Debajo, la barra con las proporciones reales."
+        ],
+        [
+         "Cómo se lee",
+         "Los azules sirven para aprender; los ámbar no se tocan hasta el examen final."
+        ],
+        [
+         "Si sale bien",
+         "Aproximadamente 4 azules por cada ámbar (80 / 20) y mezclados, sin bloques."
+        ],
+        [
+         "Si sale mal",
+         "Un bloque entero de ámbar (por ejemplo, solo los datos más recientes) no es un fallo si se hace a propósito, pero hay que saberlo: cambia lo que mide el examen."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que el modelo se evalúa con datos que no ha visto."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Real frente a predicho, con tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-3.png",
+       "x": "Cada punto es un registro: su valor real y lo que predijo el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, los datos de entrenamiento; a la derecha, los de prueba. La línea roja es la predicción perfecta y la banda verde la tolerancia elegida. El título dice qué porcentaje cae dentro de la banda."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados a la línea roja, mejor. Los puntos fuera de la banda verde son las predicciones que se pasan de la tolerancia."
+        ],
+        [
+         "Si sale bien",
+         "Una nube estrecha sobre la línea, parecida en las dos gráficas, con un porcentaje alto dentro de la banda."
+        ],
+        [
+         "Si sale mal",
+         "Una nube curvada, abierta como un abanico o mucho más ancha en prueba: el modelo se equivoca de forma sistemática o memoriza."
+        ],
+        [
+         "Para qué sirve",
+         "Ver de un vistazo cuánto y dónde se equivoca, y traducirlo a un porcentaje dentro de una tolerancia."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico de residuos",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-4.png",
+       "x": "Error (real − predicho) frente al valor predicho.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
+        ],
+        [
+         "Cómo se lee",
+         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
+        ],
+        [
+         "Si sale bien",
+         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
+        ],
+        [
+         "Si sale mal",
+         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar patrones que las medidas de resumen esconden."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histograma de los errores (la campana)",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-5.png",
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
+        ],
+        [
+         "Si sale mal",
+         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer el error típico, el peor caso y si hay sesgo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de predicciones dentro de una tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-6.png",
+       "x": "Qué parte de las predicciones queda a menos de cada distancia del valor real. El 0,8 % de las predicciones de prueba queda a menos de 0,020 Ah del valor real. El 51,4 % de las predicciones de prueba queda a menos de 0,050 Ah del valor real. El 100,0 % de las predicciones de prueba queda a menos de 0,10 Ah del valor real. El 100,0 % de las predicciones de prueba queda a menos de 0,20 Ah del valor real.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras para varias tolerancias, de entrenamiento (azul) y de prueba (ámbar). Debajo se escribe la frase con el porcentaje de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Elige la tolerancia que importa en tu problema y lee el porcentaje: por ejemplo, «el 64 % de las predicciones queda a menos de 5 unidades del valor real»."
+        ],
+        [
+         "Si sale bien",
+         "Porcentajes altos y parecidos en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Porcentajes bajos en la tolerancia que necesitas: el modelo no es lo bastante preciso para ese uso, aunque el R² parezca bueno."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el error a una frase que entienda cualquiera y decidir si el modelo sirve."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico Q-Q de los errores",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-7.png",
+       "x": "¿Los errores se comportan como una campana normal?",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto compara un error con el que tendría una campana perfecta. La línea roja es la campana ideal."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+        ],
+        [
+         "Si sale bien",
+         "Puntos pegados a la línea roja, con desviaciones solo en los extremos."
+        ],
+        [
+         "Si sale mal",
+         "Puntos que se curvan: hay errores grandes más frecuentes de lo normal. Los rangos de predicción serían demasiado optimistas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden fiar los intervalos de predicción."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Error según el tramo del valor real",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-8.png",
+       "x": "Dónde se equivoca más el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los datos de prueba se reparten en cinco tramos de valor real; cada caja resume los errores absolutos de su tramo (la línea roja es la mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las cajas: dónde son más altas, el modelo se equivoca más."
+        ],
+        [
+         "Si sale bien",
+         "Cajas de altura parecida en todos los tramos."
+        ],
+        [
+         "Si sale mal",
+         "Una caja mucho más alta en un extremo: el modelo falla justo en los casos más altos o más bajos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué situaciones no conviene fiarse del modelo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de errores: entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,972",
+         "-0,411"
+        ],
+        [
+         "RMSE (Ah)",
+         "0,0209",
+         "0,0497"
+        ],
+        [
+         "Error absoluto medio (Ah)",
+         "0,0161",
+         "0,0480"
+        ],
+        [
+         "Error medio con signo (Ah)",
+         "0,0000",
+         "0,0479"
+        ],
+        [
+         "Error mínimo (Ah)",
+         "-0,0494",
+         "-0,0133"
+        ],
+        [
+         "Error máximo (Ah)",
+         "0,0872",
+         "0,0746"
+        ],
+        [
+         "Mayor error absoluto (Ah)",
+         "0,0872",
+         "0,0746"
+        ],
+        [
+         "Mediana del error absoluto (Ah)",
+         "0,0148",
+         "0,0497"
+        ],
+        [
+         "El 90 % de los errores es menor que (Ah)",
+         "0,0262",
+         "0,0651"
+        ],
+        [
+         "El 95 % de los errores es menor que (Ah)",
+         "0,0419",
+         "0,0671"
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el error de prueba es mucho mayor, el modelo no generaliza. El «error medio con signo» debe estar cerca de cero; si no, el modelo se equivoca siempre hacia el mismo lado. El 51,4 % de las predicciones de prueba queda a menos de 0,050 Ah del valor real.",
+       "gr": 2
       }
      ]
     },
@@ -22527,6 +24838,419 @@
        "titulo": "En tu gráfico",
        "x": "Compara tu gráfico con estas cuatro situaciones.",
        "exp": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo usar estos gráficos",
+       "x": "Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno de Colab. Todos comparan el entrenamiento (azul) con la prueba (ámbar): si se parecen, el modelo generaliza; si la prueba es mucho peor, el modelo ha memorizado en vez de aprender.",
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas con media, mediana, mínimo y máximo",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-1.png",
+       "x": "Cómo se reparten los valores de cada variable.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por tramo de valores: cuántos registros caen en cada uno. La línea roja es la media, la verde discontinua la mediana, y las grises punteadas el mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si el montón es simétrico (media y mediana juntas) o se estira hacia un lado (la media se separa de la mediana). Los números de la leyenda dan el rango exacto."
+        ],
+        [
+         "Si sale bien",
+         "Valores repartidos sin saltos raros, y media y mediana parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Un montón aislado, valores imposibles o una cola muy larga: hay que revisar los datos o transformarlos antes de modelar."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer los datos antes de modelar y detectar errores de unidades o valores atípicos."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto entre entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-2.png",
+       "x": "Cada cuadradito es un registro.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "200 cuadraditos que representan la tabla: azules para los datos de entrenamiento y ámbar para los de prueba. Debajo, la barra con las proporciones reales."
+        ],
+        [
+         "Cómo se lee",
+         "Los azules sirven para aprender; los ámbar no se tocan hasta el examen final."
+        ],
+        [
+         "Si sale bien",
+         "Aproximadamente 4 azules por cada ámbar (80 / 20) y mezclados, sin bloques."
+        ],
+        [
+         "Si sale mal",
+         "Un bloque entero de ámbar (por ejemplo, solo los datos más recientes) no es un fallo si se hace a propósito, pero hay que saberlo: cambia lo que mide el examen."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que el modelo se evalúa con datos que no ha visto."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Real frente a predicho, con tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-3.png",
+       "x": "Cada punto es un registro: su valor real y lo que predijo el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, los datos de entrenamiento; a la derecha, los de prueba. La línea roja es la predicción perfecta y la banda verde la tolerancia elegida. El título dice qué porcentaje cae dentro de la banda."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados a la línea roja, mejor. Los puntos fuera de la banda verde son las predicciones que se pasan de la tolerancia."
+        ],
+        [
+         "Si sale bien",
+         "Una nube estrecha sobre la línea, parecida en las dos gráficas, con un porcentaje alto dentro de la banda."
+        ],
+        [
+         "Si sale mal",
+         "Una nube curvada, abierta como un abanico o mucho más ancha en prueba: el modelo se equivoca de forma sistemática o memoriza."
+        ],
+        [
+         "Para qué sirve",
+         "Ver de un vistazo cuánto y dónde se equivoca, y traducirlo a un porcentaje dentro de una tolerancia."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico de residuos",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-4.png",
+       "x": "Error (real − predicho) frente al valor predicho.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
+        ],
+        [
+         "Cómo se lee",
+         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
+        ],
+        [
+         "Si sale bien",
+         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
+        ],
+        [
+         "Si sale mal",
+         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar patrones que las medidas de resumen esconden."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histograma de los errores (la campana)",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-5.png",
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
+        ],
+        [
+         "Si sale mal",
+         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer el error típico, el peor caso y si hay sesgo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de predicciones dentro de una tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-6.png",
+       "x": "Qué parte de las predicciones queda a menos de cada distancia del valor real. El 26,9 % de las predicciones de prueba queda a menos de 0,50 dB del valor real. El 51,8 % de las predicciones de prueba queda a menos de 1,0 dB del valor real. El 82,4 % de las predicciones de prueba queda a menos de 2,0 dB del valor real. El 97,0 % de las predicciones de prueba queda a menos de 5,0 dB del valor real.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras para varias tolerancias, de entrenamiento (azul) y de prueba (ámbar). Debajo se escribe la frase con el porcentaje de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Elige la tolerancia que importa en tu problema y lee el porcentaje: por ejemplo, «el 64 % de las predicciones queda a menos de 5 unidades del valor real»."
+        ],
+        [
+         "Si sale bien",
+         "Porcentajes altos y parecidos en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Porcentajes bajos en la tolerancia que necesitas: el modelo no es lo bastante preciso para ese uso, aunque el R² parezca bueno."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el error a una frase que entienda cualquiera y decidir si el modelo sirve."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico Q-Q de los errores",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-7.png",
+       "x": "¿Los errores se comportan como una campana normal?",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto compara un error con el que tendría una campana perfecta. La línea roja es la campana ideal."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+        ],
+        [
+         "Si sale bien",
+         "Puntos pegados a la línea roja, con desviaciones solo en los extremos."
+        ],
+        [
+         "Si sale mal",
+         "Puntos que se curvan: hay errores grandes más frecuentes de lo normal. Los rangos de predicción serían demasiado optimistas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden fiar los intervalos de predicción."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Error según el tramo del valor real",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-8.png",
+       "x": "Dónde se equivoca más el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los datos de prueba se reparten en cinco tramos de valor real; cada caja resume los errores absolutos de su tramo (la línea roja es la mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las cajas: dónde son más altas, el modelo se equivoca más."
+        ],
+        [
+         "Si sale bien",
+         "Cajas de altura parecida en todos los tramos."
+        ],
+        [
+         "Si sale mal",
+         "Una caja mucho más alta en un extremo: el modelo falla justo en los casos más altos o más bajos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué situaciones no conviene fiarse del modelo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de errores: entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,991",
+         "0,935"
+        ],
+        [
+         "RMSE (dB)",
+         "0,655",
+         "1,808"
+        ],
+        [
+         "Error absoluto medio (dB)",
+         "0,463",
+         "1,303"
+        ],
+        [
+         "Error medio con signo (dB)",
+         "-0,0401",
+         "-0,228"
+        ],
+        [
+         "Error mínimo (dB)",
+         "-4,352",
+         "-7,087"
+        ],
+        [
+         "Error máximo (dB)",
+         "4,054",
+         "6,625"
+        ],
+        [
+         "Mayor error absoluto (dB)",
+         "4,352",
+         "7,087"
+        ],
+        [
+         "Mediana del error absoluto (dB)",
+         "0,326",
+         "0,962"
+        ],
+        [
+         "El 90 % de los errores es menor que (dB)",
+         "1,023",
+         "2,841"
+        ],
+        [
+         "El 95 % de los errores es menor que (dB)",
+         "1,369",
+         "3,949"
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el error de prueba es mucho mayor, el modelo no generaliza. El «error medio con signo» debe estar cerca de cero; si no, el modelo se equivoca siempre hacia el mismo lado. El 51,8 % de las predicciones de prueba queda a menos de 1,0 dB del valor real.",
+       "gr": 2
       }
      ]
     },
@@ -25511,6 +28235,419 @@
        "leer": "Compara RMSE, MAE y puntuación NASA entre el bosque y el modelo lineal con ventanas.",
        "dice": "El bosque gana en las dos primeras (19,97 y 13,56) y pierde en la tercera (1.985 frente a 1.218).",
        "ojo": "La mejor métrica depende del coste de equivocarse: predecir tarde cuesta más."
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo usar estos gráficos",
+       "x": "Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno de Colab. Todos comparan el entrenamiento (azul) con la prueba (ámbar): si se parecen, el modelo generaliza; si la prueba es mucho peor, el modelo ha memorizado en vez de aprender.",
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas con media, mediana, mínimo y máximo",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-1.png",
+       "x": "Cómo se reparten los valores de cada variable.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por tramo de valores: cuántos registros caen en cada uno. La línea roja es la media, la verde discontinua la mediana, y las grises punteadas el mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si el montón es simétrico (media y mediana juntas) o se estira hacia un lado (la media se separa de la mediana). Los números de la leyenda dan el rango exacto."
+        ],
+        [
+         "Si sale bien",
+         "Valores repartidos sin saltos raros, y media y mediana parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Un montón aislado, valores imposibles o una cola muy larga: hay que revisar los datos o transformarlos antes de modelar."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer los datos antes de modelar y detectar errores de unidades o valores atípicos."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto entre entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-2.png",
+       "x": "Cada cuadradito es un registro.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "200 cuadraditos que representan la tabla: azules para los datos de entrenamiento y ámbar para los de prueba. Debajo, la barra con las proporciones reales."
+        ],
+        [
+         "Cómo se lee",
+         "Los azules sirven para aprender; los ámbar no se tocan hasta el examen final."
+        ],
+        [
+         "Si sale bien",
+         "Aproximadamente 4 azules por cada ámbar (80 / 20) y mezclados, sin bloques."
+        ],
+        [
+         "Si sale mal",
+         "Un bloque entero de ámbar (por ejemplo, solo los datos más recientes) no es un fallo si se hace a propósito, pero hay que saberlo: cambia lo que mide el examen."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que el modelo se evalúa con datos que no ha visto."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Real frente a predicho, con tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-3.png",
+       "x": "Cada punto es un registro: su valor real y lo que predijo el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, los datos de entrenamiento; a la derecha, los de prueba. La línea roja es la predicción perfecta y la banda verde la tolerancia elegida. El título dice qué porcentaje cae dentro de la banda."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados a la línea roja, mejor. Los puntos fuera de la banda verde son las predicciones que se pasan de la tolerancia."
+        ],
+        [
+         "Si sale bien",
+         "Una nube estrecha sobre la línea, parecida en las dos gráficas, con un porcentaje alto dentro de la banda."
+        ],
+        [
+         "Si sale mal",
+         "Una nube curvada, abierta como un abanico o mucho más ancha en prueba: el modelo se equivoca de forma sistemática o memoriza."
+        ],
+        [
+         "Para qué sirve",
+         "Ver de un vistazo cuánto y dónde se equivoca, y traducirlo a un porcentaje dentro de una tolerancia."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico de residuos",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-4.png",
+       "x": "Error (real − predicho) frente al valor predicho.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
+        ],
+        [
+         "Cómo se lee",
+         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
+        ],
+        [
+         "Si sale bien",
+         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
+        ],
+        [
+         "Si sale mal",
+         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar patrones que las medidas de resumen esconden."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histograma de los errores (la campana)",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-5.png",
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
+        ],
+        [
+         "Si sale mal",
+         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer el error típico, el peor caso y si hay sesgo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de predicciones dentro de una tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-6.png",
+       "x": "Qué parte de las predicciones queda a menos de cada distancia del valor real. El 36,0 % de las predicciones de prueba queda a menos de 5,0 ciclos del valor real. El 54,0 % de las predicciones de prueba queda a menos de 10 ciclos del valor real. El 75,0 % de las predicciones de prueba queda a menos de 20 ciclos del valor real. El 95,0 % de las predicciones de prueba queda a menos de 50 ciclos del valor real.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras para varias tolerancias, de entrenamiento (azul) y de prueba (ámbar). Debajo se escribe la frase con el porcentaje de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Elige la tolerancia que importa en tu problema y lee el porcentaje: por ejemplo, «el 64 % de las predicciones queda a menos de 5 unidades del valor real»."
+        ],
+        [
+         "Si sale bien",
+         "Porcentajes altos y parecidos en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Porcentajes bajos en la tolerancia que necesitas: el modelo no es lo bastante preciso para ese uso, aunque el R² parezca bueno."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el error a una frase que entienda cualquiera y decidir si el modelo sirve."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico Q-Q de los errores",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-7.png",
+       "x": "¿Los errores se comportan como una campana normal?",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto compara un error con el que tendría una campana perfecta. La línea roja es la campana ideal."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+        ],
+        [
+         "Si sale bien",
+         "Puntos pegados a la línea roja, con desviaciones solo en los extremos."
+        ],
+        [
+         "Si sale mal",
+         "Puntos que se curvan: hay errores grandes más frecuentes de lo normal. Los rangos de predicción serían demasiado optimistas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden fiar los intervalos de predicción."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Error según el tramo del valor real",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d8-8.png",
+       "x": "Dónde se equivoca más el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los datos de prueba se reparten en cinco tramos de valor real; cada caja resume los errores absolutos de su tramo (la línea roja es la mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las cajas: dónde son más altas, el modelo se equivoca más."
+        ],
+        [
+         "Si sale bien",
+         "Cajas de altura parecida en todos los tramos."
+        ],
+        [
+         "Si sale mal",
+         "Una caja mucho más alta en un extremo: el modelo falla justo en los casos más altos o más bajos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué situaciones no conviene fiarse del modelo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de errores: entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,960",
+         "0,752"
+        ],
+        [
+         "RMSE (ciclos)",
+         "8,332",
+         "19,97"
+        ],
+        [
+         "Error absoluto medio (ciclos)",
+         "5,621",
+         "13,56"
+        ],
+        [
+         "Error medio con signo (ciclos)",
+         "0,0702",
+         "-4,762"
+        ],
+        [
+         "Error mínimo (ciclos)",
+         "-58,59",
+         "-60,59"
+        ],
+        [
+         "Error máximo (ciclos)",
+         "32,88",
+         "53,75"
+        ],
+        [
+         "Mayor error absoluto (ciclos)",
+         "58,59",
+         "60,59"
+        ],
+        [
+         "Mediana del error absoluto (ciclos)",
+         "3,622",
+         "9,178"
+        ],
+        [
+         "El 90 % de los errores es menor que (ciclos)",
+         "13,33",
+         "31,72"
+        ],
+        [
+         "El 95 % de los errores es menor que (ciclos)",
+         "17,66",
+         "49,42"
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el error de prueba es mucho mayor, el modelo no generaliza. El «error medio con signo» debe estar cerca de cero; si no, el modelo se equivoca siempre hacia el mismo lado. El 54,0 % de las predicciones de prueba queda a menos de 10 ciclos del valor real.",
+       "gr": 2
       }
      ]
     },
@@ -29331,6 +32468,419 @@
        "titulo": "Series temporales",
        "x": "Cuando los datos están ordenados en el tiempo, los errores consecutivos suelen parecerse. Mira si los residuos van agrupados (varios positivos seguidos y luego varios negativos): es la variante D y sugiere que el modelo no sigue bien la evolución con el tiempo.",
        "exp": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo usar estos gráficos",
+       "x": "Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno de Colab. Todos comparan el entrenamiento (azul) con la prueba (ámbar): si se parecen, el modelo generaliza; si la prueba es mucho peor, el modelo ha memorizado en vez de aprender.",
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas con media, mediana, mínimo y máximo",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-1.png",
+       "x": "Cómo se reparten los valores de cada variable.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por tramo de valores: cuántos registros caen en cada uno. La línea roja es la media, la verde discontinua la mediana, y las grises punteadas el mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si el montón es simétrico (media y mediana juntas) o se estira hacia un lado (la media se separa de la mediana). Los números de la leyenda dan el rango exacto."
+        ],
+        [
+         "Si sale bien",
+         "Valores repartidos sin saltos raros, y media y mediana parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Un montón aislado, valores imposibles o una cola muy larga: hay que revisar los datos o transformarlos antes de modelar."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer los datos antes de modelar y detectar errores de unidades o valores atípicos."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto entre entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-2.png",
+       "x": "Cada cuadradito es un registro.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "200 cuadraditos que representan la tabla: azules para los datos de entrenamiento y ámbar para los de prueba. Debajo, la barra con las proporciones reales."
+        ],
+        [
+         "Cómo se lee",
+         "Los azules sirven para aprender; los ámbar no se tocan hasta el examen final."
+        ],
+        [
+         "Si sale bien",
+         "Aproximadamente 4 azules por cada ámbar (80 / 20) y mezclados, sin bloques."
+        ],
+        [
+         "Si sale mal",
+         "Un bloque entero de ámbar (por ejemplo, solo los datos más recientes) no es un fallo si se hace a propósito, pero hay que saberlo: cambia lo que mide el examen."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que el modelo se evalúa con datos que no ha visto."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Real frente a predicho, con tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-3.png",
+       "x": "Cada punto es un registro: su valor real y lo que predijo el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, los datos de entrenamiento; a la derecha, los de prueba. La línea roja es la predicción perfecta y la banda verde la tolerancia elegida. El título dice qué porcentaje cae dentro de la banda."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados a la línea roja, mejor. Los puntos fuera de la banda verde son las predicciones que se pasan de la tolerancia."
+        ],
+        [
+         "Si sale bien",
+         "Una nube estrecha sobre la línea, parecida en las dos gráficas, con un porcentaje alto dentro de la banda."
+        ],
+        [
+         "Si sale mal",
+         "Una nube curvada, abierta como un abanico o mucho más ancha en prueba: el modelo se equivoca de forma sistemática o memoriza."
+        ],
+        [
+         "Para qué sirve",
+         "Ver de un vistazo cuánto y dónde se equivoca, y traducirlo a un porcentaje dentro de una tolerancia."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico de residuos",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-4.png",
+       "x": "Error (real − predicho) frente al valor predicho.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
+        ],
+        [
+         "Cómo se lee",
+         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
+        ],
+        [
+         "Si sale bien",
+         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
+        ],
+        [
+         "Si sale mal",
+         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar patrones que las medidas de resumen esconden."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histograma de los errores (la campana)",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-5.png",
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
+        ],
+        [
+         "Si sale mal",
+         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer el error típico, el peor caso y si hay sesgo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de predicciones dentro de una tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-6.png",
+       "x": "Qué parte de las predicciones queda a menos de cada distancia del valor real. El 31,1 % de las predicciones de prueba queda a menos de 10 GWh del valor real. El 60,1 % de las predicciones de prueba queda a menos de 20 GWh del valor real. El 91,8 % de las predicciones de prueba queda a menos de 50 GWh del valor real. El 99,5 % de las predicciones de prueba queda a menos de 100 GWh del valor real.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras para varias tolerancias, de entrenamiento (azul) y de prueba (ámbar). Debajo se escribe la frase con el porcentaje de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Elige la tolerancia que importa en tu problema y lee el porcentaje: por ejemplo, «el 64 % de las predicciones queda a menos de 5 unidades del valor real»."
+        ],
+        [
+         "Si sale bien",
+         "Porcentajes altos y parecidos en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Porcentajes bajos en la tolerancia que necesitas: el modelo no es lo bastante preciso para ese uso, aunque el R² parezca bueno."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el error a una frase que entienda cualquiera y decidir si el modelo sirve."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico Q-Q de los errores",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-7.png",
+       "x": "¿Los errores se comportan como una campana normal?",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto compara un error con el que tendría una campana perfecta. La línea roja es la campana ideal."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+        ],
+        [
+         "Si sale bien",
+         "Puntos pegados a la línea roja, con desviaciones solo en los extremos."
+        ],
+        [
+         "Si sale mal",
+         "Puntos que se curvan: hay errores grandes más frecuentes de lo normal. Los rangos de predicción serían demasiado optimistas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden fiar los intervalos de predicción."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Error según el tramo del valor real",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-8.png",
+       "x": "Dónde se equivoca más el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los datos de prueba se reparten en cinco tramos de valor real; cada caja resume los errores absolutos de su tramo (la línea roja es la mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las cajas: dónde son más altas, el modelo se equivoca más."
+        ],
+        [
+         "Si sale bien",
+         "Cajas de altura parecida en todos los tramos."
+        ],
+        [
+         "Si sale mal",
+         "Una caja mucho más alta en un extremo: el modelo falla justo en los casos más altos o más bajos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué situaciones no conviene fiarse del modelo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de errores: entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,793",
+         "0,815"
+        ],
+        [
+         "RMSE (GWh)",
+         "32,44",
+         "28,75"
+        ],
+        [
+         "Error absoluto medio (GWh)",
+         "23,32",
+         "21,16"
+        ],
+        [
+         "Error medio con signo (GWh)",
+         "-0,0000",
+         "-3,351"
+        ],
+        [
+         "Error mínimo (GWh)",
+         "-165,83",
+         "-140,21"
+        ],
+        [
+         "Error máximo (GWh)",
+         "104,90",
+         "126,65"
+        ],
+        [
+         "Mayor error absoluto (GWh)",
+         "165,83",
+         "140,21"
+        ],
+        [
+         "Mediana del error absoluto (GWh)",
+         "16,97",
+         "16,38"
+        ],
+        [
+         "El 90 % de los errores es menor que (GWh)",
+         "49,83",
+         "44,53"
+        ],
+        [
+         "El 95 % de los errores es menor que (GWh)",
+         "68,35",
+         "62,38"
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el error de prueba es mucho mayor, el modelo no generaliza. El «error medio con signo» debe estar cerca de cero; si no, el modelo se equivoca siempre hacia el mismo lado. El 60,1 % de las predicciones de prueba queda a menos de 20 GWh del valor real.",
+       "gr": 2
       }
      ]
     },
@@ -32820,6 +36370,419 @@
        "titulo": "Series temporales",
        "x": "Cuando los datos están ordenados en el tiempo, los errores consecutivos suelen parecerse. Mira si los residuos van agrupados (varios positivos seguidos y luego varios negativos): es la variante D y sugiere que el modelo no sigue bien la evolución con el tiempo.",
        "exp": 1
+      },
+      {
+       "t": "h",
+       "x": "📊 Diagnóstico completo: los mismos gráficos que saca el cuaderno de Colab",
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo usar estos gráficos",
+       "x": "Estos gráficos salen de la sección «Extra · Diagnóstico completo» del cuaderno de Colab. Todos comparan el entrenamiento (azul) con la prueba (ámbar): si se parecen, el modelo generaliza; si la prueba es mucho peor, el modelo ha memorizado en vez de aprender.",
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histogramas con media, mediana, mínimo y máximo",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-1.png",
+       "x": "Cómo se reparten los valores de cada variable.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Una barra por tramo de valores: cuántos registros caen en cada uno. La línea roja es la media, la verde discontinua la mediana, y las grises punteadas el mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "Mira si el montón es simétrico (media y mediana juntas) o se estira hacia un lado (la media se separa de la mediana). Los números de la leyenda dan el rango exacto."
+        ],
+        [
+         "Si sale bien",
+         "Valores repartidos sin saltos raros, y media y mediana parecidas."
+        ],
+        [
+         "Si sale mal",
+         "Un montón aislado, valores imposibles o una cola muy larga: hay que revisar los datos o transformarlos antes de modelar."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer los datos antes de modelar y detectar errores de unidades o valores atípicos."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Reparto entre entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-2.png",
+       "x": "Cada cuadradito es un registro.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "200 cuadraditos que representan la tabla: azules para los datos de entrenamiento y ámbar para los de prueba. Debajo, la barra con las proporciones reales."
+        ],
+        [
+         "Cómo se lee",
+         "Los azules sirven para aprender; los ámbar no se tocan hasta el examen final."
+        ],
+        [
+         "Si sale bien",
+         "Aproximadamente 4 azules por cada ámbar (80 / 20) y mezclados, sin bloques."
+        ],
+        [
+         "Si sale mal",
+         "Un bloque entero de ámbar (por ejemplo, solo los datos más recientes) no es un fallo si se hace a propósito, pero hay que saberlo: cambia lo que mide el examen."
+        ],
+        [
+         "Para qué sirve",
+         "Recordar que el modelo se evalúa con datos que no ha visto."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Real frente a predicho, con tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-3.png",
+       "x": "Cada punto es un registro: su valor real y lo que predijo el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "A la izquierda, los datos de entrenamiento; a la derecha, los de prueba. La línea roja es la predicción perfecta y la banda verde la tolerancia elegida. El título dice qué porcentaje cae dentro de la banda."
+        ],
+        [
+         "Cómo se lee",
+         "Cuanto más pegados a la línea roja, mejor. Los puntos fuera de la banda verde son las predicciones que se pasan de la tolerancia."
+        ],
+        [
+         "Si sale bien",
+         "Una nube estrecha sobre la línea, parecida en las dos gráficas, con un porcentaje alto dentro de la banda."
+        ],
+        [
+         "Si sale mal",
+         "Una nube curvada, abierta como un abanico o mucho más ancha en prueba: el modelo se equivoca de forma sistemática o memoriza."
+        ],
+        [
+         "Para qué sirve",
+         "Ver de un vistazo cuánto y dónde se equivoca, y traducirlo a un porcentaje dentro de una tolerancia."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico de residuos",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-4.png",
+       "x": "Error (real − predicho) frente al valor predicho.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto es el error de una predicción. La línea roja es el error cero y las grises marcan ±1 y ±2 veces el error típico (RMSE)."
+        ],
+        [
+         "Cómo se lee",
+         "Los errores deben formar una nube horizontal, sin forma, centrada en cero."
+        ],
+        [
+         "Si sale bien",
+         "Nube plana alrededor del cero, con anchura similar de izquierda a derecha y en las dos gráficas."
+        ],
+        [
+         "Si sale mal",
+         "Una curva (el modelo se deja una forma sin captar), un abanico (el error crece con el valor) o una nube desplazada del cero."
+        ],
+        [
+         "Para qué sirve",
+         "Detectar patrones que las medidas de resumen esconden."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Histograma de los errores (la campana)",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-5.png",
+       "x": "Entrenamiento y prueba juntos, con mínimo y máximo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cuántas veces se da cada tamaño de error. Las curvas son la campana normal con la misma media y dispersión. Las líneas punteadas marcan el error mínimo y el máximo."
+        ],
+        [
+         "Cómo se lee",
+         "La campana debe estar centrada en cero (línea roja). Cuanto más estrecha, mejor. Si la de prueba es mucho más ancha que la de entrenamiento, hay sobreajuste."
+        ],
+        [
+         "Si sale bien",
+         "Dos campanas casi iguales, centradas en cero y sin extremos aislados."
+        ],
+        [
+         "Si sale mal",
+         "Campana descentrada (el modelo se equivoca siempre hacia el mismo lado), muy ancha o con extremos lejanos (casos que el modelo no entiende)."
+        ],
+        [
+         "Para qué sirve",
+         "Conocer el error típico, el peor caso y si hay sesgo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Porcentaje de predicciones dentro de una tolerancia",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-6.png",
+       "x": "Qué parte de las predicciones queda a menos de cada distancia del valor real. El 33,0 % de las predicciones de prueba queda a menos de 5,0 mg/m³ del valor real. El 57,4 % de las predicciones de prueba queda a menos de 10 mg/m³ del valor real. El 93,9 % de las predicciones de prueba queda a menos de 20 mg/m³ del valor real. El 100,0 % de las predicciones de prueba queda a menos de 50 mg/m³ del valor real.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Barras para varias tolerancias, de entrenamiento (azul) y de prueba (ámbar). Debajo se escribe la frase con el porcentaje de prueba."
+        ],
+        [
+         "Cómo se lee",
+         "Elige la tolerancia que importa en tu problema y lee el porcentaje: por ejemplo, «el 64 % de las predicciones queda a menos de 5 unidades del valor real»."
+        ],
+        [
+         "Si sale bien",
+         "Porcentajes altos y parecidos en entrenamiento y prueba."
+        ],
+        [
+         "Si sale mal",
+         "Porcentajes bajos en la tolerancia que necesitas: el modelo no es lo bastante preciso para ese uso, aunque el R² parezca bueno."
+        ],
+        [
+         "Para qué sirve",
+         "Traducir el error a una frase que entienda cualquiera y decidir si el modelo sirve."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Gráfico Q-Q de los errores",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-7.png",
+       "x": "¿Los errores se comportan como una campana normal?",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Cada punto compara un error con el que tendría una campana perfecta. La línea roja es la campana ideal."
+        ],
+        [
+         "Cómo se lee",
+         "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+        ],
+        [
+         "Si sale bien",
+         "Puntos pegados a la línea roja, con desviaciones solo en los extremos."
+        ],
+        [
+         "Si sale mal",
+         "Puntos que se curvan: hay errores grandes más frecuentes de lo normal. Los rangos de predicción serían demasiado optimistas."
+        ],
+        [
+         "Para qué sirve",
+         "Decidir si se pueden fiar los intervalos de predicción."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "📈 Error según el tramo del valor real",
+       "gr": 2
+      },
+      {
+       "t": "img",
+       "archivo": "d9-8.png",
+       "x": "Dónde se equivoca más el modelo.",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Pregunta",
+        "Respuesta"
+       ],
+       "filas": [
+        [
+         "Qué se ve",
+         "Los datos de prueba se reparten en cinco tramos de valor real; cada caja resume los errores absolutos de su tramo (la línea roja es la mediana)."
+        ],
+        [
+         "Cómo se lee",
+         "Compara la altura de las cajas: dónde son más altas, el modelo se equivoca más."
+        ],
+        [
+         "Si sale bien",
+         "Cajas de altura parecida en todos los tramos."
+        ],
+        [
+         "Si sale mal",
+         "Una caja mucho más alta en un extremo: el modelo falla justo en los casos más altos o más bajos."
+        ],
+        [
+         "Para qué sirve",
+         "Saber en qué situaciones no conviene fiarse del modelo."
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "h",
+       "x": "🧮 Tabla de errores: entrenamiento y prueba",
+       "gr": 2
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Entrenamiento",
+        "Prueba"
+       ],
+       "filas": [
+        [
+         "R²",
+         "0,909",
+         "0,0099"
+        ],
+        [
+         "RMSE (mg/m³)",
+         "3,437",
+         "11,08"
+        ],
+        [
+         "Error absoluto medio (mg/m³)",
+         "2,340",
+         "9,132"
+        ],
+        [
+         "Error medio con signo (mg/m³)",
+         "-0,0000",
+         "-8,291"
+        ],
+        [
+         "Error mínimo (mg/m³)",
+         "-32,78",
+         "-34,14"
+        ],
+        [
+         "Error máximo (mg/m³)",
+         "38,14",
+         "37,51"
+        ],
+        [
+         "Mayor error absoluto (mg/m³)",
+         "38,14",
+         "37,51"
+        ],
+        [
+         "Mediana del error absoluto (mg/m³)",
+         "1,624",
+         "8,453"
+        ],
+        [
+         "El 90 % de los errores es menor que (mg/m³)",
+         "5,128",
+         "17,93"
+        ],
+        [
+         "El 95 % de los errores es menor que (mg/m³)",
+         "6,921",
+         "20,78"
+        ]
+       ],
+       "gr": 2
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cómo leer la tabla",
+       "x": "Compara las dos columnas: si el error de prueba es mucho mayor, el modelo no generaliza. El «error medio con signo» debe estar cerca de cero; si no, el modelo se equivoca siempre hacia el mismo lado. El 57,4 % de las predicciones de prueba queda a menos de 10 mg/m³ del valor real.",
+       "gr": 2
       }
      ]
     },

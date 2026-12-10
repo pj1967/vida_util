@@ -92,3 +92,9 @@ Se abren solo con fundamentos, ruta y al menos un proyecto útil.
 - Fase 1: retos cerrados y tabulares, uno de regresión, uno de clasificación y uno de PHM. No alojar sus datos: el usuario los descarga de la plataforma y los carga. Los retos de competición tienen test oculto: reservar un test propio. Ficha de cada reto en la sección Retos (qué se pide, qué funcionó, qué se aprendió, qué falló). PHM: dividir por unidad o motor, no al azar.
 - Fase 2: datos nuevos, con criterios en lugar de puntuación de referencia.
 - «Probé mi laboratorio contra el reto X» es contenido de credibilidad en sí mismo.
+
+## Añadido el 10-12-2026 (diagnóstico completo en los 9 proyectos de regresión)
+- Cada cuaderno de regresión lleva ahora la sección «Extra · Diagnóstico completo» (histogramas con media/mediana/mín/máx, reparto en cuadraditos, recta con sus dos piezas [solo simple], real frente a predicho con banda de tolerancia, residuos, campana de errores, % dentro de tolerancia, Q-Q, error por tramo y tabla de errores entrenamiento/prueba). Las mismas imágenes están en el último paso de evaluación de cada guía (`img--<id>--d<paso>-<n>.png`).
+- Código fuente: `p3/diag_kit.py` (gráficos), `p3/diag_insert.py` (inserta en los cuadernos, idempotente), `p3/diag_guia.py` (imágenes y tablas en `ayuda.json`).
+- Aviso: si se vuelve a generar un cuaderno con su `mk*.py`, hay que ejecutar otra vez `python3 p3/diag_insert.py` para recuperar la sección.
+- Pendiente: los proyectos nuevos de regresión nacen con esta plantilla; añadir la guía «Cómo elegir el mejor modelo».
