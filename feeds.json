@@ -736,11 +736,11 @@
           ]
         },
         {
-          "titulo": "Contar el resultado en cinco frases",
-          "que": "Explicar el proyecto a otra persona.",
-          "como": "Cinco frases: la pregunta, los datos (cuántas filas y de dónde), el resultado (la recta con sus unidades y el R²), las limitaciones y la conclusión.",
-          "porque": "Un análisis que no se sabe contar no sirve a nadie.",
-          "para": "Dejar el proyecto listo para publicar en esta web.",
+          "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
+          "que": "Escribir el informe final con los límites.",
+          "como": "El cuaderno calcula, con tus datos, lo que el modelo sí hace, lo que no hace, sus límites y cuándo no fiarse.",
+          "porque": "Un resultado sin sus límites es un resultado a medias.",
+          "para": "Dejar el proyecto listo para publicar y elegir cómo mejorarlo.",
           "ayuda": [
             {
               "r": "modulo-1",

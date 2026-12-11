@@ -3904,9 +3904,9 @@
    }
   },
   "10": {
-   "titulo": "Contar el resultado en cinco frases",
+   "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
    "fuente": "Cuaderno de Colab · Potencia de una central eléctrica (UCI nº 294)",
-   "intro": "Sigue las seis secciones en orden: entiende, mira el código, ejecútalo en Colab, compara el resultado e interprétalo con el test.",
+   "intro": "Es el informe final del proyecto: lo que el modelo sí hace, lo que no hace, sus límites y cómo mejorarlo.",
    "secciones": [
     {
      "icono": "📖",
@@ -3919,56 +3919,57 @@
        "items": [
         {
          "t": "🎯 Qué hacemos",
-         "x": "Resumir todo el proyecto con una plantilla de 5 frases: pregunta, datos, resultado, limitaciones y conclusión."
+         "x": "Escribir el informe final: qué puede hacer el modelo, qué no, sus límites y cuándo no fiarse."
         },
         {
          "t": "🔧 Cómo",
-         "x": "El cuaderno rellena la plantilla con tus propios números."
+         "x": "El cuaderno calcula cada cifra con tus propios datos y la pone en una frase."
         },
         {
          "t": "💡 Por qué",
-         "x": "Saber contar un resultado a otra persona es tan importante como calcularlo."
+         "x": "Un resultado sin sus límites engaña: el R² dice cuánto acierta, pero no cuándo falla."
         },
         {
-         "t": "✅ Para qué",
-         "x": "Copiar este texto en tu informe, en un correo o en la web."
+         "t": "🚀 Para qué",
+         "x": "Contárselo a otra persona con honestidad y elegir un ejercicio para mejorarlo."
         }
        ]
       },
       {
        "t": "tabla",
        "cab": [
-        "#",
-        "Frase",
-        "Qué debe incluir"
+        "Apartado",
+        "Qué responde",
+        "Dato que usa"
        ],
        "filas": [
         [
-         "1",
-         "Pregunta",
-         "¿qué queríamos saber?"
+         "1. Qué puede hacer",
+         "¿Para qué sirve y cuánto acierta?",
+         "Pendiente, R², MAE frente a la línea base, % dentro de 5 y 10 MW"
         ],
         [
-         "2",
-         "Datos",
-         "cuántos registros, qué variables y qué rango"
+         "2. Qué no puede hacer",
+         "¿Qué queda fuera?",
+         "Variables que no usa, causa frente a relación, una sola central"
         ],
         [
-         "3",
-         "Resultado",
-         "la recta con unidades y el R², explicado"
+         "3. Límites y cuándo no fiarse",
+         "¿Dónde deja de ser fiable?",
+         "Rango de temperaturas, peor error, filas repetidas"
         ],
         [
-         "4",
-         "Limitaciones",
-         "rango de validez y lo que el modelo no sabe"
-        ],
-        [
-         "5",
-         "Conclusión",
-         "respuesta a la pregunta, con cautela"
+         "4. Ejercicios para mejorarlo",
+         "¿Qué probaría para mejorar?",
+         "R² y MAE de la prueba antes y después"
         ]
        ]
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "La línea base es la vara de medir",
+       "x": "Decir «el error medio es 4,3 MW» no significa nada sin una referencia. Predecir siempre la media daría unos 14,8 MW. Que la recta lo reduzca un 71 % es lo que demuestra que aprendió algo."
       }
      ]
     },
@@ -3980,23 +3981,31 @@
      "bloques": [
       {
        "t": "code",
-       "titulo": "Código Python",
-       "x": "rango_ini, rango_fin = df[\"Temperatura\"].min(), df[\"Temperatura\"].max()\nsigno = \"baja\" if pendiente < 0 else \"sube\"\n\nprint(\"1. Pregunta: ¿cuánta potencia produce la central según la temperatura ambiente?\")\nprint(f\"2. Datos: {len(df)} registros reales de una central de ciclo combinado, con temperaturas entre {rango_ini:.1f} y {rango_fin:.1f} °C.\")\nprint(f\"3. Resultado: por cada grado más de temperatura, la potencia {signo} unos {abs(pendiente):.2f} MW (R² = {r2:.2f}: la temperatura explica el {r2*100:.0f} % de la variación).\")\nprint(f\"4. Limitaciones: solo es fiable entre {rango_ini:.0f} y {rango_fin:.0f} °C; con una sola variable y una sola central no explica todo (presión, humedad…).\")\nprint(f\"5. Conclusión: a 25 °C estimamos {pred['mean'].iloc[0]:.0f} MW, con un error típico de unos {mae:.1f} MW (MAE).\")"
+       "titulo": "Código del informe final",
+       "x": "# Informe final: qué hace el modelo, qué no hace, sus límites y cómo mejorarlo\nerr = y_test - y_pred\nmae_base = (y_test - y_train.mean()).abs().mean()      # línea base: predecir siempre la media\ndentro5 = (err.abs() <= 5).mean() * 100\ndentro10 = (err.abs() <= 10).mean() * 100\npeor = err.abs().max()\nn_dup = int(df.duplicated().sum())\nrango_ini, rango_fin = df[\"Temperatura\"].min(), df[\"Temperatura\"].max()\nsigno = \"baja\" if pendiente < 0 else \"sube\"\n\nprint(\"1. QUÉ PUEDE HACER\")\nprint(f\"   - Estimar la potencia a partir de la temperatura: por cada grado más, la potencia {signo} unos {abs(pendiente):.2f} MW.\")\nprint(f\"   - Explicar el {r2*100:.0f} % de la variación de la potencia (R² = {r2:.2f}) con datos que no vio.\")\nprint(f\"   - Equivocarse de media {mae:.1f} MW; predecir siempre la media daría {mae_base:.1f} MW, así que mejora la línea base en un {100 * (1 - mae / mae_base):.0f} %.\")\nprint(f\"   - Acertar a menos de 5 MW en el {dentro5:.0f} % de los casos y a menos de 10 MW en el {dentro10:.0f} %.\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Usar la presión, la humedad ni el vacío del escape: solo mira la temperatura.\")\nprint(\"   - Demostrar que la temperatura es la causa: muestra una relación, no una causa única.\")\nprint(\"   - Garantizar nada para otra central: los datos son de una sola.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Rango de validez: de {rango_ini:.1f} a {rango_fin:.1f} °C. Fuera de ahí la recta extrapola sin garantías.\")\nprint(f\"   - El peor error visto en la prueba fue de {peor:.0f} MW: hay casos aislados en los que la recta se equivoca mucho.\")\nprint(f\"   - Hay {n_dup} filas repetidas (con estas dos columnas): una copia puede caer en entrenamiento y otra en prueba.\")\nprint(\"   - Si un dato real se sale mucho de la nube de puntos, revisa el sensor antes de fiarte de la predicción.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (elige uno y compara el R² y el MAE de la prueba)\")\nprint(\"   a) Añadir presión, humedad y vacío: regresión múltiple.\")\nprint(\"   b) Probar un término cuadrático (grado 2) y ver si la curvatura suave compensa la complejidad.\")\nprint(\"   c) Quitar las filas repetidas y repetir el reparto entrenamiento/prueba.\")\nprint(\"   d) Repetir con validación cruzada y comparar la desviación entre repartos.\")\n"
       },
       {
        "t": "lineas",
        "filas": [
         [
-         "signo = 'baja' if pendiente < 0 else 'sube'",
-         "Elige la palabra correcta según el signo de la pendiente."
+         "err = y_test - y_pred",
+         "El error de cada predicción de prueba."
         ],
         [
-         "f'...{pendiente:.2f}...'",
-         "Mete tus números dentro de la frase."
+         "mae_base",
+         "Error medio de predecir siempre la media: la línea base."
         ],
         [
-         "abs(pendiente)",
-         "Valor absoluto: quita el signo."
+         "(err.abs() <= 5).mean()",
+         "Fracción de casos con error menor que 5 MW."
+        ],
+        [
+         "err.abs().max()",
+         "El peor error visto en la prueba."
+        ],
+        [
+         "df.duplicated().sum()",
+         "Cuántas filas están repetidas."
         ]
        ]
       }
@@ -4022,42 +4031,77 @@
     {
      "icono": "📊",
      "titulo": "Resultado",
-     "sub": "tu informe de 5 frases",
+     "sub": "tu informe final con cifras reales",
      "c": "#4ade80",
      "bloques": [
       {
        "t": "salida",
-       "x": "1. Pregunta: ¿cuánta potencia produce la central según la temperatura ambiente?\n2. Datos: 9568 registros reales de una central de ciclo combinado, con temperaturas entre 1.8 y 37.1 °C.\n3. Resultado: por cada grado más de temperatura, la potencia baja unos 2.18 MW (R² = 0.90: la temperatura explica el 90 % de la variación).\n4. Limitaciones: solo es fiable entre 2 y 37 °C; con una sola variable y una sola central no explica todo (presión, humedad…).\n5. Conclusión: a 25 °C estimamos 443 MW, con un error típico de unos 4.3 MW (MAE)."
+       "x": "1. QUÉ PUEDE HACER\n   - Estimar la potencia a partir de la temperatura: por cada grado más, la potencia baja unos 2.18 MW.\n   - Explicar el 90 % de la variación de la potencia (R² = 0.90) con datos que no vio.\n   - Equivocarse de media 4.3 MW; predecir siempre la media daría 14.8 MW, así que mejora la línea base en un 71 %.\n   - Acertar a menos de 5 MW en el 65 % de los casos y a menos de 10 MW en el 94 %.\n\n2. QUÉ NO PUEDE HACER\n   - Usar la presión, la humedad ni el vacío del escape: solo mira la temperatura.\n   - Demostrar que la temperatura es la causa: muestra una relación, no una causa única.\n   - Garantizar nada para otra central: los datos son de una sola.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Rango de validez: de 1.8 a 37.1 °C. Fuera de ahí la recta extrapola sin garantías.\n   - El peor error visto en la prueba fue de 30 MW: hay casos aislados en los que la recta se equivoca mucho.\n   - Hay 51 filas repetidas (con estas dos columnas): una copia puede caer en entrenamiento y otra en prueba.\n   - Si un dato real se sale mucho de la nube de puntos, revisa el sensor antes de fiarte de la predicción.\n\n4. EJERCICIOS PARA MEJORARLO (elige uno y compara el R² y el MAE de la prueba)\n   a) Añadir presión, humedad y vacío: regresión múltiple.\n   b) Probar un término cuadrático (grado 2) y ver si la curvatura suave compensa la complejidad.\n   c) Quitar las filas repetidas y repetir el reparto entrenamiento/prueba.\n   d) Repetir con validación cruzada y comparar la desviación entre repartos."
+      },
+      {
+       "t": "leer",
+       "ver": "Cuatro apartados con cifras sacadas de tus datos: lo que sí hace, lo que no, sus límites y los ejercicios.",
+       "leer": "Lee primero el 1 y el 3: lo bueno y el límite van juntos. Compara el error con la línea base y no con cero.",
+       "dice": "La recta mejora un 71 % la línea base y acierta a menos de 5 MW en dos de cada tres casos. Pero solo vale entre 1,8 y 37,1 °C, llega a fallar 30 MW y no puede decir nada de la presión ni de la humedad.",
+       "ojo": "Estas cifras son de datos públicos de una sola central: no son una garantía para usarlo en una planta real."
       },
       {
        "t": "etq",
        "k": "atencion",
-       "titulo": "Frase que no debes escribir",
-       "x": "«La temperatura es la única causa de la potencia.» La regresión simple muestra una relación, no prueba la causa única."
+       "titulo": "«La temperatura es la única causa de la potencia»",
+       "x": "La regresión simple muestra una relación, no prueba una causa única. La presión y el vacío del escape también influyen."
       },
       {
-       "t": "etq",
-       "k": "nota",
-       "titulo": "Retos para consolidar",
-       "x": "1) Básico: cambia 25 °C por 15, 20, 30 y 35 °C y compara las predicciones. 2) Intermedio: cambia test_size (0.30, 0.10) y mira cómo cambian R², RMSE y MAE. 3) Avanzado: añade presión, humedad y vacío como entradas: es la regresión múltiple, el siguiente proyecto."
+       "t": "h",
+       "x": "Ejercicios propuestos para mejorar el modelo"
       },
       {
-       "t": "gauge",
-       "valor": 0.9003,
-       "etq": "R² final · explica el 90 % de la variación"
-      },
-      {
-       "t": "graf",
-       "temp": 25,
-       "modo": "banda",
-       "titulo": "El resultado final en una imagen",
-       "x": "La recta, el rango del 95 % y la predicción a 25 °C. Puedes mover la temperatura."
-      },
-      {
-       "t": "leer",
-       "ver": "La recta del modelo con todos los datos de entrenamiento, el rango del 95 % y la predicción a 25 °C.",
-       "leer": "Es el resumen de todo el proyecto: la tendencia (recta), la incertidumbre (banda) y una respuesta concreta (el punto).",
-       "dice": "«A 25 °C estimamos 443 MW, entre 432 y 453 MW; solo es fiable entre 2 y 37 °C.» Esa frase, con este gráfico al lado, es un buen informe."
+       "t": "tabla",
+       "cab": [
+        "Nivel",
+        "Ejercicio",
+        "Técnica",
+        "Cómo saber si mejoró"
+       ],
+       "filas": [
+        [
+         "Básico",
+         "Predecir a 15, 20, 30 y 35 °C y comparar con el rango de datos",
+         "Usar el modelo y respetar su rango",
+         "Que ninguna predicción salga de 1,8–37,1 °C"
+        ],
+        [
+         "Básico",
+         "Quitar las filas repetidas y repetir el reparto",
+         "Limpieza de datos",
+         "El R² y el MAE cambian poco o nada"
+        ],
+        [
+         "Intermedio",
+         "Probar test_size 0,10 y 0,30",
+         "Sensibilidad del reparto",
+         "Cuánto se mueve el R² entre repartos"
+        ],
+        [
+         "Intermedio",
+         "Añadir un término cuadrático",
+         "Regresión polinómica de grado 2",
+         "El R² de prueba sube (de 0,900 a unos 0,908) y el MAE baja de 4,3 a unos 4,1 MW: mejora pequeña"
+        ],
+        [
+         "Avanzado",
+         "Añadir presión, humedad y vacío",
+         "Regresión múltiple",
+         "El MAE baja de 4,3 MW a unos 3,6 MW y el R² sube a 0,93 (es el proyecto siguiente)"
+        ],
+        [
+         "Avanzado",
+         "Repetir con validación cruzada de 5 trozos",
+         "Validación cruzada",
+         "La desviación entre trozos es pequeña"
+        ]
+       ],
+       "nota": "Cada ejercicio se mide con los datos de prueba, nunca con los de entrenamiento."
       }
      ]
     },
