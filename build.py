@@ -380,7 +380,7 @@ li.hecho .hecho-marca{display:inline-block}
 .tabla-libro td.num,.tabla-libro th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tabla-libro tfoot td{font-weight:600;border-top:2px solid var(--linea)}
 .tabla-nota{font-size:.88rem;color:var(--suave);margin:2px 0 10px}
-p.paper-btn{margin:10px 0}p.paper-btn small{color:var(--tenue,#94a3b8);margin-left:8px}
+p.paper-btn,p.desp-todos{margin:10px 0}p.paper-btn small{color:var(--tenue,#94a3b8);margin-left:8px}
 details.desp-diag{margin:14px 0;border:1px solid var(--linea);border-radius:10px;background:var(--superficie);padding:0 14px 6px}
 details.desp-diag>summary{cursor:pointer;padding:12px 0;font-weight:700;color:#38bdf8}
 details.desp-diag>summary small{font-weight:400;color:var(--tenue,#94a3b8)}
@@ -485,7 +485,7 @@ table.glosa td:first-child{width:42%;font-family:ui-monospace,Menlo,Consolas,mon
  background:linear-gradient(90deg,#fbbf24,#fb923c);text-decoration:none!important}
 .btn-colab:hover{filter:brightness(1.08)}
 .pasos-img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--linea);display:block}
-@media print{table.glosa td:first-child{color:#000!important}.btn-colab,p.paper-btn{display:none!important}}
+@media print{table.glosa td:first-child{color:#000!important}.btn-colab,p.paper-btn,p.desp-todos{display:none!important}}
 .leer{display:grid;gap:9px;margin:12px 0 22px;padding:14px 16px;border-radius:14px;border:1px solid var(--linea);background:var(--superficie)}
 .leer>div{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:.93rem;max-width:none}
 .leer b{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--c);padding-top:2px}
@@ -4129,7 +4129,13 @@ class Sitio:
                     f'<tr><td>{esc(a)}</td><td>{esc(c)}</td></tr>' for a, c in b.get("filas", [])) + "</tbody></table>")
             elif t == "desp":
                 ab = " open" if b.get("abierto") else ""
-                out.append(f'<details class="desp-diag"{ab}><summary>{esc(b.get("titulo",""))} <small>{esc(b.get("sub",""))}</small></summary>' + self.bloques_html(b.get("bloques", []), pid) + '</details>')
+                if not any("desp-todos" in o for o in out):
+                    out.append('<p class="desp-todos"><button type="button" class="boton" onclick="var d=document.querySelectorAll(\'details.desp-diag\'),a=[].some.call(d,function(x){return!x.open});d.forEach(function(x){x.open=a});this.textContent=a?\'Cerrar todos los diagnósticos\':\'Abrir todos los diagnósticos\'">Abrir todos los diagnósticos</button></p>')
+                dentro = b.get("bloques", [])
+                nombres = [re.sub(r"^[^\w¿¡]+", "", x.get("x", "")).replace(" (entrenamiento y prueba)", "") for x in dentro if x.get("t") == "h"]
+                nimg = sum(1 for x in dentro if x.get("t") == "img")
+                resumen = f"{nimg} gráficos: " + ", ".join(nombres[:4]) + ("…" if len(nombres) > 4 else "") if nimg else b.get("sub", "")
+                out.append(f'<details class="desp-diag"{ab}><summary>{esc(b.get("titulo",""))} <small>· {esc(resumen)}</small></summary>' + self.bloques_html(dentro, pid) + '</details>')
             elif t == "img":
                 nombre = b.get("archivo", "")
                 origen = RAIZ / f"img--{pid}--{nombre}"
