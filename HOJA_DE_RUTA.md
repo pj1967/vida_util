@@ -109,3 +109,9 @@ Se abren solo con fundamentos, ruta y al menos un proyecto útil.
 - Un único veredicto sobre los residuos por proyecto; quitados los bloques repetidos (residuos, curvatura, abanico).
 - Gráficos de diagnóstico por niveles, en la web y en Colab: Esencial (visible), Medio y Avanzado (desplegables `desp`; abiertos según el nivel del proyecto).
 - Si se regenera un cuaderno: `diag_insert.py` / `diag_clas_insert.py`; guías: `diag_guia.py` / `diag_clas_guia.py`.
+
+## 11-12-2026 · Informe PDF por proyecto
+- `paper.py` genera `docs/paper/<id>.html` (A4, fondo blanco, portada, resumen, índice, capítulos, figuras y tablas numeradas, referencias y procedencia de datos). Botón «Descargar el informe en PDF» en la ficha de cada proyecto (abre el informe y lanza imprimir → Guardar como PDF).
+- Incluye todos los gráficos de diagnóstico (desplegables abiertos). Los gráficos interactivos solo aportan su «qué nos dice aquí». El código no va en el cuerpo (está en el cuaderno).
+- Limitaciones de Chromium: sin índice con números de página ni notas al pie reales (se usa una sección final de notas y referencias).
+- Decisión: ningún gráfico se quita; en la web van en desplegables (Medio y Avanzado) y en Colab están todos, por niveles.

@@ -380,6 +380,7 @@ li.hecho .hecho-marca{display:inline-block}
 .tabla-libro td.num,.tabla-libro th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tabla-libro tfoot td{font-weight:600;border-top:2px solid var(--linea)}
 .tabla-nota{font-size:.88rem;color:var(--suave);margin:2px 0 10px}
+p.paper-btn{margin:10px 0}p.paper-btn small{color:var(--tenue,#94a3b8);margin-left:8px}
 details.desp-diag{margin:14px 0;border:1px solid var(--linea);border-radius:10px;background:var(--superficie);padding:0 14px 6px}
 details.desp-diag>summary{cursor:pointer;padding:12px 0;font-weight:700;color:#38bdf8}
 details.desp-diag>summary small{font-weight:400;color:var(--tenue,#94a3b8)}
@@ -484,7 +485,7 @@ table.glosa td:first-child{width:42%;font-family:ui-monospace,Menlo,Consolas,mon
  background:linear-gradient(90deg,#fbbf24,#fb923c);text-decoration:none!important}
 .btn-colab:hover{filter:brightness(1.08)}
 .pasos-img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--linea);display:block}
-@media print{table.glosa td:first-child{color:#000!important}.btn-colab{display:none!important}}
+@media print{table.glosa td:first-child{color:#000!important}.btn-colab,p.paper-btn{display:none!important}}
 .leer{display:grid;gap:9px;margin:12px 0 22px;padding:14px 16px;border-radius:14px;border:1px solid var(--linea);background:var(--superficie)}
 .leer>div{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:.93rem;max-width:none}
 .leer b{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--c);padding-top:2px}
@@ -3421,6 +3422,9 @@ class Sitio:
             migas +
             self.hero_proyecto(p, len(p.get("pasos", [])))
             + self.resultado_final(p)
+            + (f'<p class="paper-btn"><a class="boton" href="../paper/{esc(p["id"])}.html?imprimir" target="_blank" rel="noopener">'
+               '📄 Descargar el informe en PDF</a><small> Informe completo del proyecto, listo para imprimir o guardar como PDF (A4, fondo blanco).</small></p>'
+               if pasos else "")
             + self.caja_aprenderas(p.get("aprenderas") or self.cfg.get("aprenderas", {}).get(
                 f'{p.get("bloque")}-{p.get("nivel")}'))
             + '<h2 style="--c:#38bdf8">Ficha técnica</h2>' + ficha
@@ -4435,6 +4439,14 @@ class Sitio:
                 self.escribir(f"proyectos/{pid}-paso-{n}.html", self.pagina(
                     f"Paso {n}: {d.get('titulo') or pasos[n - 1].get('titulo', '')}", "".join(partes), "../", "proyectos"))
 
+    def paginas_paper(self):
+        import paper
+        try:
+            lic = json.loads((RAIZ / "licencias.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            lic = {}
+        paper.generar(self, RAIZ, lic, self.fecha_larga(datetime.now(ZONA).date().isoformat()))
+
     def pagina_biblioteca(self):
         if not self.recursos:
             return
@@ -4496,6 +4508,7 @@ class Sitio:
         self.pagina_tendencias()
         self.pagina_proyectos()
         self.paginas_pasos()
+        self.paginas_paper()
         self.pagina_retos()
         self.paginas_juego()
         self.sobre()
