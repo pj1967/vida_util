@@ -41,8 +41,8 @@ CODE["3"]='''print(df.describe().round(1))              # resumen: media, mínim
 print()
 print("Filas repetidas:", int(df.duplicated().sum()))
 print()
-print("Escalas de cada columna (máximo - mínimo):")
-print((df.max() - df.min()).round(1))      # ¡las columnas tienen escalas muy distintas!
+print("Valor típico (media) y dispersión (desviación) de cada columna:")
+print(df.agg(["mean", "std"]).T.round(1))  # ¡los valores típicos son muy distintos entre columnas!
 print()
 print("Correlación de cada variable con la potencia:")
 print(df.corr()["Potencia"].drop("Potencia").round(2))'''

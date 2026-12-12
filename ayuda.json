@@ -75576,5 +75576,2988 @@
     ]
    }
   }
+ },
+ "mlp-potencia-central": {
+  "1": {
+   "titulo": "De la regresión a la red: qué es una neurona",
+   "fuente": "Repaso de los proyectos de regresión · sin código en este paso",
+   "intro": "Antes de programar nada, entiende qué es una red neuronal y qué añade a lo que ya sabes de la regresión.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. Lo que ya sabemos"
+    },
+    {
+     "t": "p",
+     "x": "En los proyectos de regresión predijimos la potencia de una central con una recta y después con una suma de cuatro variables: temperatura, vacío, presión y humedad. Cada variable tenía un coeficiente fijo y la predicción era una suma. Eso se llama modelo lineal."
+    },
+    {
+     "t": "sec",
+     "x": "2. Qué es una neurona"
+    },
+    {
+     "t": "p",
+     "x": "Una neurona artificial hace algo muy parecido: recibe números, los multiplica por unos pesos, los suma, añade un número fijo (el sesgo) y pasa el resultado por una función que decide cuánto «se activa». Con una sola neurona y sin esa función tendrías la regresión lineal que ya conoces."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🧠 Neurona",
+       "x": "Multiplica cada entrada por un peso, suma y aplica una función de activación."
+      },
+      {
+       "t": "📚 Capa",
+       "x": "Un grupo de neuronas que miran las mismas entradas a la vez. Una capa oculta es la que no es ni entrada ni salida."
+      },
+      {
+       "t": "🔁 Época",
+       "x": "Una pasada completa por todos los datos de entrenamiento. La red necesita muchas épocas para aprender."
+      },
+      {
+       "t": "📉 Pérdida",
+       "x": "El número que mide cuánto se equivoca la red. Entrenar es hacer que baje."
+      }
+     ]
+    },
+    {
+     "t": "sec",
+     "x": "3. Qué añade una red"
+    },
+    {
+     "t": "p",
+     "x": "La función de activación que usaremos, ReLU, deja pasar los valores positivos y pone a cero los negativos. Parece poca cosa, pero al combinar muchas neuronas la red puede dibujar curvas, no solo rectas. Por eso una red puede capturar relaciones que un modelo lineal no ve."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Idea",
+      "Regresión lineal",
+      "Red neuronal (MLP)"
+     ],
+     "filas": [
+      [
+       "Forma del modelo",
+       "Una suma con un peso por variable",
+       "Varias capas de sumas con ReLU entre ellas"
+      ],
+      [
+       "Qué puede dibujar",
+       "Solo una recta o un plano",
+       "Curvas y relaciones complejas"
+      ],
+      [
+       "Cómo aprende",
+       "Una fórmula cerrada",
+       "Pasos pequeños repetidos durante muchas épocas"
+      ],
+      [
+       "Se interpreta",
+       "Cada coeficiente se lee",
+       "Es una caja difícil de leer"
+      ],
+      [
+       "Pide escalar los datos",
+       "No",
+       "Sí, y mucho"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Una red no es automáticamente mejor",
+     "x": "Con tablas pequeñas, de pocas variables, un modelo sencillo o un bosque de árboles suele igualar o ganar a una red. Este proyecto lo comprueba con números."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Explicación sencilla",
+     "x": "Imagina que adivinas la potencia mirando cuatro relojes. La regresión lineal pondría una nota fija a cada reloj. Una red permite que unos relojes cuenten más según lo que marquen los otros, a costa de ser más difícil de explicar."
+    }
+   ],
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propias tablas…",
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué hace una neurona artificial?",
+      "ok": "Multiplica entradas por pesos, suma y aplica una función",
+      "mal": [
+       "Guarda datos en una tabla",
+       "Dibuja gráficos",
+       "Ordena filas"
+      ],
+      "exp": "Es una suma ponderada seguida de una función de activación."
+     },
+     {
+      "q": "¿Qué es una época?",
+      "ok": "Una pasada completa por los datos de entrenamiento",
+      "mal": [
+       "Un tipo de neurona",
+       "Un dato de prueba",
+       "Una variable de entrada"
+      ],
+      "exp": "Se necesitan muchas épocas para que la red aprenda."
+     },
+     {
+      "q": "¿Qué mide la pérdida?",
+      "ok": "Cuánto se equivoca la red",
+      "mal": [
+       "Cuántas neuronas tiene",
+       "Cuánto tarda en entrenar",
+       "Cuántas filas tiene la tabla"
+      ],
+      "exp": "Entrenar consiste en hacer bajar la pérdida."
+     },
+     {
+      "q": "¿Qué es una capa oculta?",
+      "ok": "Una capa que no es de entrada ni de salida",
+      "mal": [
+       "Una capa que no se entrena",
+       "Una capa con datos secretos",
+       "La última capa"
+      ],
+      "exp": "Está entre la entrada y la salida."
+     },
+     {
+      "q": "¿Qué hace la función ReLU?",
+      "ok": "Deja pasar los valores positivos y pone a cero los negativos",
+      "mal": [
+       "Eleva todo al cuadrado",
+       "Escala los datos",
+       "Borra filas"
+      ],
+      "exp": "Es la activación más usada en redes sencillas."
+     },
+     {
+      "q": "¿Qué tendrías con una sola neurona y sin función de activación?",
+      "ok": "Una regresión lineal",
+      "mal": [
+       "Un bosque de árboles",
+       "Una red profunda",
+       "Un modelo imposible"
+      ],
+      "exp": "Una suma ponderada es un modelo lineal."
+     },
+     {
+      "q": "¿Qué puede dibujar una red que una recta no?",
+      "ok": "Curvas y relaciones complejas",
+      "mal": [
+       "Solo rectas",
+       "Nada distinto",
+       "Solo puntos"
+      ],
+      "exp": "Por eso puede capturar relaciones no lineales."
+     },
+     {
+      "q": "¿Qué modelo se interpreta mejor?",
+      "ok": "La regresión lineal",
+      "mal": [
+       "La red neuronal",
+       "Ambos igual",
+       "Ninguno"
+      ],
+      "exp": "En la lineal cada coeficiente se lee; en la red no."
+     },
+     {
+      "q": "¿Siempre gana una red neuronal con una tabla pequeña?",
+      "ok": "No: un modelo sencillo o un bosque puede igualarla o ganarla",
+      "mal": [
+       "Sí, siempre",
+       "Solo si es muy grande",
+       "Solo con ReLU"
+      ],
+      "exp": "El proyecto lo comprueba con números."
+     },
+     {
+      "q": "¿Cómo aprende una red?",
+      "ok": "Con pasos pequeños repetidos durante muchas épocas",
+      "mal": [
+       "Con una fórmula cerrada",
+       "Leyendo la prueba",
+       "Copiando al bosque"
+      ],
+      "exp": "La regresión lineal sí tiene fórmula cerrada."
+     },
+     {
+      "q": "¿Qué tiene que hacerse antes de entrenar una red?",
+      "ok": "Escalar los datos",
+      "mal": [
+       "Borrar la temperatura",
+       "Duplicar las filas",
+       "Nada"
+      ],
+      "exp": "Lo verás medido en los pasos 6 y 7."
+     },
+     {
+      "q": "¿Para qué sirven las capas ocultas?",
+      "ok": "Para combinar las entradas de formas más ricas",
+      "mal": [
+       "Para guardar el resultado",
+       "Para ahorrar tiempo",
+       "Para escalar"
+      ],
+      "exp": "Cada capa transforma lo que le llega."
+     }
+    ]
+   }
+  },
+  "2": {
+   "titulo": "Cargar los datos y comprobar que las unidades tienen sentido",
+   "fuente": "Cuaderno de Colab · Red neuronal para la potencia de la central (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Los datos son los mismos de la regresión múltiple. Comprobamos que las unidades son razonables antes de entrenar nada.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Descargar los 9.568 registros de la central y comprobar que cada columna tiene valores razonables."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Con fetch_ucirepo, y unas líneas assert que paran el programa si algo está fuera de rango."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red entrenada con datos en otras unidades aprende igual de bien algo equivocado. Es mejor parar antes."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de una tabla fiable que podamos comparar con los otros proyectos de la central."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Columna",
+        "Qué es",
+        "Unidad",
+        "Rango aceptado"
+       ],
+       "filas": [
+        [
+         "Temperatura",
+         "Temperatura ambiente",
+         "°C",
+         "0 a 45"
+        ],
+        [
+         "Vacio",
+         "Vacío del escape de la turbina",
+         "cm Hg",
+         "20 a 90"
+        ],
+        [
+         "Presion",
+         "Presión ambiente",
+         "mbar",
+         "980 a 1040"
+        ],
+        [
+         "Humedad",
+         "Humedad relativa",
+         "%",
+         "20 a 101"
+        ],
+        [
+         "Potencia",
+         "Potencia eléctrica neta (lo que se predice)",
+         "MW",
+         "400 a 520"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Mismos datos, otro modelo",
+       "x": "Usamos la misma tabla y la misma separación que en la regresión múltiple. Así la comparación entre la red y la recta es justa."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "central = fetch_ucirepo(id=294)            # conjunto nº 294: Combined Cycle Power Plant\n\ndf = pd.concat([central.data.features, central.data.targets], axis=1)   # una sola tabla\ndf = df.rename(columns={\"AT\": \"Temperatura\",   # °C, temperatura ambiente\n                        \"V\": \"Vacio\",          # cm Hg, vacío del escape de la turbina\n                        \"AP\": \"Presion\",       # mbar, presión ambiente\n                        \"RH\": \"Humedad\",       # %, humedad relativa\n                        \"PE\": \"Potencia\"})     # MW, potencia eléctrica neta (lo que queremos predecir)\ndf = df.dropna()                           # quitar filas incompletas, si las hubiera\n\n# Comprobación de unidades: si algo está mal, el programa se detiene aquí\nassert df[\"Temperatura\"].between(0, 45).all(), \"Temperatura fuera de lo razonable\"\nassert df[\"Vacio\"].between(20, 90).all(), \"Vacío fuera de lo razonable\"\nassert df[\"Presion\"].between(980, 1040).all(), \"Presión fuera de lo razonable\"\nassert df[\"Humedad\"].between(20, 101).all(), \"Humedad fuera de lo razonable\"\nassert df[\"Potencia\"].between(400, 520).all(), \"Potencia fuera de lo razonable\"\n\nprint(\"Filas y columnas:\", df.shape)\nprint(\"Comprobación de unidades superada\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "fetch_ucirepo(id=294)",
+         "Descarga el conjunto nº 294 de UCI."
+        ],
+        [
+         "pd.concat([...], axis=1)",
+         "Une las entradas y la salida en una sola tabla."
+        ],
+        [
+         "df.rename(columns=...)",
+         "Pone nombres claros y comenta la unidad de cada columna."
+        ],
+        [
+         "df.dropna()",
+         "Quita las filas incompletas, si las hubiera."
+        ],
+        [
+         "assert ...between(a, b).all()",
+         "Detiene el programa si algún valor sale de su rango."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
+        "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Filas y columnas: (9568, 5)\nComprobación de unidades superada"
+      },
+      {
+       "t": "leer",
+       "ver": "Las dos líneas finales",
+       "leer": "Mira que haya 9.568 filas y 5 columnas y que no salte ningún error.",
+       "dice": "La tabla está completa y los valores están dentro de rangos razonables.",
+       "ojo": "Si un assert falla, el mensaje te dice qué columna revisar antes de continuar."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas",
+         "9.568"
+        ],
+        [
+         "Columnas",
+         "5"
+        ],
+        [
+         "Comprobación",
+         "superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos registros tiene el conjunto?",
+      "ok": "9.568",
+      "mal": [
+       "1.914",
+       "7.654",
+       "954"
+      ],
+      "exp": "La prueba y el entrenamiento salen de estas filas."
+     },
+     {
+      "q": "¿Qué se predice?",
+      "ok": "La potencia eléctrica neta en MW",
+      "mal": [
+       "La temperatura",
+       "La humedad",
+       "El vacío"
+      ],
+      "exp": "Las otras cuatro columnas son las entradas."
+     },
+     {
+      "q": "¿Cuántas entradas tiene el modelo?",
+      "ok": "Cuatro",
+      "mal": [
+       "Una",
+       "Cinco",
+       "Nueve"
+      ],
+      "exp": "Temperatura, vacío, presión y humedad."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si la condición no se cumple",
+      "mal": [
+       "Dibuja un gráfico",
+       "Entrena la red",
+       "Escala los datos"
+      ],
+      "exp": "Sirve para atrapar datos mal formados."
+     },
+     {
+      "q": "¿En qué unidad está la presión?",
+      "ok": "mbar",
+      "mal": [
+       "cm Hg",
+       "°C",
+       "MW"
+      ],
+      "exp": "Rango aceptado: 980 a 1040."
+     },
+     {
+      "q": "¿En qué unidad está el vacío?",
+      "ok": "cm Hg",
+      "mal": [
+       "mbar",
+       "%",
+       "MW"
+      ],
+      "exp": "Rango aceptado: 20 a 90."
+     },
+     {
+      "q": "¿Qué hace dropna()?",
+      "ok": "Quita las filas con valores vacíos",
+      "mal": [
+       "Quita las columnas",
+       "Escala",
+       "Entrena"
+      ],
+      "exp": "Aquí no hay ninguna, pero se deja por seguridad."
+     },
+     {
+      "q": "¿Por qué comprobar las unidades antes de entrenar?",
+      "ok": "Una red aprende igual de bien algo equivocado",
+      "mal": [
+       "Porque ahorra memoria",
+       "Porque Colab lo exige",
+       "Para que ReLU funcione"
+      ],
+      "exp": "Mejor parar antes de gastar tiempo."
+     },
+     {
+      "q": "¿Qué rango de potencia se acepta?",
+      "ok": "400 a 520 MW",
+      "mal": [
+       "0 a 100 MW",
+       "900 a 1000 MW",
+       "−50 a 50 MW"
+      ],
+      "exp": "Es el rango razonable de esta central."
+     },
+     {
+      "q": "¿Por qué usamos los mismos datos que en la regresión múltiple?",
+      "ok": "Para que la comparación sea justa",
+      "mal": [
+       "Porque no hay otros",
+       "Porque es obligatorio",
+       "Para ahorrar tiempo"
+      ],
+      "exp": "Cambia el modelo, no los datos."
+     },
+     {
+      "q": "¿Qué librería descarga los datos de UCI?",
+      "ok": "ucimlrepo",
+      "mal": [
+       "keras",
+       "matplotlib",
+       "seaborn"
+      ],
+      "exp": "Se instala con pip en la primera celda."
+     },
+     {
+      "q": "¿Qué pasa si un assert falla?",
+      "ok": "El programa se detiene con un mensaje",
+      "mal": [
+       "Se corrige solo",
+       "Se ignora",
+       "Se borra la fila"
+      ],
+      "exp": "Así sabes qué revisar."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: las escalas de cada columna",
+   "fuente": "Cuaderno de Colab · Red neuronal para la potencia de la central (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Antes de entrenar miramos los datos, sobre todo una cosa que a la regresión le da igual y a la red no: la escala de cada columna.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Resumir cada columna, contar filas repetidas y mirar la correlación con la potencia."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "describe() para el resumen, duplicated() para las repetidas y corr() para las correlaciones."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La presión ronda los 1.013 mbar y la temperatura los 20 °C. Una red que mezcla esos números sin ajustarlos aprende mal."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Detectar el problema de escala antes de verlo en los errores."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Filas repetidas",
+       "x": "Hay 41 filas repetidas. No las quitamos: es la misma tabla que en la regresión múltiple y casi no cambian los resultados. Lo comprobarás con números en la sección de limpieza de datos."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Si comparas el sueldo en euros con la edad en años, el sueldo «grita» más fuerte solo por ser un número grande. A una red le pasa lo mismo con la presión frente a la temperatura."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(df.describe().round(1))              # resumen: media, mínimo, máximo...\nprint()\nprint(\"Filas repetidas:\", int(df.duplicated().sum()))\nprint()\nprint(\"Valor típico (media) y dispersión (desviación) de cada columna:\")\nprint(df.agg([\"mean\", \"std\"]).T.round(1))  # ¡los valores típicos son muy distintos entre columnas!\nprint()\nprint(\"Correlación de cada variable con la potencia:\")\nprint(df.corr()[\"Potencia\"].drop(\"Potencia\").round(2))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "df.describe()",
+         "Resumen: media, mínimo, máximo y cuartiles de cada columna."
+        ],
+        [
+         "df.duplicated().sum()",
+         "Cuenta las filas idénticas a otra."
+        ],
+        [
+         "df.agg([\"mean\", \"std\"]).T",
+         "Media y desviación de cada columna, en filas."
+        ],
+        [
+         "df.corr()[\"Potencia\"]",
+         "Correlación de cada variable con la potencia."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
+        "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "       Temperatura   Vacio  Presion  Humedad  Potencia\ncount       9568.0  9568.0   9568.0   9568.0    9568.0\nmean          19.7    54.3   1013.3     73.3     454.4\nstd            7.5    12.7      5.9     14.6      17.1\nmin            1.8    25.4    992.9     25.6     420.3\n25%           13.5    41.7   1009.1     63.3     439.8\n50%           20.3    52.1   1012.9     75.0     451.6\n75%           25.7    66.5   1017.3     84.8     468.4\nmax           37.1    81.6   1033.3    100.2     495.8\n\nFilas repetidas: 41\n\nValor típico (media) y dispersión (desviación) de cada columna:\n               mean   std\nTemperatura    19.7   7.5\nVacio          54.3  12.7\nPresion      1013.3   5.9\nHumedad        73.3  14.6\nPotencia      454.4  17.1\n\nCorrelación de cada variable con la potencia:\nTemperatura   -0.95\nVacio         -0.87\nPresion        0.52\nHumedad        0.39\nName: Potencia, dtype: float64"
+      },
+      {
+       "t": "leer",
+       "ver": "Media y desviación",
+       "leer": "Compara la media de la presión (1.013) con la de la temperatura (19,7).",
+       "dice": "Las columnas viven en escalas muy distintas. La red necesita que todas estén en una escala parecida.",
+       "ojo": "La correlación dice cuánto se mueven juntas dos variables, no que una cause la otra."
+      },
+      {
+       "t": "img",
+       "archivo": "escalas.png",
+       "x": "Salida real de plt.barh(): el valor típico de cada columna."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas repetidas",
+         "41"
+        ],
+        [
+         "Media de la presión",
+         "1013,3 mbar"
+        ],
+        [
+         "Media de la temperatura",
+         "19,7 °C"
+        ],
+        [
+         "Correlación temperatura–potencia",
+         "−0,95"
+        ],
+        [
+         "Correlación vacío–potencia",
+         "−0,87"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas repetidas hay?",
+      "ok": "41",
+      "mal": [
+       "0",
+       "410",
+       "4"
+      ],
+      "exp": "No se quitan en este proyecto."
+     },
+     {
+      "q": "¿Cuál es la media de la presión?",
+      "ok": "Unos 1.013 mbar",
+      "mal": [
+       "Unos 20 mbar",
+       "Unos 54 mbar",
+       "Unos 454 mbar"
+      ],
+      "exp": "Es mucho mayor que la de la temperatura."
+     },
+     {
+      "q": "¿Qué variable se relaciona más con la potencia?",
+      "ok": "La temperatura (−0,95)",
+      "mal": [
+       "La humedad",
+       "La presión",
+       "El vacío (+)"
+      ],
+      "exp": "Más temperatura, menos potencia."
+     },
+     {
+      "q": "¿Qué signo tiene la correlación de la temperatura con la potencia?",
+      "ok": "Negativo",
+      "mal": [
+       "Positivo",
+       "Cero",
+       "No tiene"
+      ],
+      "exp": "Al subir la temperatura baja la potencia."
+     },
+     {
+      "q": "¿Por qué importa la escala para una red?",
+      "ok": "Las columnas grandes pesan más al aprender solo por ser grandes",
+      "mal": [
+       "Porque Colab lo pide",
+       "Porque ahorra memoria",
+       "No importa"
+      ],
+      "exp": "Por eso se escalan los datos."
+     },
+     {
+      "q": "¿Le importa la escala a la regresión lineal?",
+      "ok": "Casi nada: el resultado no cambia",
+      "mal": [
+       "Sí, mucho",
+       "Solo a la presión",
+       "Solo a la potencia"
+      ],
+      "exp": "Lo comprobamos en la hoja de efectos medidos: R² 0,930 con y sin escalar."
+     },
+     {
+      "q": "¿Qué hace df.describe()?",
+      "ok": "Resume cada columna: media, mínimo, máximo…",
+      "mal": [
+       "Entrena",
+       "Escala",
+       "Dibuja"
+      ],
+      "exp": "Es la primera mirada a los datos."
+     },
+     {
+      "q": "¿Qué hace df.corr()?",
+      "ok": "Calcula la correlación entre columnas",
+      "mal": [
+       "Corrige errores",
+       "Quita atípicos",
+       "Escala"
+      ],
+      "exp": "Mide cuánto se mueven juntas."
+     },
+     {
+      "q": "¿Una correlación alta demuestra causa?",
+      "ok": "No: solo que se mueven juntas",
+      "mal": [
+       "Sí",
+       "Solo si es negativa",
+       "Solo si pasa de 0,9"
+      ],
+      "exp": "Correlación no es causalidad."
+     },
+     {
+      "q": "¿Qué desviación mide?",
+      "ok": "Cuánto se separan los valores de su media",
+      "mal": [
+       "El número de filas",
+       "El máximo",
+       "El error"
+      ],
+      "exp": "Es la dispersión típica."
+     },
+     {
+      "q": "¿Por qué no quitamos las 41 filas repetidas?",
+      "ok": "Casi no cambian los resultados y mantenemos la misma tabla del otro proyecto",
+      "mal": [
+       "Porque no se puede",
+       "Porque Keras las necesita",
+       "Porque son atípicos"
+      ],
+      "exp": "Se mide en la sección de limpieza."
+     },
+     {
+      "q": "¿Qué columna tiene el valor típico más alto?",
+      "ok": "La presión",
+      "mal": [
+       "La temperatura",
+       "La humedad",
+       "El vacío"
+      ],
+      "exp": "Unos 1.013 mbar."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar entrenamiento, validación y prueba",
+   "fuente": "Cuaderno de Colab · Red neuronal para la potencia de la central (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Una red se vigila mientras aprende, así que ahora hace falta un tercer grupo de datos: la validación.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Apartar el 20 % de las filas como prueba y reservar un 15 % del entrenamiento como validación."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "train_test_split para la prueba y validation_split=0.15 al entrenar en Keras."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La validación sirve para decidir cuándo parar sin mirar la prueba. La prueba se toca solo al final."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener una nota final honesta y a la vez una forma de vigilar el aprendizaje."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Grupo",
+        "Filas",
+        "Para qué sirve"
+       ],
+       "filas": [
+        [
+         "Entrenamiento (ajustar)",
+         "6.505",
+         "La red aprende de aquí"
+        ],
+        [
+         "Validación",
+         "1.149",
+         "Vigilar el aprendizaje y decidir cuándo parar"
+        ],
+        [
+         "Prueba",
+         "1.914",
+         "La nota final, que se mira una sola vez"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "La prueba no se toca",
+       "x": "Si ajustas la red mirando la prueba, ya no es un examen justo. Por eso hay una validación aparte."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = df[[\"Temperatura\", \"Vacio\", \"Presion\", \"Humedad\"]]   # las cuatro pistas\ny = df[\"Potencia\"]                                       # lo que queremos predecir\n\nX_ent, X_prueba, y_ent, y_prueba = train_test_split(\n    X, y, test_size=0.20, random_state=42)               # 80 % para aprender, 20 % para el examen final\n\nprint(\"Entrenamiento:\", len(X_ent), \"filas\")\nprint(\"Prueba:       \", len(X_prueba), \"filas\")\nprint()\nprint(\"Durante el entrenamiento, Keras apartará además un 15 % del entrenamiento\")\nprint(\"como VALIDACIÓN: sirve para vigilar la red sin tocar la prueba.\")\nprint(\"  Filas para ajustar:\", int(len(X_ent) * 0.85), \"· filas de validación:\", len(X_ent) - int(len(X_ent) * 0.85))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "train_test_split(..., test_size=0.20, random_state=42)",
+         "Separa el 20 % para el examen final, con una semilla fija."
+        ],
+        [
+         "len(X_ent) * 0.85",
+         "Cuántas filas quedan para ajustar cuando Keras aparta el 15 %."
+        ],
+        [
+         "random_state=42",
+         "El mismo reparto que en la regresión múltiple."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
+        "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 7654 filas\nPrueba:        1914 filas\n\nDurante el entrenamiento, Keras apartará además un 15 % del entrenamiento\ncomo VALIDACIÓN: sirve para vigilar la red sin tocar la prueba.\n  Filas para ajustar: 6505 · filas de validación: 1149"
+      },
+      {
+       "t": "leer",
+       "ver": "Los tamaños",
+       "leer": "Suma 6.505 + 1.149 + 1.914.",
+       "dice": "Son las 9.568 filas: nada se pierde ni se repite.",
+       "ojo": "La validación sale del entrenamiento, no de la prueba."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento",
+         "7.654 filas"
+        ],
+        [
+         "Prueba",
+         "1.914 filas"
+        ],
+        [
+         "Para ajustar",
+         "6.505"
+        ],
+        [
+         "Validación",
+         "1.149"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas tiene la prueba?",
+      "ok": "1.914",
+      "mal": [
+       "7.654",
+       "1.149",
+       "6.505"
+      ],
+      "exp": "Es el 20 %."
+     },
+     {
+      "q": "¿Cuántas filas se usan para ajustar la red?",
+      "ok": "6.505",
+      "mal": [
+       "7.654",
+       "1.914",
+       "1.149"
+      ],
+      "exp": "El 85 % del entrenamiento."
+     },
+     {
+      "q": "¿Cuántas son de validación?",
+      "ok": "1.149",
+      "mal": [
+       "1.914",
+       "6.505",
+       "957"
+      ],
+      "exp": "El 15 % del entrenamiento."
+     },
+     {
+      "q": "¿Para qué sirve la validación?",
+      "ok": "Vigilar el aprendizaje y decidir cuándo parar",
+      "mal": [
+       "Para la nota final",
+       "Para escalar",
+       "Para quitar atípicos"
+      ],
+      "exp": "Sin tocar la prueba."
+     },
+     {
+      "q": "¿Para qué sirve la prueba?",
+      "ok": "La nota final, que se mira una sola vez",
+      "mal": [
+       "Para entrenar",
+       "Para elegir el tamaño",
+       "Para parar la red"
+      ],
+      "exp": "Si la usas para decidir, deja de ser justa."
+     },
+     {
+      "q": "¿Qué pasa si ajustas la red mirando la prueba?",
+      "ok": "La nota final deja de ser honesta",
+      "mal": [
+       "Nada",
+       "La red va más rápido",
+       "Mejora de verdad"
+      ],
+      "exp": "Estarías copiando el examen."
+     },
+     {
+      "q": "¿Qué fija random_state=42?",
+      "ok": "El reparto, para poder repetirlo",
+      "mal": [
+       "El tamaño de la red",
+       "La velocidad",
+       "El número de épocas"
+      ],
+      "exp": "El mismo reparto que el otro proyecto."
+     },
+     {
+      "q": "¿Por qué usamos el mismo reparto que en la regresión múltiple?",
+      "ok": "Para comparar de forma justa",
+      "mal": [
+       "Por costumbre",
+       "Por obligación",
+       "Para ahorrar memoria"
+      ],
+      "exp": "Mismos datos, mismo examen."
+     },
+     {
+      "q": "¿Cuántos grupos hay ahora?",
+      "ok": "Tres: ajuste, validación y prueba",
+      "mal": [
+       "Uno",
+       "Dos",
+       "Cuatro"
+      ],
+      "exp": "Con la regresión bastaban dos."
+     },
+     {
+      "q": "¿Qué porcentaje del entrenamiento aparta Keras para validar?",
+      "ok": "El 15 %",
+      "mal": [
+       "El 50 %",
+       "El 5 %",
+       "El 30 %"
+      ],
+      "exp": "Con validation_split=0.15."
+     },
+     {
+      "q": "¿La validación sale de la prueba?",
+      "ok": "No, sale del entrenamiento",
+      "mal": [
+       "Sí",
+       "De la prueba y del entrenamiento",
+       "De otra tabla"
+      ],
+      "exp": "La prueba queda intacta."
+     },
+     {
+      "q": "¿Cuándo se mira la prueba?",
+      "ok": "Solo al final, una vez",
+      "mal": [
+       "En cada época",
+       "Antes de entrenar",
+       "Nunca"
+      ],
+      "exp": "Es la nota final."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Puntos de partida: la media, la regresión lineal y el Random Forest",
+   "fuente": "Cuaderno de Colab · Red neuronal para la potencia de la central (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Antes de entrenar una red, fijamos con qué la vamos a comparar. Sin referencias, un número suelto no dice nada.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular el error de tres modelos de referencia en la prueba: la media, la regresión lineal y el Random Forest."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Una función evaluar() que devuelve R², RMSE y MAE, y un diccionario donde guardamos cada resultado."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red solo es buena si mejora a algo más sencillo. Si no, no se justifica."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener una vara de medir: la recta es el modelo fácil y el bosque es el modelo fuerte."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Referencia",
+        "Qué es"
+       ],
+       "filas": [
+        [
+         "Predecir la media",
+         "El modelo «tonto»: siempre dice 454 MW"
+        ],
+        [
+         "Regresión lineal",
+         "La suma ponderada de las cuatro variables"
+        ],
+        [
+         "Random Forest",
+         "Cientos de árboles de decisión que votan; muy fuerte con tablas"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué pasaría sin estas referencias",
+       "x": "Verías un R² de 0,95 y pensarías que es excelente. Pero la regresión lineal ya da 0,93: la red solo habría mejorado un poco, a cambio de más complejidad."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def evaluar(pred):\n    \"\"\"Devuelve R², RMSE y MAE sobre la prueba.\"\"\"\n    return (r2_score(y_prueba, pred),\n            mean_squared_error(y_prueba, pred) ** 0.5,\n            mean_absolute_error(y_prueba, pred))\n\nresultados = {}                            # aquí iremos guardando cada modelo para compararlos\n\n# 1) El modelo «tonto»: predecir siempre la media de entrenamiento\nrmse_media = (((y_prueba - y_ent.mean()) ** 2).mean()) ** 0.5\nprint(f\"Predecir siempre la media:  RMSE = {rmse_media:.2f} MW\")\n\n# 2) Regresión lineal con las cuatro variables\nlineal = LinearRegression().fit(X_ent, y_ent)\nresultados[\"Regresión lineal\"] = evaluar(lineal.predict(X_prueba))\n\n# 3) Random Forest: un modelo de árboles, muy fuerte con tablas\nbosque = RandomForestRegressor(n_estimators=200, random_state=0, n_jobs=-1).fit(X_ent, y_ent)\nresultados[\"Random Forest\"] = evaluar(bosque.predict(X_prueba))\n\nfor nombre, (r2, rmse, mae) in resultados.items():\n    print(f\"{nombre:<18} R² = {r2:.3f} · RMSE = {rmse:.2f} MW · MAE = {mae:.2f} MW\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "evaluar(pred)",
+         "Calcula R², RMSE y MAE sobre la prueba."
+        ],
+        [
+         "y_ent.mean()",
+         "La media de entrenamiento: el modelo «tonto»."
+        ],
+        [
+         "LinearRegression().fit(X_ent, y_ent)",
+         "Ajusta la regresión lineal."
+        ],
+        [
+         "RandomForestRegressor(n_estimators=200)",
+         "Un bosque de 200 árboles."
+        ],
+        [
+         "resultados[nombre] = ...",
+         "Guarda cada modelo para la comparación final."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
+        "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Predecir siempre la media:  RMSE = 17.03 MW\nRegresión lineal   R² = 0.930 · RMSE = 4.50 MW · MAE = 3.60 MW\nRandom Forest      R² = 0.964 · RMSE = 3.23 MW · MAE = 2.31 MW"
+      },
+      {
+       "t": "leer",
+       "ver": "RMSE de cada modelo",
+       "leer": "Compara 17,03 (la media), 4,50 (lineal) y 3,23 (bosque).",
+       "dice": "Ya hay una vara de medir. Una red tiene que ponerse entre 4,50 y 3,23, o mejor, para ser interesante.",
+       "ojo": "El bosque es el listón alto: con 4 variables y casi 10.000 filas es muy difícil de batir."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Predecir la media (RMSE)",
+         "17,03 MW"
+        ],
+        [
+         "Regresión lineal",
+         "R² 0,930 · RMSE 4,50 · MAE 3,60"
+        ],
+        [
+         "Random Forest",
+         "R² 0,964 · RMSE 3,23 · MAE 2,31"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué RMSE tiene predecir siempre la media?",
+      "ok": "17,03 MW",
+      "mal": [
+       "4,50 MW",
+       "3,23 MW",
+       "0 MW"
+      ],
+      "exp": "Es el suelo de referencia."
+     },
+     {
+      "q": "¿Qué RMSE tiene la regresión lineal?",
+      "ok": "4,50 MW",
+      "mal": [
+       "17,03 MW",
+       "3,23 MW",
+       "5,34 MW"
+      ],
+      "exp": "R² de 0,930."
+     },
+     {
+      "q": "¿Qué RMSE tiene el Random Forest?",
+      "ok": "3,23 MW",
+      "mal": [
+       "4,50 MW",
+       "17,03 MW",
+       "2,31 MW"
+      ],
+      "exp": "R² de 0,964."
+     },
+     {
+      "q": "¿Qué modelo es el listón alto?",
+      "ok": "El Random Forest",
+      "mal": [
+       "La media",
+       "La regresión lineal",
+       "Ninguno"
+      ],
+      "exp": "Es el más preciso de los tres."
+     },
+     {
+      "q": "¿Por qué comparar con modelos sencillos?",
+      "ok": "Una red solo se justifica si los mejora",
+      "mal": [
+       "Porque es obligatorio",
+       "Para ahorrar tiempo",
+       "Para que ReLU funcione"
+      ],
+      "exp": "Si no, es complejidad gratis."
+     },
+     {
+      "q": "¿Qué es el MAE?",
+      "ok": "El error medio sin signo, en MW",
+      "mal": [
+       "El error máximo",
+       "La raíz del error al cuadrado",
+       "El R²"
+      ],
+      "exp": "El de la lineal es 3,60 MW."
+     },
+     {
+      "q": "¿Qué es el R²?",
+      "ok": "Qué parte de la variación explica el modelo",
+      "mal": [
+       "El error en MW",
+       "El número de épocas",
+       "La velocidad"
+      ],
+      "exp": "1 es perfecto."
+     },
+     {
+      "q": "¿Cuántos árboles usa el bosque del cuaderno?",
+      "ok": "200",
+      "mal": [
+       "10",
+       "2",
+       "2.000"
+      ],
+      "exp": "n_estimators=200."
+     },
+     {
+      "q": "¿Qué guarda el diccionario resultados?",
+      "ok": "El R², RMSE y MAE de cada modelo",
+      "mal": [
+       "Los datos de entrenamiento",
+       "Los pesos",
+       "Las épocas"
+      ],
+      "exp": "Para la comparación final."
+     },
+     {
+      "q": "¿Cuánto mejora la lineal a la media en RMSE?",
+      "ok": "De 17,03 a 4,50 MW",
+      "mal": [
+       "De 4,50 a 3,23",
+       "De 17 a 16",
+       "No mejora"
+      ],
+      "exp": "Una mejora enorme."
+     },
+     {
+      "q": "¿Qué se espera de una red en este proyecto?",
+      "ok": "Que mejore a la lineal y se acerque al bosque",
+      "mal": [
+       "Que supere siempre al bosque",
+       "Que dé el mismo RMSE que la media",
+       "Que no necesite datos"
+      ],
+      "exp": "Lo comprobaremos con números."
+     },
+     {
+      "q": "¿Dónde se calculan estas métricas?",
+      "ok": "Sobre la prueba",
+      "mal": [
+       "Sobre el entrenamiento",
+       "Sobre la validación",
+       "Sobre las 9.568 filas"
+      ],
+      "exp": "Es el examen final."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Primera red, sin escalar: ver que falla",
+   "fuente": "Cuaderno de Colab · Red neuronal para la potencia de la central (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Construimos la primera red y la entrenamos con los datos tal cual. Es un experimento: queremos ver qué pasa cuando no se escalan.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Crear una red con 4 entradas, dos capas ocultas de 16 y 8 neuronas y 1 salida, y entrenarla 100 épocas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "keras.Sequential con capas Dense, activación ReLU, optimizador Adam y pérdida mse."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Para ver con números lo que cuesta no escalar antes de arreglarlo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener el caso «mal hecho» como referencia del paso siguiente."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Elemento",
+        "Qué es",
+        "En esta red"
+       ],
+       "filas": [
+        [
+         "Entrada",
+         "Una neurona por variable",
+         "4"
+        ],
+        [
+         "Capa oculta 1",
+         "Neuronas con ReLU",
+         "16"
+        ],
+        [
+         "Capa oculta 2",
+         "Neuronas con ReLU",
+         "8"
+        ],
+        [
+         "Salida",
+         "Un solo número: la potencia",
+         "1"
+        ],
+        [
+         "Parámetros",
+         "Pesos y sesgos que se aprenden",
+         "225"
+        ],
+        [
+         "Adam",
+         "Algoritmo que ajusta los pesos",
+         "Paso pequeño y adaptable"
+        ],
+        [
+         "Pérdida mse",
+         "Error cuadrático medio",
+         "Lo que se intenta bajar"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Cómo salen 225 parámetros",
+       "x": "Entrada → 16: 4×16 + 16 = 80. 16 → 8: 16×8 + 8 = 136. 8 → 1: 8 + 1 = 9. En total 225."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como pedir a alguien que ajuste mil mandos a la vez, unos que se mueven entre 0 y 1 y otros entre 0 y 1.000. Los grandes se llevan toda la atención y los pequeños apenas se tocan."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def construir(capas):\n    \"\"\"Crea una red: 4 entradas -> capas ocultas -> 1 salida (la potencia).\"\"\"\n    piezas = [keras.layers.Input((4,))]\n    for neuronas in capas:\n        piezas.append(keras.layers.Dense(neuronas, activation=\"relu\"))   # capa oculta\n    piezas.append(keras.layers.Dense(1))                                 # salida: un solo número\n    red = keras.Sequential(piezas)\n    red.compile(optimizer=\"adam\", loss=\"mse\")                            # error cuadrático medio\n    return red\n\nkeras.utils.set_random_seed(0)\nred_cruda = construir((16, 8))\nred_cruda.summary()\n\n# Entrenamos con los datos TAL CUAL: sin escalar\nhistorial_crudo = red_cruda.fit(X_ent.values, y_ent.values, epochs=100,\n                                batch_size=64, verbose=0)\npred = red_cruda.predict(X_prueba.values, verbose=0).ravel()\nresultados[\"Red sin escalar\"] = evaluar(pred)\nr2, rmse, mae = resultados[\"Red sin escalar\"]\nprint(f\"Red sin escalar:  R² = {r2:.3f} · RMSE = {rmse:.2f} MW · MAE = {mae:.2f} MW\")\nprint(f\"Regresión lineal: R² = {resultados['Regresión lineal'][0]:.3f} · RMSE = {resultados['Regresión lineal'][1]:.2f} MW\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "keras.Sequential([...])",
+         "Una red que apila capas una tras otra."
+        ],
+        [
+         "Dense(neuronas, activation=\"relu\")",
+         "Una capa de neuronas con ReLU."
+        ],
+        [
+         "compile(optimizer=\"adam\", loss=\"mse\")",
+         "Elige cómo aprender (Adam) y qué error bajar (mse)."
+        ],
+        [
+         "red.fit(X, y, epochs=100, batch_size=64)",
+         "Entrena 100 pasadas, de 64 en 64 filas."
+        ],
+        [
+         "red.predict(X_prueba)",
+         "Predice la potencia de las filas de prueba."
+        ],
+        [
+         "keras.utils.set_random_seed(0)",
+         "Fija la semilla para poder repetir el resultado."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
+        "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Model: \"sequential\"\n┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓\n┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃\n┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩\n│ dense (Dense)                   │ (None, 16)             │            80 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_1 (Dense)                 │ (None, 8)              │           136 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_2 (Dense)                 │ (None, 1)              │             9 │\n└─────────────────────────────────┴────────────────────────┴───────────────┘\n Total params: 225 (900.00 B)\n Trainable params: 225 (900.00 B)\n Non-trainable params: 0 (0.00 B)\nRed sin escalar:  R² = 0.902 · RMSE = 5.34 MW · MAE = 4.34 MW\nRegresión lineal: R² = 0.930 · RMSE = 4.50 MW"
+      },
+      {
+       "t": "leer",
+       "ver": "La última línea",
+       "leer": "Compara el RMSE de la red (5,34) con el de la regresión lineal (4,50).",
+       "dice": "Una red más compleja ha salido peor que una recta. No es un fallo del código: es la señal de que algo falta.",
+       "ojo": "Una red sin escalar rara vez es una prueba justa de lo que una red puede hacer."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Parámetros",
+         "225"
+        ],
+        [
+         "Red sin escalar",
+         "R² 0,902 · RMSE 5,34 · MAE 4,34"
+        ],
+        [
+         "Regresión lineal",
+         "RMSE 4,50"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos parámetros tiene la red?",
+      "ok": "225",
+      "mal": [
+       "16",
+       "80",
+       "2.433"
+      ],
+      "exp": "80 + 136 + 9."
+     },
+     {
+      "q": "¿Cuántas neuronas tiene la primera capa oculta?",
+      "ok": "16",
+      "mal": [
+       "4",
+       "8",
+       "1"
+      ],
+      "exp": "La segunda tiene 8."
+     },
+     {
+      "q": "¿Qué activación usan las capas ocultas?",
+      "ok": "ReLU",
+      "mal": [
+       "Ninguna",
+       "Sigmoide",
+       "Softmax"
+      ],
+      "exp": "Deja pasar solo lo positivo."
+     },
+     {
+      "q": "¿Qué RMSE da la red sin escalar?",
+      "ok": "5,34 MW",
+      "mal": [
+       "4,00 MW",
+       "3,23 MW",
+       "17,03 MW"
+      ],
+      "exp": "Peor que la lineal (4,50)."
+     },
+     {
+      "q": "¿Qué significa que salga peor que la regresión lineal?",
+      "ok": "Que algo falta, no que las redes sean malas",
+      "mal": [
+       "Que Keras está roto",
+       "Que hay que usar más épocas siempre",
+       "Que la lineal es la mejor siempre"
+      ],
+      "exp": "Falta escalar los datos."
+     },
+     {
+      "q": "¿Qué hace Adam?",
+      "ok": "Ajusta los pesos en cada paso",
+      "mal": [
+       "Escala los datos",
+       "Divide los datos",
+       "Dibuja"
+      ],
+      "exp": "Es el algoritmo de entrenamiento."
+     },
+     {
+      "q": "¿Qué es batch_size=64?",
+      "ok": "Cuántas filas ve la red antes de ajustar los pesos",
+      "mal": [
+       "Las épocas",
+       "Las neuronas",
+       "Las capas"
+      ],
+      "exp": "Pasos pequeños, de 64 en 64."
+     },
+     {
+      "q": "¿Cuántas neuronas tiene la salida?",
+      "ok": "Una",
+      "mal": [
+       "Cuatro",
+       "Dieciséis",
+       "Ninguna"
+      ],
+      "exp": "Predice un solo número."
+     },
+     {
+      "q": "¿Qué pérdida se usa?",
+      "ok": "El error cuadrático medio (mse)",
+      "mal": [
+       "La exactitud",
+       "La matriz de confusión",
+       "El R²"
+      ],
+      "exp": "Es lo que baja al entrenar."
+     },
+     {
+      "q": "¿Para qué sirve set_random_seed(0)?",
+      "ok": "Para repetir el mismo resultado",
+      "mal": [
+       "Para entrenar más rápido",
+       "Para escalar",
+       "Para validar"
+      ],
+      "exp": "Una red empieza con pesos al azar."
+     },
+     {
+      "q": "¿Por qué entrenamos esta red a propósito sin escalar?",
+      "ok": "Para ver cuánto cuesta no escalar",
+      "mal": [
+       "Por error",
+       "Porque es lo correcto",
+       "Porque Colab lo pide"
+      ],
+      "exp": "Es un experimento."
+     },
+     {
+      "q": "¿Qué predice predict()?",
+      "ok": "La potencia de las filas que le das",
+      "mal": [
+       "Los pesos",
+       "Las épocas",
+       "La pérdida"
+      ],
+      "exp": "Aquí, las de prueba."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Escalar las entradas y la salida",
+   "fuente": "Cuaderno de Colab · Red neuronal para la potencia de la central (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Arreglamos el problema del paso anterior: poner todas las columnas en una escala parecida, y devolver la predicción a MW al final.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Escalar las cuatro entradas y también la potencia, y comparar tres versiones de la misma red."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "StandardScaler: resta la media y divide por la desviación. Cada columna queda con media 0 y desviación 1."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Así ninguna columna pesa más por tener números más grandes, y la red parte de valores razonables."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Conseguir que la red aprenda de verdad. Es el paso que más mejora el resultado."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Versión",
+        "Qué se escala",
+        "RMSE (MW)"
+       ],
+       "filas": [
+        [
+         "Sin escalar",
+         "Nada",
+         "5,34"
+        ],
+        [
+         "Entradas escaladas",
+         "Las 4 variables",
+         "4,31"
+        ],
+        [
+         "Entradas y salida escaladas",
+         "Las 4 variables y la potencia",
+         "4,00"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Regla de oro: el escalador aprende solo con el entrenamiento",
+       "x": "La media y la desviación se calculan con las filas de entrenamiento y esas mismas se aplican a la prueba. Si se calcularan con todos los datos, la prueba «se chivaría» al entrenamiento."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La predicción hay que devolverla a MW",
+       "x": "Si la red se entrena con la potencia escalada, devuelve números cerca de 0. Se multiplican por la desviación y se suma la media para volver a MW."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# El escalador APRENDE la media y la desviación SOLO con el entrenamiento\nesc_x = StandardScaler().fit(X_ent)\nX_ent_e, X_prueba_e = esc_x.transform(X_ent), esc_x.transform(X_prueba)\n\n# Escalamos también la salida (la potencia): con la misma regla, solo con el entrenamiento\nmedia_y, desv_y = y_ent.mean(), y_ent.std()\ny_ent_e = (y_ent - media_y) / desv_y\n\n# A) Solo las entradas escaladas\nkeras.utils.set_random_seed(0)\nred_a = construir((16, 8))\nred_a.fit(X_ent_e, y_ent.values, epochs=100, batch_size=64, verbose=0)\nresultados[\"Red, entradas escaladas\"] = evaluar(red_a.predict(X_prueba_e, verbose=0).ravel())\n\n# B) Entradas Y salida escaladas (la predicción se devuelve a MW al final)\nkeras.utils.set_random_seed(0)\nred_b = construir((16, 8))\nred_b.fit(X_ent_e, y_ent_e.values, epochs=100, batch_size=64, verbose=0)\npred_b = red_b.predict(X_prueba_e, verbose=0).ravel() * desv_y + media_y\nresultados[\"Red, entradas y salida escaladas\"] = evaluar(pred_b)\n\nfor nombre in [\"Red sin escalar\", \"Red, entradas escaladas\", \"Red, entradas y salida escaladas\"]:\n    r2, rmse, mae = resultados[nombre]\n    print(f\"{nombre:<34} R² = {r2:.3f} · RMSE = {rmse:.2f} MW · MAE = {mae:.2f} MW\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StandardScaler().fit(X_ent)",
+         "Aprende la media y la desviación SOLO del entrenamiento."
+        ],
+        [
+         "esc_x.transform(X_prueba)",
+         "Aplica esas mismas reglas a la prueba."
+        ],
+        [
+         "(y_ent - media_y) / desv_y",
+         "Escala también la potencia."
+        ],
+        [
+         "pred * desv_y + media_y",
+         "Devuelve la predicción a MW."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
+        "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Red sin escalar                    R² = 0.902 · RMSE = 5.34 MW · MAE = 4.34 MW\nRed, entradas escaladas            R² = 0.936 · RMSE = 4.31 MW · MAE = 3.41 MW\nRed, entradas y salida escaladas   R² = 0.945 · RMSE = 4.00 MW · MAE = 3.07 MW"
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres filas",
+       "leer": "Compara el RMSE: 5,34, 4,31 y 4,00.",
+       "dice": "Escalar las entradas mejora mucho; escalar también la salida mejora más. La red ya supera a la regresión lineal (4,50).",
+       "ojo": "La mejora no viene de una red mayor, sino de preparar mejor los datos."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Red sin escalar",
+         "RMSE 5,34"
+        ],
+        [
+         "Entradas escaladas",
+         "R² 0,936 · RMSE 4,31"
+        ],
+        [
+         "Entradas y salida escaladas",
+         "R² 0,945 · RMSE 4,00 · MAE 3,07"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué hace StandardScaler?",
+      "ok": "Deja cada columna con media 0 y desviación 1",
+      "mal": [
+       "Quita atípicos",
+       "Borra filas",
+       "Predice"
+      ],
+      "exp": "Resta la media y divide por la desviación."
+     },
+     {
+      "q": "¿Con qué datos aprende el escalador?",
+      "ok": "Solo con el entrenamiento",
+      "mal": [
+       "Con todos",
+       "Con la prueba",
+       "Con la validación"
+      ],
+      "exp": "Para no filtrar información de la prueba."
+     },
+     {
+      "q": "¿Qué RMSE da con entradas y salida escaladas?",
+      "ok": "4,00 MW",
+      "mal": [
+       "5,34 MW",
+       "4,31 MW",
+       "3,23 MW"
+      ],
+      "exp": "R² de 0,945."
+     },
+     {
+      "q": "¿Qué RMSE da con solo las entradas escaladas?",
+      "ok": "4,31 MW",
+      "mal": [
+       "5,34 MW",
+       "4,00 MW",
+       "17 MW"
+      ],
+      "exp": "R² de 0,936."
+     },
+     {
+      "q": "¿Cuánto baja el RMSE al escalar entradas y salida?",
+      "ok": "De 5,34 a 4,00 MW",
+      "mal": [
+       "De 4 a 5",
+       "De 17 a 4",
+       "No baja"
+      ],
+      "exp": "Mejora enorme sin cambiar la red."
+     },
+     {
+      "q": "¿Supera esta red a la regresión lineal?",
+      "ok": "Sí: 4,00 frente a 4,50",
+      "mal": [
+       "No",
+       "Empatan",
+       "Solo en R²"
+      ],
+      "exp": "Gracias a escalar."
+     },
+     {
+      "q": "¿Por qué hay que devolver la predicción a MW?",
+      "ok": "Porque la red devuelve la potencia escalada",
+      "mal": [
+       "Por estética",
+       "Porque ReLU lo pide",
+       "Porque Adam lo pide"
+      ],
+      "exp": "Se multiplica por la desviación y se suma la media."
+     },
+     {
+      "q": "¿Qué pasaría si el escalador se ajustara con todos los datos?",
+      "ok": "La prueba influiría en el entrenamiento",
+      "mal": [
+       "Nada",
+       "Iría más rápido",
+       "Mejoraría de verdad"
+      ],
+      "exp": "Es una fuga de información."
+     },
+     {
+      "q": "¿La mejora viene de una red más grande?",
+      "ok": "No: viene de preparar mejor los datos",
+      "mal": [
+       "Sí",
+       "De más épocas",
+       "De otro optimizador"
+      ],
+      "exp": "Es la misma red (16, 8)."
+     },
+     {
+      "q": "¿Qué valores toma una columna escalada?",
+      "ok": "Alrededor de 0, normalmente entre −3 y 3",
+      "mal": [
+       "Entre 400 y 500",
+       "Entre 0 y 1.000",
+       "Siempre 1"
+      ],
+      "exp": "Media 0 y desviación 1."
+     },
+     {
+      "q": "¿Necesita la regresión lineal este escalado?",
+      "ok": "No: da lo mismo con o sin escalar",
+      "mal": [
+       "Sí",
+       "Solo la salida",
+       "Solo la entrada"
+      ],
+      "exp": "Lo vimos en la hoja de efectos medidos."
+     },
+     {
+      "q": "¿Qué es una fuga de información?",
+      "ok": "Que la prueba influya en el entrenamiento",
+      "mal": [
+       "Un error de Colab",
+       "Un dato perdido",
+       "Un fallo de Keras"
+      ],
+      "exp": "Hace que la nota sea falsamente buena."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "La curva de aprendizaje y la parada temprana",
+   "fuente": "Cuaderno de Colab · Red neuronal para la potencia de la central (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Ahora vigilamos a la red mientras aprende, y la paramos cuando deja de mejorar.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar una red mayor (64 y 32 neuronas) con validación y parada temprana, y dibujar la curva de aprendizaje."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "validation_split=0.15 y el callback EarlyStopping con patience=15."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si entrenas de más, la red empieza a memorizar el entrenamiento y empeora con datos nuevos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Parar en la mejor época sin mirar la prueba."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Curva",
+        "Qué dice"
+       ],
+       "filas": [
+        [
+         "Entrenamiento baja, validación baja",
+         "La red está aprendiendo"
+        ],
+        [
+         "Entrenamiento baja, validación se estanca",
+         "Empieza a sobreajustar: hay que parar"
+        ],
+        [
+         "Validación sube",
+         "Sobreajuste claro: la red memoriza"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es estudiar para un examen: al principio cada hora de estudio sube la nota; pasado un punto, repasar lo mismo solo te aprende las preguntas, no la materia."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Ahora vigilamos la red mientras aprende: parte del entrenamiento se aparta como validación\nkeras.utils.set_random_seed(0)\nred_c = construir((64, 32))\nparar = keras.callbacks.EarlyStopping(patience=15, restore_best_weights=True)   # parar si no mejora en 15 épocas\nhist = red_c.fit(X_ent_e, y_ent_e.values, epochs=500, batch_size=64,\n                 validation_split=0.15, callbacks=[parar], verbose=0)\n\nn_epocas = len(hist.history[\"loss\"])\nmejor = int(np.argmin(hist.history[\"val_loss\"])) + 1\nprint(\"Épocas entrenadas:\", n_epocas, \"· mejor época según la validación:\", mejor)\nprint(f\"Error al final (entrenamiento): {hist.history['loss'][-1]:.4f}\")\nprint(f\"Error al final (validación):    {hist.history['val_loss'][-1]:.4f}\")\n\nplt.figure(figsize=(7, 4))\nplt.plot(hist.history[\"loss\"], label=\"entrenamiento\")\nplt.plot(hist.history[\"val_loss\"], label=\"validación\")\nplt.axvline(mejor - 1, color=\"gray\", linestyle=\":\", label=\"mejor época\")\nplt.yscale(\"log\"); plt.xlabel(\"Época\"); plt.ylabel(\"Error (escala log)\")\nplt.title(\"Curva de aprendizaje\"); plt.legend(); plt.show()\n\npred_c = red_c.predict(X_prueba_e, verbose=0).ravel() * desv_y + media_y\nresultados[\"Red (64,32) con parada temprana\"] = evaluar(pred_c)\nr2, rmse, mae = resultados[\"Red (64,32) con parada temprana\"]\nprint(f\"Red (64,32) con parada temprana:  R² = {r2:.3f} · RMSE = {rmse:.2f} MW · MAE = {mae:.2f} MW\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "validation_split=0.15",
+         "Aparta el 15 % del entrenamiento para vigilar."
+        ],
+        [
+         "EarlyStopping(patience=15)",
+         "Para si la validación no mejora en 15 épocas."
+        ],
+        [
+         "restore_best_weights=True",
+         "Se queda con los pesos de la mejor época."
+        ],
+        [
+         "hist.history[\"val_loss\"]",
+         "El error de validación de cada época."
+        ],
+        [
+         "plt.yscale(\"log\")",
+         "Escala logarítmica: así se ve cómo baja un error muy grande al principio."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
+        "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Épocas entrenadas: 254 · mejor época según la validación: 239\nError al final (entrenamiento): 0.0449\nError al final (validación):    0.0494\nRed (64,32) con parada temprana:  R² = 0.950 · RMSE = 3.82 MW · MAE = 2.91 MW"
+      },
+      {
+       "t": "img",
+       "archivo": "curva-aprendizaje.png",
+       "x": "Salida real de plt.plot(): curva de aprendizaje."
+      },
+      {
+       "t": "leer",
+       "ver": "La curva",
+       "leer": "Mira si las dos líneas bajan juntas y dónde se estanca la de validación.",
+       "dice": "Las dos curvas son casi paralelas y muy cercanas: la red generaliza bien y no sobreajusta.",
+       "ojo": "Una validación que sube mientras el entrenamiento baja indicaría sobreajuste."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Épocas entrenadas",
+         "254"
+        ],
+        [
+         "Mejor época",
+         "239"
+        ],
+        [
+         "Error de entrenamiento",
+         "0,0449"
+        ],
+        [
+         "Error de validación",
+         "0,0494"
+        ],
+        [
+         "Red (64,32) en prueba",
+         "R² 0,950 · RMSE 3,82 · MAE 2,91"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Para qué sirve la parada temprana?",
+      "ok": "Para parar cuando la validación deja de mejorar",
+      "mal": [
+       "Para escalar",
+       "Para quitar atípicos",
+       "Para acelerar la prueba"
+      ],
+      "exp": "Evita entrenar de más."
+     },
+     {
+      "q": "¿Cuál fue la mejor época?",
+      "ok": "La 239",
+      "mal": [
+       "La 15",
+       "La 254",
+       "La 1"
+      ],
+      "exp": "La validación dejó de mejorar ahí."
+     },
+     {
+      "q": "¿Cuántas épocas entrenó antes de parar?",
+      "ok": "254",
+      "mal": [
+       "500",
+       "15",
+       "100"
+      ],
+      "exp": "Sobre un máximo de 500."
+     },
+     {
+      "q": "¿Qué RMSE da esta red en prueba?",
+      "ok": "3,82 MW",
+      "mal": [
+       "4,00 MW",
+       "3,23 MW",
+       "5,34 MW"
+      ],
+      "exp": "R² de 0,950."
+     },
+     {
+      "q": "¿Qué es el sobreajuste?",
+      "ok": "Que la red memoriza el entrenamiento y falla con datos nuevos",
+      "mal": [
+       "Que la red es pequeña",
+       "Que no hay validación",
+       "Que los datos están sin escalar"
+      ],
+      "exp": "Se ve cuando la validación empeora."
+     },
+     {
+      "q": "¿Qué significa patience=15?",
+      "ok": "Esperar 15 épocas sin mejora antes de parar",
+      "mal": [
+       "Entrenar 15 épocas",
+       "Usar 15 neuronas",
+       "Parar tras 15 segundos"
+      ],
+      "exp": "Evita parar por una fluctuación."
+     },
+     {
+      "q": "¿Qué hace restore_best_weights?",
+      "ok": "Recupera los pesos de la mejor época",
+      "mal": [
+       "Reinicia la red",
+       "Escala los pesos",
+       "Borra la validación"
+      ],
+      "exp": "No te quedas con los del final."
+     },
+     {
+      "q": "¿Por qué usamos escala logarítmica?",
+      "ok": "Porque el error al principio es enorme y luego muy pequeño",
+      "mal": [
+       "Por estética",
+       "Porque Keras lo exige",
+       "Para ahorrar memoria"
+      ],
+      "exp": "Si no, se vería una línea pegada al fondo."
+     },
+     {
+      "q": "¿Qué indica una validación que sube mientras el entrenamiento baja?",
+      "ok": "Sobreajuste",
+      "mal": [
+       "Buen aprendizaje",
+       "Datos sin escalar",
+       "Un error de código"
+      ],
+      "exp": "La red memoriza."
+     },
+     {
+      "q": "¿Se usó la prueba para decidir cuándo parar?",
+      "ok": "No: se usó la validación",
+      "mal": [
+       "Sí",
+       "A veces",
+       "Solo al final"
+      ],
+      "exp": "La prueba sigue siendo un examen justo."
+     },
+     {
+      "q": "¿Qué error tiene la validación al final?",
+      "ok": "0,0494 (en escala de la salida)",
+      "mal": [
+       "0,0449",
+       "4,50",
+       "17,03"
+      ],
+      "exp": "Muy cercano al del entrenamiento."
+     },
+     {
+      "q": "¿Qué dice que las curvas sean casi paralelas?",
+      "ok": "Que la red generaliza bien",
+      "mal": [
+       "Que memoriza",
+       "Que no aprende",
+       "Que faltan datos"
+      ],
+      "exp": "No hay hueco grande entre las dos."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Tamaño de la red y diagnóstico de errores",
+   "fuente": "Cuaderno de Colab · Red neuronal para la potencia de la central (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "¿Hace falta una red grande? Probamos tres tamaños y miramos dónde se equivoca la mejor.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar tres redes (4; 16 y 8; 64 y 32 neuronas) con el mismo método y comparar sus errores."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle sobre los tamaños, con datos escalados y parada temprana; y el error de la mejor sobre la prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Más neuronas no siempre significa más precisión. Hay que medir cuánto compensa."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Elegir el tamaño razonable y saber en qué casos falla la red."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Red",
+        "Parámetros",
+        "RMSE (MW)"
+       ],
+       "filas": [
+        [
+         "Pequeña (4)",
+         "25",
+         "4,22"
+        ],
+        [
+         "Mediana (16,8)",
+         "225",
+         "3,88"
+        ],
+        [
+         "Grande (64,32)",
+         "2.433",
+         "3,82"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Mayor error absoluto",
+       "x": "El mayor error absoluto es 29,1 MW. Es el peor caso de 1.914: conviene saber que existe aunque la media sea pequeña."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Cuánto importa el tamaño de la red? Probamos tres, con parada temprana y datos escalados\ntamanos = {\"Pequeña (4)\": (4,), \"Mediana (16,8)\": (16, 8), \"Grande (64,32)\": (64, 32)}\nfilas = []\nfor nombre, capas in tamanos.items():\n    keras.utils.set_random_seed(0)\n    red = construir(capas)\n    h = red.fit(X_ent_e, y_ent_e.values, epochs=500, batch_size=64, validation_split=0.15,\n                callbacks=[keras.callbacks.EarlyStopping(patience=15, restore_best_weights=True)], verbose=0)\n    p = red.predict(X_prueba_e, verbose=0).ravel() * desv_y + media_y\n    r2, rmse, mae = evaluar(p)\n    filas.append((nombre, red.count_params(), len(h.history[\"loss\"]), r2, rmse, mae))\n\nprint(f\"{'Red':<16}{'Parámetros':>11}{'Épocas':>8}{'R²':>8}{'RMSE':>8}{'MAE':>8}\")\nfor nombre, par, ep, r2, rmse, mae in filas:\n    print(f\"{nombre:<16}{par:>11}{ep:>8}{r2:>8.3f}{rmse:>8.2f}{mae:>8.2f}\")\n\n# Diagnóstico de la mejor red: ¿dónde se equivoca?\nerror = y_prueba.values - pred_c            # error = real - predicho\nprint()\nprint(f\"Error medio con signo: {error.mean():+.2f} MW\")\nprint(f\"Mayor error absoluto:  {np.abs(error).max():.1f} MW\")\nprint(f\"Predicciones a menos de 5 MW del real: {(np.abs(error) < 5).mean() * 100:.1f} %\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "tamanos = {...}",
+         "Un diccionario con tres arquitecturas."
+        ],
+        [
+         "red.count_params()",
+         "Cuenta los parámetros de la red."
+        ],
+        [
+         "error = y_prueba - pred_c",
+         "Error = real − predicho."
+        ],
+        [
+         "np.abs(error).max()",
+         "El mayor error absoluto."
+        ],
+        [
+         "(np.abs(error) < 5).mean()",
+         "Porcentaje de predicciones a menos de 5 MW."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
+        "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Red              Parámetros  Épocas      R²    RMSE     MAE\nPequeña (4)              25     166   0.939    4.22    3.31\nMediana (16,8)          225     323   0.948    3.88    2.98\nGrande (64,32)         2433     254   0.950    3.82    2.91\n\nError medio con signo: -0.13 MW\nMayor error absoluto:  29.1 MW\nPredicciones a menos de 5 MW del real: 83.3 %"
+      },
+      {
+       "t": "img",
+       "archivo": "real-predicho.png",
+       "x": "Salida real de plt.scatter(): potencia real frente a predicha."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de tamaños",
+       "leer": "Compara el RMSE entre 25 y 2.433 parámetros: 4,22 y 3,82.",
+       "dice": "Multiplicar por casi cien el tamaño solo mejora 0,4 MW. Con estos datos, una red pequeña ya aprende casi todo.",
+       "ojo": "El Random Forest (3,23) sigue por delante de todas."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Pequeña (4)",
+         "25 parámetros · RMSE 4,22"
+        ],
+        [
+         "Mediana (16,8)",
+         "225 parámetros · RMSE 3,88"
+        ],
+        [
+         "Grande (64,32)",
+         "2.433 parámetros · RMSE 3,82"
+        ],
+        [
+         "Error medio con signo",
+         "−0,13 MW"
+        ],
+        [
+         "Mayor error absoluto",
+         "29,1 MW"
+        ],
+        [
+         "A menos de 5 MW",
+         "83,3 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos parámetros tiene la red pequeña?",
+      "ok": "25",
+      "mal": [
+       "225",
+       "2.433",
+       "4"
+      ],
+      "exp": "4×4 + 4 + 4 + 1."
+     },
+     {
+      "q": "¿Cuántos parámetros tiene la grande?",
+      "ok": "2.433",
+      "mal": [
+       "225",
+       "25",
+       "1.000"
+      ],
+      "exp": "Casi cien veces la pequeña."
+     },
+     {
+      "q": "¿Qué RMSE da la red mediana?",
+      "ok": "3,88 MW",
+      "mal": [
+       "4,22 MW",
+       "3,82 MW",
+       "3,23 MW"
+      ],
+      "exp": "R² de 0,948."
+     },
+     {
+      "q": "¿Cuánto mejora la grande respecto a la pequeña?",
+      "ok": "Unos 0,4 MW de RMSE",
+      "mal": [
+       "Unos 10 MW",
+       "Nada",
+       "Unos 5 MW"
+      ],
+      "exp": "4,22 frente a 3,82."
+     },
+     {
+      "q": "¿Qué enseña esa comparación?",
+      "ok": "Que más tamaño ayuda poco con estos datos",
+      "mal": [
+       "Que más tamaño siempre ayuda",
+       "Que las redes pequeñas fallan",
+       "Que no hay que usar redes"
+      ],
+      "exp": "Rendimientos decrecientes."
+     },
+     {
+      "q": "¿Qué mide el error medio con signo?",
+      "ok": "Si el modelo se pasa o se queda corto de media",
+      "mal": [
+       "El peor error",
+       "El R²",
+       "La varianza"
+      ],
+      "exp": "Aquí: −0,13 MW, casi cero."
+     },
+     {
+      "q": "¿Cuál es el mayor error absoluto?",
+      "ok": "29,1 MW",
+      "mal": [
+       "0,13 MW",
+       "5 MW",
+       "83,3 MW"
+      ],
+      "exp": "Un caso raro entre 1.914."
+     },
+     {
+      "q": "¿Qué porcentaje de predicciones queda a menos de 5 MW?",
+      "ok": "El 83,3 %",
+      "mal": [
+       "El 50 %",
+       "El 99 %",
+       "El 12 %"
+      ],
+      "exp": "Casi cinco de cada seis."
+     },
+     {
+      "q": "¿Cómo se calcula el error en este cuaderno?",
+      "ok": "Real − predicho",
+      "mal": [
+       "Predicho − real",
+       "Real × predicho",
+       "Real / predicho"
+      ],
+      "exp": "Un error negativo significa que la red se pasó."
+     },
+     {
+      "q": "¿Qué debería verse en el gráfico real frente a predicho si fuera perfecto?",
+      "ok": "Todos los puntos sobre la diagonal",
+      "mal": [
+       "Una nube redonda",
+       "Una línea horizontal",
+       "Puntos dispersos"
+      ],
+      "exp": "Predicho igual a real."
+     },
+     {
+      "q": "¿Supera la mejor red al Random Forest?",
+      "ok": "No: 3,82 frente a 3,23",
+      "mal": [
+       "Sí",
+       "Empatan",
+       "Solo en MAE"
+      ],
+      "exp": "El bosque sigue ganando."
+     },
+     {
+      "q": "¿Por qué usamos parada temprana en cada tamaño?",
+      "ok": "Para que cada red entrene lo justo",
+      "mal": [
+       "Para que tarde más",
+       "Para escalar",
+       "Porque es obligatorio"
+      ],
+      "exp": "Comparación más justa."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
+   "fuente": "Cuaderno de Colab · Red neuronal para la potencia de la central (UCI nº 294, Combined Cycle Power Plant)",
+   "intro": "Ponemos todos los modelos en una tabla, predecimos un caso nuevo y escribimos las conclusiones con cifras reales.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Comparar todos los modelos ordenados por error y predecir una situación nueva."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Ordenamos el diccionario de resultados por RMSE y escalamos el caso nuevo con las reglas del entrenamiento."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un resultado solo se entiende comparado. La conclusión honesta es lo que cuenta."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuándo usar una red y cuándo un modelo más sencillo."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué puede hacer",
+       "x": "Predecir la potencia con un error medio de unos 2,9 MW (frente a 17 MW de la media): el 83,3 % de las predicciones queda a menos de 5 MW del valor real. Supera a la regresión lineal (3,82 frente a 4,50 de RMSE)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué no puede hacer",
+       "x": "No supera al Random Forest (3,23 de RMSE). No explica por qué: una red es una caja difícil de leer. No se ha comprobado fuera de esta central ni de estos años."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Límites y cuándo no fiarse",
+       "x": "Con valores fuera del rango de entrenamiento (temperatura de 1,8 a 37,1 °C) la red puede equivocarse mucho. El peor error fue de 29,1 MW. Cada entrenamiento da cifras ligeramente distintas si cambias la semilla."
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Nivel",
+        "Ejercicio",
+        "Técnica",
+        "Cómo saber si mejoró"
+       ],
+       "filas": [
+        [
+         "Fácil",
+         "Cambiar la semilla y repetir tres veces",
+         "keras.utils.set_random_seed",
+         "Mira cuánto varía el RMSE"
+        ],
+        [
+         "Fácil",
+         "Probar otro tamaño: (8,4) o (32,16)",
+         "Cambiar el argumento de construir()",
+         "RMSE en prueba frente a 3,82"
+        ],
+        [
+         "Medio",
+         "Cambiar paciencia (5 o 30) y ver las épocas",
+         "EarlyStopping(patience=...)",
+         "Épocas entrenadas y RMSE"
+        ],
+        [
+         "Medio",
+         "Probar otra activación (tanh)",
+         "activation=\"tanh\"",
+         "RMSE en prueba"
+        ],
+        [
+         "Difícil",
+         "Añadir regularización o dropout",
+         "keras.layers.Dropout",
+         "Distancia entre entrenamiento y validación"
+        ],
+        [
+         "Difícil",
+         "Comparar con Gradient Boosting",
+         "GradientBoostingRegressor",
+         "RMSE frente a 3,23 del bosque"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Cuidado con las conclusiones falsas",
+       "x": "Evita frases como «la red es mejor que los modelos clásicos». Con estos datos y esta validación, la red mejora a la regresión lineal pero no al Random Forest."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Comparación final, ordenada por error (RMSE, menor es mejor)\nprint(f\"{'Modelo':<36}{'R²':>7}{'RMSE':>8}{'MAE':>8}\")\nfor nombre, (r2, rmse, mae) in sorted(resultados.items(), key=lambda t: t[1][1]):\n    print(f\"{nombre:<36}{r2:>7.3f}{rmse:>8.2f}{mae:>8.2f}\")\nprint(f\"{'Predecir siempre la media':<36}{'':>7}{rmse_media:>8.2f}\")\n\n# Predicción de un caso nuevo: SE ESCALA con las reglas del entrenamiento y se devuelve a MW\ncaso = pd.DataFrame([[20.0, 50.0, 1013.0, 60.0]], columns=X.columns)\np_red = red_c.predict(esc_x.transform(caso), verbose=0).ravel()[0] * desv_y + media_y\np_lin = lineal.predict(caso)[0]\nprint()\nprint(f\"Caso nuevo (20 °C, vacío 50, 1013 mbar, 60 %): red {p_red:.1f} MW · lineal {p_lin:.1f} MW\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "sorted(resultados.items(), key=...)",
+         "Ordena los modelos de menor a mayor RMSE."
+        ],
+        [
+         "esc_x.transform(caso)",
+         "Escala el caso nuevo con las reglas del entrenamiento."
+        ],
+        [
+         "... * desv_y + media_y",
+         "Devuelve la predicción a MW."
+        ],
+        [
+         "lineal.predict(caso)",
+         "La misma predicción con la regresión lineal, para comparar."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
+        "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                                   R²    RMSE     MAE\nRandom Forest                         0.964    3.23    2.31\nRed (64,32) con parada temprana       0.950    3.82    2.91\nRed, entradas y salida escaladas      0.945    4.00    3.07\nRed, entradas escaladas               0.936    4.31    3.41\nRegresión lineal                      0.930    4.50    3.60\nRed sin escalar                       0.902    5.34    4.34\nPredecir siempre la media                     17.03\n\nCaso nuevo (20 °C, vacío 50, 1013 mbar, 60 %): red 450.7 MW · lineal 456.8 MW"
+      },
+      {
+       "t": "img",
+       "archivo": "comparacion.png",
+       "x": "Salida real de plt.barh(): RMSE de cada modelo."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla ordenada",
+       "leer": "Mira quién queda arriba: el Random Forest, luego la mejor red, luego la lineal.",
+       "dice": "Una red bien preparada supera a la regresión lineal, pero con 4 variables no gana a un bosque de árboles.",
+       "ojo": "Las dos predicciones del caso nuevo difieren 6 MW: la red no es una verdad, es una estimación."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Random Forest",
+         "RMSE 3,23"
+        ],
+        [
+         "Red (64,32) con parada temprana",
+         "RMSE 3,82"
+        ],
+        [
+         "Red entradas y salida escaladas",
+         "RMSE 4,00"
+        ],
+        [
+         "Regresión lineal",
+         "RMSE 4,50"
+        ],
+        [
+         "Red sin escalar",
+         "RMSE 5,34"
+        ],
+        [
+         "Caso nuevo",
+         "red 450,7 MW · lineal 456,8 MW"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo queda primero?",
+      "ok": "El Random Forest",
+      "mal": [
+       "La red (64,32)",
+       "La regresión lineal",
+       "La media"
+      ],
+      "exp": "RMSE de 3,23 MW."
+     },
+     {
+      "q": "¿Supera la mejor red a la regresión lineal?",
+      "ok": "Sí: 3,82 frente a 4,50",
+      "mal": [
+       "No",
+       "Empatan",
+       "Solo en MAE"
+      ],
+      "exp": "Gracias a escalar y parar a tiempo."
+     },
+     {
+      "q": "¿Supera la mejor red al Random Forest?",
+      "ok": "No: 3,82 frente a 3,23",
+      "mal": [
+       "Sí",
+       "Empatan",
+       "Solo en R²"
+      ],
+      "exp": "El bosque gana con estos datos."
+     },
+     {
+      "q": "¿Qué lección deja el proyecto?",
+      "ok": "Una red bien preparada mejora a la lineal, pero no gana por serlo",
+      "mal": [
+       "Las redes siempre ganan",
+       "Las redes no sirven",
+       "El bosque es siempre peor"
+      ],
+      "exp": "Con 4 variables y 9.568 filas."
+     },
+     {
+      "q": "¿Qué hace falta para predecir un caso nuevo con la red?",
+      "ok": "Escalarlo con las reglas del entrenamiento y devolver la salida a MW",
+      "mal": [
+       "Nada",
+       "Entrenar de nuevo",
+       "Quitar la humedad"
+      ],
+      "exp": "Si no, la predicción no tiene sentido."
+     },
+     {
+      "q": "¿Qué porcentaje de predicciones queda a menos de 5 MW?",
+      "ok": "El 83,3 %",
+      "mal": [
+       "El 50 %",
+       "El 99 %",
+       "El 20 %"
+      ],
+      "exp": "Para la red (64,32)."
+     },
+     {
+      "q": "¿Cuál es el mayor error absoluto?",
+      "ok": "29,1 MW",
+      "mal": [
+       "5 MW",
+       "0,13 MW",
+       "83 MW"
+      ],
+      "exp": "Un caso entre 1.914."
+     },
+     {
+      "q": "¿Cuándo no fiarse de la red?",
+      "ok": "Con valores fuera del rango de entrenamiento",
+      "mal": [
+       "Nunca",
+       "Siempre",
+       "Solo con temperatura baja"
+      ],
+      "exp": "La red extrapola mal."
+     },
+     {
+      "q": "¿Qué ventaja tiene la regresión lineal sobre la red?",
+      "ok": "Se puede leer e interpretar",
+      "mal": [
+       "Es más precisa",
+       "Es más lenta",
+       "Necesita escalar"
+      ],
+      "exp": "Cada coeficiente se lee."
+     },
+     {
+      "q": "¿Qué frase evitarías en las conclusiones?",
+      "ok": "«La red es mejor que los modelos clásicos»",
+      "mal": [
+       "«La red mejora a la lineal»",
+       "«El bosque gana a la red»",
+       "«Depende de los datos»"
+      ],
+      "exp": "No lo dicen estos datos."
+     },
+     {
+      "q": "¿Qué mide el R²?",
+      "ok": "Qué parte de la variación explica el modelo",
+      "mal": [
+       "El error medio en MW",
+       "El número de épocas",
+       "El tamaño"
+      ],
+      "exp": "Para la red (64,32), 0,950."
+     },
+     {
+      "q": "¿Qué ejercicio aumenta la fiabilidad de las cifras?",
+      "ok": "Repetir con varias semillas",
+      "mal": [
+       "Subir el batch_size",
+       "Quitar la validación",
+       "Escalar solo la salida"
+      ],
+      "exp": "Ves cuánto varía el resultado."
+     }
+    ]
+   }
+  }
  }
 }
