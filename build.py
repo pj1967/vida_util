@@ -4083,7 +4083,10 @@ class Sitio:
                 cab = "".join(f"<th>{esc(c)}</th>" for c in b.get("cab", []))
                 filas = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in f) + "</tr>" for f in b.get("filas", []))
                 pie = b.get("pie")
-                tf = ("<tfoot><tr>" + "".join(f"<td>{esc(c)}</td>" for c in pie) + "</tr></tfoot>") if pie else ""
+                if isinstance(pie, str):
+                    tf = f'<tfoot><tr><td colspan="{max(1, len(b.get("cab", [])))}">{esc(pie)}</td></tr></tfoot>' if pie else ""
+                else:
+                    tf = ("<tfoot><tr>" + "".join(f"<td>{esc(c)}</td>" for c in pie) + "</tr></tfoot>") if pie else ""
                 out.append(f'<div class="tabla-scroll"><table class="tabla-libro"><thead><tr>{cab}</tr></thead>'
                            f'<tbody>{filas}</tbody>{tf}</table></div>')
                 if b.get("nota"):

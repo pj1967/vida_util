@@ -112,6 +112,7 @@ class Paper:
                 titulo = b.get("titulo") or self.ultimo_h or self.sec_actual
                 out.append(f'<p class="tcap">{esc(titulo)}</p>' + _tabla(b)); self.ultimo_h = ""
                 if b.get("nota"): out.append(f'<p class="pie">{esc(b["nota"])}</p>')
+                if isinstance(b.get("pie"), str) and b["pie"]: out.append(f'<p class="pie">{esc(b["pie"])}</p>')
             elif t == "img":
                 nombre = b.get("archivo", ""); origen = self.raiz / f"img--{self.pid}--{nombre}"
                 if origen.is_file():

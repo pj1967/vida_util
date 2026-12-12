@@ -1106,9 +1106,9 @@
           ]
         },
         {
-          "titulo": "Contar el resultado en cinco frases",
+          "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
           "que": "Explicar el resultado a otra persona.",
-          "como": "El cuaderno rellena una plantilla de cinco frases: pregunta, datos, resultado, limitaciones y conclusión.",
+          "como": "El cuaderno calcula, con los datos, lo que el modelo hace, lo que no hace y sus límites.",
           "porque": "Saber contar un resultado es tan importante como calcularlo.",
           "para": "Tener un texto listo para un informe o para la web.",
           "ayuda": [
@@ -1474,9 +1474,9 @@
           ]
         },
         {
-          "titulo": "Contar el resultado en cinco frases",
-          "que": "Resumir el proyecto con una plantilla de cinco frases.",
-          "como": "Pregunta, datos, resultado, limitaciones y conclusión, con tus números.",
+          "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
+          "que": "Escribir las conclusiones del proyecto.",
+          "como": "Cifras calculadas con tus datos: qué hace, qué no hace y sus límites.",
           "porque": "Saber contar un resultado, también uno modesto, es parte del trabajo.",
           "para": "Copiar el texto en tu informe o en la web.",
           "ayuda": [
@@ -1698,9 +1698,9 @@
           "para": "Detectar límites del modelo y casos a revisar."
         },
         {
-          "titulo": "Predecir un caso nuevo y contar el resultado en cinco frases",
-          "que": "Predecir un caso con su rango del 95 % y resumir el proyecto en cinco frases.",
-          "como": "Intervalo de predicción con statsmodels y plantilla de cinco frases.",
+          "titulo": "Predecir un caso nuevo y escribir las conclusiones",
+          "que": "Predecir un caso con su rango del 95 % y escribir las conclusiones del proyecto.",
+          "como": "Intervalo de predicción con statsmodels y conclusiones.",
           "porque": "Una predicción sin rango da falsa precisión.",
           "para": "Tener un texto listo para el informe o la web."
         }
@@ -1920,9 +1920,9 @@
           "para": "Saber cuánto fiarse del cruce estimado."
         },
         {
-          "titulo": "Resumen del proyecto en cinco frases",
-          "que": "Resumir el proyecto en cinco frases.",
-          "como": "Plantilla con f-strings.",
+          "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
+          "que": "Escribir las conclusiones del proyecto.",
+          "como": "Cifras calculadas con f-strings.",
           "porque": "Saber contar un resultado con sus límites.",
           "para": "Tener un texto listo para informe o web."
         }
@@ -2145,8 +2145,8 @@
           "para": "Detectar festivos autonómicos, Navidad y Semana Santa."
         },
         {
-          "titulo": "Predecir un día y contar el resultado en cinco frases",
-          "que": "Predecir un día con rango y resumir en cinco frases.",
+          "titulo": "Predecir un día y escribir las conclusiones",
+          "que": "Predecir un día con rango y escribir las conclusiones.",
           "como": "Fila del día y percentiles de los errores.",
           "porque": "Una predicción sin rango da falsa precisión.",
           "para": "Texto listo para el informe."
@@ -2368,8 +2368,8 @@
           "para": "Saber qué medir con cuidado y dónde fiarse menos."
         },
         {
-          "titulo": "Predecir un caso nuevo y contar el resultado en cinco frases",
-          "que": "Predecir un caso con rango y resumir el proyecto en cinco frases.",
+          "titulo": "Predecir un caso nuevo y escribir las conclusiones",
+          "que": "Predecir un caso con rango y escribir las conclusiones del proyecto.",
           "como": "El bosque predice; el rango sale de sus errores en prueba.",
           "porque": "Una predicción sin rango da falsa precisión.",
           "para": "Tener un texto listo para informe o web."
@@ -2535,8 +2535,8 @@
           "para": "Descubrir que la ventana de 30 ciclos baja el error a 16,5."
         },
         {
-          "titulo": "Predecir un motor y contar el resultado en cinco frases",
-          "que": "Predecir un motor con margen y resumir en cinco frases.",
+          "titulo": "Predecir un motor y escribir las conclusiones",
+          "que": "Predecir un motor con margen y escribir las conclusiones.",
           "como": "Predicción del bosque, margen de ±2 RMSE y plantilla con f-strings.",
           "porque": "Una predicción sin margen da falsa precisión.",
           "para": "Tener un texto listo para el informe."
@@ -2813,8 +2813,8 @@
           "para": "Detectar un sesgo creciente por deriva."
         },
         {
-          "titulo": "Predecir un caso y contar el resultado en cinco frases",
-          "que": "Predecir un caso con rango y resumir en cinco frases.",
+          "titulo": "Predecir un caso y escribir las conclusiones",
+          "que": "Predecir un caso con rango y escribir las conclusiones.",
           "como": "Predicción y percentiles de los errores de 2015.",
           "porque": "Una predicción sin rango da falsa precisión.",
           "para": "Texto listo para el informe."
@@ -3020,8 +3020,8 @@
           "para": "Acierto medio del 94 %, entre el 80 % y el 100 %."
         },
         {
-          "titulo": "Clasificar una flor nueva y resumir en cinco frases",
-          "que": "Clasificar una flor nueva y resumir en cinco frases.",
+          "titulo": "Clasificar una flor nueva y escribir las conclusiones",
+          "que": "Clasificar una flor nueva y escribir las conclusiones.",
           "como": "predict y predict_proba con el modelo final.",
           "porque": "Un resultado útil indica también su confianza.",
           "para": "Texto listo para el informe."
@@ -3227,8 +3227,8 @@
           "para": "El bosque gana en 100 de 100; los tintos se detectan peor."
         },
         {
-          "titulo": "Un vino nuevo y resumen en cinco frases",
-          "que": "Clasificar un vino nuevo y resumir en cinco frases.",
+          "titulo": "Clasificar un vino nuevo y escribir las conclusiones",
+          "que": "Clasificar un vino nuevo y escribir las conclusiones.",
           "como": "predict_proba y umbral elegido.",
           "porque": "Una predicción útil indica su probabilidad.",
           "para": "Texto listo para el informe."
@@ -3435,9 +3435,9 @@
           "para": "99,9 % al azar frente a 99,1 % por configuraciones."
         },
         {
-          "titulo": "Un ciclo nuevo y resumen en cinco frases",
-          "que": "Clasificar un ciclo y resumir en cinco frases.",
-          "como": "predict con el árbol y resumen.",
+          "titulo": "Clasificar un ciclo nuevo y escribir las conclusiones",
+          "que": "Clasificar un ciclo y escribir las conclusiones.",
+          "como": "predict con el árbol y conclusiones.",
           "porque": "Un buen informe dice qué se midió y qué falta.",
           "para": "Texto listo para el informe."
         }
@@ -3644,8 +3644,8 @@
           "para": "Estables 77,0 % frente a 72,1 %; con todas las configuraciones 81,3 %."
         },
         {
-          "titulo": "Diagnóstico de un ciclo nuevo y resumen en cinco frases",
-          "que": "Diagnosticar un ciclo y resumir en cinco frases.",
+          "titulo": "Diagnosticar un ciclo nuevo y escribir las conclusiones",
+          "que": "Diagnosticar un ciclo y escribir las conclusiones.",
           "como": "predict_proba con un Random Forest por componente.",
           "porque": "Un informe honesto cuenta lo que funciona y lo que no.",
           "para": "Texto listo para el informe."
@@ -3852,8 +3852,8 @@
           "para": "AP 0,92 (0,85 a 0,96); los aleatorios no se detectan."
         },
         {
-          "titulo": "Una máquina nueva y resumen en cinco frases",
-          "que": "Puntuar una máquina nueva y resumir en cinco frases.",
+          "titulo": "Puntuar una máquina nueva y escribir las conclusiones",
+          "que": "Puntuar una máquina nueva y escribir las conclusiones.",
           "como": "predict_proba con el mejor modelo.",
           "porque": "Un informe honesto cuenta lo que funciona, lo que no y lo que falta.",
           "para": "Probabilidad de fallo 64 % para la máquina de ejemplo."
@@ -4061,8 +4061,8 @@
           "para": "77,5 % al azar frente a 71,4 % por grupos."
         },
         {
-          "titulo": "Una plancha nueva y resumen en cinco frases",
-          "que": "Clasificar una plancha nueva y resumir en cinco frases.",
+          "titulo": "Clasificar una plancha nueva y escribir las conclusiones",
+          "que": "Clasificar una plancha nueva y escribir las conclusiones.",
           "como": "predict_proba con el Random Forest con pesos.",
           "porque": "La probabilidad dice cuándo fiarse del modelo.",
           "para": "52 % para otros_fallos: revisión humana."
@@ -4270,7 +4270,7 @@
           "para": "76 % con 3 personas, 90,5 % con 21; el acelerómetro aporta más."
         },
         {
-          "titulo": "Una ventana nueva, intervalo y resumen en cinco frases",
+          "titulo": "Clasificar una ventana nueva, dar su intervalo y escribir las conclusiones",
           "que": "Poner margen de error y puntuar una ventana nueva.",
           "como": "Remuestreo de personas y predict_proba.",
           "porque": "Las ventanas de una persona no son independientes.",
@@ -4482,8 +4482,8 @@
           "para": "99,5 % al azar frente a 91,5 % por archivos; tipo con defecto nuevo 31 % a 33 %."
         },
         {
-          "titulo": "Un ejemplo concreto y resumen en cinco frases",
-          "que": "Ver un ejemplo y escribir el resumen.",
+          "titulo": "Ver un ejemplo concreto y escribir las conclusiones",
+          "que": "Ver un ejemplo y escribir las conclusiones.",
           "como": "score_samples y el umbral.",
           "porque": "Cerrar con los límites.",
           "para": "Ventana sana 0,555; fallo más difícil 0,646; umbral 0,629."
@@ -4690,9 +4690,9 @@
           "para": "AUC 0,72 al azar frente a 0,62 por fechas; IC 0,49 a 0,75; 12 de 26 fallos en el 20 %."
         },
         {
-          "titulo": "Un lote nuevo y resumen en cinco frases",
-          "que": "Puntuar un lote y resumir en cinco frases.",
-          "como": "predict_proba y resumen.",
+          "titulo": "Puntuar un lote nuevo y escribir las conclusiones",
+          "que": "Puntuar un lote y escribir las conclusiones.",
+          "como": "predict_proba y conclusiones.",
           "porque": "Un informe honesto cuenta lo que se encontró y lo que no.",
           "para": "Texto listo para el informe."
         }

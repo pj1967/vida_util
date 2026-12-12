@@ -115,3 +115,9 @@ Se abren solo con fundamentos, ruta y al menos un proyecto útil.
 - Incluye todos los gráficos de diagnóstico (desplegables abiertos). Los gráficos interactivos solo aportan su «qué nos dice aquí». El código no va en el cuerpo (está en el cuaderno).
 - Limitaciones de Chromium: sin índice con números de página ni notas al pie reales (se usa una sección final de notas y referencias).
 - Decisión: ningún gráfico se quita; en la web van en desplegables (Medio y Avanzado) y en Colab están todos, por niveles.
+
+## 12-12-2026 · Paso 10 = informe final en los 18 proyectos de regresión y clasificación
+- El paso 10 ya no es «resumen en cinco frases»: calcula con los datos qué puede hacer el modelo, qué no, límites y cuándo no fiarse, y propone ejercicios por nivel (técnica + cómo saber si mejoró).
+- Scripts: `p3/informe10.py` (plantillas y cálculo), `p3/informe10_txt.py` (textos por proyecto), `p3/informe10_aplica.py` (cuaderno + guía + feeds), `p3/informe10_test.py` (test del paso).
+- Corregido: el pie de tablas (`pie` como texto) se pintaba letra a letra.
+- Pendiente al pulir: redes neuronales básico; misma estructura en el paso 10 de los proyectos nuevos.
