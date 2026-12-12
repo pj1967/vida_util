@@ -121,3 +121,30 @@ Se abren solo con fundamentos, ruta y al menos un proyecto útil.
 - Scripts: `p3/informe10.py` (plantillas y cálculo), `p3/informe10_txt.py` (textos por proyecto), `p3/informe10_aplica.py` (cuaderno + guía + feeds), `p3/informe10_test.py` (test del paso).
 - Corregido: el pie de tablas (`pie` como texto) se pintaba letra a letra.
 - Pendiente al pulir: redes neuronales básico; misma estructura en el paso 10 de los proyectos nuevos.
+
+## 12-12-2026 · Limpieza de datos (para hacer después de las redes neuronales básicas, antes del laboratorio)
+Estructura en tres niveles: (1) todos los proyectos: tabla estándar de calidad de datos en el paso 3 (filas, vacíos, repetidas, imposibles, atípicos IQR, constantes, posible fuga); (2) medios: «qué hacemos con lo que encontramos» (quitar, rellenar, transformar o dejar, con motivo); (3) avanzados: sección propia «Limpieza y preparación» comparando con y sin limpieza en la prueba. Sin paso 11 ni botón automático.
+Cada caso se explica con: qué es, qué pasa si no se hace, para qué, cuándo, cómo y dónde sale en nuestros proyectos:
+- Vacíos (semiconductores: 4,5 %); filas repetidas (central 41, hormigón 25–40, rodamientos 59 ventanas); valores imposibles o códigos centinela (-999); atípicos (IQR; no borrar los físicamente posibles); columnas constantes (semiconductores 116, motor 6); escalas distintas (SVM planchas 49,6 % → 75,1 %; imprescindible en redes neuronales); fuga al limpiar (semiconductores 0,608 frente a 0,492); variable que casi predice la salida (CE en enfriador); orden temporal (demanda, turbina, batería).
+
+### Mediciones reales para la sección de limpieza (12-12-2026, repartos repetidos con distintas semillas)
+- Repetidas (central simple, 51 filas, 300 repartos): R² 0,8991 → 0,8985 al quitarlas; solo el 0,84 % de las filas de prueba tiene copia en el entrenamiento. Hormigón (40): 0,244 → 0,231 (ruido ±0,045). Coche (6): 0,687 → 0,682. Conclusión: aquí casi no cambia; enseñar «comprobar antes de asustarse». Con ventanas solapadas (rodamientos) sí importa: 99,5 % al azar frente a 91,5 % por archivos.
+- Atípicos (central simple, 100 repartos): quitar ~34 filas del entrenamiento no cambia el R² (0,8996 → 0,8996); la pendiente pasa de −2,171 a −2,180.
+- Escalar: regresión lineal igual (0,930); red neuronal 16-8 sin escalar R² 0,910 / MAE 4,06; escalando 0,932 / MAE 3,49 (media de 3 semillas).
+- Decisión: NO quitar duplicados en el flujo principal de los proyectos (cambiaría cifras de 10 pasos, laboratorios y casos del juego por una diferencia menor que el ruido); se muestra como experimento «con y sin» en el paso 3.
+
+### Limpieza de datos creciente (decisión 12-12-2026)
+- Básico: tabla de calidad (vacíos, repetidas, valores imposibles) + un solo experimento «con y sin»; sin escalado salvo en redes. Duplicados y atípicos como ejercicio, no en el flujo principal.
+- Medio: + atípicos con criterio, decidir quitar/rellenar/transformar/dejar, escalado cuando el modelo lo pide, regla de oro (todo lo que aprende de los datos, solo con el entrenamiento).
+- Avanzado: sección propia «Limpieza y preparación» con comparación con y sin limpieza medida en la prueba, fuga al limpiar y orden temporal.
+
+### Redes neuronales · mlp-potencia-central · mediciones reales (12-12-2026)
+Mismo reparto que el proyecto de regresión múltiple (80/20, random_state=42), Keras, Adam, lote 64, media de 3 semillas, prueba de 1.914 filas.
+- Referencias: media RMSE 17,03 MW · lineal R² 0,930, RMSE 4,50, MAE 3,60 · Random Forest R² 0,964, RMSE 3,23, MAE 2,31.
+- Red (16,8), 100 épocas: sin escalar R² 0,906 / RMSE 5,23 / MAE 4,23; escalando las entradas 0,933 / 4,42 / 3,50.
+- Escalando también la salida (potencia): 0,945 / 3,99 / 3,07. Es el mayor salto y el que más enseña.
+- Sin escalar la salida las redes pequeñas fallan: (4) R² -107, (8) -1,79, sin capa oculta -674 (la potencia ronda 450 y la red parte de 0). 10 épocas: R² -51; 30 épocas: 0,23.
+- Tamaño (entradas escaladas, 100 épocas): (16,8) 4,42 · (32,16) 4,30 · (64,32) 4,33 RMSE. 300 épocas (16,8): 4,34.
+- Parada temprana: (16,8) 4,49 en ~149 épocas · (64,32) 4,26 en ~98 · (64,32,16) 4,36 en ~66.
+- Lección: la red bien preparada supera a la lineal pero no al Random Forest (3,99 frente a 3,23). Con 4 variables y 9.568 filas una red no es automáticamente mejor.
+- Pendiente de medir para el cuaderno: (64,32) con salida escalada y parada temprana, y curva de aprendizaje (pérdida de entrenamiento y validación por época).
