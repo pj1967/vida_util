@@ -24,6 +24,9 @@ dentro5 = (err.abs() &lt;= 5).mean() * 100
 dentro10 = (err.abs() &lt;= 10).mean() * 100
 peor = err.abs().max()
 n_dup = int(df.duplicated().sum())
+vistos = set(zip(X_train[&quot;Temperatura&quot;], y_train))                  # parejas (temperatura, potencia) del entrenamiento
+copia = np.array([(t, p) in vistos for t, p in zip(X_test[&quot;Temperatura&quot;], y_test)])   # filas de prueba con copia exacta
+r2_sin = r2_score(y_test[~copia], y_pred[~copia])                  # R² de prueba sin esas filas
 rango_ini, rango_fin = df[&quot;Temperatura&quot;].min(), df[&quot;Temperatura&quot;].max()
 signo = &quot;baja&quot; if pendiente &lt; 0 else &quot;sube&quot;
 
@@ -42,6 +45,9 @@ print(&quot;3. LÍMITES Y CUÁNDO NO FIARSE&quot;)
 print(f&quot;   - Rango de validez: de {rango_ini:.1f} a {rango_fin:.1f} °C. Fuera de ahí la recta extrapola sin garantías.&quot;)
 print(f&quot;   - El peor error visto en la prueba fue de {peor:.0f} MW: hay casos aislados en los que la recta se equivoca mucho.&quot;)
 print(f&quot;   - Hay {n_dup} filas repetidas (con estas dos columnas): una copia puede caer en entrenamiento y otra en prueba.&quot;)
+print(f&quot;   - En este reparto, {int(copia.sum())} filas de prueba tienen una copia exacta en el entrenamiento. Sin ellas el R² de prueba es {r2_sin:.4f} (con ellas, {r2:.4f}): no inflan la nota de forma apreciable.&quot;)
+print(&quot;   - El reparto 80/20 es aleatorio y el conjunto no trae fecha (UCI lo ofrece barajado): no demuestra cómo funcionaría con datos de meses posteriores.&quot;)
+print(&quot;   - El rango del 95 % supone errores normales y de dispersión parecida en todo el rango; en el paso 9 se comprueba con datos de prueba.&quot;)
 print(&quot;   - Si un dato real se sale mucho de la nube de puntos, revisa el sensor antes de fiarte de la predicción.&quot;)
 print()
 print(&quot;4. EJERCICIOS PARA MEJORARLO (elige uno y compara el R² y el MAE de la prueba)&quot;)
@@ -64,6 +70,9 @@ print(&quot;   d) Repetir con validación cruzada y comparar la desviación entr
    - Rango de validez: de 1.8 a 37.1 °C. Fuera de ahí la recta extrapola sin garantías.
    - El peor error visto en la prueba fue de 30 MW: hay casos aislados en los que la recta se equivoca mucho.
    - Hay 51 filas repetidas (con estas dos columnas): una copia puede caer en entrenamiento y otra en prueba.
+   - En este reparto, 18 filas de prueba tienen una copia exacta en el entrenamiento. Sin ellas el R² de prueba es 0.8997 (con ellas, 0.9003): no inflan la nota de forma apreciable.
+   - El reparto 80/20 es aleatorio y el conjunto no trae fecha (UCI lo ofrece barajado): no demuestra cómo funcionaría con datos de meses posteriores.
+   - El rango del 95 % supone errores normales y de dispersión parecida en todo el rango; en el paso 9 se comprueba con datos de prueba.
    - Si un dato real se sale mucho de la nube de puntos, revisa el sensor antes de fiarte de la predicción.
 
 4. EJERCICIOS PARA MEJORARLO (elige uno y compara el R² y el MAE de la prueba)
