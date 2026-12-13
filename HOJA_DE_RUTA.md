@@ -171,3 +171,6 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - Punto 3 (sin fecha): confirmado en la ficha de UCI (datos barajados; 6 años, 2006–2011; CC BY 4.0). Añadido a los límites.
 - Punto 4 (Breusch-Pagan p = 2,65e-11): reproducido. La señal es real pero pequeña (error típico 4,8–5,7 MW según el grupo) y la cobertura real del rango del 95 % en prueba es 95,5 % (94,0–97,7 % por grupo). Añadido al paso 9 con código y salida.
 - Pendiente: la misma comprobación de cobertura en los otros 8 proyectos de regresión.
+
+### potencia-central-regresion-multiple en Colab (13-12-2026)
+- Pasos 5 a 10 coinciden con la guía. Ejercicios del paso 10 verificados con los datos: cuadrático de T baja el RMSE por encima de 30 °C de 5,68 a 4,29 MW (MAE 3,60 a 3,44); Ridge con alpha 1 o 10 no cambia nada (VIF máximo 5,98, colinealidad moderada), con alpha 100 el MAE sube a 3,61. Se corrigió «los coeficientes se estabilizan» (era falso) y «coeficientes no fiables» (exagerado). Script: `p3/audit_fixes3.py`.

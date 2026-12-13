@@ -7,8 +7,8 @@ Qué significa cada columna:
 
 | Proyecto | Cifras de la guía | Colab | Datos desde | Prioridad en Colab |
 |---|---|---|---|---|
-| potencia-central-regresion-simple | Revisadas; correcciones tras revisión externa (Q-Q, cobertura, copias, fecha) | **Sí** (1 ejecución, 13-12) | UCI (ucimlrepo) | hecho; el paso 9 y el 10 nuevos aún sin ejecutar en Colab |
-| potencia-central-regresion-multiple | Revisadas; 1 matiz añadido (orden) | No | UCI (ucimlrepo) | 1 |
+| potencia-central-regresion-simple | Revisadas; correcciones tras revisión externa (Q-Q, cobertura, copias, fecha) | **Sí** (2 ejecuciones, 13-12; pasos 9 y 10 nuevos incluidos, coinciden con la guía) | UCI (ucimlrepo) | hecho |
+| potencia-central-regresion-multiple | Revisadas; 1 matiz añadido (orden) | **Casi** (13-12: pasos 5 a 10 coinciden con la guía; falta el diagnóstico completo) | UCI (ucimlrepo) | falta el diagnóstico |
 | consumo-coche-peso | Revisadas; 1 etiqueta corregida | No | UCI (ucimlrepo) | 1 |
 | hormigon-cemento | Revisadas; 1 frase suavizada | No | UCI (ucimlrepo) | 1 |
 | calidad-vino | Revisadas; comparación F1/AUC comprobada en 30 repartos | No | CSV del repositorio | 2 (usa Random Forest) |
