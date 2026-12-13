@@ -236,7 +236,7 @@ P["10"]=paso("Conclusiones: qué puede hacer, qué no y cómo mejorarlo",FUENTE,
        ("🔧 Cómo","Ordenamos el diccionario de resultados por RMSE y escalamos el caso nuevo con las reglas del entrenamiento."),
        ("💡 Por qué","Un resultado solo se entiende comparado. La conclusión honesta es lo que cuenta."),
        ("✅ Para qué","Saber cuándo usar una red y cuándo un modelo más sencillo.")),
- etq("regla","Qué puede hacer","Predecir la potencia con un error medio de unos 2,9 MW (frente a 17 MW de la media): el 83,3 % de las predicciones queda a menos de 5 MW del valor real. Supera a la regresión lineal (3,82 frente a 4,50 de RMSE)."),
+ etq("regla","Qué puede hacer","Predecir la potencia con un error medio (MAE) de 2,9 MW, frente a 14,8 MW de predecir siempre la media: mejora la línea base un 80 %. El 83,3 % de las predicciones queda a menos de 5 MW del valor real. Supera a la regresión lineal (3,82 frente a 4,50 de RMSE)."),
  etq("atencion","Qué no puede hacer","No supera al Random Forest (3,23 de RMSE). No explica por qué: una red es una caja difícil de leer. No se ha comprobado fuera de esta central ni de estos años."),
  etq("atencion","Límites y cuándo no fiarse","Con valores fuera del rango de entrenamiento (temperatura de 1,8 a 37,1 °C) la red puede equivocarse mucho. El peor error fue de 29,1 MW. Cada entrenamiento da cifras ligeramente distintas si cambias la semilla."),
  tabla(["Nivel","Ejercicio","Técnica","Cómo saber si mejoró"],[
