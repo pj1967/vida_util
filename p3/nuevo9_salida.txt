@@ -1,0 +1,5 @@
+
+Datos de prueba dentro del rango del 95 %: 95.5 %
+Por grupos de temperatura (de frío a calor): 97.7 %, 96.6 %, 94.3 %, 94.0 %, 94.8 %
+Dispersión del error por grupos (MW):        4.9, 4.8, 5.3, 5.7, 4.9
+Prueba de varianza constante (Breusch-Pagan): p = 2.65e-11

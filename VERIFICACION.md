@@ -1,0 +1,31 @@
+# Verificación de proyectos (auditoría del 13-12-2026)
+
+Qué significa cada columna:
+- **Cifras de la guía**: cada número de la guía se comparó con la salida del cuaderno ejecutado aquí (scripts `p3/audit_cifras.py` y `p3/audit_fixes.py`).
+- **Colab**: el cuaderno se ejecutó en Colab y la salida se comparó con la guía. Hoy solo `mlp-potencia-central`.
+- **Licencia**: ficha de origen revisada. Pendiente = no revisada o sin licencia indicada.
+
+| Proyecto | Cifras de la guía | Colab | Datos desde | Prioridad en Colab |
+|---|---|---|---|---|
+| potencia-central-regresion-simple | Revisadas; correcciones tras revisión externa (Q-Q, cobertura, copias, fecha) | **Sí** (1 ejecución, 13-12) | UCI (ucimlrepo) | hecho; el paso 9 y el 10 nuevos aún sin ejecutar en Colab |
+| potencia-central-regresion-multiple | Revisadas; 1 matiz añadido (orden) | No | UCI (ucimlrepo) | 1 |
+| consumo-coche-peso | Revisadas; 1 etiqueta corregida | No | UCI (ucimlrepo) | 1 |
+| hormigon-cemento | Revisadas; 1 frase suavizada | No | UCI (ucimlrepo) | 1 |
+| calidad-vino | Revisadas; comparación F1/AUC comprobada en 30 repartos | No | CSV del repositorio | 2 (usa Random Forest) |
+| fallo-maquina-clases-desequilibradas | Revisadas | No | CSV del repositorio | 2 (Random Forest) |
+| fallos-planchas-acero | Revisadas | No | CSV del repositorio | 2 (SVM y árboles) |
+| actividad-movil | Revisadas; la curva 76 %→90,5 % no se recalculó | No | CSV del repositorio | 2 |
+| fallos-semiconductores | Revisadas; 1 frase suavizada | No | CSV del repositorio | 2 |
+| linea-base-anomalias | Revisadas | No | CSV del repositorio | 2 (Isolation Forest) |
+| estado-circuito-hidraulico | Revisadas; 1 frase suavizada | No | CSV del repositorio | 3 |
+| enfriador-hidraulico-binario | Revisadas | No | CSV del repositorio | 3 |
+| iris-clasificacion | Revisadas | No | CSV del repositorio | 3 |
+| bateria-nasa, demanda-electrica, ruido-perfil-aerodinamico, emisiones-turbina-gas, motor-nasa | Revisadas | No | CSV del repositorio | 3 (modelos deterministas) |
+| mlp-potencia-central | Rangos de 6 ejecuciones | **Sí** (1 ejecución) | CSV del repositorio | hecho |
+
+## Lo que no está verificado
+- Ningún cuaderno salvo `mlp-potencia-central` se ha ejecutado en Colab.
+- Las 12 preguntas por paso (unas 2.400) las escribí yo y no las ha revisado nadie más.
+- Cifras que vienen de documentación externa y se escribieron de memoria: años y autores de los conjuntos, "2006–2011" de la central, números de ficha de UCI.
+- Licencias: ver `licencias_datos.py`; CWRU y planchas no indican licencia, y UCI HAR (actividad móvil) dice CC BY pero su README prohíbe el uso comercial.
+- Los textos de "límites propios" y los ejercicios sin cifra se reutilizaron de textos anteriores.

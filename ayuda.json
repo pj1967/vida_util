@@ -2847,7 +2847,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Cómo se lee",
-       "x": "Los errores están centrados en cero (error medio ≈ −0,03 MW) y el 95 % cae entre −10,5 y +10,5 MW. Hay una única pauta, débil: una ligera curvatura. Con las potencias predichas más bajas la recta se queda corta (error medio +2,8 MW), en la zona media se pasa (entre −0,9 y −2,3 MW) y en las altas queda casi centrada (+0,5 a +0,9 MW). Es poco frente al error típico de 5,4 MW: añadir un término cuadrático solo sube el R² de 0,899 a 0,907. El mayor error absoluto es 29,9 MW, un caso aislado."
+       "x": "Los errores están centrados en cero (error medio ≈ −0,03 MW) y el 95 % cae entre −10,5 y +10,5 MW. Hay una única pauta, débil: una ligera curvatura. Si se reparte la prueba en seis tramos según la potencia predicha, en el más bajo la recta se queda corta (error medio +2,8 MW), en la zona media se pasa (entre −0,9 y −2,3 MW) y en las altas queda casi centrada (+0,5 a +0,9 MW). Es poco frente al error típico de 5,4 MW: añadir un término cuadrático solo sube el R² de entrenamiento de 0,899 a 0,907 (en prueba, de 0,900 a 0,908). El mayor error absoluto es 29,9 MW, un caso aislado."
       },
       {
        "t": "etq",
@@ -3306,7 +3306,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -3318,7 +3318,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2
@@ -3575,7 +3575,7 @@
       {
        "t": "code",
        "titulo": "Código Python",
-       "x": "# statsmodels necesita añadir explícitamente la columna del intercepto («const»)\nX_stats = sm.add_constant(X_train)\nmodelo_stats = sm.OLS(y_train, X_stats).fit()\n\nnueva = pd.DataFrame({\"const\": [1.0], \"Temperatura\": [25.0]})       # queremos predecir a 25 °C\npred = modelo_stats.get_prediction(nueva).summary_frame(alpha=0.05)  # 95 % de confianza\n\nprint(f\"Temperatura: 25 °C\")\nprint(f\"Potencia estimada: {pred['mean'].iloc[0]:.1f} MW\")\nprint(f\"Rango del 95 %:    de {pred['obs_ci_lower'].iloc[0]:.1f} a {pred['obs_ci_upper'].iloc[0]:.1f} MW\")\nprint()\nprint(modelo_stats.summary().tables[1])         # coeficientes con su intervalo de confianza del 95 %\nprint()\nprint(f\"Rango de temperaturas con datos: {df['Temperatura'].min():.1f} a {df['Temperatura'].max():.1f} °C\")\nprint(\"¿25 °C está dentro del rango?\", df['Temperatura'].min() <= 25 <= df['Temperatura'].max())"
+       "x": "# statsmodels necesita añadir explícitamente la columna del intercepto («const»)\nX_stats = sm.add_constant(X_train)\nmodelo_stats = sm.OLS(y_train, X_stats).fit()\n\nnueva = pd.DataFrame({\"const\": [1.0], \"Temperatura\": [25.0]})       # queremos predecir a 25 °C\npred = modelo_stats.get_prediction(nueva).summary_frame(alpha=0.05)  # 95 % de confianza\n\nprint(f\"Temperatura: 25 °C\")\nprint(f\"Potencia estimada: {pred['mean'].iloc[0]:.1f} MW\")\nprint(f\"Rango del 95 %:    de {pred['obs_ci_lower'].iloc[0]:.1f} a {pred['obs_ci_upper'].iloc[0]:.1f} MW\")\nprint()\nprint(modelo_stats.summary().tables[1])         # coeficientes con su intervalo de confianza del 95 %\nprint()\nprint(f\"Rango de temperaturas con datos: {df['Temperatura'].min():.1f} a {df['Temperatura'].max():.1f} °C\")\nprint(\"¿25 °C está dentro del rango?\", df['Temperatura'].min() <= 25 <= df['Temperatura'].max())\n\n# ¿Se cumple de verdad el «95 %»? Contamos cuántos datos de PRUEBA caen dentro del rango\nfrom statsmodels.stats.diagnostic import het_breuschpagan\npred_test = modelo_stats.get_prediction(sm.add_constant(X_test)).summary_frame(alpha=0.05)\ndentro = ((y_test.values >= pred_test[\"obs_ci_lower\"].values) & (y_test.values <= pred_test[\"obs_ci_upper\"].values))\ntramo = pd.qcut(X_test[\"Temperatura\"], 5, labels=False).values     # 5 grupos de temperatura, de frío a calor\nerr_t = y_test.values - pred_test[\"mean\"].values\nprint()\nprint(f\"Datos de prueba dentro del rango del 95 %: {dentro.mean() * 100:.1f} %\")\nprint(\"Por grupos de temperatura (de frío a calor):\", \", \".join(f\"{dentro[tramo == k].mean() * 100:.1f} %\" for k in range(5)))\nprint(\"Dispersión del error por grupos (MW):       \", \", \".join(f\"{err_t[tramo == k].std():.1f}\" for k in range(5)))\np_bp = het_breuschpagan(modelo_stats.resid, X_stats)[1]\nprint(f\"Prueba de varianza constante (Breusch-Pagan): p = {p_bp:.2e}\")\n"
       },
       {
        "t": "lineas",
@@ -3625,7 +3625,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Temperatura: 25 °C\nPotencia estimada: 442.7 MW\nRango del 95 %:    de 432.1 a 453.4 MW\n\n===============================================================================\n                  coef    std err          t      P>|t|      [0.025      0.975]\n-------------------------------------------------------------------------------\nconst         497.1542      0.175   2833.564      0.000     496.810     497.498\nTemperatura    -2.1771      0.008   -260.392      0.000      -2.193      -2.161\n===============================================================================\n\nRango de temperaturas con datos: 1.8 a 37.1 °C\n¿25 °C está dentro del rango? True"
+       "x": "Temperatura: 25 °C\nPotencia estimada: 442.7 MW\nRango del 95 %:    de 432.1 a 453.4 MW\n\n===============================================================================\n                  coef    std err          t      P>|t|      [0.025      0.975]\n-------------------------------------------------------------------------------\nconst         497.1542      0.175   2833.564      0.000     496.810     497.498\nTemperatura    -2.1771      0.008   -260.392      0.000      -2.193      -2.161\n===============================================================================\n\nRango de temperaturas con datos: 1.8 a 37.1 °C\n¿25 °C está dentro del rango? True\n\nDatos de prueba dentro del rango del 95 %: 95.5 %\nPor grupos de temperatura (de frío a calor): 97.7 %, 96.6 %, 94.3 %, 94.0 %, 94.8 %\nDispersión del error por grupos (MW):        4.9, 4.8, 5.3, 5.7, 4.9\nPrueba de varianza constante (Breusch-Pagan): p = 2.65e-11\n"
       },
       {
        "t": "kpis",
@@ -3770,8 +3770,22 @@
         [
          "¿Dentro del rango?",
          "True"
+        ],
+        [
+         "Datos de prueba dentro del rango del 95 %",
+         "95.5 %"
+        ],
+        [
+         "Breusch-Pagan (p)",
+         "2.65e-11"
         ]
        ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué garantiza el rango del 95 % y qué no",
+       "x": "El rango se calcula con los supuestos de la regresión lineal clásica: errores con forma de campana, dispersión parecida en todo el rango y un modelo adecuado. Aquí no es perfecto: la prueba de Breusch-Pagan da p = 2,65·10⁻¹¹, es decir, hay una señal estadística clara de que la dispersión no es del todo constante (el error típico pasa de 4,8 MW en los grupos fríos a 5,7 MW en uno de los cálidos). Con 7.654 datos esta prueba detecta diferencias pequeñas, así que no invalida el modelo. Por eso se mide también la cobertura real: el 95,5 % de los datos de prueba cae dentro del rango (entre 94,0 % y 97,7 % según el grupo de temperatura). Es una comprobación con estos datos, no una garantía para otra central ni para otro periodo."
       }
      ]
     }
@@ -3982,7 +3996,7 @@
       {
        "t": "code",
        "titulo": "Código del informe final",
-       "x": "# Informe final: qué hace el modelo, qué no hace, sus límites y cómo mejorarlo\nerr = y_test - y_pred\nmae_base = (y_test - y_train.mean()).abs().mean()      # línea base: predecir siempre la media\ndentro5 = (err.abs() <= 5).mean() * 100\ndentro10 = (err.abs() <= 10).mean() * 100\npeor = err.abs().max()\nn_dup = int(df.duplicated().sum())\nrango_ini, rango_fin = df[\"Temperatura\"].min(), df[\"Temperatura\"].max()\nsigno = \"baja\" if pendiente < 0 else \"sube\"\n\nprint(\"1. QUÉ PUEDE HACER\")\nprint(f\"   - Estimar la potencia a partir de la temperatura: por cada grado más, la potencia {signo} unos {abs(pendiente):.2f} MW.\")\nprint(f\"   - Explicar el {r2*100:.0f} % de la variación de la potencia (R² = {r2:.2f}) con datos que no vio.\")\nprint(f\"   - Equivocarse de media {mae:.1f} MW; predecir siempre la media daría {mae_base:.1f} MW, así que mejora la línea base en un {100 * (1 - mae / mae_base):.0f} %.\")\nprint(f\"   - Acertar a menos de 5 MW en el {dentro5:.0f} % de los casos y a menos de 10 MW en el {dentro10:.0f} %.\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Usar la presión, la humedad ni el vacío del escape: solo mira la temperatura.\")\nprint(\"   - Demostrar que la temperatura es la causa: muestra una relación, no una causa única.\")\nprint(\"   - Garantizar nada para otra central: los datos son de una sola.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Rango de validez: de {rango_ini:.1f} a {rango_fin:.1f} °C. Fuera de ahí la recta extrapola sin garantías.\")\nprint(f\"   - El peor error visto en la prueba fue de {peor:.0f} MW: hay casos aislados en los que la recta se equivoca mucho.\")\nprint(f\"   - Hay {n_dup} filas repetidas (con estas dos columnas): una copia puede caer en entrenamiento y otra en prueba.\")\nprint(\"   - Si un dato real se sale mucho de la nube de puntos, revisa el sensor antes de fiarte de la predicción.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (elige uno y compara el R² y el MAE de la prueba)\")\nprint(\"   a) Añadir presión, humedad y vacío: regresión múltiple.\")\nprint(\"   b) Probar un término cuadrático (grado 2) y ver si la curvatura suave compensa la complejidad.\")\nprint(\"   c) Quitar las filas repetidas y repetir el reparto entrenamiento/prueba.\")\nprint(\"   d) Repetir con validación cruzada y comparar la desviación entre repartos.\")\n"
+       "x": "# Informe final: qué hace el modelo, qué no hace, sus límites y cómo mejorarlo\nerr = y_test - y_pred\nmae_base = (y_test - y_train.mean()).abs().mean()      # línea base: predecir siempre la media\ndentro5 = (err.abs() <= 5).mean() * 100\ndentro10 = (err.abs() <= 10).mean() * 100\npeor = err.abs().max()\nn_dup = int(df.duplicated().sum())\nvistos = set(zip(X_train[\"Temperatura\"], y_train))                  # parejas (temperatura, potencia) del entrenamiento\ncopia = np.array([(t, p) in vistos for t, p in zip(X_test[\"Temperatura\"], y_test)])   # filas de prueba con copia exacta\nr2_sin = r2_score(y_test[~copia], y_pred[~copia])                  # R² de prueba sin esas filas\nrango_ini, rango_fin = df[\"Temperatura\"].min(), df[\"Temperatura\"].max()\nsigno = \"baja\" if pendiente < 0 else \"sube\"\n\nprint(\"1. QUÉ PUEDE HACER\")\nprint(f\"   - Estimar la potencia a partir de la temperatura: por cada grado más, la potencia {signo} unos {abs(pendiente):.2f} MW.\")\nprint(f\"   - Explicar el {r2*100:.0f} % de la variación de la potencia (R² = {r2:.2f}) con datos que no vio.\")\nprint(f\"   - Equivocarse de media {mae:.1f} MW; predecir siempre la media daría {mae_base:.1f} MW, así que mejora la línea base en un {100 * (1 - mae / mae_base):.0f} %.\")\nprint(f\"   - Acertar a menos de 5 MW en el {dentro5:.0f} % de los casos y a menos de 10 MW en el {dentro10:.0f} %.\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Usar la presión, la humedad ni el vacío del escape: solo mira la temperatura.\")\nprint(\"   - Demostrar que la temperatura es la causa: muestra una relación, no una causa única.\")\nprint(\"   - Garantizar nada para otra central: los datos son de una sola.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Rango de validez: de {rango_ini:.1f} a {rango_fin:.1f} °C. Fuera de ahí la recta extrapola sin garantías.\")\nprint(f\"   - El peor error visto en la prueba fue de {peor:.0f} MW: hay casos aislados en los que la recta se equivoca mucho.\")\nprint(f\"   - Hay {n_dup} filas repetidas (con estas dos columnas): una copia puede caer en entrenamiento y otra en prueba.\")\nprint(f\"   - En este reparto, {int(copia.sum())} filas de prueba tienen una copia exacta en el entrenamiento. Sin ellas el R² de prueba es {r2_sin:.4f} (con ellas, {r2:.4f}): no inflan la nota de forma apreciable.\")\nprint(\"   - El reparto 80/20 es aleatorio y el conjunto no trae fecha (UCI lo ofrece barajado): no demuestra cómo funcionaría con datos de meses posteriores.\")\nprint(\"   - El rango del 95 % supone errores normales y de dispersión parecida en todo el rango; en el paso 9 se comprueba con datos de prueba.\")\nprint(\"   - Si un dato real se sale mucho de la nube de puntos, revisa el sensor antes de fiarte de la predicción.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (elige uno y compara el R² y el MAE de la prueba)\")\nprint(\"   a) Añadir presión, humedad y vacío: regresión múltiple.\")\nprint(\"   b) Probar un término cuadrático (grado 2) y ver si la curvatura suave compensa la complejidad.\")\nprint(\"   c) Quitar las filas repetidas y repetir el reparto entrenamiento/prueba.\")\nprint(\"   d) Repetir con validación cruzada y comparar la desviación entre repartos.\")\n"
       },
       {
        "t": "lineas",
@@ -4036,7 +4050,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "1. QUÉ PUEDE HACER\n   - Estimar la potencia a partir de la temperatura: por cada grado más, la potencia baja unos 2.18 MW.\n   - Explicar el 90 % de la variación de la potencia (R² = 0.90) con datos que no vio.\n   - Equivocarse de media 4.3 MW; predecir siempre la media daría 14.8 MW, así que mejora la línea base en un 71 %.\n   - Acertar a menos de 5 MW en el 65 % de los casos y a menos de 10 MW en el 94 %.\n\n2. QUÉ NO PUEDE HACER\n   - Usar la presión, la humedad ni el vacío del escape: solo mira la temperatura.\n   - Demostrar que la temperatura es la causa: muestra una relación, no una causa única.\n   - Garantizar nada para otra central: los datos son de una sola.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Rango de validez: de 1.8 a 37.1 °C. Fuera de ahí la recta extrapola sin garantías.\n   - El peor error visto en la prueba fue de 30 MW: hay casos aislados en los que la recta se equivoca mucho.\n   - Hay 51 filas repetidas (con estas dos columnas): una copia puede caer en entrenamiento y otra en prueba.\n   - Si un dato real se sale mucho de la nube de puntos, revisa el sensor antes de fiarte de la predicción.\n\n4. EJERCICIOS PARA MEJORARLO (elige uno y compara el R² y el MAE de la prueba)\n   a) Añadir presión, humedad y vacío: regresión múltiple.\n   b) Probar un término cuadrático (grado 2) y ver si la curvatura suave compensa la complejidad.\n   c) Quitar las filas repetidas y repetir el reparto entrenamiento/prueba.\n   d) Repetir con validación cruzada y comparar la desviación entre repartos."
+       "x": "1. QUÉ PUEDE HACER\n   - Estimar la potencia a partir de la temperatura: por cada grado más, la potencia baja unos 2.18 MW.\n   - Explicar el 90 % de la variación de la potencia (R² = 0.90) con datos que no vio.\n   - Equivocarse de media 4.3 MW; predecir siempre la media daría 14.8 MW, así que mejora la línea base en un 71 %.\n   - Acertar a menos de 5 MW en el 65 % de los casos y a menos de 10 MW en el 94 %.\n\n2. QUÉ NO PUEDE HACER\n   - Usar la presión, la humedad ni el vacío del escape: solo mira la temperatura.\n   - Demostrar que la temperatura es la causa: muestra una relación, no una causa única.\n   - Garantizar nada para otra central: los datos son de una sola.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Rango de validez: de 1.8 a 37.1 °C. Fuera de ahí la recta extrapola sin garantías.\n   - El peor error visto en la prueba fue de 30 MW: hay casos aislados en los que la recta se equivoca mucho.\n   - Hay 51 filas repetidas (con estas dos columnas): una copia puede caer en entrenamiento y otra en prueba.\n   - En este reparto, 18 filas de prueba tienen una copia exacta en el entrenamiento. Sin ellas el R² de prueba es 0.8997 (con ellas, 0.9003): no inflan la nota de forma apreciable.\n   - El reparto 80/20 es aleatorio y el conjunto no trae fecha (UCI lo ofrece barajado): no demuestra cómo funcionaría con datos de meses posteriores.\n   - El rango del 95 % supone errores normales y de dispersión parecida en todo el rango; en el paso 9 se comprueba con datos de prueba.\n   - Si un dato real se sale mucho de la nube de puntos, revisa el sensor antes de fiarte de la predicción.\n\n4. EJERCICIOS PARA MEJORARLO (elige uno y compara el R² y el MAE de la prueba)\n   a) Añadir presión, humedad y vacío: regresión múltiple.\n   b) Probar un término cuadrático (grado 2) y ver si la curvatura suave compensa la complejidad.\n   c) Quitar las filas repetidas y repetir el reparto entrenamiento/prueba.\n   d) Repetir con validación cruzada y comparar la desviación entre repartos."
       },
       {
        "t": "leer",
@@ -7506,8 +7520,8 @@
        "t": "tabla",
        "cab": [
         "Tramo de peso",
-        "L/100 km (R² = 0,784)",
-        "mpg (R² = 0,692)"
+        "L/100 km (R² = 0,784, con los 398 coches)",
+        "mpg (R² = 0,692, con los 398 coches)"
        ],
        "filas": [
         [
@@ -7955,7 +7969,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -7967,7 +7981,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2
@@ -11838,7 +11852,7 @@
        "t": "etq",
        "k": "nota",
        "titulo": "Una mejora modesta pero real",
-       "x": "La recta mejora un 14 % al modelo base: el cemento aporta información, pero poca. Un modelo que apenas mejora al «tonto» es una señal clara de que faltan variables."
+       "x": "La recta mejora un 14 % al modelo base: el cemento aporta información, pero poca. Un modelo que apenas mejora al «tonto» suele ser una señal de que faltan variables (aquí se comprueba en el proyecto de regresión múltiple)."
       },
       {
        "t": "h",
@@ -12729,7 +12743,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -12741,7 +12755,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2
@@ -16234,7 +16248,7 @@
        "t": "leer",
        "ver": "La tabla de comparación",
        "leer": "Mira cuánto sube el R² en cada fila.",
-       "dice": "El mayor salto lo da el vacío (+0,017). La humedad aporta más que la presión (+0,011 frente a +0,0025).",
+       "dice": "El mayor salto lo da el vacío (+0,017). Añadidas en este orden (temperatura, vacío, presión, humedad), la humedad aporta más que la presión (+0,011 frente a +0,0025); con otro orden el reparto cambia (si la humedad va antes, aporta +0,013 y la presión casi nada).",
        "ojo": "Las mejoras cada vez son menores: es normal."
       },
       {
@@ -17347,7 +17361,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -17359,7 +17373,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2
@@ -21215,7 +21229,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -21227,7 +21241,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2
@@ -25019,7 +25033,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -25031,7 +25045,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2
@@ -28496,7 +28510,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -28508,7 +28522,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2
@@ -32779,7 +32793,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -32791,7 +32805,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2
@@ -36731,7 +36745,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -36743,7 +36757,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2
@@ -51539,7 +51553,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "En el entrenamiento el modelo casi lo adivina todo (0,973) porque tiene más sensores que fallos y se aprende los lotes de memoria. En el futuro apenas supera al azar (0,596 frente a 0,500): lo que aprendió del pasado vale poco para lo que viene."
+       "x": "En el entrenamiento el modelo casi lo adivina todo (0,973) probablemente porque tiene más sensores que fallos y puede aprenderse los lotes de memoria (es la explicación habitual del sobreajuste; aquí no se ha probado de forma aislada). En el futuro apenas supera al azar (0,596 frente a 0,500): lo que aprendió del pasado vale poco para lo que viene."
       },
       {
        "t": "etq",
@@ -55723,7 +55737,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Un árbol puede empeorar a la regresión",
-       "x": "Con un acierto de 49 %, el árbol del acumulador es peor que la regresión logística (76,1 %). Un modelo más flexible no siempre es mejor: aprende rarezas del entrenamiento que no valen para configuraciones nuevas."
+       "x": "Con un acierto de 49 %, el árbol del acumulador es peor que la regresión logística (76,1 %). Un modelo más flexible no siempre es mejor: probablemente aprende rarezas del entrenamiento que no valen para configuraciones nuevas (es una explicación habitual, no se ha comprobado aquí)."
       }
      ]
     },
@@ -78411,7 +78425,7 @@
           ],
           [
            "Cómo se lee",
-           "Si los puntos siguen la línea, los errores son normales y los rangos de predicción (±1,96 desviaciones) son fiables."
+           "Si los puntos siguen la línea, los errores se parecen a una campana normal. Es una condición de los rangos de predicción (±1,96 desviaciones), no una garantía: también hace falta que la dispersión sea parecida en todo el rango y que el modelo sea adecuado."
           ],
           [
            "Si sale bien",
@@ -78423,7 +78437,7 @@
           ],
           [
            "Para qué sirve",
-           "Decidir si se pueden fiar los intervalos de predicción."
+           "Comprobar una de las condiciones de los intervalos de predicción. Por sí solo no basta para darlos por buenos."
           ]
          ],
          "gr": 2

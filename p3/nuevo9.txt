@@ -1,0 +1,13 @@
+
+# ¿Se cumple de verdad el «95 %»? Contamos cuántos datos de PRUEBA caen dentro del rango
+from statsmodels.stats.diagnostic import het_breuschpagan
+pred_test = modelo_stats.get_prediction(sm.add_constant(X_test)).summary_frame(alpha=0.05)
+dentro = ((y_test.values >= pred_test["obs_ci_lower"].values) & (y_test.values <= pred_test["obs_ci_upper"].values))
+tramo = pd.qcut(X_test["Temperatura"], 5, labels=False).values     # 5 grupos de temperatura, de frío a calor
+err_t = y_test.values - pred_test["mean"].values
+print()
+print(f"Datos de prueba dentro del rango del 95 %: {dentro.mean() * 100:.1f} %")
+print("Por grupos de temperatura (de frío a calor):", ", ".join(f"{dentro[tramo == k].mean() * 100:.1f} %" for k in range(5)))
+print("Dispersión del error por grupos (MW):       ", ", ".join(f"{err_t[tramo == k].std():.1f}" for k in range(5)))
+p_bp = het_breuschpagan(modelo_stats.resid, X_stats)[1]
+print(f"Prueba de varianza constante (Breusch-Pagan): p = {p_bp:.2e}")

@@ -157,3 +157,17 @@ Regla para todas las redes: «Comprueba tu resultado» da RANGOS medidos con var
 ### mlp-potencia-central · primera ejecución real en Colab (13-12-2026)
 El cuaderno se ejecuta de principio a fin en Colab sin errores (salidas aportadas por el usuario). Frente a los rangos de 5 semillas locales, 4 valores quedaron fuera: épocas de (64,32) 356 (rango local 196–254), RMSE de (64,32) 3,79 (3,80–3,89), RMSE entradas+salida escaladas 3,95 (3,98–4,09), a menos de 5 MW 83,9 % (82–83). Random Forest: RMSE 3,23 igual, MAE 2,32 (local 2,31). Conclusión: 5 semillas locales subestiman la variación entre entornos; los rangos pasan a basarse en 6 ejecuciones (5 locales + 1 Colab). Orden de modelos y conclusiones cualitativas se mantienen. La regla «mejor época = épocas − 15» se cumple (356 → 341).
 Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware) no está identificada.
+
+### Auditoría de cifras (13-12-2026)
+- Script: `p3/audit_cifras.py` (cifras de la guía frente a las salidas) y `p3/audit_fixes.py` (correcciones; idempotente, reejecutar tras regenerar `ayuda.json`).
+- Resultado: no se encontró ninguna cifra inventada. Se corrigieron 8 textos: 2 etiquetas de R² (entrenamiento frente a prueba), 1 de tramos, 1 de orden de variables, 2 de población (398 coches) y 3 afirmaciones causales sin prueba (suavizadas).
+- Comprobado fuera del cuaderno: en calidad-vino la logística con pesos gana en F1 al Random Forest en 30 de 30 repartos y el Random Forest gana en AUC en 30 de 30 (con las filas repetidas sin quitar, el F1 del bosque sube de 0,47 a 0,68: ejemplo real de fuga para la sección de limpieza).
+- Estado por proyecto y orden de ejecución en Colab: `VERIFICACION.md`.
+
+### Revisión externa de potencia-central-regresion-simple (13-12-2026)
+- Primer Colab real de un proyecto de regresión: las cifras de la guía coinciden con la salida (solo difiere el redondeo de la tabla de diagnóstico: 2 decimales en la guía, 3 en Colab).
+- Punto 1 (Q-Q): la frase «si los puntos siguen la línea… los rangos son fiables» era incorrecta; estaba en 10 proyectos de regresión (guía, cuadernos y `p3/diag_kit.py`). Corregida con `p3/audit_fixes2.py`.
+- Punto 2 (copias entre entrenamiento y prueba): 18 filas verificadas. Sin ellas R² 0,8997 frente a 0,9003; en 200 repartos aleatorios la desviación del R² es 0,0042. No hay inflado apreciable. No se eliminan.
+- Punto 3 (sin fecha): confirmado en la ficha de UCI (datos barajados; 6 años, 2006–2011; CC BY 4.0). Añadido a los límites.
+- Punto 4 (Breusch-Pagan p = 2,65e-11): reproducido. La señal es real pero pequeña (error típico 4,8–5,7 MW según el grupo) y la cobertura real del rango del 95 % en prueba es 95,5 % (94,0–97,7 % por grupo). Añadido al paso 9 con código y salida.
+- Pendiente: la misma comprobación de cobertura en los otros 8 proyectos de regresión.
