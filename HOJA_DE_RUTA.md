@@ -148,3 +148,8 @@ Mismo reparto que el proyecto de regresión múltiple (80/20, random_state=42), 
 - Parada temprana: (16,8) 4,49 en ~149 épocas · (64,32) 4,26 en ~98 · (64,32,16) 4,36 en ~66.
 - Lección: la red bien preparada supera a la lineal pero no al Random Forest (3,99 frente a 3,23). Con 4 variables y 9.568 filas una red no es automáticamente mejor.
 - Pendiente de medir para el cuaderno: (64,32) con salida escalada y parada temprana, y curva de aprendizaje (pérdida de entrenamiento y validación por época).
+
+### mlp-potencia-central · variación entre semillas (13-12-2026)
+5 semillas (0 a 4), mismo reparto. RMSE en prueba (MW): sin escalar 5,05–5,71 · entradas escaladas 4,28–4,51 (≈ lineal 4,50: no se puede afirmar que la supere) · entradas y salida escaladas 3,98–4,09 · red (64,32) con parada temprana 3,80–3,89 · pequeña (4) 4,16–4,26 · mediana (16,8) 3,88–4,00 (se solapa con la grande).
+Épocas con parada temprana: 196–254 (mejor = final − 15). A menos de 5 MW: 82–83 %. Mayor error absoluto: 29,0–30,1 MW. Error medio con signo: −0,13 a +0,26 MW.
+Regla para todas las redes: «Comprueba tu resultado» da RANGOS medidos con varias semillas, nunca cifras exactas de una sola ejecución; los tests no preguntan por cifras que dependan de la semilla.

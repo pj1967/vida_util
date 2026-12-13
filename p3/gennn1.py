@@ -23,7 +23,7 @@ def img(a,x): return {"t":"img","archivo":a,"x":x}
 def colab(hasta): return {"t":"colab","url":COLAB,"pasos":[
  "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
  f"Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso {hasta}. Las redes tardan: cada entrenamiento puede llevar de medio minuto a un par de minutos.",
- "Compara lo que sale con el resultado de abajo. Los números pueden diferir un poco: una red empieza con pesos al azar."]}
+ "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de los pasos 6 a 10 cambian un poco entre ejecuciones: en «Comprueba tu resultado» se dan rangos medidos con 5 semillas, no valores exactos."]}
 def paso(titulo,fuente,intro,expl,key,lin,hasta,res,esp,test):
     return {"titulo":titulo,"fuente":fuente,"intro":intro,"secciones":[
       {"icono":"📖","titulo":"Explicación","sub":"qué hacemos y por qué","c":"#38bdf8","bloques":expl},

@@ -149,13 +149,13 @@ T["potencia-central-regresion-simple"] = dict(
  lim=[], ej=[])
 
 T["mlp-potencia-central"] = dict(
- no=["No supera al Random Forest: con cuatro variables y casi diez mil filas un bosque de árboles lo hace mejor (RMSE 3,23 frente a 3,82 MW).",
+ no=["No supera al Random Forest: con cuatro variables y casi diez mil filas un bosque de árboles lo hace mejor (RMSE 3,23 frente a unos 3,8 MW).",
      "No explica por qué predice lo que predice: una red es una caja difícil de leer, sin coeficientes que interpretar.",
      "No se ha comprobado en otra central ni con otros regímenes de carga."],
  lim=["Cada entrenamiento empieza con pesos al azar: con otra semilla las cifras cambian algo, y aquí se usa una sola.",
       "Un dato nuevo hay que escalarlo con las reglas del entrenamiento y devolver la salida a MW; si no, la predicción no tiene sentido."],
  ej=[("Fácil","Repetir con tres semillas distintas","keras.utils.set_random_seed","cuánto varía el RMSE entre semillas"),
-     ("Fácil","Probar otro tamaño: (8,4) o (32,16)","Cambiar el argumento de construir()","RMSE en prueba frente a 3,82 MW"),
+     ("Fácil","Probar otro tamaño: (8,4) o (32,16)","Cambiar el argumento de construir()","RMSE en prueba frente a 3,8–3,9 MW, con varias semillas"),
      ("Medio","Cambiar la paciencia de la parada temprana (5 o 30)","EarlyStopping(patience=...)","épocas entrenadas y RMSE"),
      ("Medio","Probar otra activación (tanh)","activation=\"tanh\"","RMSE en prueba"),
      ("Difícil","Añadir dropout o regularización","keras.layers.Dropout","distancia entre entrenamiento y validación"),
