@@ -34,3 +34,5 @@ Qué significa cada columna:
 - **Medidos con los datos y corregidos:** central simple, central múltiple, consumo del coche y hormigón (resultado de cada ejercicio comprobado).
 - **Medidos en la propia guía:** vino (pesos de clase, AUC del bosque frente a 0,817).
 - **Sin medir:** el resto (unos 60 ejercicios). Todas las tablas llevan ahora el aviso «tras la flecha va lo que cabe esperar y solo las cifras están medidas». Pendiente medirlos por familias.
+- **Clasificación medida el 14-12:** iris, enfriador, fallo de máquina y planchas (resultado de cada ejercicio comprobado y corregido). Circuito hidráulico: dos ejercicios pasan a «a comprobar» porque la tabla solo trae medias.
+- **Sin medir todavía:** semiconductores, actividad móvil, línea base de anomalías y la familia de regresión restante (batería, ruido, motor, demanda, turbina).

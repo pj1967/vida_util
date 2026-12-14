@@ -77,8 +77,8 @@ T["iris-clasificacion"] = dict(
  lim=["El resultado depende del reparto de las 150 flores.", "Las diferencias entre valores de k o entre escalar o no son de una o dos flores."],
  ej=[("Básico", "Cambiar k y ver qué pasa con la matriz de confusión", "k vecinos más cercanos", "Qué especies se confunden con cada k"),
      ("Básico", "Repartir con 10 semillas distintas", "Sensibilidad al reparto", "Cuánto se mueve el acierto"),
-     ("Intermedio", "Comparar con y sin escalar las medidas", "Escalado", "El acierto cambia en una o dos flores"),
-     ("Intermedio", "Probar un árbol y una regresión logística", "Otras técnicas", "Alguna iguala o supera a k vecinos"),
+     ("Intermedio", "Comparar con y sin escalar las medidas", "Escalado", "Con k = 5 sale 93,3 % con escalado y 100 % sin escalar (2 flores de diferencia); en 10 repartos la diferencia nunca pasa de 2 flores"),
+     ("Intermedio", "Probar un árbol y una regresión logística", "Otras técnicas", "El árbol (96,7 %) supera y la logística (93,3 %) iguala a los k vecinos con escalado (93,3 %)"),
      ("Avanzado", "Validación cruzada repetida", "Validación cruzada", "Acierto medio con su desviación")])
 T["calidad-vino"] = dict(
  no=["Decidir por sí solo qué vino es bueno: la nota de los catadores es subjetiva.", "Evitar las falsas alarmas: con el umbral 0,25 más de la mitad de los avisos serían falsos.", "Valer para vinos de otra región o de otro periodo."],
@@ -91,35 +91,35 @@ T["calidad-vino"] = dict(
 T["enfriador-hidraulico-binario"] = dict(
  no=["Valer en servicio: los fallos se provocaron en un banco de pruebas.", "Funcionar sin el sensor virtual CE: casi mide lo que se quiere predecir.", "Detectar otros fallos distintos del enfriador."],
  lim=["Con 441 ciclos de prueba, un error cambia la exactitud en 0,2 puntos.", "Hay un solo tipo de aceite y una sola máquina."],
- ej=[("Básico", "Quitar CE y CP y repetir", "Importancia por eliminación", "La exactitud sigue alta: qué otros sensores informan"),
-     ("Intermedio", "Probar profundidades 2, 3 y 4 del árbol", "Árboles de decisión", "Un árbol más simple que acierte casi igual"),
-     ("Intermedio", "Probar la regresión logística", "Otra técnica", "Iguala al árbol"),
+ ej=[("Básico", "Quitar CE y CP y repetir", "Importancia por eliminación", "La exactitud sigue alta (árbol 100 %, logística 99,5 % con el reparto del paso 4): qué otros sensores informan"),
+     ("Intermedio", "Probar profundidades 2, 3 y 4 del árbol", "Árboles de decisión", "Con profundidad 2, 3 o 4 el árbol acierta lo mismo que sin límite (99,8 %): basta la profundidad 2"),
+     ("Intermedio", "Probar la regresión logística", "Otra técnica", "Iguala al árbol: 99,8 % las dos"),
      ("Avanzado", "Validar por configuraciones del banco", "Validación por grupos", "El acierto con configuraciones nuevas"),
      ("Avanzado", "Dar un coste distinto a cada tipo de error", "Coste de errores", "El umbral elegido minimiza el coste")])
 T["estado-circuito-hidraulico"] = dict(
  no=["Reconocer bien el estado de la válvula ni del acumulador con configuraciones nuevas: ronda el 77 % y el 76 %.", "Reconocer el estado 90 de la válvula: solo lo acierta en el 1,4 % de sus ciclos.", "Valer en servicio: son fallos provocados en un banco."],
  lim=["Cada ciclo se resume en una media, lo que borra información de la válvula y del acumulador.", "Con 29 configuraciones de prueba, cada componente depende de pocas configuraciones."],
  ej=[("Básico", "Comparar cada componente con su línea base", "Línea base por componente", "Cuáles superan realmente la línea base"),
-     ("Intermedio", "Añadir el máximo y la desviación de cada sensor", "Ingeniería de variables", "Mejora la válvula o el acumulador"),
+     ("Intermedio", "Añadir el máximo y la desviación de cada sensor", "Ingeniería de variables", "A comprobar: la tabla solo trae medias, así que el máximo y la desviación habría que calcularlos desde la serie original"),
      ("Intermedio", "Agrupar los estados de la válvula en menos clases", "Simplificar el problema", "El recall de la clase peor sube"),
      ("Avanzado", "Probar Random Forest validando por configuración", "Validación por grupos", "El acierto por configuración, no al azar"),
-     ("Avanzado", "Usar la serie completa del ciclo en vez de la media", "Más información por ciclo", "El acumulador supera su línea base")])
+     ("Avanzado", "Usar la serie completa del ciclo en vez de la media", "Más información por ciclo", "A comprobar: con las medias el árbol llega al 49 % y la logística al 76,1 %, frente al 77,4 % de la línea base")])
 T["fallo-maquina-clases-desequilibradas"] = dict(
  no=["Predecir los fallos aleatorios: no hay nada en los datos que los anticipe.", "Garantizar resultados en máquinas reales: los datos son sintéticos y con reglas deterministas.", "Decidir sin conocer el coste de cada error."],
  lim=["La prueba tiene solo 68 fallos, así que cada fallo pesa mucho.", "Los árboles lo tienen fácil porque los fallos siguen reglas físicas."],
  ej=[("Básico", "Cambiar el umbral y ver la precisión y el recall", "Umbral de decisión", "Entiendes el compromiso entre fallos perdidos y falsas alarmas"),
-     ("Intermedio", "Probar los pesos de clase y el submuestreo", "Clases desequilibradas", "El recall sube sin disparar las falsas alarmas"),
-     ("Intermedio", "Añadir variables físicas calculadas", "Ingeniería de variables", "La precisión media (AP) sube"),
+     ("Intermedio", "Probar los pesos de clase y el submuestreo", "Clases desequilibradas", "El recall sube (de 7 a 56 de 68 fallos con pesos, y a 35 con submuestreo 1:5), pero las falsas alarmas también: de 4 a 339 y a 58"),
+     ("Intermedio", "Añadir variables físicas calculadas", "Ingeniería de variables", "La precisión media (AP) sube: con la logística de 0,42 a 0,46 y con el Random Forest de 0,80 a 0,90"),
      ("Avanzado", "Fijar un coste por fallo perdido y otro por falsa alarma", "Decisión por coste", "El umbral elegido minimiza el coste total"),
      ("Avanzado", "Calcular el intervalo de la AP con bootstrap", "Incertidumbre", "Un intervalo estrecho tras ajustar el modelo")])
 T["fallos-planchas-acero"] = dict(
  no=["Distinguir bien dirtiness y stains: hay solo 11 y 14 planchas en la prueba.", "Separar los defectos que mezcla la clase otros_fallos.", "Valer para otra línea de inspección distinta."],
  lim=["La longitud de cinta, el tipo de acero y la posición describen la bobina más que el defecto y pueden ser atajos.", "Validando por bobina, la exactitud baja del 77,5 % al 71,4 %."],
  ej=[("Básico", "Mirar la matriz de confusión y anotar qué clases se mezclan", "Matriz de confusión", "Sabes qué defectos se confunden"),
-     ("Intermedio", "Probar pesos de clase", "Clases desequilibradas", "El F1 macro sube a costa de otras clases"),
+     ("Intermedio", "Probar pesos de clase", "Clases desequilibradas", "El F1 macro sube de 0,805 a 0,837 a costa de otros_fallos, cuyo recall baja de 0,84 a 0,67"),
      ("Intermedio", "Quitar las variables de la bobina", "Detectar atajos", "Cuánto cae la exactitud sin ellas"),
-     ("Avanzado", "Ajustar C y gamma del SVM con validación cruzada", "Búsqueda de parámetros", "El SVM se acerca al Random Forest"),
-     ("Avanzado", "Probar Gradient Boosting", "Otro modelo de árboles", "El F1 macro sube respecto al bosque")])
+     ("Avanzado", "Ajustar C y gamma del SVM con validación cruzada", "Búsqueda de parámetros", "El SVM apenas se mueve (75,1 % a 75,3 %) y sigue lejos del bosque (79,7 %)"),
+     ("Avanzado", "Probar Gradient Boosting", "Otro modelo de árboles", "El F1 macro no mejora de forma clara con un reparto: 0,797 (GradientBoosting) y 0,814 (HistGradientBoosting) frente a 0,805 del bosque")])
 T["actividad-movil"] = dict(
  no=["Distinguir de pie y sentado con fiabilidad: se confunden por la posición del móvil.", "Valer para otros móviles, otras posiciones u otras personas: son 30 voluntarios con el mismo móvil en la cintura.", "Acertar igual en todas las personas: la exactitud por persona va del 74,5 % al 99,7 %."],
  lim=["La prueba tiene 9 personas: diferencias de uno o dos puntos entre modelos no son concluyentes.", "Las ventanas consecutivas se solapan y se parecen mucho."],

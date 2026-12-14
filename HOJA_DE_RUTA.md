@@ -178,3 +178,6 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 ### Ejercicios del paso 10 medidos (13-12-2026)
 - Script `p3/audit_fixes4.py`. Medidos: simple (sin repetidas: R² 0,9003→0,9000; CV5 sd 0,005), coche (potencia: MAE 1,20→1,19 con 392 coches; el logaritmo EMPEORA: MAE 1,25→1,31, la afirmación anterior era falsa), hormigón (agua+edad R² 0,25→0,50; log edad en ≤7 días MAE 12,3→7,6; bosque MAE 7,7→3,9; sin repetidas R² 0,25→0,21 dentro del ruido; «0,17–0,32» son 5 semillas, con CV5 sale 0,18–0,31).
 - El resto de ejercicios lleva un aviso de que la columna «Cómo saber si mejoró» no es un resultado medido salvo las cifras. Pendiente medirlos.
+
+### Ejercicios de clasificación medidos (14-12-2026)
+- Script `p3/audit_fixes5.py`. Errores encontrados: fallo de máquina (pesos de clase: el recall sube de 7 a 56 de 68 pero las falsas alarmas pasan de 4 a 339; la guía decía «sin disparar las falsas alarmas»), planchas (el SVM ajustado no se acerca al bosque: 75,3 % frente a 79,7 %; el Gradient Boosting no mejora al bosque de forma clara). Confirmados: iris, enfriador (árbol de profundidad 2 = 99,8 %), AP con variables físicas (RF 0,80→0,90), pesos en planchas (F1 macro 0,805→0,837).
