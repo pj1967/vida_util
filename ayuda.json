@@ -45006,6 +45006,12 @@
        "k": "atencion",
        "titulo": "Cuidado con la diferencia entre colores",
        "x": "Hay 275 tintos en la prueba y solo unos 37 son buenos: con tan pocos casos, la diferencia de recall (21,6 % frente a 30,9 %) es una pista, no una conclusión. Si el vino tinto importara, haría falta un modelo y una prueba para tintos solos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué significa «gana en 100 de 100»",
+       "x": "Esa comparación usa el F1 con umbral 0,5 y la logística sin pesos, justo el tipo de comparación que el paso 8 advierte que depende del umbral. Fuera de Colab, con los mismos datos y otros 100 repartos, medí tres cosas: el AUC del Random Forest supera al de la logística en 100 de 100 repartos (0,853 de media frente a 0,829); con el mejor umbral para cada modelo, el bosque gana en 97 de 100 (F1 medio 0,58 frente a 0,55); y la logística con pesos gana al bosque con umbral 0,5 en 99 de 100 (0,53 frente a 0,48). Conclusión: el bosque ordena mejor los vinos, pero el «100 de 100» del F1 a 0,5 no basta por sí solo. Estas tres cifras no las ha ejecutado nadie en Colab."
       }
      ]
     },

@@ -11,7 +11,7 @@ Qué significa cada columna:
 | potencia-central-regresion-multiple | Revisadas; 1 matiz añadido (orden) | **Casi** (13-12: pasos 5 a 10 coinciden con la guía; falta el diagnóstico completo) | UCI (ucimlrepo) | falta el diagnóstico |
 | consumo-coche-peso | Revisadas; 1 etiqueta corregida; ejercicios medidos | **Casi** (14-12: pasos 5 a 10 coinciden con la guía; falta el diagnóstico completo; la descarga de UCI funcionó) | UCI (ucimlrepo) | falta el diagnóstico |
 | hormigon-cemento | Revisadas; 1 frase suavizada; ejercicio b) corregido con el recuento del cuaderno (40 repetidas en 2 columnas, 990 ensayos; 25 en la tabla completa) | **Casi** (14-12: pasos 5 a 10 coinciden con la guía, cobertura 97,6 %; falta el diagnóstico completo) | UCI (ucimlrepo) | falta el diagnóstico |
-| calidad-vino | Revisadas; comparación F1/AUC comprobada en 30 repartos | No | CSV del repositorio | 2 (usa Random Forest) |
+| calidad-vino | Revisadas; comparación F1/AUC comprobada en 30 y 100 repartos; paso 9 aclarado (F1 a 0,5 depende del umbral) | **Casi** (14-12: pasos 5 a 10 coinciden con la guía, sin diferencias ni siquiera en el Random Forest; falta el diagnóstico y los pasos 1 a 4; las 3 cifras nuevas del paso 9 no se han ejecutado en Colab) | CSV del repositorio | falta el diagnóstico |
 | fallo-maquina-clases-desequilibradas | Revisadas | No | CSV del repositorio | 2 (Random Forest) |
 | fallos-planchas-acero | Revisadas | No | CSV del repositorio | 2 (SVM y árboles) |
 | actividad-movil | Revisadas; la curva 76 %→90,5 % no se recalculó | No | CSV del repositorio | 2 |
