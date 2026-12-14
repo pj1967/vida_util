@@ -60901,8 +60901,8 @@
         [
          "Gradient Boosting",
          "0,981",
-         "0,917",
-         "100,0 %"
+         "0,913",
+         "98,2 %"
         ],
         [
          "Azar",
@@ -60918,7 +60918,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "Con las mismas variables, la logística llega a un AP de 0,43 y los modelos de árboles a 0,88 y 0,92. Con un recall del 80 % (encontrar 8 de cada 10 fallos), la logística acierta uno de cada cuatro avisos y el Gradient Boosting prácticamente todos. Los fallos de este conjunto responden a reglas con umbrales, y los árboles son justo eso: reglas con umbrales."
+       "x": "Con las mismas variables, la logística llega a un AP de 0,43 y los modelos de árboles a 0,88 y 0,91. Con un recall del 80 % (encontrar 8 de cada 10 fallos), la logística acierta uno de cada cuatro avisos y el Gradient Boosting prácticamente todos. Los fallos de este conjunto responden a reglas con umbrales, y los árboles son justo eso: reglas con umbrales."
       },
       {
        "t": "etq",
@@ -60983,7 +60983,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Modelo (con variables nuevas)     AUC      AP   Recall  Precisión\nLogística con pesos             0.938   0.430      80%      25.1%\nRandom Forest                   0.979   0.876      80%      96.5%\nGradient Boosting               0.981   0.917      80%     100.0%\nAzar                            0.500   0.034\n\n(Recall fijado en el 80 %: la columna Precisión dice cuántos avisos son ciertos cuando se quiere encontrar 8 de cada 10 fallos)"
+       "x": "Modelo (con variables nuevas)     AUC      AP   Recall  Precisión\nLogística con pesos             0.938   0.430      80%      25.1%\nRandom Forest                   0.979   0.876      80%      96.5%\nGradient Boosting               0.981   0.913      80%      98.2%\nAzar                            0.500   0.034\n\n(Recall fijado en el 80 %: la columna Precisión dice cuántos avisos son ciertos cuando se quiere encontrar 8 de cada 10 fallos)"
       },
       {
        "t": "h",
@@ -61070,7 +61070,7 @@
       {
        "t": "leer",
        "ver": "La columna AP",
-       "leer": "Compara 0,43 con 0,92.",
+       "leer": "Compara 0,43 con 0,91.",
        "dice": "Los árboles multiplican por dos la precisión media.",
        "ojo": "Con las mismas variables, el tipo de modelo marca una gran diferencia."
       },
@@ -61640,7 +61640,7 @@
        "items": [
         [
          "Mejor modelo",
-         "Gradient Boosting (AP 0,917)"
+         "Gradient Boosting (AP 0,913)"
         ],
         [
          "Random Forest",
@@ -61661,7 +61661,7 @@
     "preguntas": [
      {
       "q": "¿Qué modelo da el mejor AP?",
-      "ok": "Gradient Boosting (0,917)",
+      "ok": "Gradient Boosting (0,913)",
       "mal": [
        "Logística",
        "Azar",
@@ -61673,7 +61673,7 @@
       "q": "¿Qué AP da la logística con variables nuevas?",
       "ok": "0,430",
       "mal": [
-       "0,917",
+       "0,913",
        "0,034",
        "1"
       ],
@@ -61701,7 +61701,7 @@
      },
      {
       "q": "¿Y el Gradient Boosting?",
-      "ok": "100,0 %",
+      "ok": "98,2 %",
       "mal": [
        "25,1 %",
        "50 %",
@@ -61755,7 +61755,7 @@
       "mal": [
        "0,5",
        "1",
-       "0,917"
+       "0,913"
       ],
       "exp": "La proporción de fallos."
      },
@@ -61823,7 +61823,7 @@
        "filas": [
         [
          "Precisión media (AP)",
-         "0,92"
+         "0,91"
         ],
         [
          "Intervalo del 95 %",
@@ -61878,7 +61878,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "El AP vale 0,92 y, con otra muestra de la misma máquina, estaría entre 0,85 y 0,96: incluso el extremo bajo está muy por encima del azar (0,034). Al revisar solo el 5 % de los registros más sospechosos (100 de 2.000), se encuentran todos los fallos de disipación, potencia y sobrecarga, la mitad de los de desgaste y ninguno de los aleatorios."
+       "x": "El AP vale 0,91 y, con otra muestra de la misma máquina, estaría entre 0,85 y 0,96: incluso el extremo bajo está muy por encima del azar (0,034). Al revisar solo el 5 % de los registros más sospechosos (100 de 2.000), se encuentran todos los fallos de disipación, potencia y sobrecarga, la mitad de los de desgaste y ninguno de los aleatorios."
       },
       {
        "t": "etq",
@@ -61947,7 +61947,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Mejor modelo por precisión media: Gradient Boosting\nPrecisión media (AP) con intervalo del 95 %: 0.92  (de 0.85 a 0.96), con solo 68 fallos en la prueba\n\nFallos detectados con un 5 % de avisos, según el tipo de fallo:\n   desgaste    10 en la prueba, detectados   5  (50%)\n   disipacion  29 en la prueba, detectados  29  (100%)\n   potencia    13 en la prueba, detectados  13  (100%)\n   sobrecarga  16 en la prueba, detectados  16  (100%)\n   aleatorio    4 en la prueba, detectados   0  (0%)"
+       "x": "Mejor modelo por precisión media: Gradient Boosting\nPrecisión media (AP) con intervalo del 95 %: 0.91  (de 0.85 a 0.96), con solo 68 fallos en la prueba\n\nFallos detectados con un 5 % de avisos, según el tipo de fallo:\n   desgaste    10 en la prueba, detectados   5  (50%)\n   disipacion  29 en la prueba, detectados  29  (100%)\n   potencia    13 en la prueba, detectados  13  (100%)\n   sobrecarga  16 en la prueba, detectados  16  (100%)\n   aleatorio    4 en la prueba, detectados   0  (0%)"
       },
       {
        "t": "h",
@@ -62051,7 +62051,7 @@
        "items": [
         [
          "AP con intervalo",
-         "0,92 (0,85 a 0,96)"
+         "0,91 (0,85 a 0,96)"
         ],
         [
          "Disipación detectada",
@@ -62072,7 +62072,7 @@
     "preguntas": [
      {
       "q": "¿Qué AP tiene el mejor modelo?",
-      "ok": "0,92",
+      "ok": "0,91",
       "mal": [
        "0,034",
        "0,5",
@@ -62254,7 +62254,7 @@
         ],
         [
          "Probabilidad de fallo",
-         "64 %"
+         "39 %"
         ]
        ],
        "pie": "Media de la prueba: 3,4 % de fallos.",
@@ -62264,7 +62264,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "El modelo da un 64 % de probabilidad de fallo a esta máquina, frente a una media del 3,4 %: es una máquina muy sospechosa. Tiene velocidad baja, mucho par y mucho desgaste a la vez, y esa combinación es justo la que el modelo ha aprendido a reconocer. Aún así, es una probabilidad, no una certeza."
+       "x": "El modelo da un 39 % de probabilidad de fallo a esta máquina, frente a una media del 3,4 %: unas once veces más, así que es sospechosa. Ojo: esta cifra cambia con la versión de scikit-learn (con la 1.9 salía 39 %), porque el Gradient Boosting reacciona mucho en un caso límite; no la tomes como una medida exacta. Tiene velocidad baja, mucho par y mucho desgaste a la vez, y esa combinación es justo la que el modelo ha aprendido a reconocer. Aún así, es una probabilidad, no una certeza."
       },
       {
        "t": "etq",
@@ -62333,7 +62333,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Máquina nueva: calidad M, temperatura del aire 301,5 K, de proceso 310,2 K, 1.360 rpm, par 58 Nm, desgaste 190 min\nProbabilidad de fallo según el modelo: 64%   (en la prueba, la media es 3.4%)"
+       "x": "Máquina nueva: calidad M, temperatura del aire 301,5 K, de proceso 310,2 K, 1.360 rpm, par 58 Nm, desgaste 190 min\nProbabilidad de fallo según el modelo: 39%   (en la prueba, la media es 3.4%)"
       },
       {
        "t": "h",
@@ -62488,11 +62488,11 @@
        "items": [
         [
          "Probabilidad de la máquina de ejemplo",
-         "64 %"
+         "39 %"
         ],
         [
          "Mejor AP",
-         "0,92"
+         "0,91"
         ],
         [
          "Media de fallos",
@@ -62509,7 +62509,7 @@
     "preguntas": [
      {
       "q": "¿Qué probabilidad de fallo da el modelo a la máquina de ejemplo?",
-      "ok": "64 %",
+      "ok": "39 %",
       "mal": [
        "3,4 %",
        "0 %",
@@ -62521,7 +62521,7 @@
       "q": "¿Cuál es la media de fallos?",
       "ok": "3,4 %",
       "mal": [
-       "64 %",
+       "39 %",
        "50 %",
        "20 %"
       ],
