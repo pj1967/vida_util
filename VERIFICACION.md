@@ -42,3 +42,16 @@ Qué significa cada columna:
 Mi entorno usa scikit-learn 1.9.1 y Colab da resultados que coinciden con la 1.6.1 (comprobado: el Gradient Boosting de fallo-maquina da en 1.6.1 AP 0,913, precisión 98,2 % y probabilidad 39 %, igual que Colab; en 1.9.1 da 0,917, 100 % y 64 %). Los modelos de árboles con refuerzo (HistGradientBoosting) son los más sensibles; regresión lineal, logística y Random Forest han coincidido siempre.
 - Pendiente: que Pedro imprima la versión exacta de Colab (`import sklearn; print(sklearn.__version__)`) para fijar un entorno idéntico y regenerar con él.
 - Proyectos con HistGradientBoosting a revisar: planchas de acero, actividad del móvil, semiconductores, anomalías (Isolation Forest/SVM), según el caso.
+
+### Segundo hallazgo del 14-12: class_weight="balanced" en Random Forest cambia entre versiones
+Con el mismo reparto de planchas de acero (Random Forest, 300 árboles, random_state=0): con scikit-learn 1.9.1 `class_weight="balanced"` da exactitud 78,4 %, F1 macro 0,81 y recall de pastry 78 % (otros_fallos 66 %); con la 1.6.1 da 80,7 %, F1 0,83 y recall de pastry 50 % (otros_fallos 86 %). Sin pesos coincide (79,7 %, 0,805). La guía de planchas (paso 8: «los pesos ayudan a las clases pequeñas», pastry 50→81 %, otros 84→67 %) se escribió con la 1.9.1; con la versión que parece usar Colab el efecto casi desaparece.
+- Pendiente de confirmar con la versión exacta de Colab y con la salida del paso 8 de planchas en Colab. No cambiar el texto hasta entonces.
+- Semiconductores, paso 8, con la 1.6.1: Random Forest AUC 0,511 (guía 0,490) y Gradient Boosting 0,614 (guía 0,597); mismo origen probable.
+
+## Entorno de verificación igual al de Colab (14-12-2026)
+Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por él). Entorno local equivalente: `python3 -m venv /tmp/vcolab && /tmp/vcolab/bin/pip install scikit-learn==1.6.1 numpy==2.4.6 pandas==2.2.3 matplotlib scipy statsmodels`. Con él se ejecutan los cuadernos del repositorio y se comparan con la guía (`/tmp/runnb.py`, `/tmp/cmp16.py`).
+- **fallo-maquina**: corregidas las cifras del Gradient Boosting (ver arriba).
+- **fallos-planchas-acero**: con `class_weight="balanced"` el efecto de los pesos casi desaparece con la 1.6.1 (F1 0,81→0,82, pastry 50→50, otros_fallos 84→87); el texto, el test, los ejercicios, la ficha y la imagen del paso 8 ya lo reflejan, con aviso de que con la 1.9 el efecto era mayor. Paso 9: 71,4→71,5. Paso 10: probabilidades 65/12/9/7 %.
+- **fallos-semiconductores**: paso 8 con Random Forest AUC 0,511 y Gradient Boosting 0,614.
+- **calidad-vino**: sin diferencias con el entorno de Colab.
+- Pendiente de comparar: actividad-movil, linea-base-anomalias, iris, enfriador, circuito, turbina, ruido, demanda, batería y motor (ejecuciones en curso o por hacer).

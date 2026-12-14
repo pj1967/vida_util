@@ -3959,7 +3959,7 @@
     "Comparar con validación cruzada.",
     "Anotar límites."
    ],
-   "resultados": "La línea base acierta el 34,7 % (F1 macro 0,07). El SVM sin escalar solo llega al 49,6 % y escalado al 75,1 %. El Random Forest logra el 79,7 % (F1 macro 0,81; intervalo del 95 %: 75,8 % a 83,5 %) y con pesos de clase el F1 macro sube a 0,84, con pastry de 50 % a 81 % de recall a costa de otros_fallos (84 % a 67 %). Validando por configuraciones de bobina, la exactitud baja del 77,5 % al 71,4 %.",
+   "resultados": "La línea base acierta el 34,7 % (F1 macro 0,07). El SVM sin escalar solo llega al 49,6 % y escalado al 75,1 %. El Random Forest logra el 79,7 % (F1 macro 0,81; intervalo del 95 %: 75,8 % a 83,5 %) y con pesos de clase el F1 macro sube poco, a 0,82, sin mejorar pastry (50 % de recall); con scikit-learn 1.9 el efecto era mayor, así que depende de la versión de la librería. Validando por configuraciones de bobina, la exactitud baja del 77,5 % al 71,5 %.",
    "limitaciones": "Una sola fábrica y un solo sistema de inspección. La clase otros_fallos mezcla defectos distintos. Longitud de cinta, tipo de acero y posición describen la bobina más que el defecto y pueden ser atajos. Dirtiness y stains tienen solo 11 y 14 planchas en la prueba. Antes de usarlo en una línea habría que validarlo con datos de esa línea.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallos-planchas-acero.ipynb",
    "entrega": {
@@ -4589,7 +4589,7 @@
     "Evaluar con validación cruzada.",
     "Anotar límites."
    ],
-   "resultados": "Mejor modelo: logística con 20 sensores, AUC 0,620 y AP 0,117 en el futuro (intervalo del 95 % de 0,49 a 0,75, con solo 26 fallos). Random Forest 0,490 y Gradient Boosting 0,597. Repartir al azar da 0,72, más optimista. Con fallos inventados, elegir sensores con todos los datos da 0,608 frente a 0,492 bien hecho. Revisando el 20 % de lotes más sospechosos se hallan 12 de 26 fallos (azar: unos 5).",
+   "resultados": "Mejor modelo: logística con 20 sensores, AUC 0,620 y AP 0,117 en el futuro (intervalo del 95 % de 0,49 a 0,75, con solo 26 fallos). Random Forest 0,511 y Gradient Boosting 0,614. Repartir al azar da 0,72, más optimista. Con fallos inventados, elegir sensores con todos los datos da 0,608 frente a 0,492 bien hecho. Revisando el 20 % de lotes más sospechosos se hallan 12 de 26 fallos (azar: unos 5).",
    "limitaciones": "Solo tres meses, 26 fallos en la prueba y un proceso que cambia (22 % de fallos en julio, 2,9 % en septiembre). Sensores anónimos. El intervalo incluye el azar: hay indicios, no pruebas. Serviría para priorizar revisiones, no para decidir.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallos-semiconductores.ipynb",
    "entrega": {

@@ -114,12 +114,12 @@ T["fallo-maquina-clases-desequilibradas"] = dict(
      ("Avanzado", "Calcular el intervalo de la AP con bootstrap", "Incertidumbre", "Un intervalo estrecho tras ajustar el modelo")])
 T["fallos-planchas-acero"] = dict(
  no=["Distinguir bien dirtiness y stains: hay solo 11 y 14 planchas en la prueba.", "Separar los defectos que mezcla la clase otros_fallos.", "Valer para otra línea de inspección distinta."],
- lim=["La longitud de cinta, el tipo de acero y la posición describen la bobina más que el defecto y pueden ser atajos.", "Validando por bobina, la exactitud baja del 77,5 % al 71,4 %."],
+ lim=["La longitud de cinta, el tipo de acero y la posición describen la bobina más que el defecto y pueden ser atajos.", "Validando por bobina, la exactitud baja del 77,5 % al 71,5 %."],
  ej=[("Básico", "Mirar la matriz de confusión y anotar qué clases se mezclan", "Matriz de confusión", "Sabes qué defectos se confunden"),
-     ("Intermedio", "Probar pesos de clase", "Clases desequilibradas", "El F1 macro sube de 0,805 a 0,837 a costa de otros_fallos, cuyo recall baja de 0,84 a 0,67"),
+     ("Intermedio", "Probar pesos de clase", "Clases desequilibradas", "Con la versión de Colab el F1 macro sube poco, de 0,808 a 0,822, y pastry no mejora (50 %); con scikit-learn 1.9 sube más (de 0,805 a 0,837) a costa de otros_fallos"),
      ("Intermedio", "Quitar las variables de la bobina", "Detectar atajos", "Cuánto cae la exactitud sin ellas"),
      ("Avanzado", "Ajustar C y gamma del SVM con validación cruzada", "Búsqueda de parámetros", "El SVM apenas se mueve (75,1 % a 75,3 %) y sigue lejos del bosque (79,7 %)"),
-     ("Avanzado", "Probar Gradient Boosting", "Otro modelo de árboles", "El F1 macro no mejora de forma clara con un reparto: 0,797 (GradientBoosting) y 0,814 (HistGradientBoosting) frente a 0,805 del bosque")])
+     ("Avanzado", "Probar Gradient Boosting", "Otro modelo de árboles", "El F1 macro no mejora de forma clara con un reparto: 0,798 (GradientBoosting) y 0,817 (HistGradientBoosting) frente a 0,808 del bosque")])
 T["actividad-movil"] = dict(
  no=["Distinguir de pie y sentado con fiabilidad: se confunden por la posición del móvil.", "Valer para otros móviles, otras posiciones u otras personas: son 30 voluntarios con el mismo móvil en la cintura.", "Acertar igual en todas las personas: la exactitud por persona va del 74,5 % al 99,7 %."],
  lim=["La prueba tiene 9 personas: diferencias de uno o dos puntos entre modelos no son concluyentes.", "Las ventanas consecutivas se solapan y se parecen mucho."],

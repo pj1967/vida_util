@@ -52231,12 +52231,12 @@
         ],
         [
          "Random Forest",
-         "0,490",
-         "0,060"
+         "0,511",
+         "0,062"
         ],
         [
          "Gradient Boosting",
-         "0,597",
+         "0,614",
          "0,076"
         ],
         [
@@ -52252,13 +52252,13 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "El mejor es la logística con 20 sensores (AUC 0,620), y el Random Forest, el más flexible, queda en 0,490: por debajo de adivinar. Con tan pocos fallos y tanto cambio con el tiempo, un modelo flexible aprende lo que solo vale para el pasado."
+       "x": "El mejor es la logística con 20 sensores (AUC 0,620), y el Gradient Boosting queda muy cerca (0,614). El Random Forest, el más flexible, queda en 0,511: no mejora a adivinar. Con tan pocos fallos y tanto cambio con el tiempo, un modelo flexible aprende lo que solo vale para el pasado."
       },
       {
        "t": "etq",
        "k": "atencion",
-       "titulo": "Un AUC de 0,49 es azar, no «peor que azar»",
-       "x": "Con 26 fallos en la prueba, la diferencia entre 0,49 y 0,50 no significa nada. Lo que enseña es que el Random Forest no ha encontrado nada útil."
+       "titulo": "Un AUC de 0,51 es azar",
+       "x": "Con 26 fallos en la prueba, la diferencia entre 0,51 y 0,50 no significa nada. Lo que enseña es que el Random Forest no ha encontrado nada útil."
       }
      ]
     },
@@ -52317,7 +52317,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Modelo (prueba = futuro)            AUC      AP\nLogística, todos los sensores     0.596   0.069\nLogística, 20 mejores sensores    0.620   0.117\nRandom Forest                     0.490   0.060\nGradient Boosting                 0.597   0.076\nAzar                              0.500   0.055"
+       "x": "Modelo (prueba = futuro)            AUC      AP\nLogística, todos los sensores     0.596   0.069\nLogística, 20 mejores sensores    0.620   0.117\nRandom Forest                     0.511   0.062\nGradient Boosting                 0.614   0.076\nAzar                              0.500   0.055"
       },
       {
        "t": "h",
@@ -52364,7 +52364,7 @@
        "t": "leer",
        "ver": "La fila del Random Forest",
        "leer": "Compara con la del azar.",
-       "dice": "AUC 0,490 y AP 0,060: indistinguible del azar.",
+       "dice": "AUC 0,511 y AP 0,062: indistinguible del azar.",
        "ojo": "El modelo más complejo no encuentra señal que el simple no vea."
       },
       {
@@ -52915,11 +52915,11 @@
         ],
         [
          "Random Forest",
-         "AUC 0,490"
+         "AUC 0,511"
         ],
         [
          "Gradient Boosting",
-         "AUC 0,597"
+         "AUC 0,614"
         ]
        ]
       }
@@ -52942,7 +52942,7 @@
      },
      {
       "q": "¿Qué AUC da el Random Forest?",
-      "ok": "0,490",
+      "ok": "0,511",
       "mal": [
        "0,620",
        "1",
@@ -52952,9 +52952,9 @@
      },
      {
       "q": "¿Qué AUC da el Gradient Boosting?",
-      "ok": "0,597",
+      "ok": "0,614",
       "mal": [
-       "0,490",
+       "0,511",
        "0,620",
        "1"
       ],
@@ -52971,7 +52971,7 @@
       "exp": "Poca señal."
      },
      {
-      "q": "¿Qué significa un AUC de 0,49?",
+      "q": "¿Qué significa un AUC de 0,51?",
       "ok": "Que no distingue mejor que el azar",
       "mal": [
        "Que es perfecto",
@@ -65252,7 +65252,7 @@
          "538",
          "1",
          "135",
-         "0,713",
+         "0,712",
          "0,844",
          "0,773"
         ],
@@ -66046,8 +66046,8 @@
         ],
         [
          "Con pesos balanceados",
-         "79,9 %",
-         "0,84"
+         "80,5 %",
+         "0,82"
         ]
        ],
        "pie": null,
@@ -66064,27 +66064,27 @@
         [
          "bumps",
          "69 %",
-         "79 %"
+         "68 %"
         ],
         [
          "dirtiness",
          "82 %",
-         "91 %"
+         "82 %"
         ],
         [
          "k_scratch",
          "91 %",
-         "95 %"
+         "91 %"
         ],
         [
          "otros_fallos",
          "84 %",
-         "67 %"
+         "87 %"
         ],
         [
          "pastry",
          "50 %",
-         "81 %"
+         "50 %"
         ],
         [
          "stains",
@@ -66094,7 +66094,7 @@
         [
          "z_scratch",
          "87 %",
-         "89 %"
+         "87 %"
         ]
        ],
        "pie": null,
@@ -66104,13 +66104,13 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "La exactitud apenas cambia (79,7 % a 79,9 %), pero el F1 macro sube de 0,81 a 0,84 porque casi todas las clases pequeñas se encuentran mejor: pastry pasa del 50 % al 81 %. A cambio, otros_fallos baja del 84 % al 67 %: ese error no desaparece, cambia de sitio."
+       "x": "Con la versión de scikit-learn que usa Colab (1.6.1), los pesos casi no cambian el resultado: la exactitud sube de 79,7 % a 80,5 % y el F1 macro de 0,81 a 0,82. Pastry se queda en el 50 % y otros_fallos sube del 84 % al 87 %. Cuidado: esta comparación depende de la versión de la librería. Con scikit-learn 1.9 los pesos del bosque se aplican de otra forma y el efecto es mucho mayor (pastry pasa del 50 % al 81 % y otros_fallos baja del 84 % al 67 %)."
       },
       {
        "t": "etq",
        "k": "atencion",
        "titulo": "Qué error prefieres",
-       "x": "Si el defecto raro es el caro, interesan los pesos. Si importa más no confundir la mezcla «otros_fallos», quizá no. Es una decisión del taller, no del algoritmo."
+       "x": "Si el defecto raro es el caro, conviene probar los pesos, pero con tu versión de Colab apenas cambian el resultado. Si importa más no confundir la mezcla «otros_fallos», quizá no. Es una decisión del taller, no del algoritmo."
       }
      ]
     },
@@ -66165,7 +66165,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Random Forest            Exactitud  F1 macro\nsin pesos                    79.7%      0.81\ncon pesos balanceados        79.9%      0.84\n\nRecall por clase sin pesos con pesos\nbumps                69%       79%\ndirtiness            82%       91%\nk_scratch            91%       95%\notros_fallos         84%       67%\npastry               50%       81%\nstains               86%       86%\nz_scratch            87%       89%"
+       "x": "Random Forest            Exactitud  F1 macro\nsin pesos                    79.7%      0.81\ncon pesos balanceados        80.5%      0.82\n\nRecall por clase sin pesos con pesos\nbumps                69%       68%\ndirtiness            82%       82%\nk_scratch            91%       91%\notros_fallos         84%       87%\npastry               50%       50%\nstains               86%       86%\nz_scratch            87%       87%"
       },
       {
        "t": "h",
@@ -66199,7 +66199,7 @@
         ],
         [
          "Si sale mal",
-         "Si baja mucho una clase grande (como otros_fallos, de 84 % a 67 %), el reparto ha cambiado de sitio los errores."
+         "Si baja mucho una clase grande, el reparto ha cambiado de sitio los errores. Con tu versión de Colab no ocurre: los recalls casi no se mueven."
         ],
         [
          "Para qué sirve",
@@ -66210,10 +66210,10 @@
       },
       {
        "t": "leer",
-       "ver": "pastry: 50 % → 81 %",
+       "ver": "pastry: 50 % → 50 %",
        "leer": "Compara las dos columnas de recall.",
-       "dice": "Se encuentran mucho más defectos pastry.",
-       "ojo": "A cambio, otros_fallos baja."
+       "dice": "Con tu versión de Colab, los pesos no ayudan a pastry.",
+       "ojo": "Con scikit-learn 1.9 sí lo hacen (50 % a 81 %): el resultado depende de la versión de la librería."
       }
      ]
     },
@@ -66228,15 +66228,15 @@
        "items": [
         [
          "F1 macro con pesos",
-         "0,84"
+         "0,82"
         ],
         [
          "Recall de pastry con pesos",
-         "81 %"
+         "50 %"
         ],
         [
          "Recall de otros_fallos con pesos",
-         "67 %"
+         "87 %"
         ]
        ]
       }
@@ -66249,7 +66249,7 @@
     "preguntas": [
      {
       "q": "¿Cambia mucho la exactitud con pesos?",
-      "ok": "No, de 79,7 % a 79,9 %",
+      "ok": "No, de 79,7 % a 80,5 %",
       "mal": [
        "Sí, baja mucho",
        "Sube mucho",
@@ -66259,33 +66259,33 @@
      },
      {
       "q": "¿Qué F1 macro se obtiene con pesos?",
-      "ok": "0,84",
+      "ok": "0,82",
       "mal": [
        "0,81",
        "0,5",
        "1"
       ],
-      "exp": "Sube."
+      "exp": "Sube poco."
      },
      {
-      "q": "¿Qué clase mejora más?",
-      "ok": "pastry (50 % a 81 %)",
-      "mal": [
-       "k_scratch",
-       "stains",
-       "bumps"
-      ],
-      "exp": "La más difícil."
-     },
-     {
-      "q": "¿Qué clase empeora?",
-      "ok": "otros_fallos (84 % a 67 %)",
+      "q": "¿Qué clase mejora más con los pesos?",
+      "ok": "otros_fallos (84 % a 87 %)",
       "mal": [
        "pastry",
-       "bumps",
+       "stains",
+       "k_scratch"
+      ],
+      "exp": "Es la única que sube algo."
+     },
+     {
+      "q": "¿Qué clase baja con los pesos?",
+      "ok": "bumps (69 % a 68 %)",
+      "mal": [
+       "pastry",
+       "otros_fallos",
        "stains"
       ],
-      "exp": "Cede terreno."
+      "exp": "Apenas un punto."
      },
      {
       "q": "¿Qué hace class_weight='balanced'?",
@@ -66329,13 +66329,13 @@
      },
      {
       "q": "¿Qué recall tiene k_scratch con pesos?",
-      "ok": "95 %",
+      "ok": "91 %",
       "mal": [
        "50 %",
-       "67 %",
+       "87 %",
        "100 %"
       ],
-      "exp": "Ya era alto."
+      "exp": "Ya era alto y no cambia."
      },
      {
       "q": "¿Qué mide recall_score con average=None?",
@@ -66419,7 +66419,7 @@
         ],
         [
          "Por grupos (239 configuraciones)",
-         "71,4 %"
+         "71,5 %"
         ],
         [
          "Al azar",
@@ -66456,7 +66456,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "Al repartir al azar, el bosque ve planchas de la misma configuración (longitud de cinta, acero y espesor) en entrenamiento y en prueba, y acierta el 77,5 %. Si cada configuración entera va a un solo lado, baja al 71,4 %: ese es el resultado más honesto para una bobina nueva. Además, solo con la posición del defecto en la plancha ya se acierta el 56,8 %, mucho más que la línea base: la posición describe la plancha, no el defecto."
+       "x": "Al repartir al azar, el bosque ve planchas de la misma configuración (longitud de cinta, acero y espesor) en entrenamiento y en prueba, y acierta el 77,5 %. Si cada configuración entera va a un solo lado, baja al 71,5 %: ese es el resultado más honesto para una bobina nueva. Además, solo con la posición del defecto en la plancha ya se acierta el 56,8 %, mucho más que la línea base: la posición describe la plancha, no el defecto."
       },
       {
        "t": "etq",
@@ -66525,7 +66525,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Configuraciones distintas (grupos): 239\nRandom Forest, validación cruzada al azar:        77.5%\nRandom Forest, validación cruzada por grupos:      71.4%\nSolo con la posición del defecto en la plancha:    56.8%   (la línea base es 34.7%)\n\nExactitud en la prueba con intervalo del 95 %: 79.7% (de 75.8% a 83.5%), con 389 planchas"
+       "x": "Configuraciones distintas (grupos): 239\nRandom Forest, validación cruzada al azar:        77.5%\nRandom Forest, validación cruzada por grupos:      71.5%\nSolo con la posición del defecto en la plancha:    56.8%   (la línea base es 34.7%)\n\nExactitud en la prueba con intervalo del 95 %: 79.7% (de 75.8% a 83.5%), con 389 planchas"
       },
       {
        "t": "h",
@@ -66611,7 +66611,7 @@
       },
       {
        "t": "leer",
-       "ver": "77,5 % frente a 71,4 %",
+       "ver": "77,5 % frente a 71,5 %",
        "leer": "Compara las dos primeras líneas.",
        "dice": "El reparto al azar infla el resultado unos 6 puntos.",
        "ojo": "Con una bobina nueva, espera algo más cerca del 71 %."
@@ -66637,7 +66637,7 @@
         ],
         [
          "Por grupos",
-         "71,4 %"
+         "71,5 %"
         ],
         [
          "Intervalo",
@@ -66666,7 +66666,7 @@
       "q": "¿Qué acierta el bosque con reparto al azar?",
       "ok": "77,5 %",
       "mal": [
-       "71,4 %",
+       "71,5 %",
        "56,8 %",
        "100 %"
       ],
@@ -66674,7 +66674,7 @@
      },
      {
       "q": "¿Y por grupos?",
-      "ok": "71,4 %",
+      "ok": "71,5 %",
       "mal": [
        "77,5 %",
        "56,8 %",
@@ -66750,7 +66750,7 @@
        "El de la línea base",
        "Ninguno"
       ],
-      "exp": "71,4 %."
+      "exp": "71,5 %."
      },
      {
       "q": "¿Qué hace el remuestreo?",
@@ -66824,15 +66824,15 @@
         ],
         [
          "otros_fallos",
-         "52 %"
+         "65 %"
         ],
         [
          "z_scratch",
-         "18 %"
+         "12 %"
         ],
         [
          "pastry",
-         "15 %"
+         "9 %"
         ],
         [
          "bumps",
@@ -66850,7 +66850,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "El modelo da un 52 % a otros_fallos y reparte el resto entre z_scratch, pastry y bumps. Acierta, pero con solo un 52 % de seguridad: en este caso un técnico debería revisarlo. La probabilidad sirve para decidir cuándo fiarse del modelo y cuándo pasar a revisión humana."
+       "x": "El modelo da un 65 % a otros_fallos y reparte el resto entre z_scratch, pastry y bumps. Acierta, pero con solo un 65 % de seguridad: en este caso un técnico debería revisarlo. La probabilidad sirve para decidir cuándo fiarse del modelo y cuándo pasar a revisión humana."
       },
       {
        "t": "etq",
@@ -66919,7 +66919,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Plancha nueva (la primera de la prueba): área 1058 píxeles, espesor 220\nProbabilidad de cada defecto según el modelo:\n   otros_fallos  52%\n   z_scratch     18%\n   pastry        15%\n   bumps         7%\nDefecto real: otros_fallos"
+       "x": "Plancha nueva (la primera de la prueba): área 1058 píxeles, espesor 220\nProbabilidad de cada defecto según el modelo:\n   otros_fallos  65%\n   z_scratch     12%\n   pastry        9%\n   bumps         7%\nDefecto real: otros_fallos"
       },
       {
        "t": "h",
@@ -67002,11 +67002,11 @@
       {
        "t": "code",
        "titulo": "Código del informe final",
-       "x": "# Reunimos lo que ya calculaste en los pasos anteriores\n# Entrenamos de nuevo el modelo final de este proyecto con el entrenamiento, para poder compararlo con la prueba\nmodelo = RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=-1).fit(X_ent, y_ent)\nCLASES = list(modelo.classes_)                     # las clases, en el orden de las probabilidades\nY_ENT, P_ENT, PR_ENT = y_ent, modelo.predict(X_ent), modelo.predict_proba(X_ent)     # ENTRENAMIENTO: real, predicho, probabilidades\nY_PRU, P_PRU, PR_PRU = y_test, modelo.predict(X_test), modelo.predict_proba(X_test)     # PRUEBA: real, predicho, probabilidades\nENTRADAS, ETIQ_TODAS = X, y                    # todas las variables y sus clases (para histogramas y correlación)\nMODELO, X_PRU_DF = modelo, X_test                    # para la importancia de las variables\nESTIMADOR, X_TODO, Y_TODO = RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=-1), X, y      # para la curva de aprendizaje\n\n# --- Informe final: qué hace el modelo, qué no hace, sus límites y cómo mejorarlo ---\nfrom collections import Counter\nfrom sklearn.metrics import recall_score\ny_c, p_c = np.asarray(Y_PRU), np.asarray(P_PRU)\nnombre_ = (lambda c: str(NOMBRES.get(c, c))) if \"NOMBRES\" in globals() else (lambda c: str(c))\nacc = float((y_c == p_c).mean() * 100)\nacc_ent = float((np.asarray(Y_ENT) == np.asarray(P_ENT)).mean() * 100)\ncl_, cn_ = np.unique(np.asarray(Y_ENT), return_counts=True)\nmayor = cl_[cn_.argmax()]\nbase = float((y_c == mayor).mean() * 100)                     # línea base: decir siempre la clase más frecuente\nrec_c = recall_score(y_c, p_c, labels=list(CLASES), average=None, zero_division=0)\npeor_cl = list(CLASES)[int(np.argmin(rec_c))]\nfallos = Counter((a, b) for a, b in zip(y_c, p_c) if a != b)\nn_dup = int(pd.DataFrame(ENTRADAS).duplicated().sum())\n\nprint(\"1. QUÉ PUEDE HACER\")\nif acc >= base:\n    print(f\"   - Acertar el {acc:.1f} % de los casos de prueba; decir siempre «{nombre_(mayor)}» acertaría el {base:.1f} %.\")\nelse:\n    print(f\"   - Su exactitud global ({acc:.1f} %) queda por debajo de decir siempre «{nombre_(mayor)}» ({base:.1f} %): con clases muy desiguales la exactitud no es la medida que importa; mira el recall y la precisión de la clase rara.\")\nprint(f\"   - Reconocer mejor «{nombre_(list(CLASES)[int(np.argmax(rec_c))])}» (recall {rec_c.max()*100:.0f} %).\")\nif \"POSITIVA\" in globals():\n    pos = POSITIVA; tp = int(((y_c == pos) & (p_c == pos)).sum()); fn = int(((y_c == pos) & (p_c != pos)).sum()); fp = int(((y_c != pos) & (p_c == pos)).sum())\n    print(f\"   - Con «{nombre_(pos)}» como caso a encontrar: detecta {tp} de {tp + fn} ({100*tp/max(tp+fn,1):.0f} %); falsas alarmas: {fp} (precisión {100*tp/max(tp+fp,1):.0f} %).\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Distinguir bien dirtiness y stains: hay solo 11 y 14 planchas en la prueba.\")\nprint(\"   - Separar los defectos que mezcla la clase otros_fallos.\")\nprint(\"   - Valer para otra línea de inspección distinta.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Lo que peor reconoce es «{nombre_(peor_cl)}»: solo acierta el {rec_c.min()*100:.0f} % de esos casos.\")\nif fallos:\n    (a_, b_), n_ = fallos.most_common(1)[0]\n    print(f\"   - Su error más repetido: confundir «{nombre_(a_)}» con «{nombre_(b_)}» ({n_} de {len(y_c) - int((y_c == p_c).sum())} errores).\")\ndif = acc_ent - acc\nprint(f\"   - Acierto en entrenamiento {acc_ent:.1f} % frente a {acc:.1f} % en prueba: \" + (\"se parecen.\" if abs(dif) < 5 else (\"el modelo se ajusta mejor a lo que ya vio.\" if dif > 0 else \"en prueba acierta más que en entrenamiento; suele deberse a que la prueba tiene otra proporción de clases.\")))\nprint(f\"   - La prueba tiene {len(y_c)} casos: cada uno pesa un {100/len(y_c):.2f} % del resultado.\")\nprint(f\"   - Filas repetidas entre las variables de entrada: {n_dup}.\")\nprint(\"   - La longitud de cinta, el tipo de acero y la posición describen la bobina más que el defecto y pueden ser atajos.\")\nprint(\"   - Validando por bobina, la exactitud baja del 77,5 % al 71,4 %.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Básico] Mirar la matriz de confusión y anotar qué clases se mezclan → Sabes qué defectos se confunden\")\nprint(\"   b) [Intermedio] Probar pesos de clase → El F1 macro sube de 0,805 a 0,837 a costa de otros_fallos, cuyo recall baja de 0,84 a 0,67\")\nprint(\"   c) [Intermedio] Quitar las variables de la bobina → Cuánto cae la exactitud sin ellas\")\nprint(\"   d) [Avanzado] Ajustar C y gamma del SVM con validación cruzada → El SVM apenas se mueve (75,1 % a 75,3 %) y sigue lejos del bosque (79,7 %)\")\nprint(\"   e) [Avanzado] Probar Gradient Boosting → El F1 macro no mejora de forma clara con un reparto: 0,797 (GradientBoosting) y 0,814 (HistGradientBoosting) frente a 0,805 del bosque\")\n"
+       "x": "# Reunimos lo que ya calculaste en los pasos anteriores\n# Entrenamos de nuevo el modelo final de este proyecto con el entrenamiento, para poder compararlo con la prueba\nmodelo = RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=-1).fit(X_ent, y_ent)\nCLASES = list(modelo.classes_)                     # las clases, en el orden de las probabilidades\nY_ENT, P_ENT, PR_ENT = y_ent, modelo.predict(X_ent), modelo.predict_proba(X_ent)     # ENTRENAMIENTO: real, predicho, probabilidades\nY_PRU, P_PRU, PR_PRU = y_test, modelo.predict(X_test), modelo.predict_proba(X_test)     # PRUEBA: real, predicho, probabilidades\nENTRADAS, ETIQ_TODAS = X, y                    # todas las variables y sus clases (para histogramas y correlación)\nMODELO, X_PRU_DF = modelo, X_test                    # para la importancia de las variables\nESTIMADOR, X_TODO, Y_TODO = RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=-1), X, y      # para la curva de aprendizaje\n\n# --- Informe final: qué hace el modelo, qué no hace, sus límites y cómo mejorarlo ---\nfrom collections import Counter\nfrom sklearn.metrics import recall_score\ny_c, p_c = np.asarray(Y_PRU), np.asarray(P_PRU)\nnombre_ = (lambda c: str(NOMBRES.get(c, c))) if \"NOMBRES\" in globals() else (lambda c: str(c))\nacc = float((y_c == p_c).mean() * 100)\nacc_ent = float((np.asarray(Y_ENT) == np.asarray(P_ENT)).mean() * 100)\ncl_, cn_ = np.unique(np.asarray(Y_ENT), return_counts=True)\nmayor = cl_[cn_.argmax()]\nbase = float((y_c == mayor).mean() * 100)                     # línea base: decir siempre la clase más frecuente\nrec_c = recall_score(y_c, p_c, labels=list(CLASES), average=None, zero_division=0)\npeor_cl = list(CLASES)[int(np.argmin(rec_c))]\nfallos = Counter((a, b) for a, b in zip(y_c, p_c) if a != b)\nn_dup = int(pd.DataFrame(ENTRADAS).duplicated().sum())\n\nprint(\"1. QUÉ PUEDE HACER\")\nif acc >= base:\n    print(f\"   - Acertar el {acc:.1f} % de los casos de prueba; decir siempre «{nombre_(mayor)}» acertaría el {base:.1f} %.\")\nelse:\n    print(f\"   - Su exactitud global ({acc:.1f} %) queda por debajo de decir siempre «{nombre_(mayor)}» ({base:.1f} %): con clases muy desiguales la exactitud no es la medida que importa; mira el recall y la precisión de la clase rara.\")\nprint(f\"   - Reconocer mejor «{nombre_(list(CLASES)[int(np.argmax(rec_c))])}» (recall {rec_c.max()*100:.0f} %).\")\nif \"POSITIVA\" in globals():\n    pos = POSITIVA; tp = int(((y_c == pos) & (p_c == pos)).sum()); fn = int(((y_c == pos) & (p_c != pos)).sum()); fp = int(((y_c != pos) & (p_c == pos)).sum())\n    print(f\"   - Con «{nombre_(pos)}» como caso a encontrar: detecta {tp} de {tp + fn} ({100*tp/max(tp+fn,1):.0f} %); falsas alarmas: {fp} (precisión {100*tp/max(tp+fp,1):.0f} %).\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Distinguir bien dirtiness y stains: hay solo 11 y 14 planchas en la prueba.\")\nprint(\"   - Separar los defectos que mezcla la clase otros_fallos.\")\nprint(\"   - Valer para otra línea de inspección distinta.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Lo que peor reconoce es «{nombre_(peor_cl)}»: solo acierta el {rec_c.min()*100:.0f} % de esos casos.\")\nif fallos:\n    (a_, b_), n_ = fallos.most_common(1)[0]\n    print(f\"   - Su error más repetido: confundir «{nombre_(a_)}» con «{nombre_(b_)}» ({n_} de {len(y_c) - int((y_c == p_c).sum())} errores).\")\ndif = acc_ent - acc\nprint(f\"   - Acierto en entrenamiento {acc_ent:.1f} % frente a {acc:.1f} % en prueba: \" + (\"se parecen.\" if abs(dif) < 5 else (\"el modelo se ajusta mejor a lo que ya vio.\" if dif > 0 else \"en prueba acierta más que en entrenamiento; suele deberse a que la prueba tiene otra proporción de clases.\")))\nprint(f\"   - La prueba tiene {len(y_c)} casos: cada uno pesa un {100/len(y_c):.2f} % del resultado.\")\nprint(f\"   - Filas repetidas entre las variables de entrada: {n_dup}.\")\nprint(\"   - La longitud de cinta, el tipo de acero y la posición describen la bobina más que el defecto y pueden ser atajos.\")\nprint(\"   - Validando por bobina, la exactitud baja del 77,5 % al 71,5 %.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Básico] Mirar la matriz de confusión y anotar qué clases se mezclan → Sabes qué defectos se confunden\")\nprint(\"   b) [Intermedio] Probar pesos de clase → El F1 macro sube de 0,805 a 0,837 a costa de otros_fallos, cuyo recall baja de 0,84 a 0,67\")\nprint(\"   c) [Intermedio] Quitar las variables de la bobina → Cuánto cae la exactitud sin ellas\")\nprint(\"   d) [Avanzado] Ajustar C y gamma del SVM con validación cruzada → El SVM apenas se mueve (75,1 % a 75,3 %) y sigue lejos del bosque (79,7 %)\")\nprint(\"   e) [Avanzado] Probar Gradient Boosting → El F1 macro no mejora de forma clara con un reparto: 0,797 (GradientBoosting) y 0,814 (HistGradientBoosting) frente a 0,805 del bosque\")\n"
       },
       {
        "t": "salida",
-       "x": "1. QUÉ PUEDE HACER\n   - Acertar el 79.7 % de los casos de prueba; decir siempre «otros_fallos» acertaría el 34.7 %.\n   - Reconocer mejor «k_scratch» (recall 91 %).\n\n2. QUÉ NO PUEDE HACER\n   - Distinguir bien dirtiness y stains: hay solo 11 y 14 planchas en la prueba.\n   - Separar los defectos que mezcla la clase otros_fallos.\n   - Valer para otra línea de inspección distinta.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Lo que peor reconoce es «pastry»: solo acierta el 47 % de esos casos.\n   - Su error más repetido: confundir «bumps» con «otros_fallos» (21 de 79 errores).\n   - Acierto en entrenamiento 100.0 % frente a 79.7 % en prueba: el modelo se ajusta mejor a lo que ya vio.\n   - La prueba tiene 389 casos: cada uno pesa un 0.26 % del resultado.\n   - Filas repetidas entre las variables de entrada: 0.\n   - La longitud de cinta, el tipo de acero y la posición describen la bobina más que el defecto y pueden ser atajos.\n   - Validando por bobina, la exactitud baja del 77,5 % al 71,4 %.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Básico] Mirar la matriz de confusión y anotar qué clases se mezclan → Sabes qué defectos se confunden\n   b) [Intermedio] Probar pesos de clase → El F1 macro sube de 0,805 a 0,837 a costa de otros_fallos, cuyo recall baja de 0,84 a 0,67\n   c) [Intermedio] Quitar las variables de la bobina → Cuánto cae la exactitud sin ellas\n   d) [Avanzado] Ajustar C y gamma del SVM con validación cruzada → El SVM apenas se mueve (75,1 % a 75,3 %) y sigue lejos del bosque (79,7 %)\n   e) [Avanzado] Probar Gradient Boosting → El F1 macro no mejora de forma clara con un reparto: 0,797 (GradientBoosting) y 0,814 (HistGradientBoosting) frente a 0,805 del bosque"
+       "x": "1. QUÉ PUEDE HACER\n   - Acertar el 79.7 % de los casos de prueba; decir siempre «otros_fallos» acertaría el 34.7 %.\n   - Reconocer mejor «k_scratch» (recall 91 %).\n\n2. QUÉ NO PUEDE HACER\n   - Distinguir bien dirtiness y stains: hay solo 11 y 14 planchas en la prueba.\n   - Separar los defectos que mezcla la clase otros_fallos.\n   - Valer para otra línea de inspección distinta.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Lo que peor reconoce es «pastry»: solo acierta el 47 % de esos casos.\n   - Su error más repetido: confundir «bumps» con «otros_fallos» (21 de 79 errores).\n   - Acierto en entrenamiento 100.0 % frente a 79.7 % en prueba: el modelo se ajusta mejor a lo que ya vio.\n   - La prueba tiene 389 casos: cada uno pesa un 0.26 % del resultado.\n   - Filas repetidas entre las variables de entrada: 0.\n   - La longitud de cinta, el tipo de acero y la posición describen la bobina más que el defecto y pueden ser atajos.\n   - Validando por bobina, la exactitud baja del 77,5 % al 71,5 %.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Básico] Mirar la matriz de confusión y anotar qué clases se mezclan → Sabes qué defectos se confunden\n   b) [Intermedio] Probar pesos de clase → El F1 macro sube de 0,805 a 0,837 a costa de otros_fallos, cuyo recall baja de 0,84 a 0,67\n   c) [Intermedio] Quitar las variables de la bobina → Cuánto cae la exactitud sin ellas\n   d) [Avanzado] Ajustar C y gamma del SVM con validación cruzada → El SVM apenas se mueve (75,1 % a 75,3 %) y sigue lejos del bosque (79,7 %)\n   e) [Avanzado] Probar Gradient Boosting → El F1 macro no mejora de forma clara con un reparto: 0,797 (GradientBoosting) y 0,814 (HistGradientBoosting) frente a 0,805 del bosque"
       },
       {
        "t": "leer",
@@ -67074,7 +67074,7 @@
        "items": [
         [
          "Defecto más probable",
-         "otros_fallos (52 %)"
+         "otros_fallos (65 %)"
         ],
         [
          "Defecto real",
@@ -67095,7 +67095,7 @@
     "preguntas": [
      {
       "q": "¿Qué defecto da el modelo a la plancha?",
-      "ok": "otros_fallos, con un 52 %",
+      "ok": "otros_fallos, con un 65 %",
       "mal": [
        "k_scratch",
        "stains",
@@ -67111,7 +67111,7 @@
        "Nula",
        "Perfecta"
       ],
-      "exp": "Un 52 %."
+      "exp": "Un 65 %."
      },
      {
       "q": "¿Qué decide cuándo fiarse del modelo?",
@@ -67185,13 +67185,13 @@
      },
      {
       "q": "¿Qué mejora se logró con los pesos?",
-      "ok": "El F1 macro, de 0,81 a 0,84",
+      "ok": "Poco: el F1 macro, de 0,81 a 0,82",
       "mal": [
        "La exactitud mucho",
-       "Nada",
+       "Mejoró muchísimo todo",
        "El tiempo"
       ],
-      "exp": "Las clases pequeñas."
+      "exp": "Con tu versión de Colab, poco."
      },
      {
       "q": "¿Qué viene después en el curso?",
