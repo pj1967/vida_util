@@ -13,7 +13,7 @@ T["hormigon-cemento"] = dict(
  no=["Dimensionar una estructura real: son ensayos de laboratorio de mezclas concretas.", "Usar el agua, la edad ni los aditivos: solo mira el cemento.", "Dar una resistencia fiable: para 300 kg/m³ el rango del 95 % va de unos 8 a 66 MPa."],
  lim=["Con poco cemento (150 kg/m³) el límite inferior del intervalo sale negativo, algo imposible.", "La tabla original tiene 25 filas idénticas que pueden hacer los resultados algo optimistas."],
  ej=[("Básico", "Predecir con 200, 300 y 400 kg/m³ y ver cómo se ensancha el rango", "Intervalo de predicción", "El rango es siempre muy ancho"),
-     ("Básico", "Quitar las filas repetidas y repetir", "Limpieza de datos", "Con 1.005 ensayos distintos el R² baja de 0,25 a 0,21 y el MAE sube de 11,6 a 12,4 MPa: cambio dentro de la variación entre repartos (R² de 0,17 a 0,32 según la semilla)"),
+     ("Básico", "Quitar las filas repetidas y repetir", "Limpieza de datos", "Con las dos columnas del cuaderno hay 40 filas repetidas; al quitarlas quedan 990 ensayos y el R² baja de 0,25 a 0,20 y el MAE sube de 11,6 a 12,2 MPa: cambio dentro de la variación entre repartos (R² de 0,17 a 0,32 según la semilla). Con la tabla completa de 8 variables las repetidas son 25"),
      ("Intermedio", "Añadir el agua y la edad", "Regresión múltiple", "El R² de prueba sube de 0,25 a 0,50"),
      ("Intermedio", "Usar el logaritmo de la edad", "Transformar una variable", "El error en los ensayos de 7 días o menos baja (MAE de 12,3 a 7,6 MPa)"),
      ("Avanzado", "Probar un Random Forest", "Modelo no lineal", "El MAE baja de 7,7 a 3,9 MPa respecto a la regresión múltiple de las ocho variables"),

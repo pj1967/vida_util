@@ -9,8 +9,8 @@ Qué significa cada columna:
 |---|---|---|---|---|
 | potencia-central-regresion-simple | Revisadas; correcciones tras revisión externa (Q-Q, cobertura, copias, fecha) | **Sí** (2 ejecuciones, 13-12; pasos 9 y 10 nuevos incluidos, coinciden con la guía) | UCI (ucimlrepo) | hecho |
 | potencia-central-regresion-multiple | Revisadas; 1 matiz añadido (orden) | **Casi** (13-12: pasos 5 a 10 coinciden con la guía; falta el diagnóstico completo) | UCI (ucimlrepo) | falta el diagnóstico |
-| consumo-coche-peso | Revisadas; 1 etiqueta corregida | No | UCI (ucimlrepo) | 1 |
-| hormigon-cemento | Revisadas; 1 frase suavizada | No | UCI (ucimlrepo) | 1 |
+| consumo-coche-peso | Revisadas; 1 etiqueta corregida; ejercicios medidos | **Casi** (14-12: pasos 5 a 10 coinciden con la guía; falta el diagnóstico completo; la descarga de UCI funcionó) | UCI (ucimlrepo) | falta el diagnóstico |
+| hormigon-cemento | Revisadas; 1 frase suavizada; ejercicio b) corregido con el recuento del cuaderno (40 repetidas en 2 columnas, 990 ensayos; 25 en la tabla completa) | **Casi** (14-12: pasos 5 a 10 coinciden con la guía, cobertura 97,6 %; falta el diagnóstico completo) | UCI (ucimlrepo) | falta el diagnóstico |
 | calidad-vino | Revisadas; comparación F1/AUC comprobada en 30 repartos | No | CSV del repositorio | 2 (usa Random Forest) |
 | fallo-maquina-clases-desequilibradas | Revisadas | No | CSV del repositorio | 2 (Random Forest) |
 | fallos-planchas-acero | Revisadas | No | CSV del repositorio | 2 (SVM y árboles) |
