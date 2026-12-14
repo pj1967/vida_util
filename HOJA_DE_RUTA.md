@@ -174,3 +174,7 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 
 ### potencia-central-regresion-multiple en Colab (13-12-2026)
 - Pasos 5 a 10 coinciden con la guía. Ejercicios del paso 10 verificados con los datos: cuadrático de T baja el RMSE por encima de 30 °C de 5,68 a 4,29 MW (MAE 3,60 a 3,44); Ridge con alpha 1 o 10 no cambia nada (VIF máximo 5,98, colinealidad moderada), con alpha 100 el MAE sube a 3,61. Se corrigió «los coeficientes se estabilizan» (era falso) y «coeficientes no fiables» (exagerado). Script: `p3/audit_fixes3.py`.
+
+### Ejercicios del paso 10 medidos (13-12-2026)
+- Script `p3/audit_fixes4.py`. Medidos: simple (sin repetidas: R² 0,9003→0,9000; CV5 sd 0,005), coche (potencia: MAE 1,20→1,19 con 392 coches; el logaritmo EMPEORA: MAE 1,25→1,31, la afirmación anterior era falsa), hormigón (agua+edad R² 0,25→0,50; log edad en ≤7 días MAE 12,3→7,6; bosque MAE 7,7→3,9; sin repetidas R² 0,25→0,21 dentro del ruido; «0,17–0,32» son 5 semillas, con CV5 sale 0,18–0,31).
+- El resto de ejercicios lleva un aviso de que la columna «Cómo saber si mejoró» no es un resultado medido salvo las cifras. Pendiente medirlos.

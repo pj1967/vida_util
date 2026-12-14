@@ -29,3 +29,8 @@ Qué significa cada columna:
 - Cifras que vienen de documentación externa y se escribieron de memoria: años y autores de los conjuntos, "2006–2011" de la central, números de ficha de UCI.
 - Licencias: ver `licencias_datos.py`; CWRU y planchas no indican licencia, y UCI HAR (actividad móvil) dice CC BY pero su README prohíbe el uso comercial.
 - Los textos de "límites propios" y los ejercicios sin cifra se reutilizaron de textos anteriores.
+
+## Ejercicios del paso 10 (auditoría del 13-12-2026)
+- **Medidos con los datos y corregidos:** central simple, central múltiple, consumo del coche y hormigón (resultado de cada ejercicio comprobado).
+- **Medidos en la propia guía:** vino (pesos de clase, AUC del bosque frente a 0,817).
+- **Sin medir:** el resto (unos 60 ejercicios). Todas las tablas llevan ahora el aviso «tras la flecha va lo que cabe esperar y solo las cifras están medidas». Pendiente medirlos por familias.

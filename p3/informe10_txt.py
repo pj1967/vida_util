@@ -6,24 +6,24 @@ T["consumo-coche-peso"] = dict(
  lim=["Con solo 80 coches de prueba, las métricas cambian bastante de un reparto a otro.", "Los coches que gastan mucho más de lo que su peso sugiere forman una cola que la recta no explica."],
  ej=[("Básico", "Predecir con un peso fuera de 732 a 2.331 kg", "Respetar el rango de validez", "La predicción sale, pero sabes que no es fiable"),
      ("Básico", "Repetir el reparto con 5 semillas distintas y anotar el R²", "Sensibilidad al reparto", "Cuánto se mueve el R² entre repartos"),
-     ("Intermedio", "Añadir la potencia como segunda variable", "Regresión múltiple", "El MAE de prueba baja respecto a la recta"),
-     ("Intermedio", "Predecir el logaritmo del consumo", "Transformar la salida", "Los errores dejan de crecer con el peso"),
+     ("Intermedio", "Añadir la potencia como segunda variable", "Regresión múltiple", "El MAE de prueba baja poco: de 1,20 a 1,19 L/100 km (con los 392 coches que tienen potencia)"),
+     ("Intermedio", "Predecir el logaritmo del consumo", "Transformar la salida", "En L/100 km no ayuda: el MAE sube de 1,25 a 1,31 y el de los coches más pesados, de 1,57 a 1,75 L/100 km"),
      ("Avanzado", "Validación cruzada de 5 trozos", "Validación cruzada", "R² y MAE con su desviación, más honestos que un solo reparto")])
 T["hormigon-cemento"] = dict(
  no=["Dimensionar una estructura real: son ensayos de laboratorio de mezclas concretas.", "Usar el agua, la edad ni los aditivos: solo mira el cemento.", "Dar una resistencia fiable: para 300 kg/m³ el rango del 95 % va de unos 8 a 66 MPa."],
  lim=["Con poco cemento (150 kg/m³) el límite inferior del intervalo sale negativo, algo imposible.", "La tabla original tiene 25 filas idénticas que pueden hacer los resultados algo optimistas."],
  ej=[("Básico", "Predecir con 200, 300 y 400 kg/m³ y ver cómo se ensancha el rango", "Intervalo de predicción", "El rango es siempre muy ancho"),
-     ("Básico", "Quitar las filas repetidas y repetir", "Limpieza de datos", "El R² y el MAE cambian poco"),
-     ("Intermedio", "Añadir el agua y la edad", "Regresión múltiple", "El R² de prueba sube mucho respecto a la recta"),
-     ("Intermedio", "Usar el logaritmo de la edad", "Transformar una variable", "El ajuste mejora en las edades cortas"),
-     ("Avanzado", "Probar un Random Forest", "Modelo no lineal", "El MAE baja respecto a la regresión múltiple"),
-     ("Avanzado", "Validación cruzada de 5 trozos", "Validación cruzada", "El rango del R² con otros repartos (de 0,17 a 0,32 en la recta)")])
+     ("Básico", "Quitar las filas repetidas y repetir", "Limpieza de datos", "Con 1.005 ensayos distintos el R² baja de 0,25 a 0,21 y el MAE sube de 11,6 a 12,4 MPa: cambio dentro de la variación entre repartos (R² de 0,17 a 0,32 según la semilla)"),
+     ("Intermedio", "Añadir el agua y la edad", "Regresión múltiple", "El R² de prueba sube de 0,25 a 0,50"),
+     ("Intermedio", "Usar el logaritmo de la edad", "Transformar una variable", "El error en los ensayos de 7 días o menos baja (MAE de 12,3 a 7,6 MPa)"),
+     ("Avanzado", "Probar un Random Forest", "Modelo no lineal", "El MAE baja de 7,7 a 3,9 MPa respecto a la regresión múltiple de las ocho variables"),
+     ("Avanzado", "Validación cruzada de 5 trozos", "Validación cruzada", "El rango del R² con otros repartos: en la recta, de 0,18 a 0,31 con 5 trozos (de 0,17 a 0,32 con 5 semillas)")])
 T["potencia-central-regresion-multiple"] = dict(
- no=["Valer para otra central ni para otros regímenes de carga: es una sola planta a plena carga.", "Dar coeficientes fiables por separado para la temperatura y el vacío: se solapan (r = 0,84).", "Captar la curvatura: es una recta en cuatro variables."],
- lim=["El error es mayor en los extremos de temperatura (unos 5,7 MW por encima de 30 °C).", "Con la temperatura y el vacío tan relacionados, el modelo predice bien aunque cada coeficiente sea menos interpretable."],
+ no=["Valer para otra central ni para otros regímenes de carga: es una sola planta a plena carga.", "Atribuir a cada variable su efecto aislado sin matices: temperatura y vacío se solapan (r = 0,84, VIF 5,98). El solapamiento es moderado y los coeficientes son estables (con Ridge apenas cambian), pero cada uno mide el efecto con las demás fijas.", "Captar la curvatura: es una recta en cuatro variables."],
+ lim=["El error es mayor en los extremos de temperatura (unos 5,7 MW por encima de 30 °C).", "Con la temperatura y el vacío relacionados (r = 0,84), el modelo predice bien; cada coeficiente se lee con las demás variables fijas."],
  ej=[("Básico", "Quitar una variable cada vez y ver cuánto sube el error", "Importancia por eliminación", "La variable cuyo error sube más es la más útil"),
-     ("Intermedio", "Añadir un término cuadrático de la temperatura", "Regresión polinómica", "El error de las temperaturas altas baja"),
-     ("Intermedio", "Probar Ridge", "Regularización", "Los coeficientes se estabilizan sin empeorar el MAE"),
+     ("Intermedio", "Añadir un término cuadrático de la temperatura", "Regresión polinómica", "El error por encima de 30 °C baja (RMSE de 5,68 a 4,29 MW) y el MAE total, de 3,60 a 3,44 MW"),
+     ("Intermedio", "Probar Ridge", "Regularización", "Con alpha 1 o 10 casi nada cambia (MAE 3,60 y coeficientes casi iguales): la colinealidad es moderada y Ridge no aporta; con alpha 100 el MAE sube a 3,61"),
      ("Avanzado", "Probar Random Forest y Gradient Boosting", "Modelos no lineales", "El MAE de prueba baja respecto a la regresión múltiple"),
      ("Avanzado", "Calcular el VIF de cada variable", "Colinealidad", "Un VIF alto confirma qué variables se solapan"),
      ("Avanzado", "Validación cruzada de 5 trozos", "Validación cruzada", "R² y MAE con su desviación")])
