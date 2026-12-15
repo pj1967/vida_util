@@ -3334,7 +3334,7 @@
     "Evaluar y mirar qué sensores pesan.",
     "Anotar límites."
    ],
-   "resultados": "Con un reparto al azar, el árbol de profundidad 3 usa solo el sensor virtual CE (corte en 31,96 %) y acierta el 99,8 % de la prueba (0 falsas alarmas y 1 fallo no detectado). Sin CE ni CP acierta el 100,0 % y sin CE, CP ni temperaturas el 99,3 %. Validando por configuraciones del banco: regresión logística 99,9 %, Random Forest 99,3 % y árbol 99,1 %. El reparto al azar da al árbol 99,9 % de media, algo más optimista.",
+   "resultados": "Con un reparto al azar, el árbol de profundidad 3 usa solo el sensor virtual CE (corte en 31,96 %) y acierta el 99,8 % de la prueba (0 falsas alarmas y 1 fallo no detectado). Sin CE ni CP acierta el 100,0 % y sin CE, CP ni temperaturas el 99,2 %. Validando por configuraciones del banco: regresión logística 99,9 %, Random Forest 99,2 % y árbol 99,1 %. El reparto al azar da al árbol 99,9 % de media, algo más optimista.",
    "limitaciones": "Es un banco de pruebas con fallos provocados, un solo tipo de aceite y una sola máquina, no un circuito en servicio. El sensor CE se calcula a partir de otros y casi mide lo que se quiere predecir. Con 441 ciclos de prueba, un error cambia la exactitud en 0,2 puntos. Antes de usarlo en servicio habría que validarlo con datos de la propia flota.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/enfriador-hidraulico-binario.ipynb",
    "entrega": {
@@ -3543,7 +3543,7 @@
     "Evaluar con matriz de confusión.",
     "Anotar límites."
    ],
-   "resultados": "Con configuraciones nuevas, la regresión logística acierta el enfriador al 100,0 % y la bomba al 99,8 %, la válvula al 77,4 % (línea base 37,1 %) y el acumulador al 76,1 %, sin superar su línea base (77,4 %). Con varias clases, el estado 90 de la válvula se reconoce solo en el 1,4 % de sus ciclos. Un Random Forest validado al azar da 98,5 % para la válvula y 99,5 % para el acumulador, y por configuraciones 73,8 % y 78,3 %; el enfriador (99,2 %) y la bomba (99,6 %) no cambian.",
+   "resultados": "Con configuraciones nuevas, la regresión logística acierta el enfriador al 100,0 % y la bomba al 99,8 %, la válvula al 77,4 % (línea base 37,1 %) y el acumulador al 76,1 %, sin superar su línea base (77,4 %). Con varias clases, el estado 90 de la válvula se reconoce solo en el 1,4 % de sus ciclos. Un Random Forest validado al azar da 98,5 % para la válvula y 99,5 % para el acumulador, y por configuraciones 69,3 % y 77,9 %; el enfriador (99,2 %) y la bomba (99,4 %) no cambian.",
    "limitaciones": "Es un banco de pruebas con fallos provocados, no un circuito en servicio. Cada ciclo se resume en una media, lo que borra información de la válvula y el acumulador. Con 29 configuraciones de prueba, el resultado de cada componente depende de pocas configuraciones. Antes de usarlo en servicio habría que validarlo con datos de la propia flota.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
    "entrega": {

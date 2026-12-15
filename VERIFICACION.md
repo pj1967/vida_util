@@ -54,4 +54,6 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - **fallos-planchas-acero**: con `class_weight="balanced"` el efecto de los pesos casi desaparece con la 1.6.1 (F1 0,81→0,82, pastry 50→50, otros_fallos 84→87); el texto, el test, los ejercicios, la ficha y la imagen del paso 8 ya lo reflejan, con aviso de que con la 1.9 el efecto era mayor. Paso 9: 71,4→71,5. Paso 10: probabilidades 65/12/9/7 %.
 - **fallos-semiconductores**: paso 8 con Random Forest AUC 0,511 y Gradient Boosting 0,614.
 - **calidad-vino**: sin diferencias con el entorno de Colab.
-- Pendiente de comparar: actividad-movil, linea-base-anomalias, iris, enfriador, circuito, turbina, ruido, demanda, batería y motor (ejecuciones en curso o por hacer).
+- **estado-circuito-hidraulico**: con la 1.6.1 la validación por configuraciones da válvula 69,3 % (antes 73,8), bomba 99,4 % (99,6), acumulador 77,9 % (78,3); paso 9: estables 71,8 % (77,0), inestables 68,0 % (72,1). Texto, tablas, tests, ficha e imágenes actualizados (`p3/audit_fixes10.py`, `p3/propaga.py`).
+- **enfriador-hidraulico-binario**: Random Forest 99,2 % con 10 falsas alarmas y 7 no detectados (antes 99,3 %, 8 y 7).
+- Pendiente de comparar: actividad-movil, linea-base-anomalias, iris, turbina, ruido, demanda, batería y motor (ejecuciones en curso).
