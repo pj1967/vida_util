@@ -56,4 +56,8 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - **calidad-vino**: sin diferencias con el entorno de Colab.
 - **estado-circuito-hidraulico**: con la 1.6.1 la validación por configuraciones da válvula 69,3 % (antes 73,8), bomba 99,4 % (99,6), acumulador 77,9 % (78,3); paso 9: estables 71,8 % (77,0), inestables 68,0 % (72,1). Texto, tablas, tests, ficha e imágenes actualizados (`p3/audit_fixes10.py`, `p3/propaga.py`).
 - **enfriador-hidraulico-binario**: Random Forest 99,2 % con 10 falsas alarmas y 7 no detectados (antes 99,3 %, 8 y 7).
-- Pendiente de comparar: actividad-movil, linea-base-anomalias, iris, turbina, ruido, demanda, batería y motor (ejecuciones en curso).
+- **ruido-perfil-aerodinamico** (pasos 7 a 9): árbol sin límite RMSE 2,424 y R² 0,883 (antes 2,312 y 0,893); validación por configuración del Random Forest 2,792 ± 0,470 (antes 2,722 ± 0,616); importancias y tramos con cambios de milésimas; la cifra «unos 2,7 dB» pasa a «unos 2,8 dB». Cambios por la versión de scikit-learn (árboles).
+- **emisiones-turbina-gas**: paso 6 (submuestra 0,5: 10,76 y 10,64; 125 árboles) y paso 9 (AT 5,12). El resto coincide.
+- **bateria-nasa**: coincide salvo los grados 6, 7 y 8 del paso 7. Con numpy 2.4.6 el RMSE futuro del grado 8 es 2,025 Ah (con otra versión salía 18,99). Son cifras inestables por mal condicionamiento; **conviene que Pedro ejecute el paso 7 en Colab para confirmarlas**.
+- **demanda-electrica** y **motor-nasa**: no se pudieron ejecutar aquí (demanda necesita `holidays` y `!pip`; motor necesita los datos de la NASA, que no están en el repositorio).
+- Pendiente de comparar: actividad-movil, linea-base-anomalias e iris (ejecuciones lentas en curso).

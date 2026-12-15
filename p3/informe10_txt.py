@@ -46,7 +46,7 @@ T["demanda-electrica"] = dict(
      ("Avanzado", "Probar Gradient Boosting", "Modelo no lineal", "El RMSE de prueba baja respecto a la regresión"),
      ("Avanzado", "Validación temporal por años", "Validación por tiempo", "El error en cada año de prueba")])
 T["ruido-perfil-aerodinamico"] = dict(
- no=["Predecir un perfil realmente nuevo con la misma precisión: por configuración el error sube a unos 2,7 dB.", "Explicar causas físicas: las importancias miden lo que usa el modelo, no por qué.", "Valer para vuelo real: son medidas de túnel de viento."],
+ no=["Predecir un perfil realmente nuevo con la misma precisión: por configuración el error sube a unos 2,8 dB.", "Explicar causas físicas: las importancias miden lo que usa el modelo, no por qué.", "Valer para vuelo real: son medidas de túnel de viento."],
  lim=["Solo hay 106 configuraciones distintas, así que el reparto al azar es optimista.", "No se han ajustado los hiperparámetros: la comparación entre bosque y boosting podría cambiar."],
  ej=[("Básico", "Comparar cada modelo con predecir siempre la media", "Línea base", "Todos deben bajar claramente del error de la media"),
      ("Intermedio", "Probar polinomios de grado 2 y 4", "Regresión polinómica", "El RMSE por configuración, no solo al azar"),

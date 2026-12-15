@@ -20075,22 +20075,22 @@
          "6",
          "0,0055",
          "0,1271",
-         "0,0091",
+         "0,0052",
          "596"
         ],
         [
          "7",
-         "0,0109",
-         "5,8563",
-         "0,0156",
-         "572"
+         "0,0055",
+         "0,3726",
+         "0,0050",
+         "589"
         ],
         [
          "8",
-         "0,0174",
-         "18,9938",
-         "0,0413",
-         "570"
+         "0,0055",
+         "2,0250",
+         "0,0050",
+         "585"
         ]
        ],
        "pie": null,
@@ -20100,7 +20100,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Lee la tabla por columnas",
-       "x": "Con el reparto al azar (interpolar), los grados 3 a 6 parecen excelentes: errores de 0,006 a 0,009 Ah. Con el futuro (extrapolar), el grado 5 se equivoca 0,32 Ah y el 8 casi 19 Ah, más que el rango entero de capacidades. Es el mismo modelo evaluado de dos formas: solo una dice la verdad sobre el futuro."
+       "x": "Con el reparto al azar (interpolar), los grados 3 a 6 parecen excelentes: errores de 0,006 a 0,009 Ah. Con el futuro (extrapolar), el grado 5 se equivoca 0,32 Ah y el 8 unos 2 Ah, varias veces el rango entero de capacidades. Es el mismo modelo evaluado de dos formas: solo una dice la verdad sobre el futuro. Los errores de los grados 7 y 8 dependen de la versión de numpy (con otra versión salían 5,9 Ah y 19 Ah): lo que no cambia es que se disparan."
       },
       {
        "t": "etq",
@@ -20175,7 +20175,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Grado  R² entren.  RMSE entren.  RMSE futuro  RMSE al azar   Cruce\n    1      0.9723        0.0209       0.0497        0.0218     556\n    2      0.9926        0.0108       0.0665        0.0133     674\n    3      0.9963        0.0076       0.0735        0.0080     582\n    4      0.9975        0.0063       0.1597        0.0066    None\n    5      0.9980        0.0056       0.3167        0.0057     585\n    6      0.9981        0.0055       0.1271        0.0091     596\n    7      0.9925        0.0109       5.8563        0.0156     572\n    8      0.9809        0.0174      18.9938        0.0413     570"
+       "x": "Grado  R² entren.  RMSE entren.  RMSE futuro  RMSE al azar   Cruce\n    1      0.9723        0.0209       0.0497        0.0218     556\n    2      0.9926        0.0108       0.0665        0.0133     674\n    3      0.9963        0.0076       0.0735        0.0080     582\n    4      0.9975        0.0063       0.1597        0.0066    None\n    5      0.9980        0.0056       0.3167        0.0057     585\n    6      0.9981        0.0055       0.1271        0.0052     596\n    7      0.9981        0.0055       0.3726        0.0050     589\n    8      0.9981        0.0055       2.0250        0.0050     585"
       },
       {
        "t": "leer",
@@ -20205,7 +20205,7 @@
         ],
         [
          "RMSE futuro del grado 8",
-         "18,9938 Ah"
+         "2,0250 Ah"
         ]
        ]
       }
@@ -20228,13 +20228,13 @@
      },
      {
       "q": "¿Qué grado tiene el menor error en entrenamiento?",
-      "ok": "El 6 (0,0055 Ah)",
+      "ok": "El 6, el 7 y el 8 empatan (0,0055 Ah)",
       "mal": [
        "El 1",
        "El 3",
-       "El 8"
+       "El 4"
       ],
-      "exp": "Casi empata con el 5."
+      "exp": "A partir del 6 ya no baja más."
      },
      {
       "q": "¿Qué pasa con el error en el futuro al subir mucho el grado?",
@@ -20244,7 +20244,7 @@
        "No cambia",
        "Se hace cero"
       ],
-      "exp": "18,99 Ah en el grado 8."
+      "exp": "2,03 Ah en el grado 8."
      },
      {
       "q": "¿Qué es el sobreajuste?",
@@ -23889,16 +23889,16 @@
         [
          "Árbol sin límite",
          "0,000",
-         "2,312",
-         "0,893",
-         "1,700"
+         "2,424",
+         "0,883",
+         "1,734"
         ],
         [
          "Random Forest",
          "0,655",
-         "1,808",
+         "1,805",
          "0,935",
-         "1,303"
+         "1,300"
         ],
         [
          "Gradient Boosting",
@@ -23984,7 +23984,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Modelo                  RMSE entren.  RMSE prueba  R² prueba  MAE prueba\nRegresión múltiple             4.827        4.704      0.558       3.672\nPolinomio grado 2              4.151        3.978      0.684       3.048\nPolinomio grado 3              3.385        3.472      0.759       2.699\nÁrbol sin límite               0.000        2.312      0.893       1.700\nRandom Forest                  0.655        1.808      0.935       1.303\nGradient Boosting              2.369        2.861      0.837       2.169\n\nProfundidad del árbol sin límite: 18 niveles, 1201 hojas (para 1202 filas)"
+       "x": "Modelo                  RMSE entren.  RMSE prueba  R² prueba  MAE prueba\nRegresión múltiple             4.827        4.704      0.558       3.672\nPolinomio grado 2              4.151        3.978      0.684       3.048\nPolinomio grado 3              3.385        3.472      0.759       2.699\nÁrbol sin límite               0.000        2.424      0.883       1.734\nRandom Forest                  0.655        1.805      0.935       1.300\nGradient Boosting              2.369        2.861      0.837       2.169\n\nProfundidad del árbol sin límite: 18 niveles, 1201 hojas (para 1202 filas)"
       },
       {
        "t": "graf",
@@ -24011,7 +24011,7 @@
        "items": [
         [
          "RMSE prueba Random Forest",
-         "1,808 dB"
+         "1,805 dB"
         ],
         [
          "R² prueba Random Forest",
@@ -24036,7 +24036,7 @@
     "preguntas": [
      {
       "q": "¿Qué modelo tiene el menor RMSE de prueba?",
-      "ok": "Random Forest (1,808 dB)",
+      "ok": "Random Forest (1,805 dB)",
       "mal": [
        "Árbol",
        "Regresión múltiple",
@@ -24106,7 +24106,7 @@
      },
      {
       "q": "¿Mejora siempre Gradient Boosting al bosque?",
-      "ok": "No: aquí tiene más error (2,861 frente a 1,808 dB)",
+      "ok": "No: aquí tiene más error (2,861 frente a 1,805 dB)",
       "mal": [
        "Sí",
        "Siempre",
@@ -24200,22 +24200,22 @@
         [
          "Regresión múltiple",
          "4,831 ± 0,147",
-         "4,896 ± 0,346"
+         "4,854 ± 0,447"
         ],
         [
          "Polinomio grado 3",
          "3,564 ± 0,221",
-         "4,381 ± 0,897"
+         "4,343 ± 0,705"
         ],
         [
          "Random Forest",
-         "1,806 ± 0,134",
-         "2,722 ± 0,616"
+         "1,808 ± 0,134",
+         "2,792 ± 0,470"
         ],
         [
          "Gradient Boosting",
          "2,684 ± 0,173",
-         "3,207 ± 0,555"
+         "3,204 ± 0,389"
         ]
        ],
        "pie": null,
@@ -24231,7 +24231,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Qué cambia y qué no",
-       "x": "El orden de los modelos se mantiene: el Random Forest sigue ganando. Pero su error pasa de 1,81 a 2,72 dB y la variación entre trozos se cuadruplica (±0,62). Los modelos flexibles pierden más que la regresión múltiple al enfrentarse a algo nuevo."
+       "x": "El orden de los modelos se mantiene: el Random Forest sigue ganando. Pero su error pasa de 1,81 a 2,79 dB y la variación entre trozos se multiplica por más de tres (±0,47). Los modelos flexibles pierden más que la regresión múltiple al enfrentarse a algo nuevo."
       }
      ]
     },
@@ -24294,13 +24294,13 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Validación cruzada de 5 trozos: RMSE medio ± variación entre trozos (dB)\nModelo                         Al azar     Por configuración\nRegresión múltiple       4.831 ± 0.147         4.896 ± 0.346\nPolinomio grado 3        3.564 ± 0.221         4.381 ± 0.897\nRandom Forest            1.806 ± 0.134         2.722 ± 0.616\nGradient Boosting        2.684 ± 0.173         3.207 ± 0.555"
+       "x": "Validación cruzada de 5 trozos: RMSE medio ± variación entre trozos (dB)\nModelo                         Al azar     Por configuración\nRegresión múltiple       4.831 ± 0.147         4.854 ± 0.447\nPolinomio grado 3        3.564 ± 0.221         4.343 ± 0.705\nRandom Forest            1.808 ± 0.134         2.792 ± 0.470\nGradient Boosting        2.684 ± 0.173         3.204 ± 0.389"
       },
       {
        "t": "leer",
        "ver": "Las dos columnas",
        "leer": "Compara «Al azar» y «Por configuración» en el Random Forest.",
-       "dice": "1,806 frente a 2,722 dB: un 51 % más de error cuando el perfil es nuevo.",
+       "dice": "1,808 frente a 2,792 dB: un 51 % más de error cuando el perfil es nuevo.",
        "ojo": "La cifra honesta para un perfil no visto es la de la derecha."
       }
      ]
@@ -24316,15 +24316,15 @@
        "items": [
         [
          "Random Forest: al azar",
-         "1,806 ± 0,134 dB"
+         "1,808 ± 0,134 dB"
         ],
         [
          "Random Forest: por configuración",
-         "2,722 ± 0,616 dB"
+         "2,792 ± 0,470 dB"
         ],
         [
          "Regresión múltiple: por configuración",
-         "4,896 ± 0,346 dB"
+         "4,854 ± 0,447 dB"
         ]
        ]
       }
@@ -24337,19 +24337,19 @@
     "preguntas": [
      {
       "q": "¿Cuál es el error del Random Forest por configuración?",
-      "ok": "2,722 dB",
+      "ok": "2,792 dB",
       "mal": [
-       "1,806",
-       "4,896",
+       "1,808",
+       "4,854",
        "0,5"
       ],
       "exp": "Más alto que al azar."
      },
      {
       "q": "¿Y al azar?",
-      "ok": "1,806 dB",
+      "ok": "1,808 dB",
       "mal": [
-       "2,722",
+       "2,792",
        "4,8",
        "7"
       ],
@@ -24393,7 +24393,7 @@
        "El grado 3",
        "Ninguno"
       ],
-      "exp": "2,72 dB."
+      "exp": "2,79 dB."
      },
      {
       "q": "¿Qué modelo pierde menos al cambiar de forma de evaluar?",
@@ -24407,7 +24407,7 @@
      },
      {
       "q": "¿Qué le pasa al grado 3 por configuración?",
-      "ok": "Sube a 4,381 dB y varía mucho (±0,897)",
+      "ok": "Sube a 4,343 dB y varía mucho (±0,705)",
       "mal": [
        "Mejora",
        "Queda igual",
@@ -24427,7 +24427,7 @@
      },
      {
       "q": "¿Qué cifra darías como error esperado para un perfil nuevo?",
-      "ok": "Unos 2,7 dB, con margen",
+      "ok": "Unos 2,8 dB, con margen",
       "mal": [
        "1,8 dB exactos",
        "0 dB",
@@ -24499,23 +24499,23 @@
        "filas": [
         [
          "frecuencia",
-         "6,435"
+         "6,438"
         ],
         [
          "espesor",
-         "5,481"
+         "5,489"
         ],
         [
          "cuerda",
-         "2,160"
+         "2,155"
         ],
         [
          "velocidad",
-         "0,825"
+         "0,827"
         ],
         [
          "angulo",
-         "0,732"
+         "0,746"
         ]
        ],
        "pie": null,
@@ -24531,12 +24531,12 @@
        "filas": [
         [
          "hasta 1.000 Hz",
-         "1,352",
+         "1,348",
          "113"
         ],
         [
          "1.000 a 2.500 Hz",
-         "1,145",
+         "1,137",
          "75"
         ],
         [
@@ -24546,7 +24546,7 @@
         ],
         [
          "más de 6.300 Hz",
-         "1,567",
+         "1,570",
          "30"
         ]
        ],
@@ -24626,7 +24626,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Cuánto sube el error (dB) al barajar cada variable, con los datos de prueba:\n   frecuencia     6.435 dB\n   espesor        5.481 dB\n   cuerda         2.160 dB\n   velocidad      0.825 dB\n   angulo         0.732 dB\n\nError absoluto medio del bosque por tramos de frecuencia:\n   (0, 1000]         1.352 dB   (113 filas)\n   (1000, 2500]      1.145 dB   (75 filas)\n   (2500, 6300]      1.283 dB   (83 filas)\n   (6300, 20000]     1.567 dB   (30 filas)"
+       "x": "Cuánto sube el error (dB) al barajar cada variable, con los datos de prueba:\n   frecuencia     6.438 dB\n   espesor        5.489 dB\n   cuerda         2.155 dB\n   velocidad      0.827 dB\n   angulo         0.746 dB\n\nError absoluto medio del bosque por tramos de frecuencia:\n   (0, 1000]         1.348 dB   (113 filas)\n   (1000, 2500]      1.137 dB   (75 filas)\n   (2500, 6300]      1.283 dB   (83 filas)\n   (6300, 20000]     1.570 dB   (30 filas)"
       },
       {
        "t": "graf",
@@ -25107,11 +25107,11 @@
        "items": [
         [
          "Variable más importante",
-         "frecuencia (6,435 dB)"
+         "frecuencia (6,438 dB)"
         ],
         [
          "Segunda",
-         "espesor (5,481 dB)"
+         "espesor (5,489 dB)"
         ],
         [
          "Menos importantes",
@@ -25119,7 +25119,7 @@
         ],
         [
          "Error por tramos",
-         "1,145 a 1,567 dB"
+         "1,137 a 1,570 dB"
         ]
        ]
       }
@@ -25138,7 +25138,7 @@
        "La velocidad",
        "La cuerda"
       ],
-      "exp": "6,435 dB."
+      "exp": "6,438 dB."
      },
      {
       "q": "¿Cuál es la segunda?",
@@ -25148,11 +25148,11 @@
        "El ángulo",
        "Ninguna"
       ],
-      "exp": "5,481 dB."
+      "exp": "5,489 dB."
      },
      {
       "q": "¿Qué variable pesa menos?",
-      "ok": "El ángulo (0,732 dB)",
+      "ok": "El ángulo (0,746 dB)",
       "mal": [
        "La frecuencia",
        "El espesor",
@@ -25192,7 +25192,7 @@
      },
      {
       "q": "¿En qué tramo es mayor el error?",
-      "ok": "Por encima de 6.300 Hz (1,567 dB)",
+      "ok": "Por encima de 6.300 Hz (1,570 dB)",
       "mal": [
        "Hasta 1.000 Hz",
        "1.000 a 2.500 Hz",
@@ -25202,7 +25202,7 @@
      },
      {
       "q": "¿En qué tramo es menor?",
-      "ok": "De 1.000 a 2.500 Hz (1,145 dB)",
+      "ok": "De 1.000 a 2.500 Hz (1,137 dB)",
       "mal": [
        "Más de 6.300",
        "Hasta 1.000",
@@ -25289,7 +25289,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Cuidado con las conclusiones falsas",
-       "x": "«El Random Forest predice el ruido con 1,8 dB de error.» Es cierto solo con un reparto al azar. Para un perfil nuevo, la cifra honesta es de unos 2,7 dB con bastante variación."
+       "x": "«El Random Forest predice el ruido con 1,8 dB de error.» Es cierto solo con un reparto al azar. Para un perfil nuevo, la cifra honesta es de unos 2,8 dB con bastante variación."
       }
      ]
     },
@@ -25395,17 +25395,17 @@
       {
        "t": "code",
        "titulo": "Código del informe final",
-       "x": "# Reunimos lo que ya calculaste en los pasos anteriores\nY_ENT, P_ENT = y_ent, bosque.predict(X_ent)              # Random Forest: entrenamiento\nY_PRU, P_PRU = y_prueba, bosque.predict(X_prueba)        # Random Forest: prueba\nOBJETIVO, UNIDAD = \"Ruido\", \"dB\"\nENTRADAS, TODA_Y = X, y\n\n# --- Informe final: qué hace el modelo, qué no hace, sus límites y cómo mejorarlo ---\ny_r, p_r = np.asarray(Y_PRU, dtype=float), np.asarray(P_PRU, dtype=float)\nerr = y_r - p_r\nmae_ = float(np.abs(err).mean()); rmse_ = float(np.sqrt((err ** 2).mean()))\nr2_ = 1 - (err ** 2).sum() / ((y_r - y_r.mean()) ** 2).sum()\nmae_base = float(np.abs(y_r - np.mean(Y_ENT)).mean())          # línea base: predecir siempre la media del entrenamiento\nmejora = 100 * (1 - mae_ / mae_base)\nTOL_INF = float(f\"{mae_:.1g}\")                                     # tolerancia = error medio redondeado\ndentro = float((np.abs(err) <= TOL_INF).mean() * 100)\npeor = float(np.abs(err).max())\nrmse_ent = float(np.sqrt(((np.asarray(Y_ENT, dtype=float) - np.asarray(P_ENT, dtype=float)) ** 2).mean()))\nratio = rmse_ / rmse_ent\ntabla_in = pd.DataFrame(ENTRADAS)\nn_dup = int(pd.concat([tabla_in.reset_index(drop=True), pd.Series(np.asarray(TODA_Y)).rename(\"_y\")], axis=1).duplicated().sum())\n\nprint(\"1. QUÉ PUEDE HACER\")\nif r2_ >= 0:\n    print(f\"   - Explicar el {r2_*100:.0f} % de la variación de {OBJETIVO.lower()} en datos de prueba (R² = {r2_:.2f}).\")\nelse:\n    print(f\"   - Su R² de prueba es {r2_:.2f}: negativo porque los datos de prueba ocupan un tramo estrecho; aquí manda el error medio, no el R².\")\nprint(f\"   - Equivocarse de media {mae_:.3g} {UNIDAD}; predecir siempre la media daría {mae_base:.3g} {UNIDAD}: mejora la línea base un {mejora:.0f} %.\")\nprint(f\"   - Acertar a menos de {TOL_INF:g} {UNIDAD} en el {dentro:.0f} % de los casos de prueba.\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Predecir un perfil realmente nuevo con la misma precisión: por configuración el error sube a unos 2,7 dB.\")\nprint(\"   - Explicar causas físicas: las importancias miden lo que usa el modelo, no por qué.\")\nprint(\"   - Valer para vuelo real: son medidas de túnel de viento.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nfor c in tabla_in.columns[:5]:\n    print(f\"   - Datos de «{c}» vistos entre {tabla_in[c].min():.4g} y {tabla_in[c].max():.4g}: fuera de ese rango el modelo extrapola sin garantías.\")\nprint(f\"   - El peor error visto en la prueba fue de {peor:.3g} {UNIDAD} ({peor/mae_:.1f} veces el error medio).\")\nprint(f\"   - El error de prueba (RMSE {rmse_:.3g}) es {ratio:.2f} veces el de entrenamiento (RMSE {rmse_ent:.3g}): \" + (\"se parecen, no hay señal de sobreajuste.\" if ratio < 1.3 else \"el modelo se ajusta mejor al pasado que a datos nuevos.\"))\nprint(f\"   - Filas repetidas con las variables que usa el modelo: {n_dup}. Con copias, un mismo caso puede estar en entrenamiento y en prueba.\")\nprint(\"   - Solo hay 106 configuraciones distintas, así que el reparto al azar es optimista.\")\nprint(\"   - No se han ajustado los hiperparámetros: la comparación entre bosque y boosting podría cambiar.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Básico] Comparar cada modelo con predecir siempre la media → Todos deben bajar claramente del error de la media\")\nprint(\"   b) [Intermedio] Probar polinomios de grado 2 y 4 → El RMSE por configuración, no solo al azar\")\nprint(\"   c) [Intermedio] Ajustar n_estimators y max_depth del bosque → El RMSE por configuración baja\")\nprint(\"   d) [Avanzado] Ajustar el Gradient Boosting → Puede igualar o superar al bosque\")\nprint(\"   e) [Avanzado] Quitar la frecuencia y ver cuánto empeora → Cuánto sube el error sin ella\")\nprint(\"   f) [Avanzado] Dibujar la curva de aprendizaje → Si más configuraciones bajarían el error\")\n"
+       "x": "# Reunimos lo que ya calculaste en los pasos anteriores\nY_ENT, P_ENT = y_ent, bosque.predict(X_ent)              # Random Forest: entrenamiento\nY_PRU, P_PRU = y_prueba, bosque.predict(X_prueba)        # Random Forest: prueba\nOBJETIVO, UNIDAD = \"Ruido\", \"dB\"\nENTRADAS, TODA_Y = X, y\n\n# --- Informe final: qué hace el modelo, qué no hace, sus límites y cómo mejorarlo ---\ny_r, p_r = np.asarray(Y_PRU, dtype=float), np.asarray(P_PRU, dtype=float)\nerr = y_r - p_r\nmae_ = float(np.abs(err).mean()); rmse_ = float(np.sqrt((err ** 2).mean()))\nr2_ = 1 - (err ** 2).sum() / ((y_r - y_r.mean()) ** 2).sum()\nmae_base = float(np.abs(y_r - np.mean(Y_ENT)).mean())          # línea base: predecir siempre la media del entrenamiento\nmejora = 100 * (1 - mae_ / mae_base)\nTOL_INF = float(f\"{mae_:.1g}\")                                     # tolerancia = error medio redondeado\ndentro = float((np.abs(err) <= TOL_INF).mean() * 100)\npeor = float(np.abs(err).max())\nrmse_ent = float(np.sqrt(((np.asarray(Y_ENT, dtype=float) - np.asarray(P_ENT, dtype=float)) ** 2).mean()))\nratio = rmse_ / rmse_ent\ntabla_in = pd.DataFrame(ENTRADAS)\nn_dup = int(pd.concat([tabla_in.reset_index(drop=True), pd.Series(np.asarray(TODA_Y)).rename(\"_y\")], axis=1).duplicated().sum())\n\nprint(\"1. QUÉ PUEDE HACER\")\nif r2_ >= 0:\n    print(f\"   - Explicar el {r2_*100:.0f} % de la variación de {OBJETIVO.lower()} en datos de prueba (R² = {r2_:.2f}).\")\nelse:\n    print(f\"   - Su R² de prueba es {r2_:.2f}: negativo porque los datos de prueba ocupan un tramo estrecho; aquí manda el error medio, no el R².\")\nprint(f\"   - Equivocarse de media {mae_:.3g} {UNIDAD}; predecir siempre la media daría {mae_base:.3g} {UNIDAD}: mejora la línea base un {mejora:.0f} %.\")\nprint(f\"   - Acertar a menos de {TOL_INF:g} {UNIDAD} en el {dentro:.0f} % de los casos de prueba.\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Predecir un perfil realmente nuevo con la misma precisión: por configuración el error sube a unos 2,8 dB.\")\nprint(\"   - Explicar causas físicas: las importancias miden lo que usa el modelo, no por qué.\")\nprint(\"   - Valer para vuelo real: son medidas de túnel de viento.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nfor c in tabla_in.columns[:5]:\n    print(f\"   - Datos de «{c}» vistos entre {tabla_in[c].min():.4g} y {tabla_in[c].max():.4g}: fuera de ese rango el modelo extrapola sin garantías.\")\nprint(f\"   - El peor error visto en la prueba fue de {peor:.3g} {UNIDAD} ({peor/mae_:.1f} veces el error medio).\")\nprint(f\"   - El error de prueba (RMSE {rmse_:.3g}) es {ratio:.2f} veces el de entrenamiento (RMSE {rmse_ent:.3g}): \" + (\"se parecen, no hay señal de sobreajuste.\" if ratio < 1.3 else \"el modelo se ajusta mejor al pasado que a datos nuevos.\"))\nprint(f\"   - Filas repetidas con las variables que usa el modelo: {n_dup}. Con copias, un mismo caso puede estar en entrenamiento y en prueba.\")\nprint(\"   - Solo hay 106 configuraciones distintas, así que el reparto al azar es optimista.\")\nprint(\"   - No se han ajustado los hiperparámetros: la comparación entre bosque y boosting podría cambiar.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Básico] Comparar cada modelo con predecir siempre la media → Todos deben bajar claramente del error de la media\")\nprint(\"   b) [Intermedio] Probar polinomios de grado 2 y 4 → El RMSE por configuración, no solo al azar\")\nprint(\"   c) [Intermedio] Ajustar n_estimators y max_depth del bosque → El RMSE por configuración baja\")\nprint(\"   d) [Avanzado] Ajustar el Gradient Boosting → Puede igualar o superar al bosque\")\nprint(\"   e) [Avanzado] Quitar la frecuencia y ver cuánto empeora → Cuánto sube el error sin ella\")\nprint(\"   f) [Avanzado] Dibujar la curva de aprendizaje → Si más configuraciones bajarían el error\")\n"
       },
       {
        "t": "salida",
-       "x": "1. QUÉ PUEDE HACER\n   - Explicar el 93 % de la variación de ruido en datos de prueba (R² = 0.93).\n   - Equivocarse de media 1.3 dB; predecir siempre la media daría 5.79 dB: mejora la línea base un 78 %.\n   - Acertar a menos de 1 dB en el 52 % de los casos de prueba.\n\n2. QUÉ NO PUEDE HACER\n   - Predecir un perfil realmente nuevo con la misma precisión: por configuración el error sube a unos 2,7 dB.\n   - Explicar causas físicas: las importancias miden lo que usa el modelo, no por qué.\n   - Valer para vuelo real: son medidas de túnel de viento.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Datos de «frecuencia» vistos entre 200 y 2e+04: fuera de ese rango el modelo extrapola sin garantías.\n   - Datos de «angulo» vistos entre 0 y 22.2: fuera de ese rango el modelo extrapola sin garantías.\n   - Datos de «cuerda» vistos entre 0.0254 y 0.3048: fuera de ese rango el modelo extrapola sin garantías.\n   - Datos de «velocidad» vistos entre 31.7 y 71.3: fuera de ese rango el modelo extrapola sin garantías.\n   - Datos de «espesor» vistos entre 0.0004007 y 0.05841: fuera de ese rango el modelo extrapola sin garantías.\n   - El peor error visto en la prueba fue de 7.09 dB (5.4 veces el error medio).\n   - El error de prueba (RMSE 1.81) es 2.76 veces el de entrenamiento (RMSE 0.655): el modelo se ajusta mejor al pasado que a datos nuevos.\n   - Filas repetidas con las variables que usa el modelo: 0. Con copias, un mismo caso puede estar en entrenamiento y en prueba.\n   - Solo hay 106 configuraciones distintas, así que el reparto al azar es optimista.\n   - No se han ajustado los hiperparámetros: la comparación entre bosque y boosting podría cambiar.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Básico] Comparar cada modelo con predecir siempre la media → Todos deben bajar claramente del error de la media\n   b) [Intermedio] Probar polinomios de grado 2 y 4 → El RMSE por configuración, no solo al azar\n   c) [Intermedio] Ajustar n_estimators y max_depth del bosque → El RMSE por configuración baja\n   d) [Avanzado] Ajustar el Gradient Boosting → Puede igualar o superar al bosque\n   e) [Avanzado] Quitar la frecuencia y ver cuánto empeora → Cuánto sube el error sin ella\n   f) [Avanzado] Dibujar la curva de aprendizaje → Si más configuraciones bajarían el error"
+       "x": "1. QUÉ PUEDE HACER\n   - Explicar el 93 % de la variación de ruido en datos de prueba (R² = 0.93).\n   - Equivocarse de media 1.3 dB; predecir siempre la media daría 5.79 dB: mejora la línea base un 78 %.\n   - Acertar a menos de 1 dB en el 52 % de los casos de prueba.\n\n2. QUÉ NO PUEDE HACER\n   - Predecir un perfil realmente nuevo con la misma precisión: por configuración el error sube a unos 2,8 dB.\n   - Explicar causas físicas: las importancias miden lo que usa el modelo, no por qué.\n   - Valer para vuelo real: son medidas de túnel de viento.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Datos de «frecuencia» vistos entre 200 y 2e+04: fuera de ese rango el modelo extrapola sin garantías.\n   - Datos de «angulo» vistos entre 0 y 22.2: fuera de ese rango el modelo extrapola sin garantías.\n   - Datos de «cuerda» vistos entre 0.0254 y 0.3048: fuera de ese rango el modelo extrapola sin garantías.\n   - Datos de «velocidad» vistos entre 31.7 y 71.3: fuera de ese rango el modelo extrapola sin garantías.\n   - Datos de «espesor» vistos entre 0.0004007 y 0.05841: fuera de ese rango el modelo extrapola sin garantías.\n   - El peor error visto en la prueba fue de 7.07 dB (5.4 veces el error medio).\n   - El error de prueba (RMSE 1.81) es 2.76 veces el de entrenamiento (RMSE 0.655): el modelo se ajusta mejor al pasado que a datos nuevos.\n   - Filas repetidas con las variables que usa el modelo: 0. Con copias, un mismo caso puede estar en entrenamiento y en prueba.\n   - Solo hay 106 configuraciones distintas, así que el reparto al azar es optimista.\n   - No se han ajustado los hiperparámetros: la comparación entre bosque y boosting podría cambiar.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Básico] Comparar cada modelo con predecir siempre la media → Todos deben bajar claramente del error de la media\n   b) [Intermedio] Probar polinomios de grado 2 y 4 → El RMSE por configuración, no solo al azar\n   c) [Intermedio] Ajustar n_estimators y max_depth del bosque → El RMSE por configuración baja\n   d) [Avanzado] Ajustar el Gradient Boosting → Puede igualar o superar al bosque\n   e) [Avanzado] Quitar la frecuencia y ver cuánto empeora → Cuánto sube el error sin ella\n   f) [Avanzado] Dibujar la curva de aprendizaje → Si más configuraciones bajarían el error"
       },
       {
        "t": "leer",
        "ver": "Cuatro apartados con cifras sacadas de los datos de prueba: lo que sí hace, lo que no, sus límites y los ejercicios.",
        "leer": "Lee juntos el 1 y el 3: lo bueno y el límite van siempre de la mano. Compara el resultado con la línea base y no con cero.",
-       "dice": "El error medio de prueba es 1.3 frente a 5.79 de la línea base (78 % menos), y el 52 % de los casos cae a menos de 1 del valor real. El peor caso se aleja 7.09: ahí no hay que fiarse.",
+       "dice": "El error medio de prueba es 1.3 frente a 5.79 de la línea base (78 % menos), y el 52 % de los casos cae a menos de 1 del valor real. El peor caso se aleja 7.07: ahí no hay que fiarse.",
        "ojo": "Son datos públicos y de un caso concreto: estas cifras no garantizan lo mismo en otra instalación o en servicio."
       },
       {
@@ -25514,7 +25514,7 @@
      },
      {
       "q": "¿Qué cifra es más honesta para un perfil nuevo?",
-      "ok": "Unos 2,7 dB (validación por configuración)",
+      "ok": "Unos 2,8 dB (validación por configuración)",
       "mal": [
        "0 dB",
        "1,8 dB exactos",
@@ -35293,8 +35293,8 @@
         [
          "8",
          "0,5",
-         "3,09",
-         "10,56",
+         "3,10",
+         "10,64",
          "290"
         ]
        ],
@@ -35378,7 +35378,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Profundidad  Submuestra  RMSE entren.  RMSE valid.  Mejor nº árboles\n          2         1.0          5.10        10.99               298\n          2         0.5          5.07        11.07               299\n          3         1.0          4.55        10.67               223\n          3         0.5          4.57        10.74               286\n          5         1.0          3.78        10.61               249\n          5         0.5          3.82        10.70               254\n          8         1.0          2.88        10.40               139\n          8         0.5          3.09        10.56               290\n\nElegido (menor error de validación): profundidad 8, submuestra 1.0, 139 árboles"
+       "x": "Profundidad  Submuestra  RMSE entren.  RMSE valid.  Mejor nº árboles\n          2         1.0          5.10        10.99               298\n          2         0.5          5.07        11.07               299\n          3         1.0          4.55        10.67               223\n          3         0.5          4.57        10.76               286\n          5         1.0          3.78        10.61               249\n          5         0.5          3.82        10.70               254\n          8         1.0          2.88        10.40               139\n          8         0.5          3.10        10.64               125\n\nElegido (menor error de validación): profundidad 8, submuestra 1.0, 139 árboles"
       },
       {
        "t": "leer",
@@ -36209,7 +36209,7 @@
        "filas": [
         [
          "AT (temperatura ambiente)",
-         "5,13"
+         "5,12"
         ],
         [
          "TAT",
@@ -36331,7 +36331,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Cuánto sube el error (mg/m³) al barajar cada variable en 2015:\n   AT        5.13\n   TAT       3.04\n   TIT       2.61\n   GTEP      2.59\n   AFDP      1.02\n\nError medio con signo en cada cuarto de 2015 (positivo = emisión real mayor que la predicha):\n1er cuarto    -3.70\n2º cuarto     -9.42\n3er cuarto    -5.80\n4º cuarto    -14.24\n\nCO en 2015 con el log: RMSE 1.76 mg/m³   (siempre la mediana: 2.73; la media: 2.43)"
+       "x": "Cuánto sube el error (mg/m³) al barajar cada variable en 2015:\n   AT        5.12\n   TAT       3.04\n   TIT       2.61\n   GTEP      2.59\n   AFDP      1.02\n\nError medio con signo en cada cuarto de 2015 (positivo = emisión real mayor que la predicha):\n1er cuarto    -3.70\n2º cuarto     -9.42\n3er cuarto    -5.80\n4º cuarto    -14.24\n\nCO en 2015 con el log: RMSE 1.76 mg/m³   (siempre la mediana: 2.73; la media: 2.43)"
       },
       {
        "t": "graf",
@@ -36819,7 +36819,7 @@
        "items": [
         [
          "Variable más importante",
-         "AT, 5,13 mg/m³"
+         "AT, 5,12 mg/m³"
         ],
         [
          "Error por cuartos",
@@ -36846,7 +36846,7 @@
        "La humedad",
        "El filtro"
       ],
-      "exp": "5,13 mg/m³."
+      "exp": "5,12 mg/m³."
      },
      {
       "q": "¿En qué sentido se equivoca el modelo en 2015?",

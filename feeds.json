@@ -1807,7 +1807,7 @@
     "Estimar cuándo se cruza el umbral de fin de vida.",
     "Anotar límites: pocas baterías, condiciones de laboratorio."
    ],
-   "resultados": "Recta: capacidad = 2,3732 − 0,000749 × ciclo, con R² = 0,972 en entrenamiento y RMSE de 0,050 Ah en el futuro (la media daría 0,263). Estima el fin de vida en el ciclo 556, 44 antes del real (600). Los polinomios ajustan mejor el pasado (RMSE de 0,0076 Ah con grado 3) pero fallan más en el futuro (0,0735 Ah); los grados altos se disparan (casi 19 Ah con grado 8). Aun así, el grado 3 estima el cruce en el 582 (−18 ciclos) y su estimación se estabiliza con más datos: 495, 547, 582, 597 y 602 con el 50 %, 60 %, 70 %, 80 % y 90 % de los ciclos.",
+   "resultados": "Recta: capacidad = 2,3732 − 0,000749 × ciclo, con R² = 0,972 en entrenamiento y RMSE de 0,050 Ah en el futuro (la media daría 0,263). Estima el fin de vida en el ciclo 556, 44 antes del real (600). Los polinomios ajustan mejor el pasado (RMSE de 0,0076 Ah con grado 3) pero fallan más en el futuro (0,0735 Ah); los grados altos se disparan (unos 2 Ah con grado 8; con otra versión de numpy salía casi 19). Aun así, el grado 3 estima el cruce en el 582 (−18 ciclos) y su estimación se estabiliza con más datos: 495, 547, 582, 597 y 602 con el 50 %, 60 %, 70 %, 80 % y 90 % de los ciclos.",
    "limitaciones": "Es una sola batería en un ensayo de laboratorio acelerado: no representa una batería en uso real. Se extrapola solo 26 ciclos más allá del entrenamiento y todos los modelos pierden fiabilidad más lejos. Que el grado 3 acierte mejor el cruce no demuestra que sea mejor en general. La licencia del conjunto está por verificar.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
    "entrega": {
@@ -2254,8 +2254,8 @@
     "Comparar con validación cruzada.",
     "Anotar límites."
    ],
-   "resultados": "Con un reparto 80/20: regresión múltiple RMSE 4,70 dB (R² 0,558), polinomio de grado 3 3,47 dB (0,759), Random Forest 1,81 dB (0,935) y Gradient Boosting 2,86 dB (0,837); predecir siempre la media da 7,08 dB. Con validación cruzada por configuración el Random Forest sube de 1,81 a 2,72 dB (±0,62), el grado 3 de 3,56 a 4,38 y la regresión múltiple apenas cambia (4,83 a 4,90). Las variables más usadas son la frecuencia y el espesor. Para 2.000 Hz, 5°, cuerda 0,1524 m y 39,6 m/s estima 123,6 dB, con rango del 95 % de 118,9 a 126,9 dB.",
-   "limitaciones": "Son medidas de túnel de viento con un solo tipo de perfil, no de vuelo real. Solo hay 106 configuraciones: con un perfil realmente nuevo el error es mayor (unos 2,7 dB) y más variable que con un reparto al azar. Las importancias miden lo que usa el modelo, no causas físicas. No se han ajustado los hiperparámetros, así que la comparación entre bosque y boosting podría cambiar.",
+   "resultados": "Con un reparto 80/20: regresión múltiple RMSE 4,70 dB (R² 0,558), polinomio de grado 3 3,47 dB (0,759), Random Forest 1,81 dB (0,935) y Gradient Boosting 2,86 dB (0,837); predecir siempre la media da 7,08 dB. Con validación cruzada por configuración el Random Forest sube de 1,81 a 2,79 dB (±0,47), el grado 3 de 3,56 a 4,34 y la regresión múltiple apenas cambia (4,83 a 4,85). Las variables más usadas son la frecuencia y el espesor. Para 2.000 Hz, 5°, cuerda 0,1524 m y 39,6 m/s estima 123,6 dB, con rango del 95 % de 118,9 a 126,9 dB.",
+   "limitaciones": "Son medidas de túnel de viento con un solo tipo de perfil, no de vuelo real. Solo hay 106 configuraciones: con un perfil realmente nuevo el error es mayor (unos 2,8 dB) y más variable que con un reparto al azar. Las importancias miden lo que usa el modelo, no causas físicas. No se han ajustado los hiperparámetros, así que la comparación entre bosque y boosting podría cambiar.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
    "entrega": {
     "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb"
@@ -2288,7 +2288,7 @@
     ]
    },
    "registros": "1.503 medidas reales · NASA / UCI",
-   "conclusion": "Un modelo flexible gana con claridad: el Random Forest reduce el error de la regresión múltiple de 4,70 a 1,81 dB. Pero la cifra depende de cómo se evalúe: con perfiles nuevos sube a unos 2,7 dB. Lo honesto es comparar con la misma regla, evaluar por configuración y dar un rango. El siguiente reto es trabajar con series de tiempo y datos de motores (proyecto de la NASA con ventanas de tiempo).",
+   "conclusion": "Un modelo flexible gana con claridad: el Random Forest reduce el error de la regresión múltiple de 4,70 a 1,81 dB. Pero la cifra depende de cómo se evalúe: con perfiles nuevos sube a unos 2,8 dB. Lo honesto es comparar con la misma regla, evaluar por configuración y dar un rango. El siguiente reto es trabajar con series de tiempo y datos de motores (proyecto de la NASA con ventanas de tiempo).",
    "graficos_texto": [
     [
      "1 · Histograma del ruido",
