@@ -1183,7 +1183,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -1989,7 +1989,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -2437,7 +2437,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -2660,7 +2660,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -2881,7 +2881,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -3295,7 +3295,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -3503,7 +3503,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -3712,7 +3712,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -3920,7 +3920,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -4129,7 +4129,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -4168,7 +4168,7 @@
     "Evaluar con personas nuevas.",
     "Anotar límites."
    ],
-   "resultados": "Con personas nuevas, el Random Forest acierta el 92,9 % (intervalo del 95 %: 89,9 % a 95,6 %), la regresión logística el 92,0 % y el Gradient Boosting el 90,4 %. Repartiendo las ventanas al azar, el Gradient Boosting parecería llegar al 98,8 %; por personas, queda en el 92,9 %. Por persona, la exactitud va del 74,5 % al 99,7 %, con 11 de 30 por debajo del 90 %. Con 3 personas de entrenamiento se llega al 76 % y con 21, al 90,5 %. El acelerómetro solo da el 87,2 % y el giroscopio solo el 75,5 %. De pie y sentado se confunden (75 de 1.023 ventanas) y bajar escaleras es lo peor reconocido (83 %).",
+   "resultados": "Con personas nuevas, el Random Forest acierta el 92,9 % (intervalo del 95 %: 89,9 % a 95,6 %), la regresión logística el 92,0 % y el Gradient Boosting el 90,6 %. Repartiendo las ventanas al azar, el Gradient Boosting parecería llegar al 98,8 %; por personas, queda en el 92,7 %. Por persona, la exactitud va del 73,8 % al 99,4 %, con 12 de 30 por debajo del 90 %. Con 3 personas de entrenamiento se llega al 76 % y con 21, al 90,6 %. El acelerómetro solo da el 87,4 % y el giroscopio solo el 76,0 %. De pie y sentado se confunden (75 de 1.023 ventanas) y bajar escaleras es lo peor reconocido (83 %).",
    "limitaciones": "Solo 30 voluntarios adultos, con el mismo modelo de móvil en la cintura. La prueba tiene 9 personas, así que las diferencias de uno o dos puntos entre modelos no son concluyentes. Las ventanas consecutivas se solapan. De pie y sentado se confunden por la posición del móvil. Antes de usarlo en un producto habría que validarlo con otros móviles, otras posiciones y más personas.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
    "entrega": {
@@ -4203,7 +4203,7 @@
     ]
    },
    "registros": "10.299 ventanas · 30 personas · UCI",
-   "conclusion": "Con datos de personas, lo importante es validar por personas: el mismo modelo parece acertar el 98,8 % repartiendo al azar y el 92,9 % con personas nuevas. Además, la media esconde diferencias grandes entre personas, y con solo 30 voluntarios y un móvil en la cintura el resultado no se puede dar por válido para otros contextos.",
+   "conclusion": "Con datos de personas, lo importante es validar por personas: el mismo modelo parece acertar el 98,8 % repartiendo al azar y el 92,7 % con personas nuevas. Además, la media esconde diferencias grandes entre personas, y con solo 30 voluntarios y un móvil en la cintura el resultado no se puede dar por válido para otros contextos.",
    "graficos_texto": [],
    "pasos": [
     {
@@ -4239,7 +4239,7 @@
      "que": "Probar tres modelos con personas nuevas.",
      "como": "LogisticRegression, RandomForest y Gradient Boosting.",
      "porque": "Ver si un modelo más complejo compensa.",
-     "para": "90,4 % a 92,9 %; poca diferencia."
+     "para": "90,6 % a 92,9 %; poca diferencia."
     },
     {
      "titulo": "Qué actividades se confunden",
@@ -4253,21 +4253,21 @@
      "que": "Repartir al azar frente a por personas.",
      "como": "StratifiedKFold frente a GroupKFold.",
      "porque": "Es el error más frecuente con datos de personas.",
-     "para": "98,8 % al azar frente a 92,9 % por personas."
+     "para": "98,8 % al azar frente a 92,7 % por personas."
     },
     {
      "titulo": "Persona a persona",
      "que": "Mirar la exactitud de cada persona.",
      "como": "cross_val_predict con GroupKFold y groupby.",
      "porque": "La media esconde a las personas con peor resultado.",
-     "para": "De 74,5 % a 99,7 %; 11 de 30 por debajo del 90 %."
+     "para": "De 73,8 % a 99,4 %; 12 de 30 por debajo del 90 %."
     },
     {
      "titulo": "Cuántas personas hacen falta y qué sensor importa",
      "que": "Ver cuántas personas y qué sensor hacen falta.",
      "como": "Entrenar con 3 a 21 personas y con distintos sensores.",
      "porque": "Recoger datos y sensores cuesta dinero.",
-     "para": "76 % con 3 personas, 90,5 % con 21; el acelerómetro aporta más."
+     "para": "76 % con 3 personas, 90,6 % con 21; el acelerómetro aporta más."
     },
     {
      "titulo": "Clasificar una ventana nueva, dar su intervalo y escribir las conclusiones",
@@ -4338,7 +4338,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -4370,7 +4370,7 @@
    ],
    "metodo": "Una regla sencilla sobre el RMS y tres detectores (distancia de Mahalanobis, Isolation Forest y One-Class SVM) entrenados solo con tres archivos sanos, con el umbral en el 1 % más raro del entrenamiento; validación dejando fuera archivos y diámetros de defecto, y comparación con un Random Forest supervisado.",
    "metrica": "AUC, falsas alarmas (sanas con alarma) y fallos detectados, frente a la referencia de decir siempre «anomalía» (97,3 % de acierto, 100 % de falsas alarmas).",
-   "resultados": "Cuatro medidas separan sano y fallo con AUC 1,0, y una regla sobre el RMS da 0 % de falsas alarmas y detecta el 99,3 % de los fallos. Los tres detectores tienen AUC 1,0, pero con el mismo criterio de umbral dan falsas alarmas del 71 % (Mahalanobis), 1,7 % (Isolation Forest) y 93 % (One-Class SVM). Si se deja fuera el archivo de 0 hp al entrenar, Mahalanobis y el SVM dan 100 % de falsas alarmas. Se detectan los fallos de las nueve combinaciones de tipo y diámetro. Con un tamaño de defecto nuevo, el tipo de fallo se acierta solo el 31 % al 33 %, aunque sano o dañado se distingue en el 99 % al 100 %. Repartiendo ventanas al azar un clasificador parece acertar el 99,5 %; por archivos, el 91,5 %.",
+   "resultados": "Cuatro medidas separan sano y fallo con AUC 1,0, y una regla sobre el RMS da 0 % de falsas alarmas y detecta el 99,3 % de los fallos. Los tres detectores tienen AUC 1,0, pero con el mismo criterio de umbral dan falsas alarmas del 71 % (Mahalanobis), 1,7 % (Isolation Forest) y 93 % (One-Class SVM). Si se deja fuera el archivo de 0 hp al entrenar, Mahalanobis y el SVM dan 100 % de falsas alarmas. Se detectan los fallos de las nueve combinaciones de tipo y diámetro. Con un tamaño de defecto nuevo, el tipo de fallo se acierta solo el 31 % al 33 %, aunque sano o dañado se distingue en el 99 % al 100 %. Repartiendo ventanas al azar un clasificador parece acertar el 99,5 %; por archivos, el 89,6 %.",
    "limitaciones": "Datos de un banco de pruebas, con fallos grandes fabricados a propósito y sin ruido de una máquina en servicio. Solo hay un archivo sano de prueba (59 ventanas) y tres de entrenamiento. Las ventanas de un mismo archivo se parecen mucho. El umbral depende de las cargas vistas al entrenar. Las páginas del centro de datos no indican licencia, así que se usa con fines educativos y citando la fuente.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
    "entrega": {
@@ -4479,7 +4479,7 @@
      "que": "Comparar detectar con diagnosticar y el reparto al azar con por archivos.",
      "como": "StratifiedKFold, GroupKFold y un Random Forest.",
      "porque": "Las ventanas del mismo archivo se parecen mucho.",
-     "para": "99,5 % al azar frente a 91,5 % por archivos; tipo con defecto nuevo 31 % a 33 %."
+     "para": "99,5 % al azar frente a 89,6 % por archivos; tipo con defecto nuevo 31 % a 33 %."
     },
     {
      "titulo": "Ver un ejemplo concreto y escribir las conclusiones",
@@ -4550,7 +4550,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -4758,7 +4758,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas."
+      "n": "Código en Colab y semillas fijadas, pero no se registran las versiones de las bibliotecas. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",
@@ -5016,7 +5016,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Se fija la semilla, pero una red puede dar cifras algo distintas entre ejecuciones y entornos; no se repiten varias semillas en el cuaderno."
+      "n": "Se fija la semilla, pero una red puede dar cifras algo distintas entre ejecuciones y entornos; no se repiten varias semillas en el cuaderno. Cifras verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
      },
      {
       "k": "aplicacion",

@@ -61,3 +61,25 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - **bateria-nasa**: coincide salvo los grados 6, 7 y 8 del paso 7. Con numpy 2.4.6 el RMSE futuro del grado 8 es 2,025 Ah (con otra versión salía 18,99). Son cifras inestables por mal condicionamiento; **conviene que Pedro ejecute el paso 7 en Colab para confirmarlas**.
 - **demanda-electrica** y **motor-nasa**: no se pudieron ejecutar aquí (demanda necesita `holidays` y `!pip`; motor necesita los datos de la NASA, que no están en el repositorio).
 - Pendiente de comparar: actividad-movil, linea-base-anomalias e iris (ejecuciones lentas en curso).
+
+### 15-12-2026 · Actividad del móvil y línea base de anomalías (entorno de Colab: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3)
+- Actividad del móvil: Gradient Boosting 90,6 % / 0,904 (paso 5); por personas 92,7 %, diferencia 6,1 pt (paso 7); mínima 73,8 %, máxima 99,4 %, 12 de 30 por debajo del 90 % y 11 de 30 por encima del 95 % (paso 8); curva de aprendizaje 75,7 / 84,6 / 84,0 / 89,3 / 87,6 / 90,6 %, sensores 87,4 / 76,0 / 90,6 % (paso 9). Random Forest y logística sin cambios. El texto fijo del informe (paso 10) pasa a 73,8 % - 99,4 %.
+- Línea base de anomalías: clasificador de cuatro estados por archivos 89,6 % (antes 91,5 %); al azar 99,5 % igual.
+- Iris: todo igual. Demanda y motor NASA: aún no se pueden ejecutar aquí (necesitan `holidays` y los datos de la NASA).
+- Los generadores `p3/genc*`/`feedsc*` de estos dos proyectos solo se actualizaron en la cifra de anomalías; la fuente válida es `ayuda.json`.
+
+### 15-12-2026 · Confirmado en Colab por Pedro
+- Batería NASA, paso 7 (grados 1 a 8): tabla idéntica a la guía, incluidos los grados 7 y 8 que dependían de la versión de numpy.
+- Planchas de acero, paso 8: RF sin pesos 79,7 % / F1 0,81; con pesos 80,5 % / 0,82; recall pastry 50 %, otros_fallos 87 %, bumps 68 %. Coincide con la guía corregida (con scikit-learn 1.9 pastry salía 81 %).
+- Pendiente de confirmar en Colab: semiconductores y circuito (paso 8), enfriador, ruido, turbina, actividad y anomalías. Sin poder ejecutar aquí: demanda y motor NASA.
+
+### 15-12-2026 · Segunda tanda confirmada en Colab por Pedro
+- Circuito hidráulico, paso 8: línea base / al azar / por configuraciones: enfriador 66,4/99,9/99,2; válvula 51,0/98,5/69,3 (29,2 pt); bomba 55,4/99,8/99,4; acumulador 72,8/99,5/77,9 (21,5 pt). Idéntico a la guía.
+- Semiconductores, paso 8: logística 0,596 / 0,620 (20 mejores), RF 0,511, GB 0,614, azar 0,500. Idéntico a la guía.
+- Seis proyectos seguidos coinciden con el entorno de verificación (vino, máquina, batería, planchas, circuito, semiconductores). Eso apoya, sin probarlo, que enfriador, ruido, turbina, actividad y anomalías también coinciden.
+
+### 15-12-2026 · Versión de librerías en los cuadernos (decidido con Pedro)
+- No se fija `pip install`: fijar numpy o pandas distintos de los que Colab ya tiene cargados suele pedir reiniciar el entorno (no probado aquí) y, hoy, no aporta nada porque Colab ya trae 1.6.1 / 2.4.6 / 2.2.3.
+- En su lugar, 14 cuadernos llevan tras el título una celda que compara las versiones con las de la guía y avisa si difieren. La ficha de cada uno anota la versión en «Reproducibilidad».
+- Aviso: con esa celda nueva los índices de celda de los cuadernos se desplazan +2 (afecta a los scripts de regeneración de imágenes de `/tmp`, no a la web).
+- Criterio acordado: enfriador, ruido, turbina, actividad y anomalías constan como «verificados con entorno equivalente», no «confirmados en Colab».
