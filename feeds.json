@@ -4771,42 +4771,227 @@
   {
    "id": "mlp-digitos",
    "titulo": "Mi primera red neuronal: dígitos escritos a mano",
-   "estado": "idea",
+   "estado": "proximo",
    "area": "IA",
    "tipo": "Clasificación de imágenes",
-   "tecnica": "Perceptrón multicapa (MLP)",
-   "descripcion": "Una red neuronal sencilla para reconocer dígitos.",
+   "tecnica": "Perceptrón multicapa (MLP) con Keras",
+   "descripcion": "Entrenar una red neuronal con Keras para reconocer dígitos escritos a mano (imágenes de 8 × 8 píxeles), ver cuándo escalar importa y cuándo no, vigilar el sobreajuste con validación y parada temprana, y compararla con la regresión logística, un Random Forest, los vecinos más cercanos y una SVM.",
    "dataset": {
-    "nombre": "MNIST (por confirmar)",
-    "url": "",
-    "verificado": false
+    "nombre": "Optical Recognition of Handwritten Digits (UCI nº 80), Alpaydin y Kaynak (1998)",
+    "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "verificado": true
    },
-   "objetivo": "Entender qué es una neurona, una capa y el entrenamiento por épocas.",
-   "datos": "70.000 imágenes de dígitos escritos a mano.",
+   "objetivo": "Construir una red de clasificación con Keras, entender neurona, capa, softmax y época, medir el sobreajuste con la curva de aprendizaje y comprobar con números si una red mejora a modelos clásicos sencillos.",
+   "datos": "1.797 imágenes de 8 × 8 píxeles (cada píxel de 0 a 16) con su dígito, de la copia del conjunto de prueba de la UCI que incluye scikit-learn. Reparto 80/20 estratificado (random_state=42): 1.437 de entrenamiento y 360 de prueba. Licencia CC BY 4.0.",
    "herramientas": [
     "Python",
-    "PyTorch o TensorFlow"
+    "scikit-learn",
+    "Keras"
    ],
-   "metrica": "Exactitud y curvas de entrenamiento.",
-   "esquema": [
-    "Cargar las imágenes.",
-    "Definir una red de dos capas.",
-    "Entrenar y dibujar el aprendizaje.",
-    "Evaluar y ver los fallos.",
-    "Anotar límites."
-   ],
-   "resultados": "Pendiente.",
-   "limitaciones": "Imágenes muy limpias; es un ejercicio de aprendizaje.",
-   "codigo": "",
-   "entrega": {},
+   "metrica": "Exactitud en prueba y matriz de confusión, comparadas con decir siempre el dígito más frecuente, la regresión logística, un Random Forest, los vecinos más cercanos y una SVM.",
+   "esquema": null,
+   "resultados": "Medido con 6 ejecuciones, en prueba (360 imágenes): la red con parada temprana acierta entre el 97,5 y el 98,6 %; la red sin escalar, entre el 96,4 y el 97,5 %; con píxeles entre 0 y 1, entre el 96,7 y el 98,1 %; estandarizada, entre el 96,7 y el 97,5 %. Los modelos de scikit-learn dan: decir siempre el más frecuente 10,0 %, regresión logística 95,8 %, Random Forest 96,7 %, vecinos más cercanos (k=3) 98,6 % y SVM 99,2 %. Una imagen de prueba vale 0,28 puntos de exactitud. Con una imagen de ruido al azar la red contesta un dígito con una confianza del 100 % en las 6 ejecuciones.",
+   "limitaciones": "Imágenes de solo 8 × 8 píxeles, de un conjunto de 13 personas. El reparto es al azar y el conjunto no indica quién escribió cada imagen: la misma persona puede estar en entrenamiento y en prueba, y no se puede medir cuánto infla eso el resultado. Con 360 imágenes de prueba, diferencias de uno o dos puntos son ruido. Las cifras de las redes cambian unas décimas con la semilla y la versión de Keras. La SVM y los vecinos igualan o superan a la mejor ejecución de cualquier red de este proyecto, por pocas imágenes. La red contesta con seguridad ante imágenes que no son dígitos.",
+   "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+   "entrega": {
+    "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb"
+   },
    "noticias_palabras": [
     "neural network",
     "red neuronal"
    ],
    "bloque": "redes",
    "nivel": "basico",
-   "tiempo": "45 min",
-   "dificultad": 1
+   "tiempo": "2 h",
+   "dificultad": 2,
+   "registros": "1.797 imágenes reales · UCI",
+   "flujo": {
+    "entrada": [
+     "🖼️",
+     "64 píxeles",
+     "imagen de 8 × 8"
+    ],
+    "modelo": [
+     "🧠",
+     "Red 64-64-10",
+     "capas Dense con ReLU y softmax"
+    ],
+    "salida": [
+     "🔢",
+     "Dígito 0 a 9",
+     "salida (y) · diez probabilidades"
+    ]
+   },
+   "conclusion": "Una red sencilla reconoce los dígitos de 8 × 8 con un acierto de entre el 96,4 y el 98,6 % según la versión y la semilla, por encima de la regresión logística en las 6 ejecuciones y del bosque en parte de ellas, pero sin superar a la SVM (99,2 %) ni a los vecinos más cercanos (98,6 %); son diferencias de pocas imágenes. Con imágenes tan pequeñas y 1.437 ejemplos, una red no gana por ser una red. Escalar los píxeles no cambió el resultado de forma medible, a diferencia de la central: escalar importa cuando unas columnas tienen números mucho mayores que otras. La red memoriza parte del entrenamiento (100 % frente a 94,9–96,8 % en validación) y contesta con seguridad ante el ruido.",
+   "graficos_texto": [
+    [
+     "1 · Diez ejemplos",
+     "Diez imágenes de 8 × 8 píxeles con su dígito. Se ven borrosas incluso para una persona."
+    ],
+    [
+     "2 · Dónde hay tinta",
+     "El mapa de la media de cada píxel: el centro se usa mucho y las esquinas casi nada. Las barras muestran que las diez clases están equilibradas."
+    ],
+    [
+     "3 · Curva de aprendizaje",
+     "Error y exactitud por época, con entrenamiento y validación. La separación entre las curvas mide el sobreajuste."
+    ],
+    [
+     "4 · Matriz de confusión",
+     "Dígito real frente a dígito que dice la red. La diagonal son los aciertos; fuera de ella, las confusiones."
+    ],
+    [
+     "5 · Imágenes mal clasificadas",
+     "Las imágenes de prueba que la red falla, con el dígito real y el que dice la red."
+    ],
+    [
+     "6 · Comparación final",
+     "Exactitud de cada modelo; cada punto es una semilla distinta."
+    ]
+   ],
+   "pasos": [
+    {
+     "titulo": "Clasificar con una red: de la logística a las diez probabilidades",
+     "que": "Entender qué cambia en una red cuando clasifica en diez clases.",
+     "como": "Con una explicación sin código: imagen como 64 números, softmax y entropía cruzada.",
+     "porque": "Evita ver la salida de la red como magia.",
+     "para": "Llegar al código sabiendo qué se entrena."
+    },
+    {
+     "titulo": "Cargar los dígitos y comprobar que tienen sentido",
+     "que": "Cargar las imágenes y comprobar forma, rango y clases.",
+     "como": "load_digits() y assert.",
+     "porque": "Un modelo aprende igual de bien con datos mal formados.",
+     "para": "Partir de datos fiables y con procedencia clara."
+    },
+    {
+     "titulo": "Explorar: dígitos por clase y dónde hay tinta",
+     "que": "Ver si las clases están equilibradas y qué píxeles aportan.",
+     "como": "np.bincount, max por píxel y un mapa de la media.",
+     "porque": "Con clases desiguales la exactitud engañaría.",
+     "para": "Saber que la exactitud es una medida razonable."
+    },
+    {
+     "titulo": "Separar entrenamiento, validación y prueba",
+     "que": "Reservar la prueba y apartar una validación.",
+     "como": "train_test_split estratificado y validation_split=0.15.",
+     "porque": "La validación decide cuándo parar sin tocar la prueba.",
+     "para": "Tener una nota final honesta."
+    },
+    {
+     "titulo": "Puntos de partida: el más frecuente, la logística, el bosque, los vecinos y la SVM",
+     "que": "Fijar con qué se compara la red.",
+     "como": "Cinco modelos de scikit-learn con la misma prueba.",
+     "porque": "Una red solo se justifica si mejora algo más sencillo.",
+     "para": "Tener una vara de medir."
+    },
+    {
+     "titulo": "Primera red: 64 píxeles, 64 neuronas y diez probabilidades",
+     "que": "Construir y entrenar la primera red.",
+     "como": "keras.Sequential con Dense, Adam y entropía cruzada.",
+     "porque": "Tener una base para comparar cada mejora.",
+     "para": "Comprobar si no escalar es un problema aquí."
+    },
+    {
+     "titulo": "¿Hace falta escalar? Medimos tres versiones",
+     "que": "Comparar sin escalar, entre 0 y 1 y estandarizada.",
+     "como": "X / 16 y StandardScaler con rangos de 6 semillas.",
+     "porque": "Escalar importa solo si las escalas son muy distintas.",
+     "para": "No dar por supuesto lo que se puede medir."
+    },
+    {
+     "titulo": "La curva de aprendizaje y la parada temprana",
+     "que": "Vigilar el aprendizaje y medir el sobreajuste.",
+     "como": "validation_split y EarlyStopping.",
+     "porque": "Una red puede aprenderse el entrenamiento de memoria.",
+     "para": "Parar en la mejor época y saber cuánto memoriza."
+    },
+    {
+     "titulo": "Tamaño de la red y diagnóstico: qué dígitos confunde",
+     "que": "Comparar cuatro tamaños y ver qué dígitos confunde.",
+     "como": "Un bucle sobre arquitecturas y la matriz de confusión.",
+     "porque": "Más neuronas no siempre es más precisión.",
+     "para": "Elegir un tamaño razonable y saber en qué casos no fiarse."
+    },
+    {
+     "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
+     "que": "Comparar todos los modelos, probar ruido y escribir el informe.",
+     "como": "Tabla ordenada por exactitud y un informe con las cifras de la prueba.",
+     "porque": "Un resultado solo se entiende comparado y con sus límites.",
+     "para": "Saber cuándo usar una red y cuándo un modelo clásico."
+    }
+   ],
+   "metodo": "Perceptrón multicapa con Keras (una capa oculta de 64 neuronas con ReLU y salida softmax, Adam, entropía cruzada), con parada temprana sobre un 15 % de validación; comparado con decir siempre el dígito más frecuente, regresión logística, Random Forest, vecinos más cercanos y SVM.",
+   "validacion": {
+    "revisado": "2026-12-15",
+    "puntos": [
+     {
+      "k": "problema",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "datos",
+      "e": "cumple",
+      "n": "Procedencia y licencia comprobadas en la ficha de la UCI; scikit-learn incluye una copia del conjunto de prueba."
+     },
+     {
+      "k": "preparacion",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "metodo",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "referencia",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "separacion",
+      "e": "parcial",
+      "n": "Reparto al azar por imágenes; el conjunto no dice quién escribió cada una, así que la misma persona puede estar en entrenamiento y en prueba."
+     },
+     {
+      "k": "fugas",
+      "e": "parcial",
+      "n": "No se pueden medir fugas por escritor con estos datos; el escalador se ajusta solo con el entrenamiento."
+     },
+     {
+      "k": "metricas",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "comparacion",
+      "e": "cumple",
+      "n": "Cinco modelos de partida; la SVM y los vecinos igualan o superan a las redes, por pocas imágenes."
+     },
+     {
+      "k": "interpretacion",
+      "e": "parcial",
+      "n": "Una red no se interpreta como una recta; se muestran la matriz de confusión y las imágenes que falla."
+     },
+     {
+      "k": "limitaciones",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "reproducibilidad",
+      "e": "parcial",
+      "n": "Se fija la semilla y se miden 6; las cifras de las redes cambian unas décimas entre ejecuciones y versiones de Keras. Cifras de scikit-learn verificadas con scikit-learn 1.6.1, numpy 2.4.6 y pandas 2.2.3 (diciembre de 2026); el cuaderno compara tus versiones."
+     },
+     {
+      "k": "aplicacion",
+      "e": "parcial",
+      "n": "Imágenes de 8 × 8 de 13 personas; no se prueba con otras escrituras ni con imágenes reales."
+     }
+    ]
+   }
   },
   {
    "id": "mlp-potencia-central",

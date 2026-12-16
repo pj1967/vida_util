@@ -68600,8 +68600,8 @@
         ],
         [
          "Gradient Boosting",
-         "90,4 %",
-         "0,903"
+         "90,6 %",
+         "0,904"
         ]
        ],
        "pie": null,
@@ -68680,7 +68680,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Modelo                 Exactitud  F1 macro\nRegresión logística        92.0%     0.920\nRandom Forest              92.9%     0.927\nGradient Boosting          90.4%     0.903\n\nMejor modelo: Random Forest"
+       "x": "Modelo                 Exactitud  F1 macro\nRegresión logística        92.0%     0.920\nRandom Forest              92.9%     0.927\nGradient Boosting          90.6%     0.904\n\nMejor modelo: Random Forest"
       },
       {
        "t": "h",
@@ -68726,7 +68726,7 @@
       {
        "t": "leer",
        "ver": "Las tres filas",
-       "leer": "Compara 92,0, 92,9 y 90,4.",
+       "leer": "Compara 92,0, 92,9 y 90,6.",
        "dice": "Son parecidas.",
        "ojo": "Con 9 personas, no se puede afirmar que uno sea mejor que otro."
       }
@@ -68751,7 +68751,7 @@
         ],
         [
          "Gradient Boosting",
-         "90,4 %"
+         "90,6 %"
         ]
        ]
       }
@@ -68774,7 +68774,7 @@
      },
      {
       "q": "¿Qué exactitud tiene el Gradient Boosting?",
-      "ok": "90,4 %",
+      "ok": "90,6 %",
       "mal": [
        "92,9 %",
        "98,8 %",
@@ -68786,7 +68786,7 @@
       "q": "¿Y la logística?",
       "ok": "92,0 %",
       "mal": [
-       "90,4 %",
+       "90,6 %",
        "98 %",
        "18 %"
       ],
@@ -69991,8 +69991,8 @@
         [
          "Gradient Boosting",
          "98,8 %",
-         "92,9 %",
-         "6,0 puntos"
+         "92,7 %",
+         "6,1 puntos"
         ]
        ],
        "pie": null,
@@ -70002,7 +70002,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "Repartiendo al azar parece que el Gradient Boosting acierta el 98,8 %; dejando personas enteras fuera, el 92,9 %. Cuanto más potente es el modelo, más se infla: la logística pierde 2,5 puntos y el boosting, 6. Al azar, el modelo ve a la misma persona (y ventanas casi copias de sus vecinas) en el entrenamiento y en la prueba, así que aprende a reconocer personas además de actividades."
+       "x": "Repartiendo al azar parece que el Gradient Boosting acierta el 98,8 %; dejando personas enteras fuera, el 92,7 %. Cuanto más potente es el modelo, más se infla: la logística pierde 2,5 puntos y el boosting, 6. Al azar, el modelo ve a la misma persona (y ventanas casi copias de sus vecinas) en el entrenamiento y en la prueba, así que aprende a reconocer personas además de actividades."
       },
       {
        "t": "etq",
@@ -70067,7 +70067,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Modelo                   Al azar  Por personas  Diferencia\nRegresión logística        95.1%         92.6%       2.5 pt\nRandom Forest              97.7%         92.4%       5.2 pt\nGradient Boosting          98.8%         92.9%       6.0 pt\n\nAl azar, una misma persona está en entrenamiento y en prueba, con ventanas que se solapan: el modelo «la conoce»."
+       "x": "Modelo                   Al azar  Por personas  Diferencia\nRegresión logística        95.1%         92.6%       2.5 pt\nRandom Forest              97.7%         92.4%       5.2 pt\nGradient Boosting          98.8%         92.7%       6.1 pt\n\nAl azar, una misma persona está en entrenamiento y en prueba, con ventanas que se solapan: el modelo «la conoce»."
       },
       {
        "t": "h",
@@ -70134,11 +70134,11 @@
         ],
         [
          "Gradient Boosting por personas",
-         "92,9 %"
+         "92,7 %"
         ],
         [
          "Diferencia mayor",
-         "6,0 puntos"
+         "6,1 puntos"
         ]
        ]
       }
@@ -70153,7 +70153,7 @@
       "q": "¿Qué exactitud da el Gradient Boosting al azar?",
       "ok": "98,8 %",
       "mal": [
-       "92,9 %",
+       "92,7 %",
        "50 %",
        "100 %"
       ],
@@ -70161,7 +70161,7 @@
      },
      {
       "q": "¿Y por personas?",
-      "ok": "92,9 %",
+      "ok": "92,7 %",
       "mal": [
        "98,8 %",
        "50 %",
@@ -70317,19 +70317,19 @@
         ],
         [
          "Mínima",
-         "74,5 % (persona 10)"
+         "73,8 % (persona 10)"
         ],
         [
          "Máxima",
-         "99,7 % (persona 11)"
+         "99,4 % (persona 11)"
         ],
         [
          "Personas por debajo del 90 %",
-         "11 de 30"
+         "12 de 30"
         ],
         [
          "Personas por encima del 95 %",
-         "14 de 30"
+         "12 de 30"
         ]
        ],
        "pie": null,
@@ -70339,7 +70339,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "Con un 91,6 % de media, a unas personas el modelo les acierta casi siempre (99,7 %) y a otras bastante menos (74,5 %). A 11 de las 30 personas les acierta menos del 90 %. Un producto real tendría usuarios con esas dos experiencias."
+       "x": "Con un 91,6 % de media, a unas personas el modelo les acierta casi siempre (99,4 %) y a otras bastante menos (73,8 %). A 12 de las 30 personas les acierta menos del 90 %. Un producto real tendría usuarios con esas dos experiencias."
       },
       {
        "t": "etq",
@@ -70404,7 +70404,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Exactitud de cada persona, cuando el modelo no la ha visto (validación por personas, 10 trozos):\n   Media 91.6 %   Mínima 74.5 % (persona 10)   Máxima 99.7 % (persona 11)\n   Personas por debajo del 90 %: 11 de 30\n   Personas por encima del 95 %: 14 de 30"
+       "x": "Exactitud de cada persona, cuando el modelo no la ha visto (validación por personas, 10 trozos):\n   Media 91.6 %   Mínima 73.8 % (persona 10)   Máxima 99.4 % (persona 11)\n   Personas por debajo del 90 %: 12 de 30\n   Personas por encima del 95 %: 12 de 30"
       },
       {
        "t": "h",
@@ -70450,7 +70450,7 @@
       {
        "t": "leer",
        "ver": "Mínima y máxima",
-       "leer": "Compara 74,5 % con 99,7 %.",
+       "leer": "Compara 73,8 % con 99,4 %.",
        "dice": "Hay mucha diferencia entre personas.",
        "ojo": "Un resultado medio puede ocultar usuarios para los que no funciona."
       }
@@ -70471,11 +70471,11 @@
         ],
         [
          "Peor persona",
-         "74,5 %"
+         "73,8 %"
         ],
         [
          "Personas por debajo del 90 %",
-         "11 de 30"
+         "12 de 30"
         ]
        ]
       }
@@ -70490,27 +70490,27 @@
       "q": "¿Qué media tiene la exactitud por persona?",
       "ok": "91,6 %",
       "mal": [
-       "74,5 %",
-       "99,7 %",
+       "73,8 %",
+       "99,4 %",
        "50 %"
       ],
       "exp": "Validando por personas."
      },
      {
       "q": "¿Y la peor persona?",
-      "ok": "74,5 %",
+      "ok": "73,8 %",
       "mal": [
        "91,6 %",
-       "99,7 %",
+       "99,4 %",
        "90 %"
       ],
       "exp": "La persona 10."
      },
      {
       "q": "¿Y la mejor?",
-      "ok": "99,7 %",
+      "ok": "99,4 %",
       "mal": [
-       "74,5 %",
+       "73,8 %",
        "91,6 %",
        "90 %"
       ],
@@ -70518,7 +70518,7 @@
      },
      {
       "q": "¿A cuántas personas acierta menos del 90 %?",
-      "ok": "11 de 30",
+      "ok": "12 de 30",
       "mal": [
        "2 de 30",
        "Ninguna",
@@ -70528,7 +70528,7 @@
      },
      {
       "q": "¿A cuántas acierta más del 95 %?",
-      "ok": "14 de 30",
+      "ok": "12 de 30",
       "mal": [
        "1 de 30",
        "30 de 30",
@@ -70650,19 +70650,19 @@
        "filas": [
         [
          "3",
-         "76,1 %"
+         "75,7 %"
         ],
         [
          "6",
-         "84,7 %"
+         "84,6 %"
         ],
         [
          "9",
-         "83,8 %"
+         "84,0 %"
         ],
         [
          "12",
-         "89,1 %"
+         "89,3 %"
         ],
         [
          "15",
@@ -70670,7 +70670,7 @@
         ],
         [
          "21",
-         "90,5 %"
+         "90,6 %"
         ]
        ],
        "pie": "Media de 3 elecciones al azar de personas; con 21 solo hay una elección posible.",
@@ -70687,17 +70687,17 @@
         [
          "Solo acelerómetro",
          "40",
-         "87,2 %"
+         "87,4 %"
         ],
         [
          "Solo giroscopio",
          "26",
-         "75,5 %"
+         "76,0 %"
         ],
         [
          "Los dos",
          "66",
-         "90,5 %"
+         "90,6 %"
         ]
        ],
        "pie": null,
@@ -70707,7 +70707,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "Con 3 personas se acierta el 76 %; con 21, el 90,5 %. La curva sube de forma irregular (6 personas dan más que 9) porque depende de qué personas se elijan, y no se ha aplanado: con más voluntarios, probablemente el modelo mejoraría. Sobre los sensores, el acelerómetro solo llega al 87,2 % y el giroscopio solo al 75,5 %; juntos dan el 90,5 %."
+       "x": "Con 3 personas se acierta el 76 %; con 21, el 90,6 %. La curva sube de forma irregular (6 personas dan más que 9) porque depende de qué personas se elijan, y no se ha aplanado: con más voluntarios, probablemente el modelo mejoraría. Sobre los sensores, el acelerómetro solo llega al 87,4 % y el giroscopio solo al 76,0 %; juntos dan el 90,6 %."
       },
       {
        "t": "etq",
@@ -70776,7 +70776,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Personas de entrenamiento → exactitud en personas nuevas (media de 3 repeticiones)\n    3 personas: 76.1%  (± 0.8)\n    6 personas: 84.7%  (± 3.9)\n    9 personas: 83.8%  (± 1.1)\n   12 personas: 89.1%  (± 0.5)\n   15 personas: 87.6%  (± 0.5)\n   21 personas: 90.5%  (± 0.0)\n\nSensores usados              Medidas  Exactitud\nSolo acelerómetro                 40      87.2%\nSolo giroscopio                   26      75.5%\nLos dos                           66      90.5%"
+       "x": "Personas de entrenamiento → exactitud en personas nuevas (media de 3 repeticiones)\n    3 personas: 75.7%  (± 0.8)\n    6 personas: 84.6%  (± 3.9)\n    9 personas: 84.0%  (± 1.3)\n   12 personas: 89.3%  (± 0.6)\n   15 personas: 87.6%  (± 0.7)\n   21 personas: 90.6%  (± 0.0)\n\nSensores usados              Medidas  Exactitud\nSolo acelerómetro                 40      87.4%\nSolo giroscopio                   26      76.0%\nLos dos                           66      90.6%"
       },
       {
        "t": "h",
@@ -70864,7 +70864,7 @@
        "t": "leer",
        "ver": "De 3 a 21 personas",
        "leer": "Mira cómo sube la exactitud.",
-       "dice": "Pasa del 76 % al 90,5 % y no se aplana.",
+       "dice": "Pasa del 76 % al 90,6 % y no se aplana.",
        "ojo": "Más voluntarios ayudarían."
       }
      ]
@@ -70880,19 +70880,19 @@
        "items": [
         [
          "Con 3 personas",
-         "76,1 %"
+         "75,7 %"
         ],
         [
          "Con 21 personas",
-         "90,5 %"
+         "90,6 %"
         ],
         [
          "Solo acelerómetro",
-         "87,2 %"
+         "87,4 %"
         ],
         [
          "Los dos sensores",
-         "90,5 %"
+         "90,6 %"
         ]
        ]
       }
@@ -70905,9 +70905,9 @@
     "preguntas": [
      {
       "q": "¿Qué exactitud se logra con 3 personas?",
-      "ok": "76,1 %",
+      "ok": "75,7 %",
       "mal": [
-       "90,5 %",
+       "90,6 %",
        "50 %",
        "18 %"
       ],
@@ -70915,9 +70915,9 @@
      },
      {
       "q": "¿Y con 21?",
-      "ok": "90,5 %",
+      "ok": "90,6 %",
       "mal": [
-       "76,1 %",
+       "75,7 %",
        "50 %",
        "100 %"
       ],
@@ -70945,30 +70945,30 @@
      },
      {
       "q": "¿Qué sensor aporta más solo?",
-      "ok": "El acelerómetro (87,2 %)",
+      "ok": "El acelerómetro (87,4 %)",
       "mal": [
        "El giroscopio",
        "Ninguno",
        "El GPS"
       ],
-      "exp": "Frente a 75,5 %."
+      "exp": "Frente a 76,0 %."
      },
      {
       "q": "¿Qué exactitud da el giroscopio solo?",
-      "ok": "75,5 %",
+      "ok": "76,0 %",
       "mal": [
-       "87,2 %",
-       "90,5 %",
+       "87,4 %",
+       "90,6 %",
        "50 %"
       ],
       "exp": "Aporta menos."
      },
      {
       "q": "¿Y los dos juntos?",
-      "ok": "90,5 %",
+      "ok": "90,6 %",
       "mal": [
-       "87,2 %",
-       "75,5 %",
+       "87,4 %",
+       "76,0 %",
        "100 %"
       ],
       "exp": "Se complementan."
@@ -71301,11 +71301,11 @@
       {
        "t": "code",
        "titulo": "Código del informe final",
-       "x": "# Reunimos lo que ya calculaste en los pasos anteriores\n# Entrenamos de nuevo el modelo final de este proyecto con el entrenamiento, para poder compararlo con la prueba\nmodelo = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1).fit(X_ent, y_ent)\nCLASES = list(modelo.classes_)                     # las clases, en el orden de las probabilidades\nY_ENT, P_ENT, PR_ENT = y_ent, modelo.predict(X_ent), modelo.predict_proba(X_ent)     # ENTRENAMIENTO: real, predicho, probabilidades\nY_PRU, P_PRU, PR_PRU = y_test, modelo.predict(X_test), modelo.predict_proba(X_test)     # PRUEBA: real, predicho, probabilidades\nENTRADAS, ETIQ_TODAS = X, y                    # todas las variables y sus clases (para histogramas y correlación)\nMODELO, X_PRU_DF = modelo, X_test                    # para la importancia de las variables\nESTIMADOR, X_TODO, Y_TODO = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1), X, y      # para la curva de aprendizaje\nGRUPOS = g.to_numpy()                       # la curva de aprendizaje respeta los grupos, como el proyecto\n\n# --- Informe final: qué hace el modelo, qué no hace, sus límites y cómo mejorarlo ---\nfrom collections import Counter\nfrom sklearn.metrics import recall_score\ny_c, p_c = np.asarray(Y_PRU), np.asarray(P_PRU)\nnombre_ = (lambda c: str(NOMBRES.get(c, c))) if \"NOMBRES\" in globals() else (lambda c: str(c))\nacc = float((y_c == p_c).mean() * 100)\nacc_ent = float((np.asarray(Y_ENT) == np.asarray(P_ENT)).mean() * 100)\ncl_, cn_ = np.unique(np.asarray(Y_ENT), return_counts=True)\nmayor = cl_[cn_.argmax()]\nbase = float((y_c == mayor).mean() * 100)                     # línea base: decir siempre la clase más frecuente\nrec_c = recall_score(y_c, p_c, labels=list(CLASES), average=None, zero_division=0)\npeor_cl = list(CLASES)[int(np.argmin(rec_c))]\nfallos = Counter((a, b) for a, b in zip(y_c, p_c) if a != b)\nn_dup = int(pd.DataFrame(ENTRADAS).duplicated().sum())\n\nprint(\"1. QUÉ PUEDE HACER\")\nif acc >= base:\n    print(f\"   - Acertar el {acc:.1f} % de los casos de prueba; decir siempre «{nombre_(mayor)}» acertaría el {base:.1f} %.\")\nelse:\n    print(f\"   - Su exactitud global ({acc:.1f} %) queda por debajo de decir siempre «{nombre_(mayor)}» ({base:.1f} %): con clases muy desiguales la exactitud no es la medida que importa; mira el recall y la precisión de la clase rara.\")\nprint(f\"   - Reconocer mejor «{nombre_(list(CLASES)[int(np.argmax(rec_c))])}» (recall {rec_c.max()*100:.0f} %).\")\nif \"POSITIVA\" in globals():\n    pos = POSITIVA; tp = int(((y_c == pos) & (p_c == pos)).sum()); fn = int(((y_c == pos) & (p_c != pos)).sum()); fp = int(((y_c != pos) & (p_c == pos)).sum())\n    print(f\"   - Con «{nombre_(pos)}» como caso a encontrar: detecta {tp} de {tp + fn} ({100*tp/max(tp+fn,1):.0f} %); falsas alarmas: {fp} (precisión {100*tp/max(tp+fp,1):.0f} %).\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Distinguir de pie y sentado con fiabilidad: se confunden por la posición del móvil.\")\nprint(\"   - Valer para otros móviles, otras posiciones u otras personas: son 30 voluntarios con el mismo móvil en la cintura.\")\nprint(\"   - Acertar igual en todas las personas: la exactitud por persona va del 74,5 % al 99,7 %.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Lo que peor reconoce es «{nombre_(peor_cl)}»: solo acierta el {rec_c.min()*100:.0f} % de esos casos.\")\nif fallos:\n    (a_, b_), n_ = fallos.most_common(1)[0]\n    print(f\"   - Su error más repetido: confundir «{nombre_(a_)}» con «{nombre_(b_)}» ({n_} de {len(y_c) - int((y_c == p_c).sum())} errores).\")\ndif = acc_ent - acc\nprint(f\"   - Acierto en entrenamiento {acc_ent:.1f} % frente a {acc:.1f} % en prueba: \" + (\"se parecen.\" if abs(dif) < 5 else (\"el modelo se ajusta mejor a lo que ya vio.\" if dif > 0 else \"en prueba acierta más que en entrenamiento; suele deberse a que la prueba tiene otra proporción de clases.\")))\nprint(f\"   - La prueba tiene {len(y_c)} casos: cada uno pesa un {100/len(y_c):.2f} % del resultado.\")\nprint(f\"   - Filas repetidas entre las variables de entrada: {n_dup}.\")\nprint(\"   - La prueba tiene 9 personas: diferencias de uno o dos puntos entre modelos no son concluyentes.\")\nprint(\"   - Las ventanas consecutivas se solapan y se parecen mucho.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Básico] Mirar la exactitud de cada persona → Qué personas fallan más\")\nprint(\"   b) [Intermedio] Usar solo el acelerómetro y solo el giroscopio → Cuánto aporta cada uno\")\nprint(\"   c) [Intermedio] Entrenar con más y con menos personas → Si más personas siguen mejorando el resultado\")\nprint(\"   d) [Avanzado] Entrenar un modelo adaptado a cada persona → Sube la exactitud en las personas difíciles\")\nprint(\"   e) [Avanzado] Probar una red neuronal sobre la señal cruda → Mejora de pie frente a sentado (es un proyecto posterior)\")\n"
+       "x": "# Reunimos lo que ya calculaste en los pasos anteriores\n# Entrenamos de nuevo el modelo final de este proyecto con el entrenamiento, para poder compararlo con la prueba\nmodelo = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1).fit(X_ent, y_ent)\nCLASES = list(modelo.classes_)                     # las clases, en el orden de las probabilidades\nY_ENT, P_ENT, PR_ENT = y_ent, modelo.predict(X_ent), modelo.predict_proba(X_ent)     # ENTRENAMIENTO: real, predicho, probabilidades\nY_PRU, P_PRU, PR_PRU = y_test, modelo.predict(X_test), modelo.predict_proba(X_test)     # PRUEBA: real, predicho, probabilidades\nENTRADAS, ETIQ_TODAS = X, y                    # todas las variables y sus clases (para histogramas y correlación)\nMODELO, X_PRU_DF = modelo, X_test                    # para la importancia de las variables\nESTIMADOR, X_TODO, Y_TODO = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1), X, y      # para la curva de aprendizaje\nGRUPOS = g.to_numpy()                       # la curva de aprendizaje respeta los grupos, como el proyecto\n\n# --- Informe final: qué hace el modelo, qué no hace, sus límites y cómo mejorarlo ---\nfrom collections import Counter\nfrom sklearn.metrics import recall_score\ny_c, p_c = np.asarray(Y_PRU), np.asarray(P_PRU)\nnombre_ = (lambda c: str(NOMBRES.get(c, c))) if \"NOMBRES\" in globals() else (lambda c: str(c))\nacc = float((y_c == p_c).mean() * 100)\nacc_ent = float((np.asarray(Y_ENT) == np.asarray(P_ENT)).mean() * 100)\ncl_, cn_ = np.unique(np.asarray(Y_ENT), return_counts=True)\nmayor = cl_[cn_.argmax()]\nbase = float((y_c == mayor).mean() * 100)                     # línea base: decir siempre la clase más frecuente\nrec_c = recall_score(y_c, p_c, labels=list(CLASES), average=None, zero_division=0)\npeor_cl = list(CLASES)[int(np.argmin(rec_c))]\nfallos = Counter((a, b) for a, b in zip(y_c, p_c) if a != b)\nn_dup = int(pd.DataFrame(ENTRADAS).duplicated().sum())\n\nprint(\"1. QUÉ PUEDE HACER\")\nif acc >= base:\n    print(f\"   - Acertar el {acc:.1f} % de los casos de prueba; decir siempre «{nombre_(mayor)}» acertaría el {base:.1f} %.\")\nelse:\n    print(f\"   - Su exactitud global ({acc:.1f} %) queda por debajo de decir siempre «{nombre_(mayor)}» ({base:.1f} %): con clases muy desiguales la exactitud no es la medida que importa; mira el recall y la precisión de la clase rara.\")\nprint(f\"   - Reconocer mejor «{nombre_(list(CLASES)[int(np.argmax(rec_c))])}» (recall {rec_c.max()*100:.0f} %).\")\nif \"POSITIVA\" in globals():\n    pos = POSITIVA; tp = int(((y_c == pos) & (p_c == pos)).sum()); fn = int(((y_c == pos) & (p_c != pos)).sum()); fp = int(((y_c != pos) & (p_c == pos)).sum())\n    print(f\"   - Con «{nombre_(pos)}» como caso a encontrar: detecta {tp} de {tp + fn} ({100*tp/max(tp+fn,1):.0f} %); falsas alarmas: {fp} (precisión {100*tp/max(tp+fp,1):.0f} %).\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Distinguir de pie y sentado con fiabilidad: se confunden por la posición del móvil.\")\nprint(\"   - Valer para otros móviles, otras posiciones u otras personas: son 30 voluntarios con el mismo móvil en la cintura.\")\nprint(\"   - Acertar igual en todas las personas: la exactitud por persona va del 73,8 % al 99,4 %.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Lo que peor reconoce es «{nombre_(peor_cl)}»: solo acierta el {rec_c.min()*100:.0f} % de esos casos.\")\nif fallos:\n    (a_, b_), n_ = fallos.most_common(1)[0]\n    print(f\"   - Su error más repetido: confundir «{nombre_(a_)}» con «{nombre_(b_)}» ({n_} de {len(y_c) - int((y_c == p_c).sum())} errores).\")\ndif = acc_ent - acc\nprint(f\"   - Acierto en entrenamiento {acc_ent:.1f} % frente a {acc:.1f} % en prueba: \" + (\"se parecen.\" if abs(dif) < 5 else (\"el modelo se ajusta mejor a lo que ya vio.\" if dif > 0 else \"en prueba acierta más que en entrenamiento; suele deberse a que la prueba tiene otra proporción de clases.\")))\nprint(f\"   - La prueba tiene {len(y_c)} casos: cada uno pesa un {100/len(y_c):.2f} % del resultado.\")\nprint(f\"   - Filas repetidas entre las variables de entrada: {n_dup}.\")\nprint(\"   - La prueba tiene 9 personas: diferencias de uno o dos puntos entre modelos no son concluyentes.\")\nprint(\"   - Las ventanas consecutivas se solapan y se parecen mucho.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Básico] Mirar la exactitud de cada persona → Qué personas fallan más\")\nprint(\"   b) [Intermedio] Usar solo el acelerómetro y solo el giroscopio → Cuánto aporta cada uno\")\nprint(\"   c) [Intermedio] Entrenar con más y con menos personas → Si más personas siguen mejorando el resultado\")\nprint(\"   d) [Avanzado] Entrenar un modelo adaptado a cada persona → Sube la exactitud en las personas difíciles\")\nprint(\"   e) [Avanzado] Probar una red neuronal sobre la señal cruda → Mejora de pie frente a sentado (es un proyecto posterior)\")\n"
       },
       {
        "t": "salida",
-       "x": "1. QUÉ PUEDE HACER\n   - Acertar el 92.9 % de los casos de prueba; decir siempre «tumbado» acertaría el 18.2 %.\n   - Reconocer mejor «tumbado» (recall 100 %).\n\n2. QUÉ NO PUEDE HACER\n   - Distinguir de pie y sentado con fiabilidad: se confunden por la posición del móvil.\n   - Valer para otros móviles, otras posiciones u otras personas: son 30 voluntarios con el mismo móvil en la cintura.\n   - Acertar igual en todas las personas: la exactitud por persona va del 74,5 % al 99,7 %.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Lo que peor reconoce es «bajar_escaleras»: solo acierta el 83 % de esos casos.\n   - Su error más repetido: confundir «bajar_escaleras» con «subir_escaleras» (54 de 209 errores).\n   - Acierto en entrenamiento 100.0 % frente a 92.9 % en prueba: el modelo se ajusta mejor a lo que ya vio.\n   - La prueba tiene 2947 casos: cada uno pesa un 0.03 % del resultado.\n   - Filas repetidas entre las variables de entrada: 0.\n   - La prueba tiene 9 personas: diferencias de uno o dos puntos entre modelos no son concluyentes.\n   - Las ventanas consecutivas se solapan y se parecen mucho.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Básico] Mirar la exactitud de cada persona → Qué personas fallan más\n   b) [Intermedio] Usar solo el acelerómetro y solo el giroscopio → Cuánto aporta cada uno\n   c) [Intermedio] Entrenar con más y con menos personas → Si más personas siguen mejorando el resultado\n   d) [Avanzado] Entrenar un modelo adaptado a cada persona → Sube la exactitud en las personas difíciles\n   e) [Avanzado] Probar una red neuronal sobre la señal cruda → Mejora de pie frente a sentado (es un proyecto posterior)"
+       "x": "1. QUÉ PUEDE HACER\n   - Acertar el 92.9 % de los casos de prueba; decir siempre «tumbado» acertaría el 18.2 %.\n   - Reconocer mejor «tumbado» (recall 100 %).\n\n2. QUÉ NO PUEDE HACER\n   - Distinguir de pie y sentado con fiabilidad: se confunden por la posición del móvil.\n   - Valer para otros móviles, otras posiciones u otras personas: son 30 voluntarios con el mismo móvil en la cintura.\n   - Acertar igual en todas las personas: la exactitud por persona va del 73,8 % al 99,4 %.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Lo que peor reconoce es «bajar_escaleras»: solo acierta el 83 % de esos casos.\n   - Su error más repetido: confundir «bajar_escaleras» con «subir_escaleras» (54 de 209 errores).\n   - Acierto en entrenamiento 100.0 % frente a 92.9 % en prueba: el modelo se ajusta mejor a lo que ya vio.\n   - La prueba tiene 2947 casos: cada uno pesa un 0.03 % del resultado.\n   - Filas repetidas entre las variables de entrada: 0.\n   - La prueba tiene 9 personas: diferencias de uno o dos puntos entre modelos no son concluyentes.\n   - Las ventanas consecutivas se solapan y se parecen mucho.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Básico] Mirar la exactitud de cada persona → Qué personas fallan más\n   b) [Intermedio] Usar solo el acelerómetro y solo el giroscopio → Cuánto aporta cada uno\n   c) [Intermedio] Entrenar con más y con menos personas → Si más personas siguen mejorando el resultado\n   d) [Avanzado] Entrenar un modelo adaptado a cada persona → Sube la exactitud en las personas difíciles\n   e) [Avanzado] Probar una red neuronal sobre la señal cruda → Mejora de pie frente a sentado (es un proyecto posterior)"
       },
       {
        "t": "leer",
@@ -74835,7 +74835,7 @@
         ],
         [
          "Clasificador de cuatro estados, por archivos",
-         "91,5 %"
+         "89,6 %"
         ],
         [
          "Defecto de tamaño nuevo: acierta el tipo",
@@ -74857,7 +74857,7 @@
        "t": "etq",
        "k": "sencilla",
        "titulo": "Explicación sencilla",
-       "x": "Repartiendo las ventanas al azar el clasificador parece acertar el 99,5 %, porque ve trozos de los mismos archivos en el estudio y en el examen. Dejando archivos enteros fuera baja al 91,5 %. Y lo más importante: con un tamaño de defecto nuevo no sabe decir de qué tipo es (31 a 33 %, cerca del azar entre cuatro estados), pero sigue distinguiendo sano de dañado."
+       "x": "Repartiendo las ventanas al azar el clasificador parece acertar el 99,5 %, porque ve trozos de los mismos archivos en el estudio y en el examen. Dejando archivos enteros fuera baja al 89,6 %. Y lo más importante: con un tamaño de defecto nuevo no sabe decir de qué tipo es (31 a 33 %, cerca del azar entre cuatro estados), pero sigue distinguiendo sano de dañado."
       },
       {
        "t": "etq",
@@ -74926,7 +74926,7 @@
      "bloques": [
       {
        "t": "salida",
-       "x": "Clasificador supervisado (cuatro estados): al azar 99.5%   por archivos 91.5%\n\nEntrenar con dos diámetros de defecto y probar con el tercero (diagnóstico frente a detección):\n   defecto nuevo de 0.007\": acierta el tipo en el 33%, distingue sano de dañado en el 100%\n   defecto nuevo de 0.014\": acierta el tipo en el 31%, distingue sano de dañado en el 99%\n   defecto nuevo de 0.021\": acierta el tipo en el 31%, distingue sano de dañado en el 100%\n\nEntrenar sin ver un tipo de fallo (solo sano frente a dañado) y probarlo con ese tipo:\n   sin ver «bola»: lo detecta en el 100%\n   sin ver «pista_interior»: lo detecta en el 100%\n   sin ver «pista_exterior»: lo detecta en el 100%"
+       "x": "Clasificador supervisado (cuatro estados): al azar 99.5%   por archivos 89.6%\n\nEntrenar con dos diámetros de defecto y probar con el tercero (diagnóstico frente a detección):\n   defecto nuevo de 0.007\": acierta el tipo en el 33%, distingue sano de dañado en el 100%\n   defecto nuevo de 0.014\": acierta el tipo en el 31%, distingue sano de dañado en el 99%\n   defecto nuevo de 0.021\": acierta el tipo en el 31%, distingue sano de dañado en el 100%\n\nEntrenar sin ver un tipo de fallo (solo sano frente a dañado) y probarlo con ese tipo:\n   sin ver «bola»: lo detecta en el 100%\n   sin ver «pista_interior»: lo detecta en el 100%\n   sin ver «pista_exterior»: lo detecta en el 100%"
       },
       {
        "t": "h",
@@ -75013,7 +75013,7 @@
       {
        "t": "leer",
        "ver": "Las tres pruebas",
-       "leer": "Compara 99,5 % con 91,5 %, y 100 % con 31 %.",
+       "leer": "Compara 99,5 % con 89,6 %, y 100 % con 31 %.",
        "dice": "El reparto al azar infla el resultado; el diagnóstico falla con tamaños nuevos.",
        "ojo": "Un resultado excelente en una prueba puede esconder una debilidad en otra."
       }
@@ -75034,7 +75034,7 @@
         ],
         [
          "Por archivos",
-         "91,5 %"
+         "89,6 %"
         ],
         [
          "Tipo con defecto nuevo",
@@ -75057,7 +75057,7 @@
       "q": "¿Qué exactitud parece tener el clasificador repartiendo al azar?",
       "ok": "99,5 %",
       "mal": [
-       "91,5 %",
+       "89,6 %",
        "50 %",
        "31 %"
       ],
@@ -75065,7 +75065,7 @@
      },
      {
       "q": "¿Y por archivos?",
-      "ok": "91,5 %",
+      "ok": "89,6 %",
       "mal": [
        "99,5 %",
        "100 %",
@@ -79022,6 +79022,2974 @@
        "Escalar solo la salida"
       ],
       "exp": "Ves cuánto varía el resultado."
+     }
+    ]
+   }
+  }
+ },
+ "mlp-digitos": {
+  "1": {
+   "titulo": "Clasificar con una red: de la logística a las diez probabilidades",
+   "fuente": "Repaso de la clasificación · sin código en este paso",
+   "intro": "Antes de programar, entiende en qué cambia una red cuando en vez de un número tiene que elegir entre diez dígitos.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. Lo que ya sabemos"
+    },
+    {
+     "t": "p",
+     "x": "En los proyectos de clasificación el modelo elegía una clase: sano o con fallo, una de siete clases de defecto. Aquí hay diez clases, los dígitos del 0 al 9, y la entrada no es una tabla de medidas sino una imagen."
+    },
+    {
+     "t": "sec",
+     "x": "2. Una imagen es una lista de números"
+    },
+    {
+     "t": "p",
+     "x": "Las imágenes de este proyecto miden 8 × 8 píxeles. Cada píxel guarda un número entero de 0 (blanco) a 16 (tinta máxima). Si ponemos los 64 píxeles uno detrás de otro, la imagen se convierte en una fila de 64 números, como las filas de cualquier tabla. Para el modelo no hay «imagen»: hay 64 columnas."
+    },
+    {
+     "t": "sec",
+     "x": "3. Qué cambia en la red"
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🧠 Capa oculta",
+       "x": "Igual que en regresión: neuronas que suman entradas con pesos y aplican ReLU. Aquí, 64 neuronas miran los 64 píxeles."
+      },
+      {
+       "t": "🎯 Diez salidas",
+       "x": "En vez de un número, la red termina con diez neuronas: una por dígito."
+      },
+      {
+       "t": "📊 Softmax",
+       "x": "Convierte las diez salidas en diez probabilidades positivas que suman 1. La red «dice» el dígito con más probabilidad."
+      },
+      {
+       "t": "📉 Entropía cruzada",
+       "x": "La pérdida de la clasificación: castiga mucho dar poca probabilidad al dígito correcto."
+      }
+     ]
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Idea",
+      "Regresión (potencia de la central)",
+      "Clasificación (dígitos)"
+     ],
+     "filas": [
+      [
+       "Entrada",
+       "4 variables",
+       "64 píxeles"
+      ],
+      [
+       "Salida de la red",
+       "1 número",
+       "10 probabilidades"
+      ],
+      [
+       "Activación final",
+       "Ninguna",
+       "Softmax"
+      ],
+      [
+       "Pérdida",
+       "Error cuadrático medio",
+       "Entropía cruzada"
+      ],
+      [
+       "Cómo se mide",
+       "RMSE, MAE",
+       "Exactitud y matriz de confusión"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Una probabilidad no es una garantía",
+     "x": "Softmax siempre reparte probabilidad entre los diez dígitos, incluso si la imagen no es un dígito. En el paso 10 lo comprobamos con ruido: la red contesta con seguridad aunque no haya nada que reconocer."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Explicación sencilla",
+     "x": "Imagina diez jueces, uno por dígito. Cada uno mira los 64 píxeles y da una nota. Softmax convierte las notas en porcentajes que suman 100 %, y gana el juez con más porcentaje."
+    }
+   ],
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propios dibujos de dígitos…",
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es una imagen de 8 × 8 para el modelo?",
+      "ok": "Una fila de 64 números",
+      "mal": [
+       "Una foto en color",
+       "Un solo número",
+       "Una tabla de diez columnas"
+      ],
+      "exp": "Cada píxel es una columna."
+     },
+     {
+      "q": "¿Cuántas neuronas tiene la capa de salida?",
+      "ok": "Diez, una por dígito",
+      "mal": [
+       "Una",
+       "64",
+       "Ocho"
+      ],
+      "exp": "Hay diez clases."
+     },
+     {
+      "q": "¿Qué hace softmax?",
+      "ok": "Convierte las salidas en probabilidades que suman 1",
+      "mal": [
+       "Escala los píxeles",
+       "Borra los errores",
+       "Divide la imagen"
+      ],
+      "exp": "Así se puede elegir la más probable."
+     },
+     {
+      "q": "¿Qué pérdida se usa para clasificar?",
+      "ok": "La entropía cruzada",
+      "mal": [
+       "El error cuadrático medio",
+       "El R²",
+       "La media"
+      ],
+      "exp": "Castiga dar poca probabilidad a la clase correcta."
+     },
+     {
+      "q": "¿Qué rango tienen los píxeles?",
+      "ok": "De 0 a 16",
+      "mal": [
+       "De 0 a 1",
+       "De 0 a 255",
+       "De −1 a 1"
+      ],
+      "exp": "Cuenta cuántos píxeles de 32 × 32 hay encendidos en cada bloque."
+     },
+     {
+      "q": "¿Cómo se mide una clasificación sencilla como esta?",
+      "ok": "Con la exactitud",
+      "mal": [
+       "Con el RMSE",
+       "Con el MAE",
+       "Con el tamaño de la red"
+      ],
+      "exp": "Porcentaje de imágenes bien clasificadas."
+     },
+     {
+      "q": "¿Qué diferencia hay con la regresión de la central?",
+      "ok": "La salida son diez probabilidades, no un número",
+      "mal": [
+       "No hay capas ocultas",
+       "No hay entrenamiento",
+       "No hay datos de prueba"
+      ],
+      "exp": "Cambia la salida y la pérdida."
+     },
+     {
+      "q": "¿Qué es una capa oculta?",
+      "ok": "Una capa entre la entrada y la salida",
+      "mal": [
+       "La última capa",
+       "Una capa sin pesos",
+       "Una capa de datos"
+      ],
+      "exp": "Aquí tiene 64 neuronas."
+     },
+     {
+      "q": "¿Qué activación tienen las capas ocultas?",
+      "ok": "ReLU",
+      "mal": [
+       "Softmax",
+       "Ninguna",
+       "Entropía"
+      ],
+      "exp": "Deja pasar solo lo positivo."
+     },
+     {
+      "q": "¿Softmax garantiza que la imagen es un dígito?",
+      "ok": "No: siempre reparte probabilidad entre los diez",
+      "mal": [
+       "Sí",
+       "Solo si es nítida",
+       "Solo con parada temprana"
+      ],
+      "exp": "Lo veremos con ruido en el paso 10."
+     }
+    ]
+   }
+  },
+  "2": {
+   "titulo": "Cargar los dígitos y comprobar que tienen sentido",
+   "fuente": "Cuaderno de Colab · Dígitos escritos a mano (UCI, Optical Recognition of Handwritten Digits; copia incluida en scikit-learn)",
+   "intro": "Los dígitos vienen incluidos en scikit-learn: no hay que descargar nada. Comprobamos su forma y sus rangos antes de entrenar.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cargar 1.797 imágenes de 8 × 8 píxeles con su dígito y comprobar que todo es razonable."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "load_digits() de scikit-learn y unas líneas assert que paran el programa si algo falla."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un modelo aprende igual de bien con datos mal formados. Mejor comprobar la forma, el rango y las clases antes de gastar tiempo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de datos fiables y saber de dónde vienen."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Dato",
+        "Valor",
+        "De dónde sale"
+       ],
+       "filas": [
+        [
+         "Imágenes",
+         "1.797",
+         "Copia incluida en scikit-learn"
+        ],
+        [
+         "Píxeles por imagen",
+         "64 (8 × 8)",
+         "Cada uno de 0 a 16"
+        ],
+        [
+         "Clases",
+         "10 (dígitos 0 a 9)",
+         "Un dígito por imagen"
+        ],
+        [
+         "Valores vacíos",
+         "Ninguno",
+         "Lo comprueba un assert"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "De dónde vienen los datos",
+       "x": "Son el conjunto «Optical Recognition of Handwritten Digits» de la UCI (E. Alpaydin y C. Kaynak, 1998, licencia CC BY 4.0). Procede de dígitos escritos por 43 personas; scikit-learn incluye una copia del conjunto de prueba de la UCI, 1.797 de las 5.620 imágenes, que según su documentación escribieron 13 de esas personas. Cada imagen se redujo de 32 × 32 a 8 × 8 contando los puntos encendidos de cada bloque de 4 × 4."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Lo que este conjunto no dice",
+       "x": "No trae quién escribió cada dígito. Más adelante repartiremos las imágenes al azar, así que imágenes de la misma persona pueden acabar en entrenamiento y en prueba. No podemos medir ese efecto con estos datos; queda como límite."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "digitos = load_digits()                   # 1.797 imágenes de dígitos escritos a mano\nX = digitos.data                          # cada fila: 64 números (una imagen de 8 × 8 píxeles)\ny = digitos.target                        # la respuesta: qué dígito es (0 a 9)\n\n# Comprobaciones: si algo está mal, el programa se detiene aquí\nassert X.shape == (1797, 64), \"Número de imágenes o de píxeles inesperado\"\nassert X.min() >= 0 and X.max() <= 16, \"Los píxeles deberían ir de 0 a 16\"\nassert set(np.unique(y)) == set(range(10)), \"Deberían existir los diez dígitos\"\nassert not np.isnan(X).any(), \"Hay valores vacíos\"\n\nprint(\"Imágenes y píxeles por imagen:\", X.shape)\nprint(\"Valor mínimo y máximo de un píxel:\", int(X.min()), \"y\", int(X.max()))\nprint(\"Dígitos distintos:\", sorted(int(d) for d in np.unique(y)))\nprint(\"Comprobaciones superadas\")\n\nfig, ejes = plt.subplots(2, 5, figsize=(8, 3.6))\nfor i, eje in enumerate(ejes.ravel()):\n    eje.imshow(digitos.images[i], cmap=\"gray_r\")    # una imagen de 8 × 8\n    eje.set_title(\"es un \" + str(y[i])); eje.axis(\"off\")\nplt.suptitle(\"Diez imágenes de ejemplo\"); plt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "load_digits()",
+         "Carga las imágenes y sus etiquetas desde scikit-learn."
+        ],
+        [
+         "digitos.data",
+         "Una fila de 64 números por imagen."
+        ],
+        [
+         "digitos.target",
+         "El dígito correcto de cada imagen."
+        ],
+        [
+         "assert ...",
+         "Detiene el programa si la forma, el rango o las clases no son los esperados."
+        ],
+        [
+         "plt.subplots(2, 5)",
+         "Una cuadrícula de 2 × 5 para dibujar diez imágenes."
+        ],
+        [
+         "eje.imshow(imagen, cmap=\"gray_r\")",
+         "Dibuja una imagen de 8 × 8 en tonos de gris, con la tinta más oscura."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2. Los pasos 8 y 9 tardan unos minutos porque entrenan varias redes.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 6 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Imágenes y píxeles por imagen: (1797, 64)\nValor mínimo y máximo de un píxel: 0 y 16\nDígitos distintos: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\nComprobaciones superadas"
+      },
+      {
+       "t": "img",
+       "archivo": "ejemplos.png",
+       "x": "Salida real de plt.imshow(): diez imágenes de ejemplo."
+      },
+      {
+       "t": "leer",
+       "ver": "Las cuatro líneas de texto y las diez imágenes",
+       "leer": "Comprueba que hay 1.797 imágenes de 64 píxeles, que los píxeles van de 0 a 16 y que aparecen los diez dígitos. Mira las imágenes: ¿las reconoces tú?",
+       "dice": "Los datos tienen la forma esperada y no hay valores vacíos.",
+       "ojo": "Imágenes de solo 8 × 8 píxeles se ven borrosas incluso para una persona. Si algún dígito te cuesta, a la red también le costará."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Imágenes y píxeles",
+         "(1797, 64)"
+        ],
+        [
+         "Mínimo y máximo de un píxel",
+         "0 y 16"
+        ],
+        [
+         "Dígitos distintos",
+         "0 a 9"
+        ],
+        [
+         "Comprobaciones",
+         "superadas"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas imágenes tiene el conjunto?",
+      "ok": "1.797",
+      "mal": [
+       "5.620",
+       "360",
+       "10"
+      ],
+      "exp": "5.620 es el conjunto completo de la UCI; scikit-learn incluye 1.797."
+     },
+     {
+      "q": "¿Cuántos píxeles tiene cada imagen?",
+      "ok": "64",
+      "mal": [
+       "8",
+       "16",
+       "1.024"
+      ],
+      "exp": "8 × 8."
+     },
+     {
+      "q": "¿Qué rango tienen los píxeles?",
+      "ok": "De 0 a 16",
+      "mal": [
+       "De 0 a 1",
+       "De 0 a 255",
+       "De 0 a 64"
+      ],
+      "exp": "Es el recuento de puntos encendidos de un bloque de 4 × 4."
+     },
+     {
+      "q": "¿Cuántas clases hay?",
+      "ok": "Diez",
+      "mal": [
+       "Dos",
+       "Nueve",
+       "Cien"
+      ],
+      "exp": "Del 0 al 9."
+     },
+     {
+      "q": "¿De dónde vienen los datos?",
+      "ok": "De la UCI, copiados en scikit-learn",
+      "mal": [
+       "De Kaggle",
+       "De un móvil",
+       "De sensores"
+      ],
+      "exp": "Optical Recognition of Handwritten Digits."
+     },
+     {
+      "q": "¿Con qué licencia se publican?",
+      "ok": "CC BY 4.0",
+      "mal": [
+       "Dominio privado",
+       "Uso solo comercial",
+       "Sin licencia"
+      ],
+      "exp": "Hay que citar a E. Alpaydin y C. Kaynak."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si la condición no se cumple",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Escala"
+      ],
+      "exp": "Atrapa datos mal formados."
+     },
+     {
+      "q": "¿Qué no dice el conjunto?",
+      "ok": "Quién escribió cada dígito",
+      "mal": [
+       "El dígito",
+       "El tamaño",
+       "El número de píxeles"
+      ],
+      "exp": "Por eso no se puede separar por personas."
+     },
+     {
+      "q": "¿Cómo se redujo la imagen de 32 × 32 a 8 × 8?",
+      "ok": "Contando los puntos encendidos de cada bloque de 4 × 4",
+      "mal": [
+       "Recortando el borde",
+       "Escalando entre 0 y 1",
+       "Girándola"
+      ],
+      "exp": "Así cada píxel vale de 0 a 16."
+     },
+     {
+      "q": "¿Para qué sirve imshow?",
+      "ok": "Para dibujar una imagen",
+      "mal": [
+       "Para entrenar",
+       "Para escalar",
+       "Para validar"
+      ],
+      "exp": "Aquí, en tonos de gris."
+     },
+     {
+      "q": "¿Qué pasa si falla un assert?",
+      "ok": "El programa se detiene con un mensaje",
+      "mal": [
+       "Se corrige solo",
+       "Se ignora",
+       "Se borra la imagen"
+      ],
+      "exp": "Así sabes qué revisar."
+     },
+     {
+      "q": "¿Qué advertencia hace la guía sobre estas imágenes?",
+      "ok": "Son muy pequeñas y borrosas",
+      "mal": [
+       "Son en color",
+       "Son muy grandes",
+       "Son sintéticas"
+      ],
+      "exp": "8 × 8 píxeles."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: dígitos por clase y dónde hay tinta",
+   "fuente": "Cuaderno de Colab · Dígitos escritos a mano (UCI, Optical Recognition of Handwritten Digits; copia incluida en scikit-learn)",
+   "intro": "Antes de modelar miramos si las clases están equilibradas y qué píxeles aportan información.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Contar las imágenes de cada dígito, ver cuántos píxeles no cambian nunca y dibujar dónde suele haber tinta."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "np.bincount para contar, max(axis=0) para los píxeles que siempre valen 0 y un mapa de la media de cada píxel."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si un dígito tuviera mucho menos ejemplos, la exactitud engañaría. Y los píxeles que nunca se encienden no enseñan nada."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber que la exactitud es una medida razonable aquí y entender qué mira la red."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Clases equilibradas",
+       "x": "Cuando todas las clases tienen casi los mismos ejemplos, decir siempre la más frecuente acierta aproximadamente una de cada diez. Esa es la línea base del proyecto. Con clases muy desiguales la exactitud engañaría, como vimos en los proyectos de fallos."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Los dígitos se escriben en el centro de la hoja. Los píxeles de las esquinas casi nunca se manchan, así que apenas ayudan a distinguir un 3 de un 8."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "cuantos = np.bincount(y)                  # cuántas imágenes hay de cada dígito\nprint(\"Imágenes por dígito:\", dict(enumerate(int(c) for c in cuantos)))\nprint(f\"Mínimo {cuantos.min()}, máximo {cuantos.max()}: ¿están equilibrados? Casi\")\nprint()\nprint(\"Píxeles que valen siempre 0:\", int((X.max(axis=0) == 0).sum()), \"de 64\")\nprint(\"Imágenes repetidas:\", len(X) - len(np.unique(X, axis=0)))\nprint(f\"Tinta media por imagen: {X.sum(axis=1).mean():.0f} (de un máximo posible de {64 * 16})\")\n\nmedia_pixel = X.mean(axis=0).reshape(8, 8)      # la media de cada píxel, como imagen\nplt.imshow(media_pixel, cmap=\"gray_r\"); plt.colorbar(label=\"Valor medio\")\nplt.title(\"Dónde suele haber tinta\"); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.bincount(y)",
+         "Cuenta cuántas imágenes hay de cada dígito."
+        ],
+        [
+         "X.max(axis=0) == 0",
+         "Marca los píxeles que valen 0 en todas las imágenes."
+        ],
+        [
+         "np.unique(X, axis=0)",
+         "Quita las imágenes repetidas para contarlas."
+        ],
+        [
+         "X.mean(axis=0).reshape(8, 8)",
+         "La media de cada píxel, vuelta a forma de imagen."
+        ],
+        [
+         "plt.imshow(...)",
+         "Dibuja ese mapa de calor."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3. Los pasos 8 y 9 tardan unos minutos porque entrenan varias redes.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 6 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Imágenes por dígito: {0: 178, 1: 182, 2: 177, 3: 183, 4: 181, 5: 182, 6: 181, 7: 179, 8: 174, 9: 180}\nMínimo 174, máximo 183: ¿están equilibrados? Casi\n\nPíxeles que valen siempre 0: 3 de 64\nImágenes repetidas: 0\nTinta media por imagen: 313 (de un máximo posible de 1024)"
+      },
+      {
+       "t": "img",
+       "archivo": "tinta.png",
+       "x": "Salida real de imshow() y bar(): dónde suele haber tinta y cuántas imágenes tiene cada dígito."
+      },
+      {
+       "t": "leer",
+       "ver": "El mapa de tinta y las barras",
+       "leer": "En el mapa, las zonas claras casi no se usan y las oscuras son el centro del dibujo. En las barras, comprueba que todas las alturas se parecen.",
+       "dice": "Las diez clases tienen entre 174 y 183 imágenes: están equilibradas. Hay 3 píxeles que valen siempre 0.",
+       "ojo": "Que no haya imágenes repetidas no quiere decir que no haya imágenes muy parecidas: la misma persona escribe un 1 casi igual varias veces."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Imágenes por dígito",
+         "entre 174 y 183"
+        ],
+        [
+         "Píxeles siempre 0",
+         "3 de 64"
+        ],
+        [
+         "Imágenes repetidas",
+         "0"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas imágenes tiene cada dígito, aproximadamente?",
+      "ok": "Entre 174 y 183",
+      "mal": [
+       "Unas 10",
+       "Más de 1.000",
+       "Muy desiguales"
+      ],
+      "exp": "Las clases están equilibradas."
+     },
+     {
+      "q": "¿Cuántos píxeles valen siempre 0?",
+      "ok": "3",
+      "mal": [
+       "0",
+       "32",
+       "64"
+      ],
+      "exp": "No aportan información."
+     },
+     {
+      "q": "¿Qué acierta, más o menos, decir siempre el dígito más frecuente?",
+      "ok": "Una de cada diez imágenes",
+      "mal": [
+       "Nueve de cada diez",
+       "La mitad",
+       "Ninguna"
+      ],
+      "exp": "Con diez clases equilibradas."
+     },
+     {
+      "q": "¿Qué muestra el mapa de tinta?",
+      "ok": "Dónde suele haber tinta en las imágenes",
+      "mal": [
+       "Los errores",
+       "Los pesos de la red",
+       "Las épocas"
+      ],
+      "exp": "Es la media de cada píxel."
+     },
+     {
+      "q": "¿Dónde hay menos tinta?",
+      "ok": "En las esquinas",
+      "mal": [
+       "En el centro",
+       "En todas partes",
+       "En el borde derecho solo"
+      ],
+      "exp": "Los dígitos se escriben en el centro."
+     },
+     {
+      "q": "¿Por qué importa que las clases estén equilibradas?",
+      "ok": "Porque la exactitud es entonces una medida razonable",
+      "mal": [
+       "Porque la red entrena más rápido",
+       "Porque no hace falta prueba",
+       "Porque no hay errores"
+      ],
+      "exp": "Con clases desiguales engañaría."
+     },
+     {
+      "q": "¿Qué hay que hacer si hubiera imágenes repetidas?",
+      "ok": "Contarlas y decidir; no borrarlas sin mirar",
+      "mal": [
+       "Borrarlas siempre",
+       "Ignorarlas",
+       "Triplicarlas"
+      ],
+      "exp": "Aquí no hay ninguna."
+     },
+     {
+      "q": "¿Qué función cuenta las imágenes por dígito?",
+      "ok": "np.bincount",
+      "mal": [
+       "np.mean",
+       "plt.imshow",
+       "load_digits"
+      ],
+      "exp": "Cuenta apariciones."
+     },
+     {
+      "q": "¿Qué hace reshape(8, 8)?",
+      "ok": "Vuelve la fila de 64 números a una imagen de 8 × 8",
+      "mal": [
+       "Escala los píxeles",
+       "Entrena",
+       "Borra"
+      ],
+      "exp": "Así se puede dibujar."
+     },
+     {
+      "q": "¿Qué significa que un píxel valga siempre 0?",
+      "ok": "Que no aporta nada para distinguir dígitos",
+      "mal": [
+       "Que es un error",
+       "Que es el más importante",
+       "Que hay que borrar la imagen"
+      ],
+      "exp": "No cambia nunca."
+     },
+     {
+      "q": "¿Las clases equilibradas garantizan que no haya fugas?",
+      "ok": "No",
+      "mal": [
+       "Sí",
+       "Solo con parada temprana",
+       "Solo con softmax"
+      ],
+      "exp": "Es otro problema distinto: aquí, la misma persona puede estar en entrenamiento y en prueba."
+     },
+     {
+      "q": "¿Qué es la tinta media por imagen?",
+      "ok": "La suma de todos los píxeles de una imagen, promediada",
+      "mal": [
+       "El número de dígitos",
+       "La confianza",
+       "La exactitud"
+      ],
+      "exp": "Unos 313 de 1.024 posibles."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar entrenamiento, validación y prueba",
+   "fuente": "Cuaderno de Colab · Dígitos escritos a mano (UCI, Optical Recognition of Handwritten Digits; copia incluida en scikit-learn)",
+   "intro": "Reservamos una parte para el examen final y apartamos otra, durante el entrenamiento, para vigilar a la red sin hacer trampa.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dejar el 20 % de las imágenes para la prueba y, dentro del entrenamiento, un 15 % para validación."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "train_test_split con stratify=y y validation_split=0.15 en Keras."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La prueba solo se mira al final. La validación decide cuándo parar sin tocarla."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Obtener una nota final honesta."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Grupo",
+        "Imágenes",
+        "Para qué sirve"
+       ],
+       "filas": [
+        [
+         "Entrenamiento (ajustar)",
+         "1.221",
+         "La red aprende de ellas"
+        ],
+        [
+         "Validación",
+         "216",
+         "Vigilar el aprendizaje y decidir cuándo parar"
+        ],
+        [
+         "Prueba",
+         "360",
+         "La nota final, una sola vez"
+        ]
+       ],
+       "pie": "1.437 de entrenamiento = 1.221 para ajustar + 216 de validación.",
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué hace stratify=y",
+       "x": "Reparte las imágenes de modo que cada dígito tenga más o menos la misma proporción en el entrenamiento y en la prueba. Así ningún dígito queda infrarrepresentado por casualidad."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El reparto es al azar por imágenes",
+       "x": "Una persona que escribe un 7 lo escribe parecido cada vez. Si dos 7 suyos caen uno en entrenamiento y otro en prueba, la red acierta «porque ya vio a esa persona». Con estos datos no se puede evitar, porque no dicen quién escribió cada imagen."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X_ent, X_prueba, y_ent, y_prueba = train_test_split(\n    X, y, test_size=0.20, random_state=42, stratify=y)   # 80 % para aprender, 20 % para el examen final\n\nprint(\"Entrenamiento:\", len(X_ent), \"imágenes\")\nprint(\"Prueba:       \", len(X_prueba), \"imágenes\")\nprint(\"Proporción de cada dígito en la prueba (debe parecerse a la del conjunto entero):\")\nprint(\" \", {int(d): round(float((y_prueba == d).mean()) * 100, 1) for d in range(10)})\nprint()\nprint(\"Durante el entrenamiento, Keras apartará además un 15 % del entrenamiento\")\nprint(\"como VALIDACIÓN: sirve para vigilar la red sin tocar la prueba.\")\nprint(\"  Imágenes para ajustar:\", int(len(X_ent) * 0.85), \"· imágenes de validación:\", len(X_ent) - int(len(X_ent) * 0.85))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "train_test_split(X, y, test_size=0.20, ...)",
+         "Separa un 20 % para la prueba."
+        ],
+        [
+         "random_state=42",
+         "Fija el azar: el reparto es siempre el mismo."
+        ],
+        [
+         "stratify=y",
+         "Mantiene la proporción de cada dígito en los dos grupos."
+        ],
+        [
+         "len(X_ent) * 0.85",
+         "Cuántas imágenes se usarán para ajustar cuando Keras aparte el 15 %."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4. Los pasos 8 y 9 tardan unos minutos porque entrenan varias redes.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 6 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: 1437 imágenes\nPrueba:        360 imágenes\nProporción de cada dígito en la prueba (debe parecerse a la del conjunto entero):\n  {0: 10.0, 1: 10.0, 2: 9.7, 3: 10.3, 4: 10.0, 5: 10.3, 6: 10.0, 7: 10.0, 8: 9.7, 9: 10.0}\n\nDurante el entrenamiento, Keras apartará además un 15 % del entrenamiento\ncomo VALIDACIÓN: sirve para vigilar la red sin tocar la prueba.\n  Imágenes para ajustar: 1221 · imágenes de validación: 216"
+      },
+      {
+       "t": "leer",
+       "ver": "Las proporciones de la prueba",
+       "leer": "Compara el porcentaje de cada dígito en la prueba: todos rondan el 10 %.",
+       "dice": "El reparto mantiene el equilibrio de las clases.",
+       "ojo": "Con 360 imágenes de prueba, cada imagen vale el 0,28 % de la exactitud: más adelante, diferencias de una o dos imágenes son ruido."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento",
+         "1.437 imágenes"
+        ],
+        [
+         "Prueba",
+         "360 imágenes"
+        ],
+        [
+         "Para ajustar / validación",
+         "1.221 / 216"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas imágenes tiene la prueba?",
+      "ok": "360",
+      "mal": [
+       "1.437",
+       "216",
+       "1.797"
+      ],
+      "exp": "El 20 % de 1.797."
+     },
+     {
+      "q": "¿Cuántas imágenes tiene el entrenamiento?",
+      "ok": "1.437",
+      "mal": [
+       "360",
+       "1.221",
+       "1.797"
+      ],
+      "exp": "El 80 %."
+     },
+     {
+      "q": "¿Para qué sirve la validación?",
+      "ok": "Para vigilar el aprendizaje sin tocar la prueba",
+      "mal": [
+       "Para dar la nota final",
+       "Para escalar",
+       "Para dibujar"
+      ],
+      "exp": "Decide cuándo parar."
+     },
+     {
+      "q": "¿Cuándo se mira la prueba?",
+      "ok": "Una sola vez, al final",
+      "mal": [
+       "En cada época",
+       "Nunca",
+       "Antes de entrenar"
+      ],
+      "exp": "Si no, hace de validación y la nota ya no es honesta."
+     },
+     {
+      "q": "¿Qué hace stratify=y?",
+      "ok": "Mantiene la proporción de cada dígito en los dos grupos",
+      "mal": [
+       "Mezcla las clases",
+       "Escala",
+       "Quita imágenes"
+      ],
+      "exp": "Evita desequilibrios por azar."
+     },
+     {
+      "q": "¿Qué fija random_state=42?",
+      "ok": "El reparto, para poder repetirlo",
+      "mal": [
+       "La red",
+       "Los píxeles",
+       "Los pesos"
+      ],
+      "exp": "Mismo reparto siempre."
+     },
+     {
+      "q": "¿Cuánto vale una imagen de la prueba en exactitud?",
+      "ok": "Unos 0,28 puntos",
+      "mal": [
+       "Unos 10 puntos",
+       "Un punto",
+       "Nada"
+      ],
+      "exp": "1 entre 360."
+     },
+     {
+      "q": "¿Cuántas imágenes se usan para ajustar?",
+      "ok": "1.221",
+      "mal": [
+       "1.437",
+       "216",
+       "360"
+      ],
+      "exp": "El 85 % del entrenamiento."
+     },
+     {
+      "q": "¿Qué riesgo tiene repartir al azar estas imágenes?",
+      "ok": "Que la misma persona esté en entrenamiento y en prueba",
+      "mal": [
+       "Que falten dígitos",
+       "Que la red no entrene",
+       "Que haya valores vacíos"
+      ],
+      "exp": "El conjunto no dice quién escribió cada una."
+     },
+     {
+      "q": "¿Se puede medir ese riesgo con estos datos?",
+      "ok": "No: no hay identificador de persona",
+      "mal": [
+       "Sí, con stratify",
+       "Sí, con softmax",
+       "Sí, con la validación"
+      ],
+      "exp": "Queda como límite."
+     },
+     {
+      "q": "¿Qué porcentaje del entrenamiento aparta Keras para validar?",
+      "ok": "El 15 %",
+      "mal": [
+       "El 50 %",
+       "El 1 %",
+       "Ninguno"
+      ],
+      "exp": "validation_split=0.15."
+     },
+     {
+      "q": "¿Qué ocurre si miras la prueba para decidir cuándo parar?",
+      "ok": "Que la nota final deja de ser honesta",
+      "mal": [
+       "Nada",
+       "Que la red mejora de verdad",
+       "Que entrena más rápido"
+      ],
+      "exp": "La prueba pasa a ser validación."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Puntos de partida: el más frecuente, la logística, el bosque, los vecinos y la SVM",
+   "fuente": "Cuaderno de Colab · Dígitos escritos a mano (UCI, Optical Recognition of Handwritten Digits; copia incluida en scikit-learn)",
+   "intro": "Antes de entrenar la red fijamos con qué se compara. Una red solo se justifica si mejora a algo más sencillo.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir cinco modelos sencillos con los mismos datos de prueba."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Decir siempre el dígito más frecuente, regresión logística, Random Forest, vecinos más cercanos y SVM, todos con scikit-learn."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si un modelo clásico ya acierta casi todo, una red tiene poco que añadir."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener una vara de medir honesta."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "Idea en una frase"
+       ],
+       "filas": [
+        [
+         "Decir siempre el más frecuente",
+         "La línea base más tonta posible"
+        ],
+        [
+         "Regresión logística",
+         "Una suma ponderada de píxeles para cada dígito"
+        ],
+        [
+         "Random Forest",
+         "Muchos árboles de decisión que votan"
+        ],
+        [
+         "Vecinos más cercanos (k=3)",
+         "Busca las 3 imágenes de entrenamiento más parecidas y copia su dígito"
+        ],
+        [
+         "SVM (núcleo rbf)",
+         "Dibuja fronteras curvas entre dígitos; muy buena con imágenes pequeñas"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Aquí una red no tiene por qué ganar",
+       "x": "Con imágenes de 8 × 8 y solo 1.437 ejemplos, los vecinos y la SVM son muy fuertes. Veremos que las redes de este proyecto no los alcanzan. No es un fallo: una red brilla con muchos más datos o imágenes más grandes."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Los vecinos más cercanos funcionan como un alumno que no estudia reglas, solo compara cada examen nuevo con los que ya vio y copia la respuesta del más parecido."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "resultados = {}                           # aquí iremos guardando cada modelo para compararlos\n\n# 1) El modelo «tonto»: decir siempre el dígito más frecuente del entrenamiento\nmas_frecuente = np.bincount(y_ent).argmax()\nresultados[\"Decir siempre el más frecuente\"] = accuracy_score(y_prueba, np.full(len(y_prueba), mas_frecuente))\n\n# 2) Regresión logística: el modelo lineal para clasificar\nlogistica = LogisticRegression(max_iter=2000).fit(X_ent, y_ent)\nresultados[\"Regresión logística\"] = accuracy_score(y_prueba, logistica.predict(X_prueba))\n\n# 3) Random Forest: un bosque de árboles, muy fuerte con tablas\nbosque = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1).fit(X_ent, y_ent)\nresultados[\"Random Forest\"] = accuracy_score(y_prueba, bosque.predict(X_prueba))\n\n# 4) Vecinos más cercanos: mira las 3 imágenes de entrenamiento más parecidas\nvecinos = KNeighborsClassifier(n_neighbors=3).fit(X_ent, y_ent)\nresultados[\"Vecinos más cercanos (k=3)\"] = accuracy_score(y_prueba, vecinos.predict(X_prueba))\n\n# 5) SVM con núcleo rbf: un clásico muy bueno con imágenes pequeñas\nsvm = SVC().fit(X_ent, y_ent)\nresultados[\"SVM (núcleo rbf)\"] = accuracy_score(y_prueba, svm.predict(X_prueba))\n\nfor nombre, exactitud in resultados.items():\n    print(f\"{nombre:<32} exactitud = {exactitud * 100:.1f} %\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.bincount(y_ent).argmax()",
+         "El dígito más frecuente del entrenamiento."
+        ],
+        [
+         "LogisticRegression(max_iter=2000)",
+         "Regresión logística; más iteraciones para que converja."
+        ],
+        [
+         "RandomForestClassifier(n_estimators=200, random_state=0)",
+         "200 árboles, con el azar fijado."
+        ],
+        [
+         "KNeighborsClassifier(n_neighbors=3)",
+         "Vecinos más cercanos con k = 3."
+        ],
+        [
+         "SVC()",
+         "Máquina de vectores soporte; por defecto, núcleo rbf."
+        ],
+        [
+         "accuracy_score(y_prueba, ...)",
+         "Porcentaje de imágenes de prueba bien clasificadas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5. Los pasos 8 y 9 tardan unos minutos porque entrenan varias redes.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 6 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Decir siempre el más frecuente   exactitud = 10.0 %\nRegresión logística              exactitud = 95.8 %\nRandom Forest                    exactitud = 96.7 %\nVecinos más cercanos (k=3)       exactitud = 98.6 %\nSVM (núcleo rbf)                 exactitud = 99.2 %"
+      },
+      {
+       "t": "leer",
+       "ver": "Las cinco exactitudes",
+       "leer": "Compara de arriba abajo: la línea base, los dos modelos lineal y de árboles y los dos clásicos para imágenes.",
+       "dice": "Todos los modelos reales aciertan más de 95 de cada 100. La SVM llega al 99,2 % y los vecinos al 98,6 %.",
+       "ojo": "Con 360 imágenes de prueba, una diferencia de 1 punto son unas 3 o 4 imágenes: puede ser ruido."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Más frecuente",
+         "10,0 %"
+        ],
+        [
+         "Regresión logística",
+         "95,8 %"
+        ],
+        [
+         "Random Forest",
+         "96,7 %"
+        ],
+        [
+         "Vecinos más cercanos (k=3)",
+         "98,6 %"
+        ],
+        [
+         "SVM (núcleo rbf)",
+         "99,2 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué acierta decir siempre el dígito más frecuente?",
+      "ok": "El 10,0 %",
+      "mal": [
+       "El 50 %",
+       "El 95,8 %",
+       "El 0 %"
+      ],
+      "exp": "Con diez clases equilibradas."
+     },
+     {
+      "q": "¿Qué exactitud da la regresión logística?",
+      "ok": "95,8 %",
+      "mal": [
+       "10,0 %",
+       "99,2 %",
+       "80 %"
+      ],
+      "exp": "Una vara de medir sólida."
+     },
+     {
+      "q": "¿Y el Random Forest?",
+      "ok": "96,7 %",
+      "mal": [
+       "95,8 %",
+       "99,2 %",
+       "10 %"
+      ],
+      "exp": "Un poco mejor que la logística."
+     },
+     {
+      "q": "¿Y los vecinos más cercanos con k=3?",
+      "ok": "98,6 %",
+      "mal": [
+       "95,8 %",
+       "10 %",
+       "80 %"
+      ],
+      "exp": "Muy bueno con imágenes pequeñas."
+     },
+     {
+      "q": "¿Y la SVM?",
+      "ok": "99,2 %",
+      "mal": [
+       "96,7 %",
+       "10 %",
+       "90 %"
+      ],
+      "exp": "La mejor de los cinco."
+     },
+     {
+      "q": "¿Qué hace el modelo de vecinos más cercanos?",
+      "ok": "Copia el dígito de las imágenes de entrenamiento más parecidas",
+      "mal": [
+       "Aprende pesos",
+       "Dibuja un árbol",
+       "Escala las imágenes"
+      ],
+      "exp": "No aprende reglas: compara."
+     },
+     {
+      "q": "¿Por qué se miden modelos sencillos antes que la red?",
+      "ok": "Para saber si la red mejora algo",
+      "mal": [
+       "Porque son más lentos",
+       "Porque Keras lo exige",
+       "Para ahorrar memoria"
+      ],
+      "exp": "Una red solo se justifica si mejora algo más sencillo."
+     },
+     {
+      "q": "¿Qué diferencia de exactitud es ruido con 360 imágenes?",
+      "ok": "Un punto o menos, unas pocas imágenes",
+      "mal": [
+       "Diez puntos",
+       "Cincuenta puntos",
+       "Ninguna"
+      ],
+      "exp": "Cada imagen vale 0,28 puntos."
+     },
+     {
+      "q": "¿Cuántos modelos de partida hay?",
+      "ok": "Cinco",
+      "mal": [
+       "Uno",
+       "Tres",
+       "Diez"
+      ],
+      "exp": "Más frecuente, logística, bosque, vecinos y SVM."
+     },
+     {
+      "q": "¿Qué se espera de la red en este proyecto?",
+      "ok": "Que se parezca a los clásicos, no que gane siempre",
+      "mal": [
+       "Que supere siempre a la SVM",
+       "Que no necesite datos",
+       "Que no necesite prueba"
+      ],
+      "exp": "Lo comprobaremos con números."
+     },
+     {
+      "q": "¿Dónde se calculan estas exactitudes?",
+      "ok": "En la prueba",
+      "mal": [
+       "En el entrenamiento",
+       "En la validación",
+       "En las 1.797 imágenes"
+      ],
+      "exp": "Es el examen final."
+     },
+     {
+      "q": "¿Por qué random_state=0 en el bosque?",
+      "ok": "Para que el resultado se repita",
+      "mal": [
+       "Para entrenar más rápido",
+       "Para escalar",
+       "Para validar"
+      ],
+      "exp": "Un bosque usa azar."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Primera red: 64 píxeles, 64 neuronas y diez probabilidades",
+   "fuente": "Cuaderno de Colab · Dígitos escritos a mano (UCI, Optical Recognition of Handwritten Digits; copia incluida en scikit-learn)",
+   "intro": "Construimos la primera red y la entrenamos con los píxeles tal cual, de 0 a 16. En la central esto fallaba; aquí vamos a ver qué pasa.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Crear una red con 64 entradas, una capa oculta de 64 neuronas y 10 salidas con softmax, y entrenarla 30 épocas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "keras.Sequential con capas Dense, optimizador Adam y pérdida sparse_categorical_crossentropy."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Para tener una primera red y comparar después con ella cada mejora."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Comprobar si, con estos datos, no escalar es un problema."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Elemento",
+        "Qué es",
+        "En esta red"
+       ],
+       "filas": [
+        [
+         "Entrada",
+         "Un píxel por neurona",
+         "64"
+        ],
+        [
+         "Capa oculta",
+         "Neuronas con ReLU",
+         "64"
+        ],
+        [
+         "Salida",
+         "Una neurona por dígito, con softmax",
+         "10"
+        ],
+        [
+         "Parámetros de la capa oculta",
+         "64 × 64 pesos + 64 sesgos",
+         "4.160"
+        ],
+        [
+         "Parámetros de la salida",
+         "64 × 10 pesos + 10 sesgos",
+         "650"
+        ],
+        [
+         "Total",
+         "Pesos y sesgos que se aprenden",
+         "4.810"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué es sparse_categorical_crossentropy",
+       "x": "Es la entropía cruzada para cuando la respuesta correcta es un número de clase (el dígito 5), no una lista de diez ceros y un uno. «Sparse» significa eso: la etiqueta se da como un entero."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Cada una de las 64 neuronas aprende a fijarse en una combinación de píxeles, por ejemplo «hay tinta arriba a la izquierda y no en el centro». Las diez neuronas finales combinan esas pistas para votar un dígito."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def construir(neuronas=(64,)):\n    \"\"\"Crea una red: 64 entradas -> capas ocultas -> 10 salidas (una por dígito).\"\"\"\n    piezas = [keras.layers.Input((64,))]\n    for n in neuronas:\n        piezas.append(keras.layers.Dense(n, activation=\"relu\"))          # capa oculta\n    piezas.append(keras.layers.Dense(10, activation=\"softmax\"))          # salida: una probabilidad por dígito\n    red = keras.Sequential(piezas)\n    red.compile(optimizer=\"adam\", loss=\"sparse_categorical_crossentropy\", metrics=[\"accuracy\"])\n    return red\n\nkeras.utils.set_random_seed(0)\nred_cruda = construir((64,))\nred_cruda.summary()\n\n# Entrenamos con los píxeles TAL CUAL (de 0 a 16): sin escalar\nred_cruda.fit(X_ent, y_ent, epochs=30, batch_size=32, verbose=0)\nprob = red_cruda.predict(X_prueba, verbose=0)           # 10 probabilidades por imagen\npred = prob.argmax(axis=1)                              # el dígito con más probabilidad\nresultados[\"Red sin escalar\"] = accuracy_score(y_prueba, pred)\nprint(f\"Red sin escalar: exactitud = {resultados['Red sin escalar'] * 100:.1f} %\")\nprint(f\"Regresión logística: exactitud = {resultados['Regresión logística'] * 100:.1f} %\")\nprint(\"Probabilidades de la primera imagen de prueba (suman 1):\")\nprint(\" \", np.round(prob[0], 3), \"· real:\", y_prueba[0], \"· la red dice:\", pred[0])"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "keras.layers.Input((64,))",
+         "La entrada: 64 números por imagen."
+        ],
+        [
+         "Dense(n, activation=\"relu\")",
+         "Una capa oculta de n neuronas con ReLU."
+        ],
+        [
+         "Dense(10, activation=\"softmax\")",
+         "La salida: diez probabilidades que suman 1."
+        ],
+        [
+         "compile(optimizer=\"adam\", loss=..., metrics=[\"accuracy\"])",
+         "Cómo aprender (Adam), qué error bajar y qué exactitud seguir."
+        ],
+        [
+         "red.fit(X_ent, y_ent, epochs=30, batch_size=32)",
+         "30 pasadas por los datos, de 32 en 32 imágenes."
+        ],
+        [
+         "prob.argmax(axis=1)",
+         "De las diez probabilidades, el dígito con más."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6. Los pasos 8 y 9 tardan unos minutos porque entrenan varias redes.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 6 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Model: \"sequential\"\n┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓\n┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃\n┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩\n│ dense (Dense)                   │ (None, 64)             │         4,160 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_1 (Dense)                 │ (None, 10)             │           650 │\n└─────────────────────────────────┴────────────────────────┴───────────────┘\n Total params: 4,810 (18.79 KB)\n Trainable params: 4,810 (18.79 KB)\n Non-trainable params: 0 (0.00 B)\nRed sin escalar: exactitud = 96.9 %\nRegresión logística: exactitud = 95.8 %\nProbabilidades de la primera imagen de prueba (suman 1):\n  [0.    0.    0.    0.    0.    0.998 0.    0.    0.    0.002] · real: 5 · la red dice: 5"
+      },
+      {
+       "t": "leer",
+       "ver": "La exactitud y las probabilidades",
+       "leer": "Mira la exactitud de la red sin escalar y compárala con la de la regresión logística (95,8 %). Después mira las probabilidades de la primera imagen: suman 1 y casi todas son cercanas a 0.",
+       "dice": "La red ya acierta más de 96 de cada 100, y da una probabilidad para cada dígito.",
+       "ojo": "A diferencia de la central, aquí no escalar no ha roto nada. Lo comprobamos con números en el paso siguiente."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Parámetros",
+         "4.810"
+        ],
+        [
+         "Red sin escalar, exactitud en prueba",
+         "entre 96 y 98 % (6 ejecuciones: de 96,4 a 97,5 %)"
+        ],
+        [
+         "Probabilidades de la primera imagen",
+         "suman 1"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos parámetros tiene la red?",
+      "ok": "4.810",
+      "mal": [
+       "64",
+       "650",
+       "17.226"
+      ],
+      "exp": "4.160 + 650."
+     },
+     {
+      "q": "¿Cuántas neuronas tiene la capa oculta?",
+      "ok": "64",
+      "mal": [
+       "10",
+       "4.810",
+       "1"
+      ],
+      "exp": "Igual que píxeles de entrada."
+     },
+     {
+      "q": "¿Cuántas neuronas tiene la salida?",
+      "ok": "10",
+      "mal": [
+       "1",
+       "64",
+       "16"
+      ],
+      "exp": "Una por dígito."
+     },
+     {
+      "q": "¿Qué activación tiene la salida?",
+      "ok": "Softmax",
+      "mal": [
+       "ReLU",
+       "Ninguna",
+       "Sigmoide"
+      ],
+      "exp": "Da diez probabilidades que suman 1."
+     },
+     {
+      "q": "¿Qué pérdida se usa?",
+      "ok": "sparse_categorical_crossentropy",
+      "mal": [
+       "mse",
+       "accuracy",
+       "relu"
+      ],
+      "exp": "La etiqueta es un número entero."
+     },
+     {
+      "q": "¿Qué hace argmax(axis=1)?",
+      "ok": "Elige el dígito con más probabilidad de cada imagen",
+      "mal": [
+       "Suma las probabilidades",
+       "Escala",
+       "Entrena"
+      ],
+      "exp": "La respuesta de la red."
+     },
+     {
+      "q": "¿Qué exactitud se espera sin escalar?",
+      "ok": "Entre 96 y 98 %, como la logística o algo más",
+      "mal": [
+       "Unos 10 %",
+       "Unos 50 %",
+       "Menos que la media"
+      ],
+      "exp": "En 6 ejecuciones salió de 96,4 a 97,5 %."
+     },
+     {
+      "q": "¿Qué es una época?",
+      "ok": "Una pasada completa por las imágenes de entrenamiento",
+      "mal": [
+       "Un tipo de capa",
+       "Un dato de prueba",
+       "Un píxel"
+      ],
+      "exp": "Aquí son 30."
+     },
+     {
+      "q": "¿Qué es batch_size=32?",
+      "ok": "Cuántas imágenes ve la red antes de ajustar los pesos",
+      "mal": [
+       "Las épocas",
+       "Las capas",
+       "Las clases"
+      ],
+      "exp": "Pasos pequeños, de 32 en 32."
+     },
+     {
+      "q": "¿Para qué sirve set_random_seed(0)?",
+      "ok": "Para poder repetir el resultado",
+      "mal": [
+       "Para entrenar más rápido",
+       "Para escalar",
+       "Para validar"
+      ],
+      "exp": "Una red empieza con pesos al azar."
+     },
+     {
+      "q": "¿Qué pasó, a diferencia de la central, al no escalar?",
+      "ok": "Que la red funcionó bien igualmente",
+      "mal": [
+       "Que falló del todo",
+       "Que no entrenó",
+       "Que dio error"
+      ],
+      "exp": "Los píxeles ya están en una escala parecida."
+     },
+     {
+      "q": "¿Qué suman las diez probabilidades de una imagen?",
+      "ok": "1",
+      "mal": [
+       "10",
+       "0",
+       "100"
+      ],
+      "exp": "Es lo que hace softmax."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "¿Hace falta escalar? Medimos tres versiones",
+   "fuente": "Cuaderno de Colab · Dígitos escritos a mano (UCI, Optical Recognition of Handwritten Digits; copia incluida en scikit-learn)",
+   "intro": "En la central escalar fue lo que más pesó. Aquí lo comprobamos con tres versiones de la misma red, sin dar nada por supuesto.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar la misma red con los píxeles sin escalar, divididos entre 16 y estandarizados."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "X / 16 para pasar de 0-16 a 0-1, y StandardScaler ajustado solo con el entrenamiento."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Escalar importa cuando unas columnas tienen números mucho mayores que otras. Aquí todos los píxeles van de 0 a 16."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuándo escalar es imprescindible y cuándo no cambia nada."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Versión",
+        "Qué se hace",
+        "Qué aprende de los datos"
+       ],
+       "filas": [
+        [
+         "Sin escalar",
+         "Píxeles de 0 a 16 tal cual",
+         "Nada"
+        ],
+        [
+         "Entre 0 y 1",
+         "Dividir entre 16",
+         "Nada: 16 es el máximo posible, no una medida"
+        ],
+        [
+         "Estandarizada",
+         "Restar la media y dividir por la desviación de cada píxel",
+         "La media y la desviación, solo del entrenamiento"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una diferencia de una o dos imágenes no es una conclusión",
+       "x": "Con 360 imágenes de prueba, cada imagen vale 0,28 puntos. Una sola ejecución puede dar 96,9 % y otra 98,1 % con la misma red y distinta semilla. Por eso comparamos rangos de 6 ejecuciones, no una cifra."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Cuándo sí hay que escalar",
+       "x": "En la central, la presión rondaba 1.013 y la temperatura 20: una columna pesaba 50 veces más. Aquí todas las columnas van de 0 a 16: la red ya parte de una escala parecida. Si mezclaras estos píxeles con otra columna de miles, sí habría que escalar."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Escalar es poner todas las reglas en centímetros. Si ya miden todas en centímetros, cambiar a metros no cambia la medida, solo los números."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Escalar aquí es dividir entre 16: los píxeles pasan de 0-16 a 0-1.\n# No hace falta «aprender» nada de los datos: 16 es el máximo posible, no una medida del entrenamiento.\nX_ent_e, X_prueba_e = X_ent / 16, X_prueba / 16\n\nkeras.utils.set_random_seed(0)\nred_e = construir((64,))\nred_e.fit(X_ent_e, y_ent, epochs=30, batch_size=32, verbose=0)\nresultados[\"Red, píxeles entre 0 y 1\"] = accuracy_score(y_prueba, red_e.predict(X_prueba_e, verbose=0).argmax(axis=1))\n\n# Otra forma de escalar: estandarizar (media 0, desviación 1) con las reglas del entrenamiento\nfrom sklearn.preprocessing import StandardScaler\nesc = StandardScaler().fit(X_ent)\nkeras.utils.set_random_seed(0)\nred_s = construir((64,))\nred_s.fit(esc.transform(X_ent), y_ent, epochs=30, batch_size=32, verbose=0)\nresultados[\"Red, estandarizada\"] = accuracy_score(y_prueba, red_s.predict(esc.transform(X_prueba), verbose=0).argmax(axis=1))\n\nfor nombre in [\"Red sin escalar\", \"Red, píxeles entre 0 y 1\", \"Red, estandarizada\"]:\n    print(f\"{nombre:<28} exactitud = {resultados[nombre] * 100:.1f} %\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "X_ent / 16",
+         "Pasa los píxeles de 0-16 a 0-1."
+        ],
+        [
+         "StandardScaler().fit(X_ent)",
+         "Aprende la media y la desviación de cada píxel, solo con el entrenamiento."
+        ],
+        [
+         "esc.transform(X_prueba)",
+         "Aplica a la prueba las reglas aprendidas del entrenamiento."
+        ],
+        [
+         "construir((64,))",
+         "Crea la misma red cada vez, para comparar solo el escalado."
+        ],
+        [
+         "set_random_seed(0)",
+         "La misma semilla en las tres versiones."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7. Los pasos 8 y 9 tardan unos minutos porque entrenan varias redes.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 6 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Red sin escalar              exactitud = 96.9 %\nRed, píxeles entre 0 y 1     exactitud = 96.9 %\nRed, estandarizada           exactitud = 97.5 %"
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres exactitudes",
+       "leer": "Compara las tres cifras. Después compara los rangos de abajo, que salen de 6 semillas distintas por versión.",
+       "dice": "Las tres versiones dan resultados indistinguibles: los rangos se solapan.",
+       "ojo": "En una sola ejecución puede parecer que una versión gana. No lo tomes como conclusión."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Sin escalar",
+         "entre 96,4 y 97,5 % (6 ejecuciones)"
+        ],
+        [
+         "Entre 0 y 1",
+         "entre 96,7 y 98,1 %"
+        ],
+        [
+         "Estandarizada",
+         "entre 96,7 y 97,5 %"
+        ],
+        [
+         "Conclusión",
+         "los rangos se solapan"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué pasa al dividir los píxeles entre 16?",
+      "ok": "Pasan de 0-16 a 0-1",
+      "mal": [
+       "Se borran",
+       "Se redondean",
+       "Se ordenan"
+      ],
+      "exp": "16 es el máximo posible."
+     },
+     {
+      "q": "¿Escalar entre 0 y 1 aprende algo de los datos?",
+      "ok": "No: 16 es un máximo conocido",
+      "mal": [
+       "Sí, la media",
+       "Sí, la desviación",
+       "Sí, los pesos"
+      ],
+      "exp": "No depende del entrenamiento."
+     },
+     {
+      "q": "¿Y el StandardScaler?",
+      "ok": "Sí: aprende media y desviación del entrenamiento",
+      "mal": [
+       "No",
+       "Aprende de la prueba",
+       "Aprende los pesos"
+      ],
+      "exp": "Por eso se ajusta solo con el entrenamiento."
+     },
+     {
+      "q": "¿Qué resultado dan las tres versiones?",
+      "ok": "Indistinguible: los rangos se solapan",
+      "mal": [
+       "Gana siempre la estandarizada",
+       "Pierde siempre la que no escala",
+       "Una de ellas falla"
+      ],
+      "exp": "Entre 96,4 y 98,1 % en 6 ejecuciones."
+     },
+     {
+      "q": "¿Por qué aquí escalar no cambia el resultado?",
+      "ok": "Porque todas las columnas ya van de 0 a 16",
+      "mal": [
+       "Porque Keras escala solo",
+       "Porque hay pocas imágenes",
+       "Porque la red es grande"
+      ],
+      "exp": "Escalar importa cuando las escalas son muy distintas."
+     },
+     {
+      "q": "¿Cuándo sí es imprescindible escalar?",
+      "ok": "Cuando unas columnas tienen números mucho mayores que otras",
+      "mal": [
+       "Siempre",
+       "Nunca",
+       "Solo con softmax"
+      ],
+      "exp": "Como la presión y la temperatura de la central."
+     },
+     {
+      "q": "¿Qué vale una imagen de prueba en exactitud?",
+      "ok": "Unos 0,28 puntos",
+      "mal": [
+       "Unos 10 puntos",
+       "Un punto",
+       "Nada"
+      ],
+      "exp": "1 entre 360."
+     },
+     {
+      "q": "¿Por qué se comparan rangos de varias semillas?",
+      "ok": "Porque una red cambia con la semilla",
+      "mal": [
+       "Porque Keras lo exige",
+       "Para tardar más",
+       "Porque la prueba cambia"
+      ],
+      "exp": "Una sola ejecución puede engañar."
+     },
+     {
+      "q": "¿Se aprende la media del escalador con la prueba?",
+      "ok": "No, solo con el entrenamiento",
+      "mal": [
+       "Sí",
+       "A veces",
+       "Con la validación"
+      ],
+      "exp": "Si no, la prueba se «huele»."
+     },
+     {
+      "q": "¿Cuántas versiones de la red se entrenan?",
+      "ok": "Tres",
+      "mal": [
+       "Una",
+       "Seis",
+       "Diez"
+      ],
+      "exp": "Sin escalar, entre 0 y 1 y estandarizada."
+     },
+     {
+      "q": "¿Qué conclusión sería un error sacar de una sola ejecución?",
+      "ok": "Que una versión es mejor que otra",
+      "mal": [
+       "Que la red entrena",
+       "Que hay diez clases",
+       "Que los píxeles van de 0 a 16"
+      ],
+      "exp": "La diferencia cabe en el ruido."
+     },
+     {
+      "q": "¿Qué lección contrasta con la central?",
+      "ok": "Escalar es imprescindible solo si las escalas son muy distintas",
+      "mal": [
+       "Escalar es siempre inútil",
+       "Escalar siempre ayuda mucho",
+       "Las redes no necesitan escalar"
+      ],
+      "exp": "Depende de los datos."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "La curva de aprendizaje y la parada temprana",
+   "fuente": "Cuaderno de Colab · Dígitos escritos a mano (UCI, Optical Recognition of Handwritten Digits; copia incluida en scikit-learn)",
+   "intro": "Vigilamos a la red mientras aprende y comprobamos si hay sobreajuste: saberse de memoria el entrenamiento sin entender el problema.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar hasta 200 épocas con un 15 % de validación y parar si la validación no mejora en 10."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "validation_split=0.15 y EarlyStopping(patience=10, restore_best_weights=True)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red puede llegar al 100 % de acierto en el entrenamiento y aun así fallar con imágenes nuevas."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir el sobreajuste y elegir el momento de parar."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué es el sobreajuste",
+       "x": "Es cuando la red se aprende el entrenamiento de memoria. Se ve en la curva: el error de entrenamiento sigue bajando, pero el de validación se estanca o sube. La separación entre las dos curvas mide cuánto memoriza."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Aquí la parada temprana casi no actúa",
+       "x": "El error de validación baja deprisa al principio y después casi se estanca, pero no llega a subir; solo baja muy despacio. Con paciencia 10, en 6 ejecuciones se pararon entre las épocas 140 y 200, y en 3 de ellas se llegó al tope de 200. Aun así, la red alcanza el 100 % en entrenamiento y entre 94,9 y 96,8 % en validación: hay sobreajuste, aunque la validación no empeore."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como un alumno que se sabe de memoria los 1.221 problemas del libro. En esos saca un 10, pero con problemas nuevos saca un 9,6. La diferencia es lo que memorizó sin entender."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Ahora vigilamos la red mientras aprende: parte del entrenamiento se aparta como validación\nkeras.utils.set_random_seed(0)\nred_c = construir((64,))\nparar = keras.callbacks.EarlyStopping(patience=10, restore_best_weights=True)   # parar si no mejora en 10 épocas\nhist = red_c.fit(X_ent_e, y_ent, epochs=200, batch_size=32,\n                 validation_split=0.15, callbacks=[parar], verbose=0)\n\nn_epocas = len(hist.history[\"loss\"])\nmejor = int(np.argmin(hist.history[\"val_loss\"])) + 1\nprint(\"Épocas entrenadas:\", n_epocas, \"· mejor época según la validación:\", mejor)\nprint(f\"Error al final (entrenamiento): {hist.history['loss'][-1]:.4f}\")\nprint(f\"Error al final (validación):    {hist.history['val_loss'][-1]:.4f}\")\nprint(f\"Exactitud al final (entrenamiento): {hist.history['accuracy'][-1] * 100:.1f} %\")\nprint(f\"Exactitud al final (validación):    {hist.history['val_accuracy'][-1] * 100:.1f} %\")\n\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))\na1.plot(hist.history[\"loss\"], label=\"entrenamiento\"); a1.plot(hist.history[\"val_loss\"], label=\"validación\")\na1.axvline(mejor - 1, color=\"gray\", linestyle=\":\", label=\"mejor época\"); a1.set_yscale(\"log\")\na1.set_xlabel(\"Época\"); a1.set_ylabel(\"Error (escala log)\"); a1.set_title(\"Error\"); a1.legend()\na2.plot(hist.history[\"accuracy\"], label=\"entrenamiento\"); a2.plot(hist.history[\"val_accuracy\"], label=\"validación\")\na2.set_xlabel(\"Época\"); a2.set_ylabel(\"Exactitud\"); a2.set_title(\"Exactitud\"); a2.legend()\nplt.suptitle(\"Curva de aprendizaje\"); plt.tight_layout(); plt.show()\n\npred_c = red_c.predict(X_prueba_e, verbose=0).argmax(axis=1)\nresultados[\"Red (64) con parada temprana\"] = accuracy_score(y_prueba, pred_c)\nprint(f\"Red (64) con parada temprana: exactitud en prueba = {resultados['Red (64) con parada temprana'] * 100:.1f} %\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "validation_split=0.15",
+         "Aparta el 15 % del entrenamiento para validar."
+        ],
+        [
+         "EarlyStopping(patience=10, ...)",
+         "Para si la pérdida de validación no mejora en 10 épocas."
+        ],
+        [
+         "restore_best_weights=True",
+         "Se queda con los pesos de la mejor época."
+        ],
+        [
+         "hist.history[\"val_loss\"]",
+         "El error de validación de cada época."
+        ],
+        [
+         "np.argmin(...) + 1",
+         "La época con el menor error de validación."
+        ],
+        [
+         "plt.yscale(\"log\")",
+         "Escala logarítmica para ver las dos curvas a la vez."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8. Los pasos 8 y 9 tardan unos minutos porque entrenan varias redes.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 6 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Épocas entrenadas: 200 · mejor época según la validación: 200\nError al final (entrenamiento): 0.0011\nError al final (validación):    0.0983\nExactitud al final (entrenamiento): 100.0 %\nExactitud al final (validación):    96.3 %\nRed (64) con parada temprana: exactitud en prueba = 97.8 %"
+      },
+      {
+       "t": "img",
+       "archivo": "curva-aprendizaje.png",
+       "x": "Salida real de plt.plot(): error y exactitud por época, con entrenamiento y validación."
+      },
+      {
+       "t": "leer",
+       "ver": "Las dos curvas",
+       "leer": "Mira la separación entre entrenamiento y validación. En la exactitud, el entrenamiento llega al 100 % y la validación queda alrededor del 96 %.",
+       "dice": "Hay sobreajuste moderado: la red memoriza parte del entrenamiento. La parada temprana lo limita poco porque la validación no empeora.",
+       "ojo": "La validación son solo 216 imágenes: su exactitud tiene un margen de más de un punto. No saques conclusiones de décimas."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Épocas entrenadas",
+         "entre 140 y 200 (6 ejecuciones)"
+        ],
+        [
+         "Exactitud en entrenamiento",
+         "100 %"
+        ],
+        [
+         "Exactitud en validación",
+         "entre 94,9 y 96,8 %"
+        ],
+        [
+         "Exactitud en prueba",
+         "entre 97,5 y 98,6 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es el sobreajuste?",
+      "ok": "Aprenderse el entrenamiento de memoria",
+      "mal": [
+       "Entrenar muy poco",
+       "Escalar mal",
+       "No tener validación"
+      ],
+      "exp": "Falla con imágenes nuevas."
+     },
+     {
+      "q": "¿Cómo se ve en la curva?",
+      "ok": "El entrenamiento mejora y la validación se estanca o empeora",
+      "mal": [
+       "Las dos bajan iguales",
+       "Las dos suben",
+       "No se ve"
+      ],
+      "exp": "Aquí se separan."
+     },
+     {
+      "q": "¿Cuánto llega a acertar la red en el entrenamiento?",
+      "ok": "El 100 %",
+      "mal": [
+       "El 50 %",
+       "El 10 %",
+       "El 80 %"
+      ],
+      "exp": "Se aprende todo el entrenamiento."
+     },
+     {
+      "q": "¿Y en validación, aproximadamente?",
+      "ok": "Alrededor del 96 %",
+      "mal": [
+       "El 100 %",
+       "El 50 %",
+       "El 10 %"
+      ],
+      "exp": "Entre 94,9 y 96,8 % en 6 ejecuciones."
+     },
+     {
+      "q": "¿Qué hace EarlyStopping?",
+      "ok": "Para el entrenamiento cuando la validación deja de mejorar",
+      "mal": [
+       "Escala",
+       "Divide los datos",
+       "Borra imágenes"
+      ],
+      "exp": "Con paciencia 10."
+     },
+     {
+      "q": "¿Qué es patience=10?",
+      "ok": "Cuántas épocas sin mejorar se esperan antes de parar",
+      "mal": [
+       "Las épocas totales",
+       "El tamaño de la red",
+       "Las clases"
+      ],
+      "exp": "Diez épocas sin mejora."
+     },
+     {
+      "q": "¿Qué hace restore_best_weights=True?",
+      "ok": "Vuelve a los pesos de la mejor época",
+      "mal": [
+       "Reinicia la red",
+       "Borra la validación",
+       "Escala"
+      ],
+      "exp": "La mejor según la validación."
+     },
+     {
+      "q": "¿Actúa mucho la parada temprana en este proyecto?",
+      "ok": "Poco: en 3 de 6 ejecuciones se llegó al tope de 200 épocas",
+      "mal": [
+       "Siempre antes de la época 30",
+       "Nunca se entrena",
+       "Siempre en la 100"
+      ],
+      "exp": "El error de validación baja muy despacio."
+     },
+     {
+      "q": "¿Cuántas imágenes tiene la validación?",
+      "ok": "216",
+      "mal": [
+       "1.437",
+       "360",
+       "64"
+      ],
+      "exp": "El 15 % del entrenamiento."
+     },
+     {
+      "q": "¿Por qué no se saca conclusión de décimas en la validación?",
+      "ok": "Porque 216 imágenes tienen un margen de más de un punto",
+      "mal": [
+       "Porque Keras lo prohíbe",
+       "Porque no hay curva",
+       "Porque no entrena"
+      ],
+      "exp": "Muestra pequeña."
+     },
+     {
+      "q": "¿Cuál es la exactitud en prueba, aproximadamente?",
+      "ok": "Entre 97,5 y 98,6 %",
+      "mal": [
+       "Unos 50 %",
+       "El 100 %",
+       "Unos 10 %"
+      ],
+      "exp": "En 6 ejecuciones."
+     },
+     {
+      "q": "¿Qué mide la separación entre las dos curvas?",
+      "ok": "Cuánto memoriza la red",
+      "mal": [
+       "Las épocas",
+       "El tamaño",
+       "El azar"
+      ],
+      "exp": "Es el sobreajuste."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Tamaño de la red y diagnóstico: qué dígitos confunde",
+   "fuente": "Cuaderno de Colab · Dígitos escritos a mano (UCI, Optical Recognition of Handwritten Digits; copia incluida en scikit-learn)",
+   "intro": "Probamos cuatro tamaños y miramos dónde falla la mejor: qué dígitos confunde y qué aspecto tienen las imágenes mal clasificadas.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar cuatro redes de distinto tamaño y dibujar la matriz de confusión de la red con parada temprana."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle sobre arquitecturas y confusion_matrix de scikit-learn."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red más grande no siempre acierta más. Y la exactitud no dice qué dígitos se confunden."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Elegir un tamaño razonable y saber en qué casos no fiarse."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Red",
+        "Capas ocultas",
+        "Parámetros"
+       ],
+       "filas": [
+        [
+         "Muy pequeña",
+         "10 neuronas",
+         "760"
+        ],
+        [
+         "Pequeña",
+         "32 neuronas",
+         "2.410"
+        ],
+        [
+         "Mediana",
+         "64 neuronas",
+         "4.810"
+        ],
+        [
+         "Grande",
+         "128 y 64 neuronas",
+         "17.226"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Cómo se lee la matriz de confusión",
+       "x": "Cada fila es el dígito real y cada columna lo que dice la red. La diagonal son los aciertos. Cualquier número fuera de la diagonal es una confusión: por ejemplo, «real 8, la red dice 1»."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La matriz es de una sola ejecución",
+       "x": "Con otra semilla la red falla entre 5 y 9 imágenes de 360 y cambian cuáles. Lo estable es el patrón: los fallos son pocos y se reparten entre dígitos con trazos parecidos, no se concentran en uno solo."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como mirar el examen corregido: no solo la nota final, sino qué preguntas falló. Si falla siempre los 8, sabes qué estudiar más."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Cuánto importa el tamaño de la red? Probamos cuatro, con parada temprana y píxeles entre 0 y 1\ntamanos = {\"Muy pequeña (10)\": (10,), \"Pequeña (32)\": (32,), \"Mediana (64)\": (64,), \"Grande (128, 64)\": (128, 64)}\nfilas = []\nfor nombre, capas in tamanos.items():\n    keras.utils.set_random_seed(0)\n    red = construir(capas)\n    h = red.fit(X_ent_e, y_ent, epochs=200, batch_size=32, validation_split=0.15,\n                callbacks=[keras.callbacks.EarlyStopping(patience=10, restore_best_weights=True)], verbose=0)\n    exactitud = accuracy_score(y_prueba, red.predict(X_prueba_e, verbose=0).argmax(axis=1))\n    filas.append((nombre, red.count_params(), len(h.history[\"loss\"]), exactitud))\n\nprint(f\"{'Red':<20}{'Parámetros':>11}{'Épocas':>8}{'Exactitud':>11}\")\nfor nombre, par, ep, ex in filas:\n    print(f\"{nombre:<20}{par:>11}{ep:>8}{ex * 100:>10.1f} %\")\n\n# Diagnóstico de la red de parada temprana: ¿qué dígitos confunde?\nmatriz = confusion_matrix(y_prueba, pred_c)\nprint()\nprint(\"Aciertos por dígito (de las imágenes de prueba de cada uno):\")\nfor d in range(10):\n    print(f\"  dígito {d}: {matriz[d, d]} de {matriz[d].sum()}  ({matriz[d, d] / matriz[d].sum() * 100:.0f} %)\")\nerrores = [(int(matriz[i, j]), i, j) for i in range(10) for j in range(10) if i != j and matriz[i, j] > 0]\nprint(\"Confusiones más repetidas (real → lo que dice la red):\", [f\"{i}→{j} ({n})\" for n, i, j in sorted(errores, reverse=True)[:4]])\nprint(\"Imágenes mal clasificadas:\", int((pred_c != y_prueba).sum()), \"de\", len(y_prueba))\n\nplt.imshow(matriz, cmap=\"Blues\"); plt.colorbar(label=\"Imágenes\")\nplt.xticks(range(10)); plt.yticks(range(10)); plt.xlabel(\"Lo que dice la red\"); plt.ylabel(\"Dígito real\")\nplt.title(\"Matriz de confusión (prueba)\"); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "tamanos = {...}",
+         "Un diccionario con los cuatro tamaños a probar."
+        ],
+        [
+         "red.count_params()",
+         "Cuántos pesos y sesgos tiene la red."
+        ],
+        [
+         "confusion_matrix(y_prueba, pred_c)",
+         "Tabla de dígito real frente a dígito predicho."
+        ],
+        [
+         "matriz[d, d] / matriz[d].sum()",
+         "Aciertos del dígito d entre sus imágenes de prueba."
+        ],
+        [
+         "(pred_c != y_prueba).sum()",
+         "Cuántas imágenes se clasifican mal."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9. Los pasos 8 y 9 tardan unos minutos porque entrenan varias redes.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 6 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Red                  Parámetros  Épocas  Exactitud\nMuy pequeña (10)            760     200      97.2 %\nPequeña (32)               2410     155      98.3 %\nMediana (64)               4810     200      97.8 %\nGrande (128, 64)          17226      28      97.8 %\n\nAciertos por dígito (de las imágenes de prueba de cada uno):\n  dígito 0: 35 de 36  (97 %)\n  dígito 1: 35 de 36  (97 %)\n  dígito 2: 35 de 35  (100 %)\n  dígito 3: 37 de 37  (100 %)\n  dígito 4: 36 de 36  (100 %)\n  dígito 5: 37 de 37  (100 %)\n  dígito 6: 35 de 36  (97 %)\n  dígito 7: 36 de 36  (100 %)\n  dígito 8: 32 de 35  (91 %)\n  dígito 9: 34 de 36  (94 %)\nConfusiones más repetidas (real → lo que dice la red): ['8→1 (2)', '9→8 (1)', '9→7 (1)', '8→2 (1)']\nImágenes mal clasificadas: 8 de 360"
+      },
+      {
+       "t": "img",
+       "archivo": "matriz-confusion.png",
+       "x": "Salida real de plt.imshow(): matriz de confusión en la prueba."
+      },
+      {
+       "t": "img",
+       "archivo": "errores.png",
+       "x": "Imágenes de prueba que la red falla, con el dígito real y el que dice la red."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de tamaños y la matriz",
+       "leer": "Compara los cuatro tamaños (cada uno cambia unas décimas entre ejecuciones) y luego mira qué dígitos tienen menos aciertos.",
+       "dice": "Los tamaños de 32, 64 y 128 + 64 neuronas dan resultados indistinguibles; la red de 10 neuronas es algo peor y más variable. Los pocos fallos se reparten entre dígitos.",
+       "ojo": "Con 360 imágenes de prueba, un dígito tiene unas 36: un fallo más o menos cambia su porcentaje en casi 3 puntos."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Parámetros por tamaño",
+         "760 / 2.410 / 4.810 / 17.226"
+        ],
+        [
+         "Muy pequeña (10)",
+         "entre 95,6 y 98,1 % (6 ejecuciones)"
+        ],
+        [
+         "Pequeña, mediana y grande",
+         "entre 97,2 y 98,6 %"
+        ],
+        [
+         "Imágenes mal clasificadas",
+         "entre 5 y 9 de 360"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos parámetros tiene la red mediana?",
+      "ok": "4.810",
+      "mal": [
+       "760",
+       "2.410",
+       "17.226"
+      ],
+      "exp": "64 × 64 + 64 + 64 × 10 + 10."
+     },
+     {
+      "q": "¿Y la muy pequeña?",
+      "ok": "760",
+      "mal": [
+       "4.810",
+       "2.410",
+       "17.226"
+      ],
+      "exp": "Solo 10 neuronas ocultas."
+     },
+     {
+      "q": "¿Quién acierta más, la red grande o la mediana?",
+      "ok": "No se distinguen entre sí",
+      "mal": [
+       "La grande siempre",
+       "La mediana siempre",
+       "La muy pequeña"
+      ],
+      "exp": "Los rangos se solapan."
+     },
+     {
+      "q": "¿Qué red es algo peor y más variable?",
+      "ok": "La de 10 neuronas",
+      "mal": [
+       "La de 64",
+       "La de 128 y 64",
+       "Ninguna"
+      ],
+      "exp": "Tiene poca capacidad."
+     },
+     {
+      "q": "¿Qué es la diagonal de la matriz de confusión?",
+      "ok": "Los aciertos",
+      "mal": [
+       "Los errores",
+       "Las épocas",
+       "Los pesos"
+      ],
+      "exp": "Real = predicho."
+     },
+     {
+      "q": "¿Qué es un número fuera de la diagonal?",
+      "ok": "Una confusión",
+      "mal": [
+       "Un acierto",
+       "Un peso",
+       "Una época"
+      ],
+      "exp": "Dígito real distinto del dicho."
+     },
+     {
+      "q": "¿Cuántas imágenes falla la red en prueba, aproximadamente?",
+      "ok": "Entre 5 y 9 de 360",
+      "mal": [
+       "Unas 100",
+       "Ninguna",
+       "Unas 200"
+      ],
+      "exp": "Entre 97,5 y 98,6 % de acierto."
+     },
+     {
+      "q": "¿Se concentran los fallos en un solo dígito?",
+      "ok": "No, se reparten entre dígitos con trazos parecidos",
+      "mal": [
+       "Sí, siempre en el 0",
+       "Sí, siempre en el 1",
+       "No hay fallos"
+      ],
+      "exp": "La matriz es de una ejecución, pero el patrón se repite."
+     },
+     {
+      "q": "¿Por qué la matriz cambia entre ejecuciones?",
+      "ok": "Porque la red empieza con pesos al azar",
+      "mal": [
+       "Porque la prueba cambia",
+       "Porque Keras la mezcla",
+       "Porque la exactitud es siempre igual"
+      ],
+      "exp": "Cambia qué imágenes falla."
+     },
+     {
+      "q": "¿Cuántas imágenes de prueba tiene un dígito, más o menos?",
+      "ok": "Unas 36",
+      "mal": [
+       "Unas 360",
+       "Unas 3",
+       "Unas 1.000"
+      ],
+      "exp": "360 entre 10."
+     },
+     {
+      "q": "¿Qué efecto tiene un fallo más en un dígito?",
+      "ok": "Cambia su porcentaje casi 3 puntos",
+      "mal": [
+       "Nada",
+       "Diez puntos",
+       "Cincuenta puntos"
+      ],
+      "exp": "1 entre 36."
+     },
+     {
+      "q": "¿Más neuronas significa más exactitud?",
+      "ok": "No necesariamente: aquí no hay diferencia clara",
+      "mal": [
+       "Sí, siempre",
+       "No, siempre baja",
+       "Solo con softmax"
+      ],
+      "exp": "Medido con 6 ejecuciones."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
+   "fuente": "Cuaderno de Colab · Dígitos escritos a mano (UCI, Optical Recognition of Handwritten Digits; copia incluida en scikit-learn)",
+   "intro": "Comparamos todos los modelos, vemos qué pasa con una imagen que no es un dígito y escribimos el informe: lo que puede hacer, lo que no, sus límites y qué probar para mejorarlo.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ordenar todos los modelos por exactitud, probar una imagen de ruido y escribir el informe final."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "sorted(resultados.items()) y un informe que usa las cifras de tus datos de prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un resultado solo se entiende comparado con alternativas y con sus límites."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuándo conviene una red y cuándo un modelo clásico."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una red segura de sí misma no es una red acertada",
+       "x": "Softmax siempre reparte la probabilidad entre los diez dígitos. Con una imagen de ruido al azar, la red contesta un dígito con una confianza del 100 % en las 6 ejecuciones. Por eso, en un uso real, hay que añadir una opción «no es un dígito» o comprobar la imagen antes."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Dónde queda la red",
+       "x": "La SVM (99,2 %) y los vecinos más cercanos (98,6 %) igualan o superan a la mejor ejecución de cualquier red de este proyecto, que dan entre 96,4 y 98,6 %. Las redes superan a la regresión logística en las 6 ejecuciones (de 0,6 a 2,8 puntos, entre 2 y 10 imágenes de 360) y al bosque solo en parte de ellas. Son diferencias de pocas imágenes: con 360 de prueba no permiten una conclusión tajante. Con imágenes de 8 × 8 y 1.437 ejemplos, ganar a un modelo clásico no es lo esperable."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Para clavar un clavo pequeño no hace falta una excavadora. Una red brilla con muchas más imágenes, imágenes grandes o fotos reales; con estas, un modelo clásico basta."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Comparación final, ordenada por exactitud (mayor es mejor)\nprint(f\"{'Modelo':<34}{'Exactitud':>10}\")\nfor nombre, exactitud in sorted(resultados.items(), key=lambda t: -t[1]):\n    print(f\"{nombre:<34}{exactitud * 100:>9.1f} %\")\n\n# Una imagen de prueba: la red da una probabilidad para cada dígito\ni = 0\nprob_i = red_c.predict(X_prueba_e[i:i + 1], verbose=0)[0]\nprint()\nprint(f\"Imagen de prueba nº {i}: dígito real {y_prueba[i]}\")\nprint(\"  Probabilidades:\", {d: round(float(p), 3) for d, p in enumerate(prob_i) if p > 0.01})\nprint(f\"  La red dice {prob_i.argmax()} con una confianza del {prob_i.max() * 100:.0f} %\")\n\n# Una imagen que NO es un dígito: puro ruido. La red también contestará con seguridad\nruido = np.random.RandomState(0).randint(0, 17, size=(1, 64)) / 16\nprob_r = red_c.predict(ruido, verbose=0)[0]\nprint(f\"Ruido al azar: la red dice {prob_r.argmax()} con una confianza del {prob_r.max() * 100:.0f} %\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "sorted(resultados.items(), key=...)",
+         "Ordena los modelos de mayor a menor exactitud."
+        ],
+        [
+         "red_c.predict(X_prueba_e[i:i + 1])",
+         "Las diez probabilidades de una imagen de prueba."
+        ],
+        [
+         "np.random.RandomState(0).randint(0, 17, (1, 64)) / 16",
+         "Una imagen de ruido al azar, ya en escala 0-1."
+        ],
+        [
+         "prob.max()",
+         "La probabilidad más alta: la «confianza» de la red."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-digitos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10. Los pasos 8 y 9 tardan unos minutos porque entrenan varias redes.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 6 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                             Exactitud\nSVM (núcleo rbf)                       99.2 %\nVecinos más cercanos (k=3)             98.6 %\nRed (64) con parada temprana           97.8 %\nRed, estandarizada                     97.5 %\nRed sin escalar                        96.9 %\nRed, píxeles entre 0 y 1               96.9 %\nRandom Forest                          96.7 %\nRegresión logística                    95.8 %\nDecir siempre el más frecuente         10.0 %\n\nImagen de prueba nº 0: dígito real 5\n  Probabilidades: {5: 0.999}\n  La red dice 5 con una confianza del 100 %\nRuido al azar: la red dice 2 con una confianza del 100 %"
+      },
+      {
+       "t": "img",
+       "archivo": "comparacion.png",
+       "x": "Salida real de ax.plot() y scatter(): exactitud de cada modelo. Cada punto es una semilla; el eje está recortado."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla y el caso de ruido",
+       "leer": "Mira el orden de los modelos y recuerda que diferencias de uno o dos puntos con 360 imágenes son ruido. Después mira la confianza con ruido.",
+       "dice": "La SVM y los vecinos van delante; las redes, la logística y el bosque quedan por detrás, con diferencias pequeñas entre sí. La red contesta con seguridad ante el ruido.",
+       "ojo": "La imagen de ruido no es un dígito, y aun así la red da una respuesta contundente."
+      },
+      {
+       "t": "h",
+       "x": "Informe final: lo que calcula tu código"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python (celda «Informe final»)",
+       "x": "from math import sqrt\n\nn = len(y_prueba)\nexac = accuracy_score(y_prueba, pred_c)                  # exactitud de la red con parada temprana\nfallos = int((pred_c != y_prueba).sum())\nmargen = 1.96 * sqrt(exac * (1 - exac) / n)              # margen aproximado del 95 %\nexac_ent = accuracy_score(y_ent, red_c.predict(X_ent_e, verbose=0).argmax(axis=1))\npor_digito = matriz.diagonal() / matriz.sum(axis=1)\npeor = int(por_digito.argmin())\ndif = exac - resultados[\"Regresión logística\"]\n\nprint(\"1. QUÉ PUEDE HACER\")\nprint(f\"   - Reconocer el dígito en el {exac * 100:.1f} % de las {n} imágenes de prueba (margen aproximado del 95 %: ±{margen * 100:.1f} puntos).\")\nprint(f\"   - Decir siempre el dígito más frecuente acertaría el {resultados['Decir siempre el más frecuente'] * 100:.1f} %: la red mejora esa línea base con mucho margen.\")\nprint(\"   - Dar una probabilidad para cada dígito, no solo una respuesta.\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(f\"   - Distinguir un dígito de algo que no lo es: con ruido al azar contesta {prob_r.argmax()} con una confianza del {prob_r.max() * 100:.0f} %.\")\nprint(f\"   - Mejorar mucho a la regresión logística: la diferencia es de {dif * 100:+.1f} puntos ({round(dif * n):+d} imágenes de {n}), una mejora pequeña.\")\nprint(f\"   - Superar a la SVM ({resultados['SVM (núcleo rbf)'] * 100:.1f} %) o a los vecinos más cercanos ({resultados['Vecinos más cercanos (k=3)'] * 100:.1f} %): en las 6 ejecuciones de este proyecto ninguna red los supera, aunque la diferencia es de pocas imágenes.\")\nprint(\"   - Leer escritura de otras personas, otros tamaños de imagen o dígitos reales de cheques o códigos postales: no se ha comprobado.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Con {n} imágenes de prueba, una sola imagen mueve la exactitud {100 / n:.2f} puntos: diferencias menores que eso no se pueden distinguir.\")\nprint(f\"   - Exactitud en entrenamiento {exac_ent * 100:.1f} % frente a {exac * 100:.1f} % en prueba: la red memoriza parte de lo que vio.\")\nprint(f\"   - El dígito más difícil fue el {peor}: {por_digito[peor] * 100:.0f} % de aciertos ({fallos} fallos en total).\")\nprint(\"   - Las imágenes son de 8 × 8 píxeles y el reparto es al azar: la misma persona puede estar en entrenamiento y en prueba (el conjunto no dice quién escribió cada dígito).\")\nprint(\"   - Cada entrenamiento empieza con pesos al azar: con otra semilla cambian unas décimas la exactitud.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Fácil] Repetir con tres semillas distintas → cuánto varía la exactitud entre semillas (en este proyecto, de 97,5 a 98,6 % con 6 semillas)\")\nprint(\"   b) [Fácil] Entrenar solo 20 épocas fijas, sin parada temprana → con 3 semillas dio de 95,3 a 96,7 %, frente a 97,5 a 98,1 % con las mismas semillas y la parada temprana\")\nprint(\"   c) [Medio] Añadir Dropout(0.3) tras la capa oculta → con 3 semillas, la exactitud de entrenamiento bajó del 100 % al 98,9 % y la de prueba no cambió (97,5 a 98,3 % frente a 97,5 a 98,1 %)\")\nprint(\"   d) [Medio] Probar otro k en los vecinos o otro C en la SVM → cuánto se acercan o se alejan de la red (no medido)\")\nprint(\"   e) [Difícil] Añadir un poco de ruido a las imágenes de entrenamiento → si la red resiste mejor imágenes deformadas (no medido)\")\nprint(\"   f) [Difícil] Bajar de la UCI el conjunto completo y entrenar con unas personas y probar con otras → cuánto baja la exactitud cuando la misma persona no está en los dos lados (no medido)\")\n"
+      },
+      {
+       "t": "salida",
+       "x": "1. QUÉ PUEDE HACER\n   - Reconocer el dígito en el 97.8 % de las 360 imágenes de prueba (margen aproximado del 95 %: ±1.5 puntos).\n   - Decir siempre el dígito más frecuente acertaría el 10.0 %: la red mejora esa línea base con mucho margen.\n   - Dar una probabilidad para cada dígito, no solo una respuesta.\n\n2. QUÉ NO PUEDE HACER\n   - Distinguir un dígito de algo que no lo es: con ruido al azar contesta 2 con una confianza del 100 %.\n   - Mejorar mucho a la regresión logística: la diferencia es de +1.9 puntos (+7 imágenes de 360), una mejora pequeña.\n   - Superar a la SVM (99.2 %) o a los vecinos más cercanos (98.6 %): en las 6 ejecuciones de este proyecto ninguna red los supera, aunque la diferencia es de pocas imágenes.\n   - Leer escritura de otras personas, otros tamaños de imagen o dígitos reales de cheques o códigos postales: no se ha comprobado.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Con 360 imágenes de prueba, una sola imagen mueve la exactitud 0.28 puntos: diferencias menores que eso no se pueden distinguir.\n   - Exactitud en entrenamiento 99.4 % frente a 97.8 % en prueba: la red memoriza parte de lo que vio.\n   - El dígito más difícil fue el 8: 91 % de aciertos (8 fallos en total).\n   - Las imágenes son de 8 × 8 píxeles y el reparto es al azar: la misma persona puede estar en entrenamiento y en prueba (el conjunto no dice quién escribió cada dígito).\n   - Cada entrenamiento empieza con pesos al azar: con otra semilla cambian unas décimas la exactitud.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre con los datos de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Fácil] Repetir con tres semillas distintas → cuánto varía la exactitud entre semillas (en este proyecto, de 97,5 a 98,6 % con 6 semillas)\n   b) [Fácil] Entrenar solo 20 épocas fijas, sin parada temprana → con 3 semillas dio de 95,3 a 96,7 %, frente a 97,5 a 98,1 % con las mismas semillas y la parada temprana\n   c) [Medio] Añadir Dropout(0.3) tras la capa oculta → con 3 semillas, la exactitud de entrenamiento bajó del 100 % al 98,9 % y la de prueba no cambió (97,5 a 98,3 % frente a 97,5 a 98,1 %)\n   d) [Medio] Probar otro k en los vecinos o otro C en la SVM → cuánto se acercan o se alejan de la red (no medido)\n   e) [Difícil] Añadir un poco de ruido a las imágenes de entrenamiento → si la red resiste mejor imágenes deformadas (no medido)\n   f) [Difícil] Bajar de la UCI el conjunto completo y entrenar con unas personas y probar con otras → cuánto baja la exactitud cuando la misma persona no está en los dos lados (no medido)"
+      },
+      {
+       "t": "leer",
+       "ver": "Los cuatro apartados",
+       "leer": "Lee primero «Qué puede hacer» y «Qué no puede hacer», y después los límites.",
+       "dice": "Todas las cifras salen de tus datos de prueba. La exactitud en entrenamiento es algo menor que el 100 % del paso 8 porque aquí se miden también las 216 imágenes de validación, que la red no usó para ajustar.",
+       "ojo": "Las cifras de las redes cambian unas décimas entre ejecuciones y versiones de Keras; las de los modelos de scikit-learn son estables."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Más frecuente",
+         "10,0 %"
+        ],
+        [
+         "Regresión logística / Random Forest",
+         "95,8 % / 96,7 %"
+        ],
+        [
+         "Vecinos (k=3) / SVM",
+         "98,6 % / 99,2 %"
+        ],
+        [
+         "Red con parada temprana",
+         "entre 97,5 y 98,6 % (6 ejecuciones)"
+        ],
+        [
+         "Ruido al azar",
+         "la red contesta con una confianza muy alta (100 % en las 6 ejecuciones)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo acierta más en este proyecto?",
+      "ok": "La SVM, con el 99,2 %",
+      "mal": [
+       "La red grande",
+       "La regresión logística",
+       "Decir siempre el más frecuente"
+      ],
+      "exp": "Con imágenes de 8 × 8, un clásico gana."
+     },
+     {
+      "q": "¿Es esperable que una red gane aquí?",
+      "ok": "No: con pocas imágenes pequeñas, un modelo clásico basta",
+      "mal": [
+       "Sí, siempre",
+       "Solo con softmax",
+       "Solo con más épocas"
+      ],
+      "exp": "Las redes brillan con más datos o imágenes más grandes."
+     },
+     {
+      "q": "¿Qué contesta la red ante una imagen de ruido?",
+      "ok": "Un dígito, con mucha seguridad",
+      "mal": [
+       "Que no es un dígito",
+       "Nada",
+       "Un error"
+      ],
+      "exp": "Softmax siempre reparte probabilidad entre los diez."
+     },
+     {
+      "q": "¿Qué haría falta en un uso real?",
+      "ok": "Una opción «no es un dígito» o comprobar la imagen antes",
+      "mal": [
+       "Más épocas",
+       "Menos neuronas",
+       "Escalar más"
+      ],
+      "exp": "La confianza no garantiza que haya un dígito."
+     },
+     {
+      "q": "¿Qué diferencia de exactitud no se distingue del ruido con 360 imágenes?",
+      "ok": "Uno o dos puntos",
+      "mal": [
+       "Diez puntos",
+       "Treinta puntos",
+       "Cincuenta puntos"
+      ],
+      "exp": "Cada imagen vale 0,28 puntos."
+     },
+     {
+      "q": "¿Por qué el informe muestra el margen del 95 %?",
+      "ok": "Porque la exactitud de una prueba pequeña tiene incertidumbre",
+      "mal": [
+       "Porque es obligatorio",
+       "Porque Keras lo pide",
+       "Para adornar"
+      ],
+      "exp": "Es aproximadamente ±1,5 puntos."
+     },
+     {
+      "q": "¿Qué límite tiene el reparto al azar con estas imágenes?",
+      "ok": "La misma persona puede estar en entrenamiento y en prueba",
+      "mal": [
+       "Faltan dígitos",
+       "Sobran píxeles",
+       "No hay validación"
+      ],
+      "exp": "No se puede medir con estos datos."
+     },
+     {
+      "q": "¿Qué mejora al probar Dropout(0,3), según lo medido?",
+      "ok": "La exactitud de entrenamiento baja; la de prueba no cambia",
+      "mal": [
+       "La de prueba sube 5 puntos",
+       "Nada cambia",
+       "La red falla"
+      ],
+      "exp": "Con 3 semillas."
+     },
+     {
+      "q": "¿Qué pasa si entrenas solo 20 épocas fijas?",
+      "ok": "Acierta menos que con parada temprana",
+      "mal": [
+       "Acierta lo mismo",
+       "Acierta siempre el 100 %",
+       "No entrena"
+      ],
+      "exp": "De 95,3 a 96,7 % frente a 97,5 a 98,1 % con 3 semillas."
+     },
+     {
+      "q": "¿Qué se comunica como resultado de este proyecto?",
+      "ok": "Un rango con varias semillas, no una sola cifra",
+      "mal": [
+       "La mejor de una ejecución",
+       "La de entrenamiento",
+       "La de validación"
+      ],
+      "exp": "Una sola ejecución puede engañar."
+     },
+     {
+      "q": "¿Qué lección deja el proyecto sobre las redes?",
+      "ok": "Una red no gana por ser una red: hay que compararla con modelos sencillos",
+      "mal": [
+       "Las redes ganan siempre",
+       "Las redes son inútiles",
+       "Solo sirven con softmax"
+      ],
+      "exp": "Medimos cinco modelos de partida."
+     },
+     {
+      "q": "¿Qué mejora sería más informativa de probar?",
+      "ok": "Entrenar con unas personas y probar con otras, con el conjunto completo de la UCI",
+      "mal": [
+       "Añadir más neuronas",
+       "Subir las épocas",
+       "Cambiar el color"
+      ],
+      "exp": "Mediría la capacidad con escritura nueva; no está medido en este proyecto."
      }
     ]
    }

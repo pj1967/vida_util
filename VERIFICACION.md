@@ -83,3 +83,12 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - En su lugar, 14 cuadernos llevan tras el título una celda que compara las versiones con las de la guía y avisa si difieren. La ficha de cada uno anota la versión en «Reproducibilidad».
 - Aviso: con esa celda nueva los índices de celda de los cuadernos se desplazan +2 (afecta a los scripts de regeneración de imágenes de `/tmp`, no a la web).
 - Criterio acordado: enfriador, ruido, turbina, actividad y anomalías constan como «verificados con entorno equivalente», no «confirmados en Colab».
+
+### 16-12-2026 · Nuevo: mlp-digitos (redes neuronales, básico)
+- Datos: copia de scikit-learn (load_digits) del conjunto de prueba de la UCI nº 80, 1.797 imágenes; licencia CC BY 4.0 comprobada en la ficha de la UCI (WebFetch, copia del 14-12-2026), DOI 10.24432/C50P49.
+- Cifras de scikit-learn (logística 95,8 %, Random Forest 96,7 %, vecinos k=3 98,6 %, SVM 99,2 %, más frecuente 10,0 %): idénticas con scikit-learn 1.9.1 y con 1.6.1 (entorno de Colab).
+- Cifras de las redes: rangos de 6 semillas (0 a 5) con Keras 3.16 / TensorFlow 2.22 en el entorno de verificación; la semilla 0 se reproduce exactamente al repetirla. Pendiente de confirmar en Colab (la versión de Keras puede dar otras décimas): por eso la guía y los tests usan rangos.
+- Hallazgos que cambiaron el guion: escalar no cambia el resultado de forma medible (los rangos se solapan); la parada temprana casi no actúa (3 de 6 ejecuciones llegan a 200 épocas); la SVM y los vecinos igualan o superan a todas las redes; con ruido al azar la red contesta con 100 % de confianza en las 6 ejecuciones.
+- Ejercicios medidos con 3 semillas: 20 épocas fijas (95,3 a 96,7 %) frente a parada temprana (97,5 a 98,1 %); Dropout 0,3 (entrenamiento 98,9 %, prueba 97,5 a 98,3 %). Sin medir: otro k o C, ruido en el entrenamiento, conjunto completo por personas.
+- Límite sin medir: el reparto al azar puede poner a la misma persona en entrenamiento y en prueba; el conjunto no trae identificador de persona.
+- Colab: por ejecutar. Pedir a Pedro las salidas de los pasos 5 a 10.

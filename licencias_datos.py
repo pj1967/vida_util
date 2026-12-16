@@ -15,6 +15,11 @@ CCPP=dict(nombre="Combined Cycle Power Plant",autores="Pınar Tüfekci y Heysem 
 e("potencia-central-regresion-simple",uso="Prácticas de regresión lineal simple: predecir la potencia a partir de la temperatura ambiente.",**CCPP)
 e("potencia-central-regresion-multiple",uso="Prácticas de regresión lineal múltiple: predecir la potencia a partir de cuatro variables ambientales.",**CCPP)
 e("mlp-potencia-central",uso="Prácticas de redes neuronales: predecir la potencia de la central con un perceptrón multicapa y compararlo con modelos clásicos.",**CCPP)
+e("mlp-digitos",nombre="Optical Recognition of Handwritten Digits",autores="E. Alpaydin y C. Kaynak",anio=1998,url="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+ ref="Alpaydin, E. y Kaynak, C. (1998). Optical Recognition of Handwritten Digits [Dataset]. UCI Machine Learning Repository.",doi="https://doi.org/10.24432/C50P49",lic=CC,licurl=CCU,
+ desc="Imágenes de dígitos escritos a mano por 43 personas, reducidas de 32 × 32 a 8 × 8 píxeles contando los puntos encendidos de cada bloque de 4 × 4 (valores de 0 a 16). La UCI publica 5.620 imágenes; 30 personas escribieron las de entrenamiento y otras 13, las de prueba.",
+ orig="Ninguna conocida.",mod="Se usa la copia del conjunto de prueba (1.797 imágenes) que incluye scikit-learn (load_digits), sin filas eliminadas ni valores cambiados. En el proyecto los píxeles se dividen entre 16 o se estandarizan según el experimento.",
+ uso="Prácticas de redes neuronales: reconocer dígitos escritos a mano con un perceptrón multicapa y compararlo con modelos clásicos.",verificada=True,fecha="2026-12-14")
 e("consumo-coche-peso",nombre="Auto MPG",autores="R. Quinlan",anio=1993,url="https://archive.ics.uci.edu/dataset/9/auto+mpg",
  ref="Quinlan, R. (1993). Auto MPG [Dataset]. UCI Machine Learning Repository.",doi="https://doi.org/10.24432/C5859H",lic=CC,licurl=CCU,
  desc="Consumo de combustible de automóviles (millas por galón) y variables de cilindrada, cilindros, potencia, peso, aceleración, año del modelo y origen. 398 registros.",
