@@ -42,6 +42,7 @@ HID=dict(nombre="Condition Monitoring of Hydraulic Systems",autores="Nikolai Hel
  mod="Datos descargados de UCI. Cada serie temporal de cada sensor se resume en su media por ciclo y las etiquetas de estado se unen en una sola tabla CSV.",verificada=False)
 e("enfriador-hidraulico-binario",uso="Prácticas de clasificación binaria: enfriador sano o degradado.",**HID)
 e("estado-circuito-hidraulico",uso="Prácticas de clasificación del estado de los componentes de un circuito hidráulico.",**HID)
+e("mlp-circuito-hidraulico",uso="Prácticas de redes neuronales: estado de los componentes de un circuito hidráulico con una red de cuatro salidas.",**HID)
 e("fallos-semiconductores",nombre="SECOM",autores="Michael McCann y Adrian Johnston",anio=2008,url="https://archive.ics.uci.edu/dataset/179/secom",
  ref="McCann, M. y Johnston, A. (2008). SECOM [Dataset]. UCI Machine Learning Repository.",doi="https://doi.org/10.24432/C54305",lic=SINLIC,licurl="",
  desc="1.567 lotes de un proceso de fabricación de semiconductores con 590 sensores anónimos, la fecha y el resultado de la prueba final.",orig="Ninguna conocida.",

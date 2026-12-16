@@ -81994,5 +81994,2740 @@
     ]
    }
   }
+ },
+ "mlp-circuito-hidraulico": {
+  "1": {
+   "titulo": "Una red, cuatro componentes: de una salida a cuatro",
+   "fuente": "Repaso de la clasificación · sin código en este paso",
+   "intro": "Antes de programar, entiende en qué cambia una red cuando tiene que vigilar cuatro componentes a la vez, y por qué aquí cómo repartimos los datos importa más que el modelo.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. Lo que ya sabemos"
+    },
+    {
+     "t": "p",
+     "x": "En el proyecto de los árboles y la logística del banco hidráulico, cada componente (enfriador, válvula, bomba, acumulador) tenía su propio modelo: cuatro modelos, cuatro predicciones. Aquí una sola red recibe los 17 sensores de un ciclo y devuelve cuatro probabilidades de una vez."
+    },
+    {
+     "t": "sec",
+     "x": "2. Qué cambia en la red"
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🧠 Capas ocultas",
+       "x": "Igual que en los proyectos anteriores: neuronas que suman sus entradas con pesos y aplican ReLU. Aquí, 32 y 16 neuronas."
+      },
+      {
+       "t": "🎯 Cuatro salidas",
+       "x": "La red termina con cuatro neuronas: una por componente. Cada una dice «cuánta probabilidad hay de que este componente esté degradado»."
+      },
+      {
+       "t": "📊 Sigmoide",
+       "x": "En los dígitos las diez salidas competían (softmax: suman 1). Aquí no compiten: un ciclo puede tener el enfriador y la bomba degradados a la vez, así que cada salida usa una sigmoide, que da un número entre 0 y 1 por separado."
+      },
+      {
+       "t": "📉 Entropía cruzada binaria",
+       "x": "La pérdida de «sí o no», aplicada a cada una de las cuatro salidas."
+      }
+     ]
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Idea",
+      "Dígitos (proyecto anterior)",
+      "Circuito hidráulico"
+     ],
+     "filas": [
+      [
+       "Entrada",
+       "64 píxeles",
+       "17 sensores (medias del ciclo)"
+      ],
+      [
+       "Salidas",
+       "10, una por clase; solo una es cierta",
+       "4, una por componente; pueden ser ciertas varias"
+      ],
+      [
+       "Activación final",
+       "Softmax (suman 1)",
+       "Sigmoide (cada una entre 0 y 1)"
+      ],
+      [
+       "Pérdida",
+       "Entropía cruzada",
+       "Entropía cruzada binaria"
+      ],
+      [
+       "Escalar los datos",
+       "Casi no cambió nada",
+       "Imprescindible (lo mediremos)"
+      ],
+      [
+       "Cómo se reparten los datos",
+       "Al azar",
+       "Por configuraciones del banco"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "3. El reparto de los datos es lo que más importa"
+    },
+    {
+     "t": "p",
+     "x": "El banco hidráulico tiene 2.205 ciclos, pero solo 144 combinaciones distintas de estado de los cuatro componentes (configuraciones). Todos los ciclos de una misma configuración se parecen mucho entre sí. Si repartes los ciclos al azar, la red puede ver en el entrenamiento ciclos casi idénticos a los de la prueba y parecer mejor de lo que es. Por eso repartimos configuraciones enteras: una configuración va completa al entrenamiento o completa a la prueba."
+    },
+    {
+     "t": "p",
+     "x": "Y como con tan pocas configuraciones un solo reparto da resultados muy inestables, usamos validación cruzada: cinco rondas, cada una con una quinta parte distinta de las configuraciones como prueba. Así cada ciclo se predice una vez y medimos 2.205 predicciones en vez de unas pocas."
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Qué se mide aquí y qué no",
+     "x": "Se mide si la red reconoce componentes degradados en configuraciones que no ha visto en este banco. No se mide si valdría para otro circuito, otros sensores o una máquina en servicio."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Explicación sencilla",
+     "x": "Es como un médico que mira cuatro análisis a la vez y da cuatro probabilidades. Y como un examen: si el examen repite los mismos problemas del libro de estudio, la nota engaña. Por eso el examen usa problemas de capítulos que no estudiaste."
+    }
+   ],
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propios esquemas de la red…",
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas salidas tiene la red de este proyecto?",
+      "ok": "Cuatro, una por componente",
+      "mal": [
+       "Una",
+       "Diez",
+       "Diecisiete"
+      ],
+      "exp": "Enfriador, válvula, bomba y acumulador."
+     },
+     {
+      "q": "¿Cuántas entradas tiene?",
+      "ok": "17 sensores",
+      "mal": [
+       "4",
+       "64",
+       "144"
+      ],
+      "exp": "Las medias de los 17 sensores de cada ciclo."
+     },
+     {
+      "q": "¿Por qué las salidas usan sigmoide y no softmax?",
+      "ok": "Porque varios componentes pueden estar degradados a la vez",
+      "mal": [
+       "Porque es más rápida",
+       "Porque softmax no existe en Keras",
+       "Porque hay menos neuronas"
+      ],
+      "exp": "Softmax obliga a que las salidas sumen 1, como si solo una fuese cierta."
+     },
+     {
+      "q": "¿Qué pérdida se usa?",
+      "ok": "La entropía cruzada binaria",
+      "mal": [
+       "El error cuadrático medio",
+       "El R²",
+       "La media"
+      ],
+      "exp": "Es la de «sí o no» en cada salida."
+     },
+     {
+      "q": "¿Qué es una configuración del banco?",
+      "ok": "Una combinación de estados de los cuatro componentes",
+      "mal": [
+       "Un sensor",
+       "Una época",
+       "Una capa"
+      ],
+      "exp": "Hay 144 distintas."
+     },
+     {
+      "q": "¿Cuántos ciclos hay?",
+      "ok": "2.205",
+      "mal": [
+       "144",
+       "17",
+       "4"
+      ],
+      "exp": "Son las filas de la tabla."
+     },
+     {
+      "q": "¿Por qué no se reparten los ciclos al azar?",
+      "ok": "Porque ciclos de la misma configuración se parecen y la prueba parecería más fácil",
+      "mal": [
+       "Porque es ilegal",
+       "Porque Keras no lo permite",
+       "Porque sobran datos"
+      ],
+      "exp": "El entrenamiento «se chivaría» de la prueba."
+     },
+     {
+      "q": "¿Qué es la validación cruzada de este proyecto?",
+      "ok": "Cinco rondas, cada una con otras configuraciones como prueba",
+      "mal": [
+       "Entrenar cinco veces con los mismos datos",
+       "Cinco semillas",
+       "Cinco capas"
+      ],
+      "exp": "Cada ciclo se predice una vez."
+     },
+     {
+      "q": "¿Qué ventaja tiene sobre un único reparto?",
+      "ok": "Mide 2.205 predicciones y es menos inestable",
+      "mal": [
+       "Es más rápida",
+       "No necesita datos",
+       "Siempre da mejor nota"
+      ],
+      "exp": "Un solo reparto de 29 configuraciones bailaba mucho."
+     },
+     {
+      "q": "¿Qué no se puede concluir de este proyecto?",
+      "ok": "Que la red valga para otro circuito",
+      "mal": [
+       "Que la red entrena",
+       "Que hay cuatro componentes",
+       "Que hay 17 sensores"
+      ],
+      "exp": "Es un banco de pruebas, no un circuito en servicio."
+     }
+    ]
+   }
+  },
+  "2": {
+   "titulo": "Cargar el banco y crear los cuatro objetivos",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Cargamos los 2.205 ciclos, convertimos el estado de cada componente en «sano» o «degradado» y comprobamos que los datos tienen sentido.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cargar la tabla del banco, crear cuatro objetivos de 0 y 1 y numerar las 144 configuraciones."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, comparaciones como df[\"valvula\"] < 100 y groupby().ngroup()."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La red necesita 0 o 1 en cada salida, y necesitamos saber a qué configuración pertenece cada ciclo para repartirlas enteras."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de datos fiables y de un reparto sin trampas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "Sano (0)",
+        "Degradado (1)"
+       ],
+       "filas": [
+        [
+         "Enfriador",
+         "Eficiencia 100",
+         "Menos de 100"
+        ],
+        [
+         "Válvula",
+         "Conmutación óptima (100)",
+         "Menos de 100"
+        ],
+        [
+         "Bomba (fuga)",
+         "Sin fuga (0)",
+         "Fuga (más de 0)"
+        ],
+        [
+         "Acumulador",
+         "Presión óptima (130)",
+         "Menos de 130"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "De dónde vienen los datos",
+       "x": "Son los del conjunto «Condition monitoring of hydraulic systems» de la UCI (N. Helwig, E. Pignanelli y A. Schütze, 2015; la ficha de la UCI no indica ninguna licencia, así que se cita a los autores y no se redistribuyen los datos originales, solo el resumen por ciclo del proyecto): un banco de pruebas con fallos provocados. Aquí usamos la media de cada sensor en cada ciclo."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Datos de banco, no de servicio",
+       "x": "Los fallos están provocados y los estados son combinaciones fijas. No es un circuito real con desgaste gradual y ruido de uso."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/enfriador-hidraulico.csv\"\ndf = pd.read_csv(URL)                     # un ciclo del banco por fila: 17 sensores (medias) y el estado de 4 componentes\nsensores = [c for c in df.columns if c.endswith(\"_media\")]\ncomponentes = [\"enfriador\", \"valvula\", \"bomba_fuga\", \"acumulador\"]\n\n# Un objetivo «degradado» (1) o «sano» (0) para cada componente\nobjetivos = pd.DataFrame({\n    \"enfriador\":  (df[\"enfriador\"] < 100).astype(int),     # 100 = eficiencia plena\n    \"valvula\":    (df[\"valvula\"] < 100).astype(int),       # 100 = conmutación óptima\n    \"bomba_fuga\": (df[\"bomba_fuga\"] > 0).astype(int),      # 0 = sin fuga\n    \"acumulador\": (df[\"acumulador\"] < 130).astype(int),    # 130 = presión óptima\n})\n# Cada combinación de estados de los cuatro componentes es una configuración del banco\ndf[\"config\"] = df.groupby([\"enfriador\", \"valvula\", \"bomba_fuga\", \"acumulador\"]).ngroup()\n\n# Comprobaciones: si algo está mal, el programa se detiene aquí\nassert len(sensores) == 17, \"Deberían ser 17 sensores\"\nassert not df[sensores].isna().any().any(), \"Hay valores vacíos\"\nassert df[\"PS1_media\"].between(100, 200).all() and df[\"TS1_media\"].between(15, 60).all(), \"Presión o temperatura fuera de lo razonable\"\n\nprint(\"Ciclos y sensores:\", len(df), \"ciclos,\", len(sensores), \"sensores\")\nprint(\"Configuraciones distintas del banco:\", df[\"config\"].nunique())\nprint(\"Porcentaje de ciclos degradados de cada componente:\")\nfor c in componentes:\n    print(f\"   {c:<11}{objetivos[c].mean():>7.1%}\")\nprint(\"Comprobaciones superadas\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "pd.read_csv(URL)",
+         "Lee la tabla desde la copia del proyecto."
+        ],
+        [
+         "c.endswith(\"_media\")",
+         "Se queda con las 17 columnas de sensores (la media de cada ciclo)."
+        ],
+        [
+         "(df[\"valvula\"] < 100).astype(int)",
+         "Un 1 si la válvula está degradada y un 0 si no."
+        ],
+        [
+         "groupby([...]).ngroup()",
+         "Numera cada combinación de estados de los cuatro componentes: son las configuraciones."
+        ],
+        [
+         "assert ...",
+         "Detiene el programa si faltan sensores, hay vacíos o los rangos son imposibles."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2. Los pasos 6 a 9 tardan varios minutos porque entrenan cinco redes cada vez (una por ronda); en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 4 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Ciclos y sensores: 2205 ciclos, 17 sensores\nConfiguraciones distintas del banco: 144\nPorcentaje de ciclos degradados de cada componente:\n   enfriador    66.4%\n   valvula      49.0%\n   bomba_fuga   44.6%\n   acumulador   72.8%\nComprobaciones superadas"
+      },
+      {
+       "t": "leer",
+       "ver": "Las cinco líneas de texto",
+       "leer": "Comprueba que hay 2.205 ciclos, 17 sensores y 144 configuraciones, y mira qué porcentaje de ciclos está degradado en cada componente.",
+       "dice": "Los datos tienen la forma esperada. El enfriador (66,4 %) y el acumulador (72,8 %) están degradados en la mayoría de los ciclos; la válvula (49,0 %) y la bomba (44,6 %), en casi la mitad.",
+       "ojo": "Los porcentajes son los de este banco de pruebas, no los de un circuito en servicio."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ciclos y sensores",
+         "2.205 ciclos, 17 sensores"
+        ],
+        [
+         "Configuraciones",
+         "144"
+        ],
+        [
+         "Ciclos degradados",
+         "enfriador 66,4 %, válvula 49,0 %, bomba 44,6 %, acumulador 72,8 %"
+        ],
+        [
+         "Comprobaciones",
+         "superadas"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos ciclos tiene la tabla?",
+      "ok": "2.205",
+      "mal": [
+       "144",
+       "17",
+       "4"
+      ],
+      "exp": "Un ciclo por fila."
+     },
+     {
+      "q": "¿Qué es el 1 en un objetivo?",
+      "ok": "Componente degradado",
+      "mal": [
+       "Componente sano",
+       "Un sensor",
+       "Una época"
+      ],
+      "exp": "El 0 es sano."
+     },
+     {
+      "q": "¿Qué hace groupby().ngroup()?",
+      "ok": "Numera cada combinación de estados",
+      "mal": [
+       "Entrena la red",
+       "Escala los sensores",
+       "Dibuja el gráfico"
+      ],
+      "exp": "Crea la columna config."
+     },
+     {
+      "q": "¿Cuántas configuraciones hay?",
+      "ok": "144",
+      "mal": [
+       "17",
+       "2.205",
+       "4"
+      ],
+      "exp": "Combinaciones distintas de los cuatro estados."
+     },
+     {
+      "q": "¿Qué porcentaje de ciclos tiene el enfriador degradado?",
+      "ok": "66,4 %",
+      "mal": [
+       "49,0 %",
+       "10 %",
+       "100 %"
+      ],
+      "exp": "Más de la mitad."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si la condición no se cumple",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Escala"
+      ],
+      "exp": "Atrapa datos mal formados."
+     },
+     {
+      "q": "¿Para qué sirve la columna config?",
+      "ok": "Para repartir configuraciones enteras",
+      "mal": [
+       "Para escalar",
+       "Para entrenar más rápido",
+       "Para dibujar"
+      ],
+      "exp": "Se usa en la validación cruzada."
+     },
+     {
+      "q": "¿De dónde vienen los datos?",
+      "ok": "De la UCI (banco de pruebas hidráulico)",
+      "mal": [
+       "De un avión",
+       "De Kaggle",
+       "De un móvil"
+      ],
+      "exp": "Condition monitoring of hydraulic systems."
+     },
+     {
+      "q": "¿Qué licencia indica la ficha de la UCI?",
+      "ok": "Ninguna: no la indica",
+      "mal": [
+       "CC BY 4.0",
+       "Dominio público",
+       "Solo uso comercial"
+      ],
+      "exp": "Se cita a los autores y se aclara en la ficha del proyecto."
+     },
+     {
+      "q": "¿Qué límite tienen estos datos?",
+      "ok": "Son de un banco de pruebas con fallos provocados",
+      "mal": [
+       "Son de un circuito en servicio",
+       "Son simulados al azar",
+       "No tienen sensores"
+      ],
+      "exp": "No sabemos cómo se comportaría en servicio."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: cada sensor vive en una escala distinta",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Antes de modelar miramos los valores típicos de los 17 sensores. Lo que veamos aquí explica un resultado clave de los pasos 6 y 7.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular la media y la desviación de cada sensor y dibujar sus valores típicos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "agg([\"mean\", \"std\"]) y un gráfico de barras con escala logarítmica."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Las redes aprenden mal cuando unas columnas valen miles y otras décimas."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber de antemano si habrá que escalar."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué es escalar",
+       "x": "Es transformar cada sensor para que tenga media 0 y desviación 1. Así ninguno pesa más que otro solo por tener números más grandes. La media y la desviación se aprenden solo del entrenamiento."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como sumar kilómetros con milímetros: el número de milímetros aplasta al de kilómetros aunque los kilómetros importen más. Escalar es poner todo en la misma unidad."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "resumen = df[sensores].agg([\"mean\", \"std\"]).T\nprint(\"Valor típico (media) y dispersión (desviación) de cada sensor:\")\nprint(resumen.round(2).to_string())\nprint()\nprint(\"El sensor de mayor media es\", f\"{resumen['mean'].idxmax()} ({resumen['mean'].max():.0f})\",\n      \"y el de menor,\", f\"{resumen['mean'].idxmin()} ({resumen['mean'].min():.2f})\")\nprint(f\"La media del mayor es unas {resumen['mean'].max() / resumen['mean'].min():.0f} veces la del menor\")\nprint(\"Filas repetidas:\", int(df[sensores].duplicated().sum()))\n\nplt.figure(figsize=(8, 4.2))\nplt.barh(resumen.index.str.replace(\"_media\", \"\"), resumen[\"mean\"], color=\"#38bdf8\")\nplt.xscale(\"log\"); plt.xlabel(\"Valor típico (escala logarítmica)\")\nplt.title(\"Cada sensor vive en una escala distinta\"); plt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "agg([\"mean\", \"std\"]).T",
+         "Media y desviación de cada sensor, con los sensores en filas."
+        ],
+        [
+         "resumen[\"mean\"].idxmax()",
+         "Nombre del sensor con mayor media."
+        ],
+        [
+         "max() / min()",
+         "Cuántas veces es mayor la media más grande que la más pequeña."
+        ],
+        [
+         "duplicated().sum()",
+         "Cuántas filas de sensores están repetidas."
+        ],
+        [
+         "plt.xscale(\"log\")",
+         "Escala logarítmica para ver a la vez valores de 0,6 y de 2.500."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3. Los pasos 6 a 9 tardan varios minutos porque entrenan cinco redes cada vez (una por ronda); en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 4 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Valor típico (media) y dispersión (desviación) de cada sensor:\n               mean    std\nPS1_media    160.49   4.70\nPS2_media    109.38   4.99\nPS3_media      1.75   0.25\nPS4_media      2.60   4.28\nPS5_media      9.16   0.58\nPS6_media      9.08   0.55\nEPS1_media  2495.51  73.84\nFS1_media      6.20   1.03\nFS2_media      9.65   0.45\nTS1_media     45.42   7.99\nTS2_media     50.37   7.40\nTS3_media     47.66   7.45\nTS4_media     40.74   8.11\nVS1_media      0.61   0.06\nCE_media      31.30  11.58\nCP_media       1.81   0.28\nSE_media      55.29   8.96\n\nEl sensor de mayor media es EPS1_media (2496) y el de menor, VS1_media (0.61)\nLa media del mayor es unas 4069 veces la del menor\nFilas repetidas: 0"
+      },
+      {
+       "t": "img",
+       "archivo": "escalas.png",
+       "x": "Salida real de plt.barh(): valor típico de cada sensor, en escala logarítmica."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla y las barras",
+       "leer": "Mira el sensor de mayor media (EPS1, potencia del motor, unos 2.500) y el de menor (VS1, vibración, 0,6).",
+       "dice": "La media del mayor es unas 4.000 veces la del menor. Sin escalar, la red recibiría números de 2.500 junto a otros de 0,6.",
+       "ojo": "Aquí hay que escalar, a diferencia de los dígitos, donde todos los píxeles iban de 0 a 16."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Sensor de mayor media",
+         "EPS1_media (2.496)"
+        ],
+        [
+         "Sensor de menor media",
+         "VS1_media (0,61)"
+        ],
+        [
+         "Cociente",
+         "unas 4.069 veces"
+        ],
+        [
+         "Filas repetidas",
+         "0"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué sensor tiene mayor media?",
+      "ok": "EPS1 (unos 2.500)",
+      "mal": [
+       "VS1",
+       "TS1",
+       "PS3"
+      ],
+      "exp": "Potencia del motor."
+     },
+     {
+      "q": "¿Cuántas veces es mayor la media más grande que la más pequeña?",
+      "ok": "Unas 4.000",
+      "mal": [
+       "Unas 4",
+       "Unas 40",
+       "Ninguna"
+      ],
+      "exp": "2.496 frente a 0,61."
+     },
+     {
+      "q": "¿Qué significa escalar?",
+      "ok": "Dejar cada sensor con media 0 y desviación 1",
+      "mal": [
+       "Borrar sensores",
+       "Redondear",
+       "Ordenar filas"
+      ],
+      "exp": "Así ninguno pesa más por su unidad."
+     },
+     {
+      "q": "¿Por qué se usa escala logarítmica en el gráfico?",
+      "ok": "Porque los valores van de 0,6 a 2.500",
+      "mal": [
+       "Porque es más bonita",
+       "Porque Keras lo exige",
+       "Para escalar los datos"
+      ],
+      "exp": "Con escala lineal no se vería VS1."
+     },
+     {
+      "q": "¿Cuántas filas repetidas hay?",
+      "ok": "Ninguna",
+      "mal": [
+       "Unas 100",
+       "Mil",
+       "Todas"
+      ],
+      "exp": "duplicated().sum() da 0."
+     },
+     {
+      "q": "¿De dónde se aprenden la media y la desviación del escalador?",
+      "ok": "Solo del entrenamiento",
+      "mal": [
+       "De la prueba",
+       "De todos los datos",
+       "De la validación"
+      ],
+      "exp": "Si no, la prueba se «huele»."
+     },
+     {
+      "q": "¿Es esto igual que en los dígitos?",
+      "ok": "No: allí todos los píxeles iban de 0 a 16",
+      "mal": [
+       "Sí, idéntico",
+       "Allí era peor",
+       "No hay sensores"
+      ],
+      "exp": "Aquí las escalas son muy distintas."
+     },
+     {
+      "q": "¿Qué predice la red a partir de estos sensores?",
+      "ok": "El estado de cuatro componentes",
+      "mal": [
+       "La temperatura",
+       "El tiempo",
+       "Un dígito"
+      ],
+      "exp": "Enfriador, válvula, bomba y acumulador."
+     },
+     {
+      "q": "¿Qué mide la desviación típica?",
+      "ok": "Cuánto se dispersa el sensor alrededor de su media",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El número de filas"
+      ],
+      "exp": "Es la dispersión."
+     },
+     {
+      "q": "¿Qué esperas que pase sin escalar?",
+      "ok": "Que la red aprenda peor",
+      "mal": [
+       "Que aprenda igual",
+       "Que no entrene",
+       "Que dé error"
+      ],
+      "exp": "Lo mediremos en el paso 6."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar por configuraciones: validación cruzada",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Repartimos los datos de la única forma honesta para este banco: configuraciones enteras, en cinco rondas, de modo que cada ciclo se predice cuando su configuración no estaba en el entrenamiento.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Crear cinco rondas; en cada una, una quinta parte de las configuraciones es la prueba y el resto es el entrenamiento."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "GroupKFold(n_splits=5) con groups = la columna config, y un assert que comprueba que no hay configuraciones repetidas entre entrenamiento y prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Con un único reparto de unas 29 configuraciones de prueba, los resultados bailaban de 37 a 82 % solo por cuáles quedaban en la prueba."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir con 2.205 predicciones honestas en vez de unas pocas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Ronda",
+        "Ciclos de entrenamiento",
+        "Ciclos de prueba",
+        "Configuraciones de prueba"
+       ],
+       "filas": [
+        [
+         "1",
+         "1.765",
+         "440",
+         "22"
+        ],
+        [
+         "2",
+         "1.764",
+         "441",
+         "23"
+        ],
+        [
+         "3",
+         "1.764",
+         "441",
+         "23"
+        ],
+        [
+         "4",
+         "1.759",
+         "446",
+         "38"
+        ],
+        [
+         "5",
+         "1.768",
+         "437",
+         "38"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Las rondas no son iguales",
+       "x": "GroupKFold reparte para que cada ronda tenga un número parecido de ciclos, no de configuraciones: por eso unas rondas prueban con 22 configuraciones y otras con 38. Es normal."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué cubre y qué no esta validación",
+       "x": "Cada ciclo se predice una vez, con una red que no vio su configuración. Eso es una estimación mucho más fiable que un único reparto. No es una garantía para otro banco ni para un circuito en servicio."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es repartir un temario en cinco bloques y hacer cinco exámenes: en cada uno estudias cuatro bloques y te examinas del quinto. Al final te han examinado de todo, siempre de lo que no estudiaste."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "X = df[sensores]\nY = objetivos[componentes]                # cuatro columnas de 0 y 1: lo que la red va a predecir\n\n# Validación cruzada POR CONFIGURACIONES: cinco rondas. En cada una, una quinta parte de las\n# configuraciones (enteras) hace de prueba y las otras cuatro quintas se usan para aprender.\nrondas = list(GroupKFold(n_splits=5).split(X, groups=df[\"config\"]))\nprint(f\"{'Ronda':<7}{'Ciclos de entrenamiento':>25}{'Ciclos de prueba':>18}{'Configuraciones de prueba':>27}\")\nfor n, (i_ent, i_test) in enumerate(rondas, 1):\n    assert set(df[\"config\"].iloc[i_ent]).isdisjoint(set(df[\"config\"].iloc[i_test]))   # ninguna configuración repetida\n    print(f\"{n:<7}{len(i_ent):>25}{len(i_test):>18}{df['config'].iloc[i_test].nunique():>27}\")\nprint()\nprint(\"Cada ciclo se predice una sola vez, cuando su configuración estaba en la prueba:\")\nprint(f\"así hay {len(df)} predicciones honestas para medir, en vez de las pocas de un único reparto.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "GroupKFold(n_splits=5)",
+         "Reparte los datos en cinco grupos sin partir ninguna configuración."
+        ],
+        [
+         "groups=df[\"config\"]",
+         "Dice qué ciclos pertenecen a la misma configuración."
+        ],
+        [
+         "list(... .split(X, groups))",
+         "Guarda las cinco parejas (entrenamiento, prueba) para reutilizarlas."
+        ],
+        [
+         "assert set(...).isdisjoint(...)",
+         "Detiene el programa si alguna configuración está a la vez en entrenamiento y prueba."
+        ],
+        [
+         "nunique()",
+         "Cuántas configuraciones distintas hay en cada prueba."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4. Los pasos 6 a 9 tardan varios minutos porque entrenan cinco redes cada vez (una por ronda); en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 4 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Ronda    Ciclos de entrenamiento  Ciclos de prueba  Configuraciones de prueba\n1                           1765               440                         22\n2                           1764               441                         23\n3                           1764               441                         23\n4                           1759               446                         38\n5                           1768               437                         38\n\nCada ciclo se predice una sola vez, cuando su configuración estaba en la prueba:\nasí hay 2205 predicciones honestas para medir, en vez de las pocas de un único reparto."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de rondas",
+       "leer": "Comprueba que cada ronda prueba con unos 440 ciclos y que los dos conjuntos no comparten configuraciones (el assert no se ha detenido).",
+       "dice": "Las cinco pruebas suman 2.205 ciclos: cada ciclo se predice exactamente una vez.",
+       "ojo": "El número de configuraciones de prueba varía de 22 a 38: los resultados de cada ronda pueden diferir bastante entre sí."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ciclos de prueba por ronda",
+         "entre 437 y 446"
+        ],
+        [
+         "Configuraciones de prueba",
+         "22, 23, 23, 38 y 38"
+        ],
+        [
+         "Predicciones totales",
+         "2.205"
+        ],
+        [
+         "assert",
+         "superado"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas rondas hay?",
+      "ok": "Cinco",
+      "mal": [
+       "Una",
+       "Diez",
+       "Veinte"
+      ],
+      "exp": "n_splits=5."
+     },
+     {
+      "q": "¿Qué es cada ronda?",
+      "ok": "Una quinta parte de las configuraciones como prueba",
+      "mal": [
+       "Una época",
+       "Un sensor",
+       "Una capa"
+      ],
+      "exp": "Y el resto como entrenamiento."
+     },
+     {
+      "q": "¿Cuántas veces se predice cada ciclo?",
+      "ok": "Una",
+      "mal": [
+       "Cinco",
+       "Ninguna",
+       "Diez"
+      ],
+      "exp": "Cuando su configuración está en la prueba."
+     },
+     {
+      "q": "¿Qué comprueba el assert?",
+      "ok": "Que no hay configuraciones en entrenamiento y prueba a la vez",
+      "mal": [
+       "Que la red es buena",
+       "Que no hay vacíos",
+       "Que hay 17 sensores"
+      ],
+      "exp": "Si falla, hay fuga."
+     },
+     {
+      "q": "¿Por qué unas rondas tienen 22 configuraciones y otras 38?",
+      "ok": "Porque GroupKFold equilibra los ciclos, no las configuraciones",
+      "mal": [
+       "Por un error",
+       "Por la semilla",
+       "Por el escalado"
+      ],
+      "exp": "Hay configuraciones con más ciclos que otras."
+     },
+     {
+      "q": "¿Qué problema tenía un único reparto?",
+      "ok": "Daba resultados muy distintos según qué configuraciones quedaban en la prueba",
+      "mal": [
+       "Era demasiado lento",
+       "No admitía redes",
+       "Usaba la prueba para entrenar"
+      ],
+      "exp": "La válvula bailaba de 37 a 82 %."
+     },
+     {
+      "q": "¿Cuántas predicciones honestas se miden en total?",
+      "ok": "2.205",
+      "mal": [
+       "29",
+       "144",
+       "440"
+      ],
+      "exp": "Una por ciclo."
+     },
+     {
+      "q": "¿Qué es la fuga de datos?",
+      "ok": "Que la prueba contenga información que el entrenamiento ya vio",
+      "mal": [
+       "Que falten datos",
+       "Que haya sensores rotos",
+       "Que la red no entrene"
+      ],
+      "exp": "Infla la nota."
+     },
+     {
+      "q": "¿Garantiza esta validación que valga para otro banco?",
+      "ok": "No",
+      "mal": [
+       "Sí",
+       "Solo con más épocas",
+       "Solo con softmax"
+      ],
+      "exp": "Mide configuraciones nuevas de este mismo banco."
+     },
+     {
+      "q": "¿Cuántas configuraciones tiene el banco?",
+      "ok": "144",
+      "mal": [
+       "22",
+       "38",
+       "5"
+      ],
+      "exp": "Se reparten en las cinco rondas."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Puntos de partida: la línea base, la logística y el bosque",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Antes de usar una red, medimos lo que consiguen tres modelos sencillos con exactamente el mismo reparto. Así sabremos si la red aporta algo.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir la línea base, una regresión logística y un Random Forest por componente, con las cinco rondas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Una función validacion_cruzada() que entrena en cada ronda y predice la prueba, y una tabla con aciertos, falsas alarmas y casos no detectados."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red solo se justifica si mejora algo más sencillo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener la vara de medir para el resto del proyecto."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué es la línea base",
+       "x": "Es el modelo más tonto posible: decir siempre el estado más frecuente del entrenamiento. Si tu modelo no la supera con claridad, no ha aprendido nada útil. En el enfriador la línea base ya acierta el 66,4 %; en el acumulador, el 72,8 %."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Acertar mucho no es acertar lo difícil",
+       "x": "Con la línea base el acumulador ya está al 72,8 %. Un modelo que llegue al 77 % ha mejorado apenas cuatro puntos sobre lo más tonto."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Estas cifras dependen de la versión de scikit-learn",
+       "x": "El Random Forest da el 69,9 % en la válvula con scikit-learn 1.6.1 (la de Colab en diciembre de 2026) y el 73,5 % con la 1.9.1. Con las mismas versiones sale igual siempre; con otras, puede cambiar varios puntos."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es medir antes de comprar la excavadora: si con una pala ya cavas casi todo el hoyo, la excavadora tiene que justificarse."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def validacion_cruzada(ajusta):\n    \"\"\"Predice cada ciclo cuando su configuración está en la prueba. 'ajusta' devuelve 0/1 para cada componente.\"\"\"\n    pred = np.zeros(Y.shape, dtype=int)\n    for i_ent, i_test in rondas:\n        pred[i_test] = ajusta(i_ent, i_test)\n    return pred\n\ndef exactitudes_de(pred):\n    return {c: (pred[:, k] == Y[c].values).mean() for k, c in enumerate(componentes)}\n\ndef tabla(nombre, pred):\n    print(nombre)\n    print(f\"   {'Componente':<12}{'Exactitud':>10}{'Falsas alarmas':>16}{'No detectados':>15}\")\n    ex = exactitudes_de(pred)\n    for k, c in enumerate(componentes):\n        tn, fp, fn, tp = confusion_matrix(Y[c], pred[:, k], labels=[0, 1]).ravel()\n        print(f\"   {c:<12}{ex[c]:>10.1%}{fp:>16}{fn:>15}\")\n    return ex\n\nresultados = {}                           # aquí guardamos cada modelo para compararlos\n\n# 1) Línea base: decir siempre el estado más frecuente del entrenamiento\ndef ajusta_base(i_ent, i_test):\n    return np.tile((Y.iloc[i_ent].mean() >= 0.5).astype(int).values, (len(i_test), 1))\nresultados[\"Línea base\"] = tabla(\"Línea base\", validacion_cruzada(ajusta_base)); print()\n\n# 2) Una regresión logística por componente (con los sensores escalados)\ndef ajusta_logistica(i_ent, i_test):\n    return np.column_stack([make_pipeline(StandardScaler(), LogisticRegression(max_iter=3000)).fit(X.iloc[i_ent], Y[c].iloc[i_ent]).predict(X.iloc[i_test]) for c in componentes])\nresultados[\"Regresión logística\"] = tabla(\"Regresión logística\", validacion_cruzada(ajusta_logistica)); print()\n\n# 3) Un Random Forest por componente\ndef ajusta_bosque(i_ent, i_test):\n    return np.column_stack([RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1).fit(X.iloc[i_ent], Y[c].iloc[i_ent]).predict(X.iloc[i_test]) for c in componentes])\nresultados[\"Random Forest\"] = tabla(\"Random Forest\", validacion_cruzada(ajusta_bosque))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "validacion_cruzada(ajusta)",
+         "Entrena y predice en las cinco rondas y devuelve una predicción por ciclo."
+        ],
+        [
+         "ajusta_base",
+         "Predice siempre el estado más frecuente del entrenamiento."
+        ],
+        [
+         "make_pipeline(StandardScaler(), LogisticRegression())",
+         "Escala los sensores y ajusta una logística, en el orden correcto."
+        ],
+        [
+         "RandomForestClassifier(n_estimators=200, ...)",
+         "Un bosque de 200 árboles."
+        ],
+        [
+         "confusion_matrix(...).ravel()",
+         "Aciertos, falsas alarmas y casos no detectados de cada componente."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5. Los pasos 6 a 9 tardan varios minutos porque entrenan cinco redes cada vez (una por ronda); en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 4 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Línea base\n   Componente   Exactitud  Falsas alarmas  No detectados\n   enfriador        66.4%             741              0\n   valvula          51.0%               0           1080\n   bomba_fuga       55.4%               0            984\n   acumulador       72.8%             599              0\n\nRegresión logística\n   Componente   Exactitud  Falsas alarmas  No detectados\n   enfriador        99.9%               1              1\n   valvula          72.1%             441            175\n   bomba_fuga       99.0%              23              0\n   acumulador       78.0%             431             53\n\nRandom Forest\n   Componente   Exactitud  Falsas alarmas  No detectados\n   enfriador        99.2%              10              7\n   valvula          69.9%             466            198\n   bomba_fuga       99.5%              11              0\n   acumulador       77.8%             240            249"
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres tablas",
+       "leer": "Mira la exactitud de cada componente, y cuántas falsas alarmas y casos no detectados hay.",
+       "dice": "La logística y el bosque mejoran mucho la línea base en enfriador (99,9 y 99,2 %) y bomba (99,0 y 99,5 %), algo en la válvula (72,1 y 69,9 %, frente al 51,0 %) y casi nada en el acumulador (78,0 y 77,8 %, frente al 72,8 %).",
+       "ojo": "Son modelos deterministas: salen iguales en cada ejecución con las mismas versiones de las librerías."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Línea base (enfriador, válvula, bomba, acumulador)",
+         "66,4 / 51,0 / 55,4 / 72,8 %"
+        ],
+        [
+         "Regresión logística",
+         "99,9 / 72,1 / 99,0 / 78,0 %"
+        ],
+        [
+         "Random Forest",
+         "99,2 / 69,9 / 99,5 / 77,8 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es la línea base?",
+      "ok": "Decir siempre el estado más frecuente",
+      "mal": [
+       "La mejor red",
+       "Un árbol",
+       "Un escalado"
+      ],
+      "exp": "Es el modelo más tonto."
+     },
+     {
+      "q": "¿Cuánto acierta la línea base con el acumulador?",
+      "ok": "72,8 %",
+      "mal": [
+       "10 %",
+       "99,9 %",
+       "51,0 %"
+      ],
+      "exp": "El 72,8 % de los ciclos tiene el acumulador degradado."
+     },
+     {
+      "q": "¿Qué componente se detecta mejor con los modelos sencillos?",
+      "ok": "El enfriador y la fuga de la bomba",
+      "mal": [
+       "La válvula",
+       "El acumulador",
+       "Ninguno"
+      ],
+      "exp": "Casi el 99-100 %."
+     },
+     {
+      "q": "¿Cuál es más difícil?",
+      "ok": "La válvula y el acumulador",
+      "mal": [
+       "El enfriador",
+       "La bomba",
+       "Todos igual"
+      ],
+      "exp": "Cerca del 72-78 %."
+     },
+     {
+      "q": "¿Qué es una falsa alarma?",
+      "ok": "Decir «degradado» cuando estaba sano",
+      "mal": [
+       "Decir «sano» cuando estaba degradado",
+       "Un fallo de Keras",
+       "Un error del escalado"
+      ],
+      "exp": "El caso contrario es el no detectado."
+     },
+     {
+      "q": "¿Qué es un caso no detectado?",
+      "ok": "Decir «sano» cuando estaba degradado",
+      "mal": [
+       "Una falsa alarma",
+       "Un sensor roto",
+       "Una época"
+      ],
+      "exp": "Es el más peligroso en mantenimiento."
+     },
+     {
+      "q": "¿Por qué se escala dentro de un pipeline?",
+      "ok": "Para que la media y la desviación se aprendan solo con el entrenamiento de cada ronda",
+      "mal": [
+       "Para ir más rápido",
+       "Para dibujar",
+       "Porque no hay otra forma"
+      ],
+      "exp": "Evita que la prueba influya."
+     },
+     {
+      "q": "¿Mejora mucho la logística al acumulador sobre la línea base?",
+      "ok": "No: de 72,8 a 77,8 %",
+      "mal": [
+       "Sí, al 99 %",
+       "Empeora",
+       "No se mide"
+      ],
+      "exp": "Cinco puntos."
+     },
+     {
+      "q": "¿Por qué se miden antes de la red?",
+      "ok": "Para saber si la red aporta algo",
+      "mal": [
+       "Porque lo manda Keras",
+       "Para escalar",
+       "Para entrenar más rápido"
+      ],
+      "exp": "Es la vara de medir."
+     },
+     {
+      "q": "¿Cambian estas cifras entre ejecuciones con las mismas versiones?",
+      "ok": "No: son modelos deterministas",
+      "mal": [
+       "Sí, mucho",
+       "Solo con otra GPU",
+       "Siempre unas décimas"
+      ],
+      "exp": "Pero cambian con otra versión de scikit-learn: el bosque, varios puntos."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Primera red: 17 sensores sin escalar",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Construimos la red con Keras y la entrenamos con los sensores tal cual vienen. El resultado nos dirá si hacía falta escalar.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar una red de 17 entradas, dos capas ocultas (32 y 16 neuronas) y cuatro salidas, sin escalar los sensores."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "keras.Sequential con tres Dense, optimizer Adam, loss binary_crossentropy, 100 épocas, en cada una de las cinco rondas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Necesitamos una base para comparar el efecto del escalado en el paso siguiente."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir con números cuánto cuesta no escalar."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Capa",
+        "Neuronas",
+        "Activación",
+        "Parámetros"
+       ],
+       "filas": [
+        [
+         "Entrada",
+         "17 sensores",
+         "—",
+         "—"
+        ],
+        [
+         "Oculta 1",
+         "32",
+         "ReLU",
+         "576"
+        ],
+        [
+         "Oculta 2",
+         "16",
+         "ReLU",
+         "528"
+        ],
+        [
+         "Salida",
+         "4",
+         "Sigmoide",
+         "68"
+        ],
+        [
+         "Total",
+         "",
+         "",
+         "1.172"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Cada ronda entrena una red nueva",
+       "x": "Para medir sin trampa, en cada una de las cinco rondas se construye y entrena una red desde cero con el entrenamiento de esa ronda. Por eso este paso tarda un minuto."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es un traductor que recibe 17 cifras y devuelve 4 probabilidades. Los pesos son los botones que se ajustan para que las probabilidades se parezcan a la realidad."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def construir(capas=(32, 16)):\n    \"\"\"Una sola red: 17 sensores -> capas ocultas -> 4 salidas (una por componente).\"\"\"\n    piezas = [keras.layers.Input((17,))]\n    for n in capas:\n        piezas.append(keras.layers.Dense(n, activation=\"relu\"))           # capa oculta\n    piezas.append(keras.layers.Dense(4, activation=\"sigmoid\"))            # 4 probabilidades independientes\n    red = keras.Sequential(piezas)\n    red.compile(optimizer=\"adam\", loss=\"binary_crossentropy\")\n    return red\n\ndef ajusta_red(escalar=True, parar=False, capas=(32, 16), epocas=100):\n    \"\"\"Devuelve una función 'ajusta' para la validación cruzada: entrena una red nueva en cada ronda.\"\"\"\n    def ajusta(i_ent, i_test):\n        keras.utils.set_random_seed(0)\n        Xa, Xt = X.iloc[i_ent].values, X.iloc[i_test].values\n        if escalar:\n            esc = StandardScaler().fit(Xa)                 # media y desviación: SOLO del entrenamiento\n            Xa, Xt = esc.transform(Xa), esc.transform(Xt)\n        red = construir(capas)\n        if parar:   # validación dentro del entrenamiento, también por configuraciones\n            a, v = next(GroupShuffleSplit(n_splits=1, test_size=0.15, random_state=0).split(Xa, groups=df[\"config\"].iloc[i_ent]))\n            red.fit(Xa[a], Y.iloc[i_ent].values[a], epochs=300, batch_size=64, verbose=0,\n                    validation_data=(Xa[v], Y.iloc[i_ent].values[v]),\n                    callbacks=[keras.callbacks.EarlyStopping(patience=15, restore_best_weights=True)])\n        else:\n            red.fit(Xa, Y.iloc[i_ent].values, epochs=epocas, batch_size=64, verbose=0)\n        return (red.predict(Xt, verbose=0) >= 0.5).astype(int)\n    return ajusta\n\nconstruir().summary()\n# Primera red: sensores TAL CUAL, sin escalar. Entrena cinco redes, una por ronda: tarda un minuto.\nresultados[\"Red sin escalar\"] = tabla(\"Red sin escalar\", validacion_cruzada(ajusta_red(escalar=False)))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "keras.layers.Input((17,))",
+         "La entrada: 17 números por ciclo."
+        ],
+        [
+         "Dense(n, activation=\"relu\")",
+         "Una capa de n neuronas que deja pasar solo lo positivo."
+        ],
+        [
+         "Dense(4, activation=\"sigmoid\")",
+         "Cuatro salidas, cada una entre 0 y 1."
+        ],
+        [
+         "compile(optimizer=\"adam\", loss=\"binary_crossentropy\")",
+         "Cómo aprende y qué error minimiza."
+        ],
+        [
+         "red.fit(Xa, Y, epochs=100, batch_size=64)",
+         "Entrena 100 pasadas por los datos, de 64 en 64 ciclos."
+        ],
+        [
+         "(red.predict(Xt) >= 0.5)",
+         "Una probabilidad de 0,5 o más se convierte en «degradado»."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6. Los pasos 6 a 9 tardan varios minutos porque entrenan cinco redes cada vez (una por ronda); en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 4 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Model: \"sequential\"\n┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓\n┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃\n┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩\n│ dense (Dense)                   │ (None, 32)             │           576 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_1 (Dense)                 │ (None, 16)             │           528 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_2 (Dense)                 │ (None, 4)              │            68 │\n└─────────────────────────────────┴────────────────────────┴───────────────┘\n Total params: 1,172 (4.58 KB)\n Trainable params: 1,172 (4.58 KB)\n Non-trainable params: 0 (0.00 B)\nRed sin escalar\n   Componente   Exactitud  Falsas alarmas  No detectados\n   enfriador        82.1%             393              1\n   valvula          58.0%             441            484\n   bomba_fuga       45.8%             341            855\n   acumulador       64.0%             273            520"
+      },
+      {
+       "t": "leer",
+       "ver": "El resumen de la red y la tabla",
+       "leer": "Comprueba que la red tiene 1.172 parámetros y mira la exactitud de cada componente sin escalar.",
+       "dice": "Sin escalar, la red falla de forma muy irregular: en la bomba cae al 45,8 % en esta ejecución (hasta el 43,0 % en otra), peor que la línea base (55,4 %).",
+       "ojo": "Con otras semillas la red sin escalar da resultados distintos (entre 62,5 y 77,5 % de media en 5 ejecuciones): es inestable."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Parámetros",
+         "1.172"
+        ],
+        [
+         "Exactitud media sin escalar",
+         "entre 62,5 y 77,5 % (5 ejecuciones)"
+        ],
+        [
+         "Línea base, para comparar",
+         "61,4 %"
+        ],
+        [
+         "Bomba (fuga) sin escalar",
+         "entre 43,0 y 80,5 % (5 ejecuciones)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos parámetros tiene la red?",
+      "ok": "1.172",
+      "mal": [
+       "17",
+       "4",
+       "144"
+      ],
+      "exp": "576 + 528 + 68."
+     },
+     {
+      "q": "¿Qué hace la última capa?",
+      "ok": "Da cuatro probabilidades, una por componente",
+      "mal": [
+       "Escala los sensores",
+       "Elige un dígito",
+       "Reparte los datos"
+      ],
+      "exp": "Con activación sigmoide."
+     },
+     {
+      "q": "¿Qué hace ReLU?",
+      "ok": "Deja pasar solo lo positivo",
+      "mal": [
+       "Escala",
+       "Suma 1",
+       "Borra neuronas"
+      ],
+      "exp": "Es la activación de las capas ocultas."
+     },
+     {
+      "q": "¿Qué umbral convierte una probabilidad en «degradado»?",
+      "ok": "0,5",
+      "mal": [
+       "0",
+       "1",
+       "0,9"
+      ],
+      "exp": "Se usa >= 0.5."
+     },
+     {
+      "q": "¿Cuántas redes se entrenan en este paso?",
+      "ok": "Cinco, una por ronda",
+      "mal": [
+       "Una",
+       "Diez",
+       "Ciento cuarenta y cuatro"
+      ],
+      "exp": "Cada ronda tiene su entrenamiento."
+     },
+     {
+      "q": "¿Qué pasó sin escalar?",
+      "ok": "La red fue irregular y a veces peor que la línea base",
+      "mal": [
+       "Funcionó perfecta",
+       "No entrenó",
+       "Dio error"
+      ],
+      "exp": "La bomba llegó a caer al 43,0 % en una ejecución."
+     },
+     {
+      "q": "¿Qué es una época?",
+      "ok": "Una pasada completa por los datos de entrenamiento",
+      "mal": [
+       "Un tipo de capa",
+       "Un sensor",
+       "Un dato de prueba"
+      ],
+      "exp": "Aquí son 100."
+     },
+     {
+      "q": "¿Qué es batch_size=64?",
+      "ok": "Cuántos ciclos ve la red antes de ajustar los pesos",
+      "mal": [
+       "Las épocas",
+       "Las capas",
+       "Los sensores"
+      ],
+      "exp": "Pasos de 64 en 64."
+     },
+     {
+      "q": "¿Por qué cambia el resultado sin escalar entre semillas?",
+      "ok": "Porque la red empieza con pesos al azar y con escalas tan distintas aprende de forma inestable",
+      "mal": [
+       "Porque la prueba cambia",
+       "Porque Keras es lento",
+       "Porque hay pocas capas"
+      ],
+      "exp": "Entre 62,5 y 77,5 % de media."
+     },
+     {
+      "q": "¿Para qué sirve este paso?",
+      "ok": "Para tener una base y medir el efecto de escalar",
+      "mal": [
+       "Para elegir la mejor red",
+       "Para parar el entrenamiento",
+       "Para dibujar la curva"
+      ],
+      "exp": "El siguiente paso añade el escalado."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Escalar los sensores: aquí sí importa",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Repetimos la misma red pero con los sensores escalados. En los dígitos escalar apenas cambió nada; aquí cambia casi todo.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar la misma red con los sensores estandarizados (media 0 y desviación 1) en cada ronda."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "StandardScaler ajustado solo con el entrenamiento de cada ronda y aplicado a la prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "En el paso 3 vimos escalas que difieren unas 4.000 veces."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir el efecto de escalar y comparar la red con los modelos sencillos."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Escalar dentro de cada ronda",
+       "x": "El escalador aprende su media y desviación solo con el entrenamiento de la ronda y se aplica a la prueba. Si lo aprendiera con todos los datos, la prueba influiría en el entrenamiento."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una red escalada no supera a los modelos sencillos",
+       "x": "En la ejecución de la guía, la red escalada da una exactitud media de 85,7 %, por debajo de la logística (87,2 %) y del bosque (86,6 %). En 5 ejecuciones, de 84,7 a 86,5 %: ninguna supera a la logística ni al bosque, aunque la mejor queda a una décima del bosque."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es poner todas las reglas en centímetros antes de comparar longitudes. Sin eso, la red presta atención solo a los números grandes."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Misma red, pero con los sensores escalados (media 0 y desviación 1, aprendidas solo con el entrenamiento)\nresultados[\"Red escalada\"] = tabla(\"Red escalada\", validacion_cruzada(ajusta_red(escalar=True)))\nprint()\n\ndef media(exactitudes): return np.mean(list(exactitudes.values()))\nfor nombre in [\"Línea base\", \"Regresión logística\", \"Random Forest\", \"Red sin escalar\", \"Red escalada\"]:\n    print(f\"{nombre:<22} exactitud media de los 4 componentes = {media(resultados[nombre]) * 100:.1f} %\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StandardScaler().fit(Xa)",
+         "Aprende media y desviación de cada sensor, solo con el entrenamiento."
+        ],
+        [
+         "esc.transform(Xt)",
+         "Aplica esas medidas a los sensores de la prueba."
+        ],
+        [
+         "escalar=True",
+         "La red recibe los sensores ya escalados."
+        ],
+        [
+         "media(exactitudes)",
+         "Promedia la exactitud de los cuatro componentes."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7. Los pasos 6 a 9 tardan varios minutos porque entrenan cinco redes cada vez (una por ronda); en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 4 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Red escalada\n   Componente   Exactitud  Falsas alarmas  No detectados\n   enfriador        99.9%               1              1\n   valvula          67.9%             585            122\n   bomba_fuga       98.0%              45              0\n   acumulador       76.8%             305            206\n\nLínea base             exactitud media de los 4 componentes = 61.4 %\nRegresión logística    exactitud media de los 4 componentes = 87.2 %\nRandom Forest          exactitud media de los 4 componentes = 86.6 %\nRed sin escalar        exactitud media de los 4 componentes = 62.5 %\nRed escalada           exactitud media de los 4 componentes = 85.7 %"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de la red escalada y las cinco medias",
+       "leer": "Compara la media de la red sin escalar con la de la escalada, y con la logística y el bosque.",
+       "dice": "Escalar sube la media de 62,5 a 85,7 % en la ejecución de la guía (y de 77,5 a 85,9 % en otra). Aun así, la red queda por debajo de la logística y del bosque.",
+       "ojo": "Escalar es imprescindible en este proyecto y no lo era en los dígitos: depende de los datos."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Línea base",
+         "61,4 %"
+        ],
+        [
+         "Regresión logística / Random Forest",
+         "87,2 % / 86,6 %"
+        ],
+        [
+         "Red sin escalar",
+         "entre 62,5 y 77,5 % (5 ejecuciones)"
+        ],
+        [
+         "Red escalada",
+         "entre 84,7 y 86,5 % (5 ejecuciones)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué hace escalar?",
+      "ok": "Dejar cada sensor con media 0 y desviación 1",
+      "mal": [
+       "Borrar sensores",
+       "Dividir entre 16",
+       "Ordenar filas"
+      ],
+      "exp": "Así ninguno pesa por su unidad."
+     },
+     {
+      "q": "¿Con qué datos se aprende el escalador?",
+      "ok": "Solo con el entrenamiento de cada ronda",
+      "mal": [
+       "Con la prueba",
+       "Con todos los datos",
+       "Con la validación"
+      ],
+      "exp": "Si no, la prueba influye."
+     },
+     {
+      "q": "¿Qué pasa con la red al escalar?",
+      "ok": "Mejora mucho: de 62,5 a 85,7 % en la ejecución de la guía",
+      "mal": [
+       "No cambia",
+       "Empeora",
+       "No entrena"
+      ],
+      "exp": "Escalar es imprescindible aquí."
+     },
+     {
+      "q": "¿Qué lección contrasta con los dígitos?",
+      "ok": "Escalar importa solo cuando las escalas son muy distintas",
+      "mal": [
+       "Escalar es siempre inútil",
+       "Escalar siempre ayuda mucho",
+       "Las redes no necesitan escalar"
+      ],
+      "exp": "Los píxeles iban todos de 0 a 16."
+     },
+     {
+      "q": "¿Supera la red escalada a la logística?",
+      "ok": "No: queda por debajo",
+      "mal": [
+       "Sí, siempre",
+       "Solo con más épocas",
+       "Solo con softmax"
+      ],
+      "exp": "84,7-86,5 % frente a 87,2 %."
+     },
+     {
+      "q": "¿Cuál es la exactitud media de la logística?",
+      "ok": "87,2 %",
+      "mal": [
+       "61,4 %",
+       "50 %",
+       "99 %"
+      ],
+      "exp": "Es determinista."
+     },
+     {
+      "q": "¿Y del Random Forest?",
+      "ok": "86,6 %",
+      "mal": [
+       "61,4 %",
+       "95 %",
+       "10 %"
+      ],
+      "exp": "También determinista."
+     },
+     {
+      "q": "¿Cuál es la media de la línea base?",
+      "ok": "61,4 %",
+      "mal": [
+       "87,3 %",
+       "99,9 %",
+       "10 %"
+      ],
+      "exp": "Decir siempre lo más frecuente."
+     },
+     {
+      "q": "¿Cambia la red escalada entre semillas?",
+      "ok": "Sí, de 84,7 a 86,5 % de media",
+      "mal": [
+       "No",
+       "Del 10 al 99 %",
+       "Nunca más de una décima"
+      ],
+      "exp": "Empieza con pesos al azar."
+     },
+     {
+      "q": "¿Cuál es la conclusión de este paso?",
+      "ok": "Escalar es necesario, pero no basta para batir a los modelos sencillos",
+      "mal": [
+       "La red es la mejor",
+       "Escalar no sirve",
+       "La logística falla"
+      ],
+      "exp": "Con estos datos y esta red."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "La curva de aprendizaje y la parada temprana",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Vigilamos a la red mientras aprende, con una validación que también respeta las configuraciones, y probamos a parar cuando deja de mejorar.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar hasta 300 épocas en la primera ronda con una validación por configuraciones y parar si no mejora en 15 épocas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "GroupShuffleSplit dentro del entrenamiento y EarlyStopping(patience=15, restore_best_weights=True)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red puede ajustar muy bien el entrenamiento y fallar con configuraciones nuevas."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir el sobreajuste y decidir cuándo parar."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Aquí la parada temprana casi no actúa",
+       "x": "En la ejecución de la guía se entrenaron las 300 épocas y la mejor fue la 300; en 5 ejecuciones, entre 277 y 300 épocas y la mejor entre la 262 y la 300. El error de validación sigue bajando muy despacio, pero hay una gran separación entre ajuste (0,06) y validación (0,16): la red memoriza mucho."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué mide la separación entre las curvas",
+       "x": "Cuánto se ajusta la red al entrenamiento más de lo que generaliza a configuraciones que no ha visto. Es el sobreajuste. Aquí es grande."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La parada temprana no mejora de forma fiable el resultado",
+       "x": "En la ejecución de la guía la red con parada temprana da una media de 86,1 % y, en 5 ejecuciones, entre 83,1 y 87,4 %, con la bomba entre 90,7 y 99,6 % y el acumulador entre 67,3 y 78,2 %. Es más variable que la red sin parada."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es un alumno que se sabe de memoria 1.561 ciclos: en esos saca un 10, pero con ciclos de configuraciones que no ha visto saca bastante menos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Una ronda con curva de aprendizaje: aprender con 4 trozos, validar con parte de ellos\ni_ent, i_test = rondas[0]\nesc = StandardScaler().fit(X.iloc[i_ent])\nXa = esc.transform(X.iloc[i_ent])\na, v = next(GroupShuffleSplit(n_splits=1, test_size=0.15, random_state=0).split(Xa, groups=df[\"config\"].iloc[i_ent]))\nprint(\"Para ajustar:\", len(a), \"ciclos · validación:\", len(v), \"ciclos (de configuraciones distintas)\")\n\nkeras.utils.set_random_seed(0)\nred_c = construir()\nhist = red_c.fit(Xa[a], Y.iloc[i_ent].values[a], epochs=300, batch_size=64, verbose=0,\n                 validation_data=(Xa[v], Y.iloc[i_ent].values[v]),\n                 callbacks=[keras.callbacks.EarlyStopping(patience=15, restore_best_weights=True)])\nn_epocas = len(hist.history[\"loss\"])\nmejor = int(np.argmin(hist.history[\"val_loss\"])) + 1\nprint(\"Épocas entrenadas:\", n_epocas, \"· mejor época según la validación:\", mejor)\nprint(f\"Error al final (ajuste):     {hist.history['loss'][-1]:.4f}\")\nprint(f\"Error al final (validación): {hist.history['val_loss'][-1]:.4f}\")\n\nplt.figure(figsize=(7, 4))\nplt.plot(hist.history[\"loss\"], label=\"ajuste\"); plt.plot(hist.history[\"val_loss\"], label=\"validación\")\nplt.axvline(mejor - 1, color=\"gray\", linestyle=\":\", label=\"mejor época\")\nplt.yscale(\"log\"); plt.xlabel(\"Época\"); plt.ylabel(\"Error (escala log)\")\nplt.title(\"Curva de aprendizaje (primera ronda)\"); plt.legend(); plt.show()\n\n# Y ahora las cinco rondas con parada temprana\nprint()\nresultados[\"Red con parada temprana\"] = tabla(\"Red con parada temprana\", validacion_cruzada(ajusta_red(escalar=True, parar=True)))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "GroupShuffleSplit(test_size=0.15)",
+         "Aparta el 15 % de las configuraciones del entrenamiento para validar."
+        ],
+        [
+         "validation_data=(...)",
+         "La validación se da explícitamente: Keras no la mezcla ni la agrupa por su cuenta."
+        ],
+        [
+         "EarlyStopping(patience=15, ...)",
+         "Para si el error de validación no mejora en 15 épocas."
+        ],
+        [
+         "restore_best_weights=True",
+         "Se queda con los pesos de la mejor época."
+        ],
+        [
+         "np.argmin(hist.history[\"val_loss\"]) + 1",
+         "La época con menor error de validación."
+        ],
+        [
+         "plt.yscale(\"log\")",
+         "Escala logarítmica para ver las dos curvas a la vez."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8. Los pasos 6 a 9 tardan varios minutos porque entrenan cinco redes cada vez (una por ronda); en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 4 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Para ajustar: 1561 ciclos · validación: 204 ciclos (de configuraciones distintas)\nÉpocas entrenadas: 300 · mejor época según la validación: 300\nError al final (ajuste):     0.0598\nError al final (validación): 0.1567\n\nRed con parada temprana\n   Componente   Exactitud  Falsas alarmas  No detectados\n   enfriador        99.9%               1              2\n   valvula          71.8%             545             76\n   bomba_fuga       99.6%               9              0\n   acumulador       73.1%             304            289"
+      },
+      {
+       "t": "img",
+       "archivo": "curva-aprendizaje.png",
+       "x": "Salida real de plt.plot(): error de ajuste y de validación por época en la primera ronda."
+      },
+      {
+       "t": "leer",
+       "ver": "La curva y la tabla de la red con parada temprana",
+       "leer": "Mira la separación entre las dos curvas y compara la tabla de abajo con la de la red escalada del paso 7.",
+       "dice": "Hay sobreajuste importante. Parar no cambia mucho el resultado medio, pero lo hace más variable entre semillas.",
+       "ojo": "La validación se hace con configuraciones propias, no con ciclos al azar: es la única forma de que la curva no engañe."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Épocas entrenadas",
+         "entre 277 y 300 (5 ejecuciones)"
+        ],
+        [
+         "Mejor época",
+         "entre 262 y 300"
+        ],
+        [
+         "Error de ajuste / validación (ejecución de la guía)",
+         "0,06 / 0,16"
+        ],
+        [
+         "Red con parada temprana, media",
+         "entre 83,1 y 87,4 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es el sobreajuste?",
+      "ok": "Aprenderse el entrenamiento de memoria",
+      "mal": [
+       "Entrenar poco",
+       "Escalar mal",
+       "No tener validación"
+      ],
+      "exp": "Falla con configuraciones nuevas."
+     },
+     {
+      "q": "¿Cómo se ve en la curva?",
+      "ok": "El error de ajuste baja mucho más que el de validación",
+      "mal": [
+       "Las dos bajan iguales",
+       "Las dos suben",
+       "No se ve"
+      ],
+      "exp": "Aquí 0,06 frente a 0,16."
+     },
+     {
+      "q": "¿Por qué la validación se hace por configuraciones?",
+      "ok": "Para que no haya ciclos casi idénticos en ajuste y validación",
+      "mal": [
+       "Por velocidad",
+       "Porque Keras lo exige",
+       "Para tener más datos"
+      ],
+      "exp": "Si no, la curva engañaría."
+     },
+     {
+      "q": "¿Qué hace EarlyStopping?",
+      "ok": "Para cuando la validación deja de mejorar",
+      "mal": [
+       "Escala",
+       "Divide datos",
+       "Borra neuronas"
+      ],
+      "exp": "Con paciencia 15."
+     },
+     {
+      "q": "¿Qué es patience=15?",
+      "ok": "Cuántas épocas sin mejorar se esperan antes de parar",
+      "mal": [
+       "Las épocas totales",
+       "Las capas",
+       "Los sensores"
+      ],
+      "exp": "Quince épocas."
+     },
+     {
+      "q": "¿Actúa mucho la parada temprana aquí?",
+      "ok": "Poco: se entrenan casi las 300 épocas",
+      "mal": [
+       "Siempre antes de la 50",
+       "Nunca se entrena",
+       "Siempre en la 100"
+      ],
+      "exp": "Entre 277 y 300."
+     },
+     {
+      "q": "¿Qué hace restore_best_weights=True?",
+      "ok": "Vuelve a los pesos de la mejor época",
+      "mal": [
+       "Reinicia la red",
+       "Escala",
+       "Borra validación"
+      ],
+      "exp": "La mejor según la validación."
+     },
+     {
+      "q": "¿Mejora la parada temprana de forma fiable?",
+      "ok": "No: la media es más variable entre semillas",
+      "mal": [
+       "Sí, siempre",
+       "Siempre empeora",
+       "Es idéntica"
+      ],
+      "exp": "De 83,1 a 87,4 %."
+     },
+     {
+      "q": "¿Cuántos ciclos se usan para ajustar en la primera ronda?",
+      "ok": "1.561",
+      "mal": [
+       "1.765",
+       "204",
+       "440"
+      ],
+      "exp": "1.765 de entrenamiento menos 204 de validación."
+     },
+     {
+      "q": "¿Qué mide la separación entre las dos curvas?",
+      "ok": "Cuánto memoriza la red",
+      "mal": [
+       "Las épocas",
+       "El tamaño",
+       "El azar"
+      ],
+      "exp": "Es el sobreajuste."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Tamaño de la red y la trampa del reparto al azar",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Probamos tres tamaños de red y repetimos la red escalada repartiendo los ciclos al azar. La diferencia con el reparto por configuraciones muestra el engaño que evitamos.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar tres redes (8, 32+16 y 64+32 neuronas) y comparar el reparto por configuraciones con un reparto al azar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle sobre arquitecturas y KFold(shuffle=True) para el reparto al azar."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Más neuronas no siempre es mejor, y un reparto equivocado puede inflar mucho la nota."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Elegir un tamaño razonable y ver con números por qué hay que repartir por configuraciones."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La trampa del reparto al azar",
+       "x": "Con ciclos repartidos al azar, la válvula pasa del 67,9 al 81,0 % y el acumulador del 76,8 al 90,4 % (ejecución de la guía). En 5 ejecuciones: válvula 65-70 % por configuraciones frente a 81-82 % al azar, acumulador 72-77 % frente a 90-92 %. La red ve ciclos casi idénticos a los de la prueba y los «reconoce»."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué cifra es la honesta",
+       "x": "La del reparto por configuraciones: mide qué pasa con configuraciones que el modelo no ha visto. La del reparto al azar no representa ningún uso real."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es un examen con las mismas preguntas del libro de estudio con otro orden: sacas muy buena nota, pero no demuestra que sepas el temario."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Importa el tamaño? Tres redes, escaladas y con 100 épocas, en las cinco rondas\ntamanos = {\"Pequeña (8)\": (8,), \"Mediana (32, 16)\": (32, 16), \"Grande (64, 32)\": (64, 32)}\nprint(f\"{'Red':<18}{'Parámetros':>11}{'Exactitud media':>17}\")\nfor nombre, capas in tamanos.items():\n    ex = exactitudes_de(validacion_cruzada(ajusta_red(capas=capas)))\n    print(f\"{nombre:<18}{construir(capas).count_params():>11}{media(ex) * 100:>16.1f} %\")\n\n# LA TRAMPA: lo mismo (red escalada), pero repartiendo los ciclos AL AZAR en vez de por configuraciones\nfrom sklearn.model_selection import KFold\nrondas_por_configuracion = rondas\nrondas = list(KFold(n_splits=5, shuffle=True, random_state=0).split(X))      # reparto al azar\nex_azar = exactitudes_de(validacion_cruzada(ajusta_red()))\nrondas = rondas_por_configuracion                                            # volvemos al reparto correcto\nprint()\nprint(f\"{'Componente':<12}{'Por configuraciones':>21}{'Al azar':>10}\")\nfor c in componentes:\n    print(f\"{c:<12}{resultados['Red escalada'][c]:>21.1%}{ex_azar[c]:>10.1%}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "tamanos = {...}",
+         "Un diccionario con los tres tamaños a probar."
+        ],
+        [
+         "count_params()",
+         "Cuántos pesos y sesgos tiene cada red."
+        ],
+        [
+         "KFold(n_splits=5, shuffle=True)",
+         "Reparto al azar de los ciclos, sin respetar las configuraciones."
+        ],
+        [
+         "rondas = rondas_por_configuracion",
+         "Volvemos al reparto correcto para el resto del cuaderno."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9. Los pasos 6 a 9 tardan varios minutos porque entrenan cinco redes cada vez (una por ronda); en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 4 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Red                Parámetros  Exactitud media\nPequeña (8)               180            82.8 %\nMediana (32, 16)         1172            85.7 %\nGrande (64, 32)          3364            88.0 %\n\nComponente    Por configuraciones   Al azar\nenfriador                   99.9%     99.9%\nvalvula                     67.9%     81.0%\nbomba_fuga                  98.0%     99.3%\nacumulador                  76.8%     90.4%"
+      },
+      {
+       "t": "img",
+       "archivo": "azar-vs-configuracion.png",
+       "x": "Salida real de plt.bar(): la misma red con dos repartos; la línea negra une el mínimo y el máximo de 5 ejecuciones."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de tamaños y la de reparto",
+       "leer": "Compara los tres tamaños y luego las columnas «Por configuraciones» y «Al azar».",
+       "dice": "La red de 8 neuronas es peor; la de 64+32 es algo mejor que la de 32+16 (86,3-88,0 % frente a 84,7-86,5 %). Y el reparto al azar infla la válvula y el acumulador entre 11 y 20 puntos.",
+       "ojo": "Los tamaños se solapan casi con el ruido entre semillas: no es una conclusión tajante."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Red de 8 neuronas",
+         "entre 82,6 y 84,0 % de media (5 ejecuciones)"
+        ],
+        [
+         "Red de 32 y 16",
+         "entre 84,7 y 86,5 %"
+        ],
+        [
+         "Red de 64 y 32",
+         "entre 86,3 y 88,0 %"
+        ],
+        [
+         "Válvula, por configuraciones / al azar",
+         "65-70 % / 81-82 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos parámetros tiene la red de 32 y 16?",
+      "ok": "1.172",
+      "mal": [
+       "180",
+       "3.364",
+       "17"
+      ],
+      "exp": "576 + 528 + 68."
+     },
+     {
+      "q": "¿Cuál es peor?",
+      "ok": "La de 8 neuronas",
+      "mal": [
+       "La de 64 y 32",
+       "La de 32 y 16",
+       "Todas igual"
+      ],
+      "exp": "Tiene poca capacidad."
+     },
+     {
+      "q": "¿Qué reparto da una nota inflada?",
+      "ok": "El reparto al azar",
+      "mal": [
+       "El reparto por configuraciones",
+       "Los dos igual",
+       "Ninguno"
+      ],
+      "exp": "Ve ciclos casi idénticos a los de la prueba."
+     },
+     {
+      "q": "¿Cuánto sube la válvula al repartir al azar?",
+      "ok": "De 65-70 % a 81-82 %",
+      "mal": [
+       "Nada",
+       "De 10 a 20 %",
+       "Baja"
+      ],
+      "exp": "Entre 11 y 16 puntos."
+     },
+     {
+      "q": "¿Y el acumulador?",
+      "ok": "De 72-77 % a 90-92 %",
+      "mal": [
+       "Nada",
+       "De 10 a 20 %",
+       "Baja"
+      ],
+      "exp": "Entre 15 y 20 puntos."
+     },
+     {
+      "q": "¿Cuál es la cifra honesta?",
+      "ok": "La del reparto por configuraciones",
+      "mal": [
+       "La del reparto al azar",
+       "La más alta",
+       "La del entrenamiento"
+      ],
+      "exp": "Mide configuraciones no vistas."
+     },
+     {
+      "q": "¿Cambia el enfriador mucho al repartir al azar?",
+      "ok": "No: ya está en el 99,9 %",
+      "mal": [
+       "Sí, al 50 %",
+       "Baja",
+       "Sube del 10 al 99 %"
+      ],
+      "exp": "Es fácil con cualquier reparto."
+     },
+     {
+      "q": "¿Más neuronas es siempre mejor?",
+      "ok": "No necesariamente, y las diferencias se solapan con el ruido",
+      "mal": [
+       "Sí",
+       "Siempre peor",
+       "Solo con softmax"
+      ],
+      "exp": "Medido con 5 ejecuciones."
+     },
+     {
+      "q": "¿Qué hace KFold(shuffle=True)?",
+      "ok": "Reparte los ciclos al azar",
+      "mal": [
+       "Respeta las configuraciones",
+       "Escala",
+       "Entrena"
+      ],
+      "exp": "Rompe las configuraciones."
+     },
+     {
+      "q": "¿Qué lección deja el paso?",
+      "ok": "Cómo se reparten los datos puede importar más que el modelo",
+      "mal": [
+       "El tamaño lo es todo",
+       "El azar es mejor",
+       "No hace falta validar"
+      ],
+      "exp": "Un reparto equivocado engaña más que cualquier red."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
+   "fuente": "Cuaderno de Colab · Estado de un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Comparamos todos los modelos y escribimos el informe: lo que puede hacer la red, lo que no, sus límites y qué probar para mejorarla.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ordenar los modelos por exactitud media y escribir el informe final con cifras de tus datos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "sorted(resultados.items()) y un informe que usa los resultados guardados."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un resultado solo se entiende comparado y con sus límites."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuándo conviene una red y cuándo un modelo sencillo."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Dónde queda la red",
+       "x": "Con estos 17 sensores y 2.205 ciclos, la red bien hecha (escalada) queda entre el 84,7 y el 86,5 % de media; la regresión logística, en el 87,2 %, y el Random Forest, en el 86,6 %. La red escalada no supera a ninguno de los dos en las cinco ejecuciones; la red con parada temprana supera a los dos en una (87,4 %) y queda por debajo en otras: diferencias de décimas o de pocos puntos, con una variabilidad entre ejecuciones mucho mayor que la de los modelos sencillos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué se puede decir y qué no",
+       "x": "Se puede decir que, en este banco, una red no aporta nada sobre una logística. No se puede decir que las redes no sirvan para el estado hidráulico: con datos del ciclo completo, no solo sus medias, o con más configuraciones, el resultado podría cambiar."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es la misma lección que con los dígitos: para clavar un clavo pequeño no hace falta una excavadora. Una red brilla cuando hay muchos más datos o datos más ricos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Comparación final: exactitud media de los cuatro componentes, y cada componente por separado\nprint(f\"{'Modelo':<26}{'Media':>7}\" + \"\".join(f\"{c:>12}\" for c in componentes))\nfor nombre, ex in sorted(resultados.items(), key=lambda t: -media(t[1])):\n    print(f\"{nombre:<26}{media(ex) * 100:>6.1f}%\" + \"\".join(f\"{ex[c] * 100:>11.1f}%\" for c in componentes))\n\n# Un ciclo cualquiera: la red da una probabilidad de degradación para cada componente\ni_ent, i_test = rondas[0]\nesc = StandardScaler().fit(X.iloc[i_ent])\nprob = red_c.predict(esc.transform(X.iloc[i_test[:1]]), verbose=0)[0]\nprint()\nprint(\"Un ciclo de la prueba de la primera ronda:\")\nfor k, c in enumerate(componentes):\n    print(f\"   {c:<11} probabilidad de degradado: {prob[k]:>5.1%}   (real: {'degradado' if Y.iloc[i_test[0]][c] else 'sano'})\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "sorted(resultados.items(), key=...)",
+         "Ordena los modelos de mayor a menor exactitud media."
+        ],
+        [
+         "media(ex)",
+         "Promedia la exactitud de los cuatro componentes."
+        ],
+        [
+         "red_c.predict(...)",
+         "Las cuatro probabilidades de un ciclo de la prueba."
+        ],
+        [
+         "max(..., key=...)",
+         "Elige la mejor red escalada para el informe."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10. Los pasos 6 a 9 tardan varios minutos porque entrenan cinco redes cada vez (una por ronda); en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con 4 ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                      Media   enfriador     valvula  bomba_fuga  acumulador\nRegresión logística         87.2%       99.9%       72.1%       99.0%       78.0%\nRandom Forest               86.6%       99.2%       69.9%       99.5%       77.8%\nRed con parada temprana     86.1%       99.9%       71.8%       99.6%       73.1%\nRed escalada                85.7%       99.9%       67.9%       98.0%       76.8%\nRed sin escalar             62.5%       82.1%       58.0%       45.8%       64.0%\nLínea base                  61.4%       66.4%       51.0%       55.4%       72.8%\n\nUn ciclo de la prueba de la primera ronda:\n   enfriador   probabilidad de degradado: 100.0%   (real: degradado)\n   valvula     probabilidad de degradado: 81.2%   (real: degradado)\n   bomba_fuga  probabilidad de degradado: 100.0%   (real: degradado)\n   acumulador  probabilidad de degradado:  0.0%   (real: sano)"
+      },
+      {
+       "t": "img",
+       "archivo": "comparacion.png",
+       "x": "Salida real de scatter(): exactitud media de cada modelo; cada punto es una semilla."
+      },
+      {
+       "t": "img",
+       "archivo": "por-componente.png",
+       "x": "Exactitud por componente: la válvula y el acumulador son los difíciles."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla y el informe",
+       "leer": "Mira el orden de los modelos y recuerda que la logística y el bosque salen iguales en cada ejecución, mientras que las redes cambian.",
+       "dice": "El bosque y la logística quedan por delante o igualados; la red escalada, algo por debajo; la red sin escalar, muy lejos.",
+       "ojo": "Las cifras de las redes cambian entre ejecuciones y versiones de Keras: usa los rangos de «Comprueba tu resultado»."
+      },
+      {
+       "t": "h",
+       "x": "Informe final: lo que calcula tu código"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python (celda «Informe final»)",
+       "x": "n = len(df)\nred = max((\"Red escalada\", \"Red con parada temprana\"), key=lambda k: media(resultados[k]))   # la mejor de las redes escaladas\nr, lg, rf, base = resultados[red], resultados[\"Regresión logística\"], resultados[\"Random Forest\"], resultados[\"Línea base\"]\nsin = resultados[\"Red sin escalar\"]\n\nprint(\"1. QUÉ PUEDE HACER\")\nprint(f\"   - Detectar la degradación del enfriador ({r['enfriador'] * 100:.1f} %) y la fuga de la bomba ({r['bomba_fuga'] * 100:.1f} %) en configuraciones que no ha visto al aprender.\")\nprint(f\"   - Mejorar la línea base de decir siempre lo más frecuente: de {media(base) * 100:.1f} % a {media(r) * 100:.1f} % de exactitud media ({red}).\")\nprint(\"   - Dar con una sola red una probabilidad para cada uno de los cuatro componentes.\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(f\"   - Detectar bien la válvula ({r['valvula'] * 100:.1f} %) ni el acumulador ({r['acumulador'] * 100:.1f} %): la línea base ya acierta el {base['valvula'] * 100:.1f} % y el {base['acumulador'] * 100:.1f} %.\")\nprint(f\"   - Superar con claridad a la regresión logística ({media(lg) * 100:.1f} % de media) ni al Random Forest ({media(rf) * 100:.1f} %): la red dio {media(r) * 100:.1f} %.\")\nprint(f\"   - Funcionar sin escalar los sensores: sin escalar, la exactitud media fue {media(sin) * 100:.1f} % y la fuga de la bomba bajó a {sin['bomba_fuga'] * 100:.1f} %.\")\nprint(\"   - Valer para otro circuito, otros sensores o un banco en servicio: no se ha comprobado.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Los {n} ciclos son de solo {df['config'].nunique()} configuraciones de componentes: los ciclos de una misma configuración se parecen mucho, así que la información real es mucho menor que {n} filas.\")\nprint(\"   - Cada ronda prueba con entre 22 y 38 configuraciones. Con la regresión logística y cinco repartos distintos de las configuraciones, la válvula varió entre el 57,5 y el 72,6 % y el acumulador entre el 74,8 y el 84,4 %: el resultado depende del reparto.\")\nprint(\"   - Cada entrenamiento empieza con pesos al azar: con otra semilla cambian la exactitud y, sobre todo, lo que hace la red sin escalar.\")\nprint(\"   - Es un banco de pruebas con fallos provocados, no un circuito en servicio.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre en la validación cruzada por configuraciones; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Fácil] Repetir con tres semillas distintas → cuánto varía la exactitud media de la red escalada (con 5 ejecuciones de este proyecto, de 84,7 a 86,5 %)\")\nprint(\"   b) [Fácil] Cambiar el reparto al azar y por configuraciones → la válvula sube al 81-82 % al azar frente al 65-70 % por configuraciones, y el acumulador al 90-92 % frente al 72-77 %, medido en la red escalada con 5 ejecuciones\")\nprint(\"   c) [Medio] Probar una red más pequeña o más grande → con 5 ejecuciones, la red de 8 neuronas dio entre 82,6 y 84,0 % y la de (64, 32) entre 86,3 y 88,0 % de media\")\nprint(\"   d) [Medio] Predecir solo la válvula con una red propia → si una red dedicada mejora el 65-74 % (no medido)\")\nprint(\"   e) [Difícil] Usar los valores de cada sensor en el tiempo, no solo su media → si aparece información que la media borra (no medido)\")\nprint(\"   f) [Difícil] Repartir las configuraciones de otra forma con GroupKFold barajado → cuánto cambia el resultado según el reparto (no medido con redes)\")\n"
+      },
+      {
+       "t": "salida",
+       "x": "1. QUÉ PUEDE HACER\n   - Detectar la degradación del enfriador (99.9 %) y la fuga de la bomba (99.6 %) en configuraciones que no ha visto al aprender.\n   - Mejorar la línea base de decir siempre lo más frecuente: de 61.4 % a 86.1 % de exactitud media (Red con parada temprana).\n   - Dar con una sola red una probabilidad para cada uno de los cuatro componentes.\n\n2. QUÉ NO PUEDE HACER\n   - Detectar bien la válvula (71.8 %) ni el acumulador (73.1 %): la línea base ya acierta el 51.0 % y el 72.8 %.\n   - Superar con claridad a la regresión logística (87.2 % de media) ni al Random Forest (86.6 %): la red dio 86.1 %.\n   - Funcionar sin escalar los sensores: sin escalar, la exactitud media fue 62.5 % y la fuga de la bomba bajó a 45.8 %.\n   - Valer para otro circuito, otros sensores o un banco en servicio: no se ha comprobado.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Los 2205 ciclos son de solo 144 configuraciones de componentes: los ciclos de una misma configuración se parecen mucho, así que la información real es mucho menor que 2205 filas.\n   - Cada ronda prueba con entre 22 y 38 configuraciones. Con la regresión logística y cinco repartos distintos de las configuraciones, la válvula varió entre el 57,5 y el 72,6 % y el acumulador entre el 74,8 y el 84,4 %: el resultado depende del reparto.\n   - Cada entrenamiento empieza con pesos al azar: con otra semilla cambian la exactitud y, sobre todo, lo que hace la red sin escalar.\n   - Es un banco de pruebas con fallos provocados, no un circuito en servicio.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre en la validación cruzada por configuraciones; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Fácil] Repetir con tres semillas distintas → cuánto varía la exactitud media de la red escalada (con 5 ejecuciones de este proyecto, de 84,7 a 86,5 %)\n   b) [Fácil] Cambiar el reparto al azar y por configuraciones → la válvula sube al 81-82 % al azar frente al 65-70 % por configuraciones, y el acumulador al 90-92 % frente al 72-77 %, medido en la red escalada con 5 ejecuciones\n   c) [Medio] Probar una red más pequeña o más grande → con 5 ejecuciones, la red de 8 neuronas dio entre 82,6 y 84,0 % y la de (64, 32) entre 86,3 y 88,0 % de media\n   d) [Medio] Predecir solo la válvula con una red propia → si una red dedicada mejora el 65-74 % (no medido)\n   e) [Difícil] Usar los valores de cada sensor en el tiempo, no solo su media → si aparece información que la media borra (no medido)\n   f) [Difícil] Repartir las configuraciones de otra forma con GroupKFold barajado → cuánto cambia el resultado según el reparto (no medido con redes)"
+      },
+      {
+       "t": "leer",
+       "ver": "Los cuatro apartados",
+       "leer": "Lee primero «Qué puede hacer» y «Qué no puede hacer», y después los límites.",
+       "dice": "Todas las cifras salen de tu validación cruzada.",
+       "ojo": "Los ejercicios con cifras están medidos con 5 ejecuciones; los marcados «no medido» solo son una hipótesis."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Línea base",
+         "61,4 %"
+        ],
+        [
+         "Regresión logística / Random Forest",
+         "87,2 % / 86,6 %"
+        ],
+        [
+         "Red escalada",
+         "entre 84,7 y 86,5 % (5 ejecuciones)"
+        ],
+        [
+         "Red con parada temprana",
+         "entre 83,1 y 87,4 %"
+        ],
+        [
+         "Red sin escalar",
+         "entre 62,5 y 77,5 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo acierta más en media en la ejecución de la guía?",
+      "ok": "La regresión logística, con el 87,2 %",
+      "mal": [
+       "La red sin escalar",
+       "La línea base",
+       "Todos igual"
+      ],
+      "exp": "El Random Forest está al 86,6 %."
+     },
+     {
+      "q": "¿Supera la red a los modelos sencillos?",
+      "ok": "No de forma consistente: queda por debajo o a décimas",
+      "mal": [
+       "Sí, siempre",
+       "Solo con softmax",
+       "Solo con 10 épocas"
+      ],
+      "exp": "Una de cinco ejecuciones con parada temprana los supera por décimas."
+     },
+     {
+      "q": "¿Qué componentes detecta bien?",
+      "ok": "El enfriador y la fuga de la bomba",
+      "mal": [
+       "La válvula",
+       "El acumulador",
+       "Todos"
+      ],
+      "exp": "Casi el 99-100 %."
+     },
+     {
+      "q": "¿Qué componentes detecta mal?",
+      "ok": "La válvula y el acumulador",
+      "mal": [
+       "El enfriador",
+       "La bomba",
+       "Ninguno"
+      ],
+      "exp": "Entre el 65 y el 78 %."
+     },
+     {
+      "q": "¿Es la red igual de estable que la logística?",
+      "ok": "No: cambia con la semilla",
+      "mal": [
+       "Sí",
+       "Es más estable",
+       "No entrena"
+      ],
+      "exp": "La logística es determinista."
+     },
+     {
+      "q": "¿Por qué no se puede decir que las redes no sirven?",
+      "ok": "Porque solo se ha probado con las medias de los sensores y 144 configuraciones",
+      "mal": [
+       "Porque Keras falla",
+       "Porque faltan épocas",
+       "Porque hay demasiados datos"
+      ],
+      "exp": "Con más datos o con la señal completa podría cambiar."
+     },
+     {
+      "q": "¿Qué límite tiene el banco?",
+      "ok": "Son fallos provocados, no un circuito en servicio",
+      "mal": [
+       "Es demasiado grande",
+       "No tiene sensores",
+       "No hay estados"
+      ],
+      "exp": "No se ha comprobado en servicio."
+     },
+     {
+      "q": "¿Qué efecto tiene repartir los ciclos al azar?",
+      "ok": "Infla la exactitud de la válvula y del acumulador",
+      "mal": [
+       "Nada",
+       "La baja",
+       "La hace más estable"
+      ],
+      "exp": "Entre 11 y 20 puntos."
+     },
+     {
+      "q": "¿Qué se comunica como resultado?",
+      "ok": "Un rango con varias semillas, no una cifra",
+      "mal": [
+       "La mejor ejecución",
+       "La de entrenamiento",
+       "La de la validación"
+      ],
+      "exp": "Una sola ejecución engaña."
+     },
+     {
+      "q": "¿Qué lección deja el proyecto?",
+      "ok": "Compara siempre una red con modelos sencillos y reparte los datos sin trampa",
+      "mal": [
+       "Las redes ganan siempre",
+       "Escalar no sirve",
+       "La logística siempre pierde"
+      ],
+      "exp": "Tres modelos de partida con el mismo reparto."
+     }
+    ]
+   }
+  }
  }
 }

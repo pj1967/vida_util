@@ -185,3 +185,5 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 ### Redes neuronales: avance (16-12-2026)
 - Hecho: mlp-potencia-central (básico), mlp-digitos (básico; datos de scikit-learn, 6 semillas, SVM y vecinos como referencias; la red no los supera).
 - Siguiente: mlp-circuito-hidraulico (básico), LSTM de vida útil, autoencoder, series de Jena (descarga de Kaggle por Pedro), CNN de espectrogramas, CNN de acero (NEU-CLS, descarga por Pedro), CNN de plantas o incendios (a elegir).
+
+- 16-12-2026: mlp-circuito-hidraulico terminado (validación cruzada por configuraciones, 5 ejecuciones; la red no supera de forma consistente a logística/bosque; la ficha de la UCI nº 447 no indica licencia). Pendiente: Colab pasos 5-10.

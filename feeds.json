@@ -5213,43 +5213,224 @@
   },
   {
    "id": "mlp-circuito-hidraulico",
-   "titulo": "Red neuronal para el estado hidráulico",
-   "estado": "idea",
+   "titulo": "Una red neuronal para el estado de un circuito hidráulico",
+   "estado": "proximo",
    "area": "mantenimiento",
-   "tipo": "Clasificación",
-   "tecnica": "Perceptrón multicapa (MLP)",
-   "descripcion": "Clasificar el estado de los componentes hidráulicos con una red y compararla con los árboles.",
+   "tipo": "Clasificación multietiqueta",
+   "tecnica": "Perceptrón multicapa (MLP) con Keras",
+   "descripcion": "Entrenar una red con Keras que, a partir de 17 sensores, da la probabilidad de que cada uno de cuatro componentes (enfriador, válvula, bomba y acumulador) esté degradado; medirla con validación cruzada por configuraciones, ver por qué escalar es aquí imprescindible, comprobar la trampa del reparto al azar y compararla con una regresión logística y un Random Forest.",
    "dataset": {
-    "nombre": "Condition monitoring of hydraulic systems (UCI)",
+    "nombre": "Condition monitoring of hydraulic systems (UCI nº 447), Helwig, Pignanelli y Schütze (2015)",
     "url": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
     "verificado": true
    },
-   "objetivo": "Aplicar una red a datos de sensores y comparar con modelos clásicos.",
-   "datos": "Los mismos del banco hidráulico.",
+   "objetivo": "Construir una red de clasificación con cuatro salidas, entender sigmoide y entropía cruzada binaria, medir el efecto de escalar y del reparto de los datos, y comprobar con números si una red mejora a modelos sencillos.",
+   "datos": "2.205 ciclos de un banco de pruebas hidráulico, cada uno resumido en la media de 17 sensores, con el estado de cuatro componentes y 144 configuraciones distintas de esos estados. Validación cruzada de 5 rondas repartiendo configuraciones enteras (GroupKFold). La ficha de la UCI no indica licencia.",
    "herramientas": [
     "Python",
-    "PyTorch o TensorFlow"
+    "scikit-learn",
+    "Keras"
    ],
-   "metrica": "Exactitud y matriz de confusión.",
-   "esquema": [
-    "Preparar y escalar sensores.",
-    "Definir la red.",
-    "Entrenar con validación.",
-    "Comparar con los árboles.",
-    "Anotar límites."
-   ],
-   "resultados": "Pendiente.",
-   "limitaciones": "Banco de pruebas, no un circuito en servicio.",
-   "codigo": "",
-   "entrega": {},
+   "metrica": "Exactitud por componente y media de los cuatro, con falsas alarmas y casos no detectados, comparadas con la línea base, una regresión logística y un Random Forest.",
+   "esquema": null,
+   "resultados": "Medido con validación cruzada por configuraciones y 5 ejecuciones: la red con los sensores escalados da una exactitud media de los cuatro componentes de entre el 84,7 y el 86,5 %; con parada temprana, entre el 83,1 y el 87,4 %; sin escalar, entre el 62,5 y el 77,5 %. La línea base da el 61,4 %, la regresión logística el 87,2 % y el Random Forest el 86,6 % (con scikit-learn 1.6.1). Enfriador y fuga de la bomba se detectan casi siempre (98-100 % con la red escalada); la válvula (65-74 %) y el acumulador (67-78 %) son los difíciles. Repartir los ciclos al azar en vez de por configuraciones infla la válvula hasta el 81-82 % y el acumulador hasta el 90-92 %.",
+   "limitaciones": "Banco de pruebas con fallos provocados, no un circuito en servicio. 2.205 ciclos pero solo 144 configuraciones: los ciclos de una misma configuración se parecen mucho. Cada ronda prueba con entre 22 y 38 configuraciones y repartirlas de otra forma cambia los resultados (con la regresión logística y cinco repartos, la válvula varió entre 57,5 y 72,6 %). Las cifras de las redes cambian con la semilla y la versión de Keras. Solo se usan las medias de cada sensor, no la señal completa.",
+   "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
+   "entrega": {
+    "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb"
+   },
    "noticias_palabras": [
     "hydraulic",
     "hidráulic"
    ],
    "bloque": "redes",
    "nivel": "basico",
-   "tiempo": "1 h 15 min",
-   "dificultad": 3
+   "tiempo": "2 h",
+   "dificultad": 3,
+   "registros": "2.205 ciclos reales · UCI",
+   "flujo": {
+    "entrada": [
+     "📟",
+     "17 sensores",
+     "medias de un ciclo"
+    ],
+    "modelo": [
+     "🧠",
+     "Red 17-32-16-4",
+     "capas Dense con ReLU y salidas sigmoide"
+    ],
+    "salida": [
+     "🛠️",
+     "4 componentes",
+     "probabilidad de estar degradado"
+    ]
+   },
+   "conclusion": "En este banco, una red bien preparada (sensores escalados, validación por configuraciones) detecta casi siempre el enfriador y la fuga de la bomba, pero no mejora de forma consistente a una regresión logística ni a un Random Forest, y es mucho más variable entre ejecuciones. Escalar es imprescindible (sin escalar la red puede quedar por debajo de la línea base) y repartir los ciclos al azar da notas infladas. La lección es doble: comparar siempre con modelos sencillos y repartir los datos sin trampa.",
+   "graficos_texto": [
+    [
+     "1 · Escalas de los sensores",
+     "Valor típico de cada uno de los 17 sensores en escala logarítmica: la media mayor es unas 4.000 veces la menor."
+    ],
+    [
+     "2 · Curva de aprendizaje",
+     "Error de ajuste y de validación por época en la primera ronda; la separación mide el sobreajuste."
+    ],
+    [
+     "3 · Comparación de modelos",
+     "Exactitud media de cada modelo; cada punto es una semilla."
+    ],
+    [
+     "4 · Por componente",
+     "Exactitud de cada componente: la válvula y el acumulador son los difíciles."
+    ],
+    [
+     "5 · Al azar frente a por configuraciones",
+     "La misma red con dos formas de repartir los ciclos: el reparto al azar infla la nota."
+    ]
+   ],
+   "pasos": [
+    {
+     "titulo": "Una red, cuatro componentes: de una salida a cuatro",
+     "que": "Entender cómo cambia una red con cuatro salidas y por qué el reparto importa.",
+     "como": "Explicación sin código: sigmoide, entropía cruzada binaria y configuraciones.",
+     "porque": "Evita ver la red como magia y evita notas infladas.",
+     "para": "Llegar al código sabiendo qué se mide."
+    },
+    {
+     "titulo": "Cargar el banco y crear los cuatro objetivos",
+     "que": "Cargar los ciclos y convertir cada estado en sano o degradado.",
+     "como": "pd.read_csv, comparaciones y groupby().ngroup().",
+     "porque": "La red necesita 0 o 1 y las configuraciones se reparten enteras.",
+     "para": "Partir de datos fiables."
+    },
+    {
+     "titulo": "Explorar: cada sensor vive en una escala distinta",
+     "que": "Ver los valores típicos de los 17 sensores.",
+     "como": "Media y desviación, y un gráfico logarítmico.",
+     "porque": "Una red aprende mal con escalas muy distintas.",
+     "para": "Saber si habrá que escalar."
+    },
+    {
+     "titulo": "Separar por configuraciones: validación cruzada",
+     "que": "Repartir configuraciones enteras en cinco rondas.",
+     "como": "GroupKFold con la columna config y un assert.",
+     "porque": "Un solo reparto da resultados muy inestables y el azar infla la nota.",
+     "para": "Medir con 2.205 predicciones honestas."
+    },
+    {
+     "titulo": "Puntos de partida: la línea base, la logística y el bosque",
+     "que": "Fijar con qué se compara la red.",
+     "como": "Tres modelos con el mismo reparto.",
+     "porque": "Una red solo se justifica si mejora algo más sencillo.",
+     "para": "Tener una vara de medir."
+    },
+    {
+     "titulo": "Primera red: 17 sensores sin escalar",
+     "que": "Construir y entrenar la primera red.",
+     "como": "keras.Sequential con Dense, Adam y entropía cruzada binaria.",
+     "porque": "Tener una base para medir el efecto de escalar.",
+     "para": "Comprobar cuánto cuesta no escalar."
+    },
+    {
+     "titulo": "Escalar los sensores: aquí sí importa",
+     "que": "Repetir la red con los sensores escalados.",
+     "como": "StandardScaler ajustado solo con el entrenamiento de cada ronda.",
+     "porque": "Las escalas difieren unas 4.000 veces.",
+     "para": "Medir el efecto del escalado."
+    },
+    {
+     "titulo": "La curva de aprendizaje y la parada temprana",
+     "que": "Vigilar el aprendizaje y medir el sobreajuste.",
+     "como": "Validación por configuraciones y EarlyStopping.",
+     "porque": "Una red puede memorizar el entrenamiento.",
+     "para": "Decidir cuándo parar."
+    },
+    {
+     "titulo": "Tamaño de la red y la trampa del reparto al azar",
+     "que": "Comparar tamaños y repartos.",
+     "como": "Un bucle sobre arquitecturas y KFold con mezcla.",
+     "porque": "Un reparto equivocado engaña más que cualquier red.",
+     "para": "Ver con números por qué se reparte por configuraciones."
+    },
+    {
+     "titulo": "Conclusiones: qué puede hacer, qué no y cómo mejorarlo",
+     "que": "Comparar todos los modelos y escribir el informe.",
+     "como": "Tabla ordenada y un informe con las cifras de la validación.",
+     "porque": "Un resultado solo se entiende comparado y con sus límites.",
+     "para": "Saber cuándo usar una red y cuándo un modelo sencillo."
+    }
+   ],
+   "metodo": "Perceptrón multicapa con Keras (17 entradas, capas ocultas de 32 y 16 neuronas con ReLU y 4 salidas sigmoide, Adam, entropía cruzada binaria) evaluado con validación cruzada de 5 rondas por configuraciones; comparado con la línea base, una regresión logística y un Random Forest por componente.",
+   "validacion": {
+    "revisado": "2026-12-16",
+    "puntos": [
+     {
+      "k": "problema",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "datos",
+      "e": "parcial",
+      "n": "La ficha de la UCI no indica licencia; se cita a los autores y la licencia queda sin verificar."
+     },
+     {
+      "k": "preparacion",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "metodo",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "referencia",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "separacion",
+      "e": "cumple",
+      "n": "Configuraciones enteras en cada ronda; la validación de la parada temprana también por configuraciones."
+     },
+     {
+      "k": "fugas",
+      "e": "parcial",
+      "n": "El escalador se ajusta solo con el entrenamiento de cada ronda; los ciclos de una misma configuración nunca se reparten entre entrenamiento y prueba, pero configuraciones parecidas sí pueden estar en lados distintos."
+     },
+     {
+      "k": "metricas",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "comparacion",
+      "e": "cumple",
+      "n": "Línea base, logística y Random Forest con el mismo reparto; la red no los supera."
+     },
+     {
+      "k": "interpretacion",
+      "e": "parcial",
+      "n": "Una red no se interpreta como una recta; se muestran las curvas, los errores por componente y la comparación."
+     },
+     {
+      "k": "limitaciones",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "reproducibilidad",
+      "e": "parcial",
+      "n": "Se fija la semilla y se miden 5 ejecuciones (una con scikit-learn 1.6.1 y numpy 2.4.6, y cuatro con scikit-learn 1.9.1); las cifras de las redes cambian con la semilla, el entorno y la versión de Keras, y las de la logística y el bosque con la versión de scikit-learn (se dan las de 1.6.1). No se ha confirmado todavía en Colab."
+     },
+     {
+      "k": "aplicacion",
+      "e": "parcial",
+      "n": "Banco de pruebas con fallos provocados; no se ha probado en servicio."
+     }
+    ]
+   }
   },
   {
    "id": "lstm-vida-util",

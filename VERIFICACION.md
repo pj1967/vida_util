@@ -98,3 +98,10 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - Dentro de los rangos de las 6 semillas: sin escalar 96,4 %, entre 0 y 1 97,5 %, estandarizada 97,5 %, parada temprana 97,8 %, validación 95,4 %, ruido: dígito 2 con 100 % de confianza.
 - Fuera de rango por una época: la parada llegó a la época 139 (mejor 129); el rango medido era 140 a 200. La guía pasa a «entre 139 y 200 (7 ejecuciones)».
 - Los cuatro tamaños dieron 97,8 % en Colab, lo que refuerza que no se distinguen entre sí.
+
+## mlp-circuito-hidraulico (16-12-2026)
+- Redes: Keras 3.16 / TensorFlow 2.22 (CPU) en el entorno equivalente a Colab (scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3). Semilla 0 = salida de la guía; semillas 0-3 medidas en un entorno con scikit-learn 1.9.1 (solo cambia el resultado de los modelos de scikit-learn, no el escalador ni GroupKFold): rangos de las redes de esas 4 ejecuciones.
+- Hallazgo: las cifras de la logística y del Random Forest dependen de la versión de scikit-learn (RF válvula 73,5 % con 1.9.1 y 69,9 % con 1.6.1). Las cifras de la guía son las de 1.6.1.
+- Hallazgo: un único reparto de 29 configuraciones de prueba daba resultados muy inestables (válvula 37-82 %); por eso se usa validación cruzada por configuraciones. Con cinco repartos distintos de las configuraciones, la logística da válvula 57,5-72,6 % y acumulador 74,8-84,4 %.
+- La ficha de la UCI nº 447 no indica licencia (consultado el 16-12-2026 en la API de la UCI): se cita a los autores y la licencia queda como no verificada.
+- Pendiente: confirmación en Colab (pasos 5-10).
