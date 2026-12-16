@@ -81111,7 +81111,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Aquí la parada temprana casi no actúa",
-       "x": "El error de validación baja deprisa al principio y después casi se estanca, pero no llega a subir; solo baja muy despacio. Con paciencia 10, en 6 ejecuciones se pararon entre las épocas 140 y 200, y en 3 de ellas se llegó al tope de 200. Aun así, la red alcanza el 100 % en entrenamiento y entre 94,9 y 96,8 % en validación: hay sobreajuste, aunque la validación no empeore."
+       "x": "El error de validación baja deprisa al principio y después casi se estanca, pero no llega a subir; solo baja muy despacio. Con paciencia 10, en 7 ejecuciones (6 en el entorno de pruebas y 1 en Colab) se pararon entre las épocas 139 y 200, y en 3 de ellas se llegó al tope de 200. Aun así, la red alcanza el 100 % en entrenamiento y entre 94,9 y 96,8 % en validación (7 ejecuciones): hay sobreajuste, aunque la validación no empeore."
       },
       {
        "t": "etq",
@@ -81215,7 +81215,7 @@
        "items": [
         [
          "Épocas entrenadas",
-         "entre 140 y 200 (6 ejecuciones)"
+         "entre 139 y 200 (7 ejecuciones)"
         ],
         [
          "Exactitud en entrenamiento",
@@ -81310,7 +81310,7 @@
      },
      {
       "q": "¿Actúa mucho la parada temprana en este proyecto?",
-      "ok": "Poco: en 3 de 6 ejecuciones se llegó al tope de 200 épocas",
+      "ok": "Poco: en 3 de 7 ejecuciones se llegó al tope de 200 épocas",
       "mal": [
        "Siempre antes de la época 30",
        "Nunca se entrena",

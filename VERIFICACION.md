@@ -92,3 +92,9 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - Ejercicios medidos con 3 semillas: 20 épocas fijas (95,3 a 96,7 %) frente a parada temprana (97,5 a 98,1 %); Dropout 0,3 (entrenamiento 98,9 %, prueba 97,5 a 98,3 %). Sin medir: otro k o C, ruido en el entrenamiento, conjunto completo por personas.
 - Límite sin medir: el reparto al azar puede poner a la misma persona en entrenamiento y en prueba; el conjunto no trae identificador de persona.
 - Colab: por ejecutar. Pedir a Pedro las salidas de los pasos 5 a 10.
+
+### 16-12-2026 · mlp-digitos: confirmado en Colab por Pedro (pasos 5 a 10)
+- Idéntico: los cinco modelos de scikit-learn (10,0 / 95,8 / 96,7 / 98,6 / 99,2 %), los 4.810 parámetros, las exactitudes por tamaño en el orden de magnitud esperado y 8 fallos de 360.
+- Dentro de los rangos de las 6 semillas: sin escalar 96,4 %, entre 0 y 1 97,5 %, estandarizada 97,5 %, parada temprana 97,8 %, validación 95,4 %, ruido: dígito 2 con 100 % de confianza.
+- Fuera de rango por una época: la parada llegó a la época 139 (mejor 129); el rango medido era 140 a 200. La guía pasa a «entre 139 y 200 (7 ejecuciones)».
+- Los cuatro tamaños dieron 97,8 % en Colab, lo que refuerza que no se distinguen entre sí.
