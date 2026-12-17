@@ -113,3 +113,8 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - Descubierto durante la revisión: el intervalo por bootstrap calculado solo con la semilla 0 (la mejor de las cinco) favorecía a la LSTM; se calcula con cada semilla.
 - La ficha de la NASA (catalog.data.gov, consultada el 17-12-2026) no indica licencia; pide citar a Saxena, Goebel, Simon y Eklund (2008).
 - Pendiente: confirmación en Colab (pasos 6-10).
+
+### lstm-vida-util — confirmación en Colab (17-12-2026)
+- Confirmados con la salida de Colab: paso 6 (tabla de bosques: 41,94 / 20,58 / 19,97 / 16,54, idéntica), paso 7, paso 8 y paso 10. Paso 9 (tabla por semillas): pendiente de pegar.
+- Diferencias frente a mis pruebas (red dependiente de semilla y entorno) y ya reflejadas en la guía como rangos: épocas 18–28 (Colab 28), mejor época 10–20 (Colab 20), error de validación mínimo 148–179 (Colab 178,8), RMSE sin parar 15,54–17,95 (Colab 17,16), motores con predicción tarde 57–67 % (Colab 57 %), RMSE LSTM semilla 0: 13,47 mío / 13,69 Colab.
+- Intervalo frente al bosque de 30 ciclos: la LSTM queda fuera del ruido en 1 de 5 semillas (mis pruebas) y en 2 de 5 (Colab); la red sin memoria, en 3 de 5 en ambos. Frente al bosque de 10: 6,3 (2,2–10,2) en Colab y 6,5 (3,3–9,9) mío.
