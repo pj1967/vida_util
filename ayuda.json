@@ -84729,5 +84729,2765 @@
     ]
    }
   }
+ },
+ "lstm-vida-util": {
+  "1": {
+   "titulo": "De las ventanas a mano a una red que lee secuencias",
+   "fuente": "Repaso de la vida útil · sin código en este paso",
+   "intro": "Antes de programar, entiende qué hace una red recurrente que no hiciera ya el Random Forest con ventanas del proyecto de vida útil, y qué NO podemos prometer de ella.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. Lo que ya sabemos"
+    },
+    {
+     "t": "p",
+     "x": "En el proyecto de vida útil de un motor, cada fila del Random Forest era una foto de un ciclo, con unas columnas añadidas a mano: la media de cada sensor en los últimos 10 ciclos y cuánto había cambiado. Esas columnas son la «memoria» del modelo, y las diseñó una persona."
+    },
+    {
+     "t": "sec",
+     "x": "2. Una secuencia en vez de una fila"
+    },
+    {
+     "t": "p",
+     "x": "Una red recurrente recibe la ventana entera, por ejemplo las lecturas de 15 sensores en los últimos 30 ciclos: una tabla de 30 × 15 números. Una LSTM la lee ciclo a ciclo y va actualizando una pequeña memoria interna (aquí, 32 números) que decide qué recordar y qué olvidar de lo que ha visto. Al terminar, esa memoria resume los 30 ciclos y una capa final da la vida restante."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🧠 LSTM",
+       "x": "Lee la secuencia en orden y mantiene una memoria de 32 números. Tiene unos 6.700 pesos que aprender."
+      },
+      {
+       "t": "🪟 Ventana de 30 ciclos",
+       "x": "Cada ejemplo es la historia reciente del motor: las lecturas de sus últimos 30 ciclos."
+      },
+      {
+       "t": "🎯 Una salida",
+       "x": "La RUL: cuántos ciclos le quedan. Como en la central, la última capa no lleva activación."
+      },
+      {
+       "t": "📉 Error cuadrático medio",
+       "x": "La pérdida de la regresión, como en el proyecto de la potencia de la central."
+      }
+     ]
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Idea",
+      "Random Forest con ventanas",
+      "LSTM"
+     ],
+     "filas": [
+      [
+       "Qué ve el modelo",
+       "Una fila con la lectura actual, la media y la tendencia de 10 ciclos",
+       "Las lecturas de los últimos 30 ciclos, una detrás de otra"
+      ],
+      [
+       "Quién decide qué recordar",
+       "La persona, al crear las columnas",
+       "La red, al entrenar"
+      ],
+      [
+       "Parámetros",
+       "Árboles (no se cuentan como pesos)",
+       "6.689 pesos"
+      ],
+      [
+       "Reparto de los datos",
+       "Por motores",
+       "Por motores, también para validar"
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "3. Qué no se puede prometer"
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Que la memoria ayude es una hipótesis, no un hecho",
+     "x": "Una red sin memoria que reciba esos mismos 30 ciclos aplanados en una fila larga también puede aprender. Si da un resultado parecido, la ventaja no viene de que la LSTM sea recurrente sino de mirar 30 ciclos. En el paso 9 lo medimos."
+    },
+    {
+     "t": "etq",
+     "k": "regla",
+     "titulo": "Por qué se reparten motores enteros",
+     "x": "Dos ventanas consecutivas del mismo motor comparten 29 de sus 30 ciclos: son casi idénticas. Si unas fueran a entrenamiento y otras a prueba, la red vería en el entrenamiento casi lo mismo que le preguntamos. Por eso un motor va entero a un lado: ajuste, validación o prueba."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Explicación sencilla",
+     "x": "Es la diferencia entre leer una frase palabra a palabra, recordando lo anterior, y leer una lista de palabras sueltas con la posición de cada una. La LSTM hace lo primero; el control sin memoria, lo segundo."
+    }
+   ],
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propios esquemas de una ventana…",
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué recibe la LSTM de este proyecto en cada ejemplo?",
+      "ok": "Las lecturas de 15 sensores en los últimos 30 ciclos",
+      "mal": [
+       "Solo la lectura del ciclo actual",
+       "La media de todos los motores",
+       "Una imagen"
+      ],
+      "exp": "Una tabla de 30 × 15 números."
+     },
+     {
+      "q": "¿Qué es la RUL?",
+      "ok": "Los ciclos de vida que le quedan al motor",
+      "mal": [
+       "Un sensor",
+       "El número de motores",
+       "El error del modelo"
+      ],
+      "exp": "Remaining Useful Life."
+     },
+     {
+      "q": "¿Qué hace la memoria de la LSTM?",
+      "ok": "Resume lo visto en los ciclos anteriores",
+      "mal": [
+       "Escala los datos",
+       "Borra los sensores constantes",
+       "Reparte los motores"
+      ],
+      "exp": "Son 32 números que se actualizan ciclo a ciclo."
+     },
+     {
+      "q": "¿Quién decide qué recordar en el Random Forest con ventanas?",
+      "ok": "La persona que crea las columnas",
+      "mal": [
+       "El bosque",
+       "La LSTM",
+       "El escalador"
+      ],
+      "exp": "La media y la tendencia de 10 ciclos las diseñamos nosotros."
+     },
+     {
+      "q": "¿Quién decide qué recordar en la LSTM?",
+      "ok": "La propia red, al entrenar",
+      "mal": [
+       "La persona",
+       "El tope de 125",
+       "El validador"
+      ],
+      "exp": "Los pesos se aprenden."
+     },
+     {
+      "q": "¿Por qué se reparten motores enteros?",
+      "ok": "Porque ventanas consecutivas de un motor son casi idénticas",
+      "mal": [
+       "Porque hay pocos motores",
+       "Porque Keras lo exige",
+       "Para ir más rápido"
+      ],
+      "exp": "Comparten 29 de sus 30 ciclos."
+     },
+     {
+      "q": "¿Qué pasaría si se repartieran las ventanas al azar?",
+      "ok": "La prueba parecería más fácil de lo que es",
+      "mal": [
+       "Nada",
+       "La red no entrenaría",
+       "Habría menos datos"
+      ],
+      "exp": "El entrenamiento «se chivaría» de la prueba."
+     },
+     {
+      "q": "¿Qué pérdida se usa?",
+      "ok": "El error cuadrático medio",
+      "mal": [
+       "La entropía cruzada",
+       "La exactitud",
+       "El R²"
+      ],
+      "exp": "Es regresión."
+     },
+     {
+      "q": "¿Es seguro que la memoria de la LSTM es lo que mejora el resultado?",
+      "ok": "No: hay que compararla con una red sin memoria",
+      "mal": [
+       "Sí, siempre",
+       "Solo con más épocas",
+       "Solo con GPU"
+      ],
+      "exp": "Lo medimos en el paso 9."
+     },
+     {
+      "q": "¿Cuántos ciclos mira la ventana de este proyecto?",
+      "ok": "30",
+      "mal": [
+       "1",
+       "10",
+       "300"
+      ],
+      "exp": "Y se prueba también con 10 y 20."
+     }
+    ]
+   }
+  },
+  "2": {
+   "titulo": "Cargar los motores y comprobar que tienen sentido",
+   "fuente": "Cuaderno de Colab · Vida restante de un motor turbofán (NASA C-MAPSS, FD001, datos simulados)",
+   "intro": "Cargamos los motores de entrenamiento y de prueba y comprobamos que los ficheros son los esperados antes de gastar tiempo en entrenar.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cargar las lecturas de 100 motores de entrenamiento y 100 de prueba, y la RUL real de los de prueba."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv con separador de espacios, nombres de columna puestos a mano y unos assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los ficheros de la NASA no traen cabecera. Un modelo aprende igual con datos mal leídos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de datos fiables y saber cómo se leyeron."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Fichero",
+        "Contenido",
+        "Motores"
+       ],
+       "filas": [
+        [
+         "train_FD001",
+         "Vida completa hasta el fallo (20.631 filas)",
+         "100"
+        ],
+        [
+         "test_FD001",
+         "Vida cortada antes del fallo (13.096 filas)",
+         "100"
+        ],
+        [
+         "RUL_FD001",
+         "La vida que de verdad les quedaba a los 100 de prueba",
+         "100"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "De dónde vienen los datos",
+       "x": "Son los del conjunto C-MAPSS de la NASA, subconjunto FD001 (A. Saxena, K. Goebel, D. Simon y N. Eklund, 2008). Son datos simulados con un modelo de motor turbofán, no de motores reales. La ficha de la NASA pide citar a los autores y no indica una licencia."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una sola condición de operación",
+       "x": "FD001 tiene una condición de operación y un tipo de fallo. Los otros tres subconjuntos mezclan seis condiciones y dos fallos y son más difíciles; este proyecto no los usa."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "BASE = \"https://raw.githubusercontent.com/pj1967/vida_util/main/motor-nasa-\"\ncolumnas = [\"motor\", \"ciclo\", \"ajuste1\", \"ajuste2\", \"ajuste3\"] + [f\"s{i}\" for i in range(1, 22)]\n\n# Los ficheros no traen cabecera y separan con espacios: se la ponemos nosotros\ntrain = pd.read_csv(BASE + \"train_FD001.txt\", sep=r\"\\s+\", header=None, names=columnas)\ntest = pd.read_csv(BASE + \"test_FD001.txt\", sep=r\"\\s+\", header=None, names=columnas)\nrul_test = pd.read_csv(BASE + \"RUL_FD001.txt\", header=None, names=[\"rul\"])[\"rul\"]   # vida restante real de cada motor de prueba\n\n# Comprobaciones: si algo está mal, el programa se detiene aquí\nassert train[\"motor\"].nunique() == 100 and test[\"motor\"].nunique() == 100, \"Deberían ser 100 motores en cada fichero\"\nassert len(rul_test) == 100, \"Debería haber una RUL real por cada motor de prueba\"\nassert not train.isna().any().any() and not test.isna().any().any(), \"Hay valores vacíos\"\nassert (train.groupby(\"motor\")[\"ciclo\"].apply(lambda c: (c.diff().dropna() == 1).all())).all(), \"Hay ciclos saltados\"\n\nprint(\"Entrenamiento:\", train.shape, \" motores:\", train[\"motor\"].nunique())\nprint(\"Prueba:       \", test.shape, \" motores:\", test[\"motor\"].nunique())\nprint(\"RUL real de los motores de prueba:\", len(rul_test), \"valores\")\nprint(\"Comprobaciones superadas\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "sep=r\"\\s+\", header=None",
+         "Los ficheros separan con espacios y no traen cabecera."
+        ],
+        [
+         "names=columnas",
+         "Ponemos nosotros el nombre de cada columna."
+        ],
+        [
+         "assert nunique() == 100",
+         "Detiene el programa si no hay 100 motores."
+        ],
+        [
+         "isna().any()",
+         "Comprueba que no hay valores vacíos."
+        ],
+        [
+         "c.diff() == 1",
+         "Comprueba que cada motor tiene todos sus ciclos seguidos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2. Los pasos 6 a 9 tardan varios minutos porque entrenan varias redes; en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con varias ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Entrenamiento: (20631, 26)  motores: 100\nPrueba:        (13096, 26)  motores: 100\nRUL real de los motores de prueba: 100 valores\nComprobaciones superadas"
+      },
+      {
+       "t": "leer",
+       "ver": "Las cuatro líneas de texto",
+       "leer": "Comprueba que hay 100 motores en cada fichero, que las formas son las esperadas y que las comprobaciones se superan.",
+       "dice": "Los datos están completos y los ciclos de cada motor son consecutivos.",
+       "ojo": "Que los datos estén bien leídos no dice nada de si son realistas: son simulados."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Entrenamiento",
+         "(20631, 26), 100 motores"
+        ],
+        [
+         "Prueba",
+         "(13096, 26), 100 motores"
+        ],
+        [
+         "RUL real de prueba",
+         "100 valores"
+        ],
+        [
+         "Comprobaciones",
+         "superadas"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos motores hay en el entrenamiento?",
+      "ok": "100",
+      "mal": [
+       "20.631",
+       "26",
+       "13.096"
+      ],
+      "exp": "20.631 son las filas, no los motores."
+     },
+     {
+      "q": "¿Cuántos motores hay en la prueba?",
+      "ok": "100",
+      "mal": [
+       "13.096",
+       "26",
+       "1"
+      ],
+      "exp": "Cada uno cortado antes del fallo."
+     },
+     {
+      "q": "¿Qué es la RUL de prueba?",
+      "ok": "La vida que de verdad les quedaba a los motores de prueba",
+      "mal": [
+       "Un sensor",
+       "La vida del entrenamiento",
+       "Una predicción"
+      ],
+      "exp": "Está en un fichero aparte."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si la condición no se cumple",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Escala"
+      ],
+      "exp": "Atrapa datos mal formados."
+     },
+     {
+      "q": "¿Por qué se ponen los nombres de columna a mano?",
+      "ok": "Porque los ficheros no traen cabecera",
+      "mal": [
+       "Por estética",
+       "Para escalar",
+       "Porque Keras lo exige"
+      ],
+      "exp": "names=columnas."
+     },
+     {
+      "q": "¿De dónde vienen los datos?",
+      "ok": "De un simulador de motor turbofán de la NASA",
+      "mal": [
+       "De motores reales",
+       "De un móvil",
+       "De Kaggle"
+      ],
+      "exp": "C-MAPSS, FD001."
+     },
+     {
+      "q": "¿Son datos de motores reales?",
+      "ok": "No, son simulados",
+      "mal": [
+       "Sí",
+       "Solo los de prueba",
+       "Solo los de entrenamiento"
+      ],
+      "exp": "Es un límite del proyecto."
+     },
+     {
+      "q": "¿Qué indica la ficha de la NASA sobre la licencia?",
+      "ok": "No indica ninguna; pide citar a los autores",
+      "mal": [
+       "CC BY 4.0",
+       "Dominio público",
+       "Solo uso comercial"
+      ],
+      "exp": "Se cita y se deja la licencia sin verificar."
+     },
+     {
+      "q": "¿Qué comprueba c.diff() == 1?",
+      "ok": "Que no faltan ciclos en ningún motor",
+      "mal": [
+       "Que hay 100 motores",
+       "Que no hay vacíos",
+       "Que los sensores están escalados"
+      ],
+      "exp": "Cada ciclo es el siguiente al anterior."
+     },
+     {
+      "q": "¿Cuántas condiciones de operación tiene FD001?",
+      "ok": "Una",
+      "mal": [
+       "Seis",
+       "Tres",
+       "Diez"
+      ],
+      "exp": "Los otros subconjuntos mezclan seis."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: la vida de los motores y los sensores",
+   "fuente": "Cuaderno de Colab · Vida restante de un motor turbofán (NASA C-MAPSS, FD001, datos simulados)",
+   "intro": "Antes de modelar miramos cuánto viven los motores, cuántos ciclos vemos de los de prueba y qué sensores cambian con la edad. Un dato de aquí condiciona el tamaño de la ventana.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular la vida de los motores, los ciclos observados en la prueba, los sensores que no cambian y dibujar un sensor."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "groupby(\"motor\") y max(), std() para los constantes y un gráfico de líneas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La ventana no puede ser más larga que lo que vemos del motor más corto de la prueba."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Elegir una ventana posible y quitar sensores sin información."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué limita la ventana",
+       "x": "El motor de prueba con menos ciclos observados tiene 31. Una ventana de 30 ciclos cabe en todos; una de 40 dejaría fuera ese motor. Por eso la ventana es de 30."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Seis sensores no dicen nada",
+       "x": "Seis de los 21 sensores no cambian nunca en estos datos (s1, s5, s10, s16, s18 y s19). Si los dejamos, solo añaden ruido y columnas."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es mirar la ficha de cada motor antes de comparar: cuánto vivieron y cuánto sabemos de los que aún están vivos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "vida = train.groupby(\"motor\")[\"ciclo\"].max()\nprint(f\"Vida de los motores de entrenamiento: mínimo {vida.min()}, media {vida.mean():.0f}, máximo {vida.max()} ciclos\")\nciclos_prueba = test.groupby(\"motor\")[\"ciclo\"].max()\nprint(f\"Ciclos observados de cada motor de prueba: mínimo {ciclos_prueba.min()}, media {ciclos_prueba.mean():.0f}, máximo {ciclos_prueba.max()}\")\n\nsensores = [f\"s{i}\" for i in range(1, 22)]\nconstantes = train[sensores].std()[lambda d: d < 1e-6].index.tolist()\nprint(\"Sensores que no cambian nunca:\", constantes)\n\nplt.figure(figsize=(8, 4))\nfor motor in (1, 2, 3, 4, 5):\n    g = train[train[\"motor\"] == motor]\n    plt.plot(g[\"ciclo\"], g[\"s11\"], lw=1, label=f\"motor {motor}\")\nplt.xlabel(\"Ciclo\"); plt.ylabel(\"Sensor s11\"); plt.title(\"Un sensor a lo largo de la vida de cinco motores\")\nplt.legend(); plt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "groupby(\"motor\")[\"ciclo\"].max()",
+         "La vida (o los ciclos observados) de cada motor."
+        ],
+        [
+         "std() < 1e-6",
+         "Los sensores cuya desviación es casi cero no cambian nunca."
+        ],
+        [
+         "plt.plot(g[\"ciclo\"], g[\"s11\"])",
+         "Un sensor a lo largo de la vida de un motor."
+        ],
+        [
+         "for motor in (1, 2, 3, 4, 5)",
+         "Cinco motores en el mismo gráfico."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3. Los pasos 6 a 9 tardan varios minutos porque entrenan varias redes; en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con varias ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Vida de los motores de entrenamiento: mínimo 128, media 206, máximo 362 ciclos\nCiclos observados de cada motor de prueba: mínimo 31, media 131, máximo 303\nSensores que no cambian nunca: ['s1', 's5', 's10', 's16', 's18', 's19']"
+      },
+      {
+       "t": "img",
+       "archivo": "sensor-ciclo.png",
+       "x": "Salida real de plt.plot(): el sensor s11 en cinco motores."
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres líneas y el gráfico",
+       "leer": "Mira cuánto vive un motor (de 128 a 362 ciclos) y que el sensor sube con la edad pero con mucho ruido y a ritmos distintos en cada motor.",
+       "dice": "El motor de prueba más corto tiene 31 ciclos observados, así que la ventana máxima posible es de 30.",
+       "ojo": "Cada motor se degrada a su ritmo: la edad en ciclos no basta para saber cuánto le queda."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Vida de los motores de entrenamiento",
+         "mínimo 128, media 206, máximo 362"
+        ],
+        [
+         "Ciclos observados en la prueba",
+         "mínimo 31, media 131, máximo 303"
+        ],
+        [
+         "Sensores constantes",
+         "s1, s5, s10, s16, s18 y s19"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuánto viven los motores de entrenamiento, de media?",
+      "ok": "Unos 206 ciclos",
+      "mal": [
+       "Unos 20",
+       "Unos 2.000",
+       "Unos 100"
+      ],
+      "exp": "De 128 a 362."
+     },
+     {
+      "q": "¿Cuántos ciclos tiene el motor de prueba más corto?",
+      "ok": "31",
+      "mal": [
+       "128",
+       "10",
+       "362"
+      ],
+      "exp": "Limita la ventana a 30."
+     },
+     {
+      "q": "¿Por qué la ventana es de 30 ciclos?",
+      "ok": "Porque el motor de prueba más corto tiene 31",
+      "mal": [
+       "Porque lo manda Keras",
+       "Porque 30 es un número redondo",
+       "Porque hay 30 sensores"
+      ],
+      "exp": "Una ventana de 40 dejaría fuera ese motor."
+     },
+     {
+      "q": "¿Cuántos sensores no cambian nunca?",
+      "ok": "Seis",
+      "mal": [
+       "Ninguno",
+       "Veintiuno",
+       "Diez"
+      ],
+      "exp": "Quedan 15 útiles."
+     },
+     {
+      "q": "¿Por qué se quitan?",
+      "ok": "Porque no aportan información",
+      "mal": [
+       "Porque están rotos",
+       "Porque son más grandes",
+       "Porque Keras no los admite"
+      ],
+      "exp": "Una columna constante no distingue nada."
+     },
+     {
+      "q": "¿Cómo detecta el código un sensor constante?",
+      "ok": "Con una desviación casi cero",
+      "mal": [
+       "Con la media",
+       "Con el máximo",
+       "Con el nombre"
+      ],
+      "exp": "std() < 1e-6."
+     },
+     {
+      "q": "¿Qué muestra el gráfico del sensor?",
+      "ok": "Que cada motor se degrada a su ritmo",
+      "mal": [
+       "Que todos son iguales",
+       "Que el sensor no sirve",
+       "Que hay un error"
+      ],
+      "exp": "Las líneas suben a ritmos distintos."
+     },
+     {
+      "q": "¿Es la edad en ciclos suficiente para saber la vida restante?",
+      "ok": "No: la vida total varía de 128 a 362 ciclos",
+      "mal": [
+       "Sí",
+       "Solo en prueba",
+       "Solo en entrenamiento"
+      ],
+      "exp": "Hay que mirar los sensores."
+     },
+     {
+      "q": "¿Qué son los ciclos observados de un motor de prueba?",
+      "ok": "Los que se han medido antes de cortar",
+      "mal": [
+       "Los que le quedan",
+       "Los del entrenamiento",
+       "Los de validación"
+      ],
+      "exp": "Su RUL real va en otro fichero."
+     },
+     {
+      "q": "¿Cuántos sensores hay en total?",
+      "ok": "21",
+      "mal": [
+       "15",
+       "6",
+       "100"
+      ],
+      "exp": "15 útiles y 6 constantes."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "RUL con tope y sensores escalados",
+   "fuente": "Cuaderno de Colab · Vida restante de un motor turbofán (NASA C-MAPSS, FD001, datos simulados)",
+   "intro": "Calculamos cuánta vida le queda a cada fila del entrenamiento, ponemos un tope y escalamos los 15 sensores útiles.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular la RUL de cada ciclo, limitarla a 125 y escalar los sensores útiles."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "vida total menos ciclo, clip(upper=125) y StandardScaler ajustado solo con el entrenamiento."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Cuando a un motor le quedan 300 ciclos, ya está sano: distinguir 300 de 250 no sirve. Y las redes aprenden mal con escalas distintas."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Que la red aprenda lo que importa: cuánto falta cuando el motor ya se degrada."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "El tope de 125",
+       "x": "A partir de 125 ciclos de vida restante se considera al motor «sano» y la RUL vale 125. Se aplica igual a la RUL real de prueba. El 39 % de las filas de entrenamiento está en el tope."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Con el tope, la red nunca predice más de 125",
+       "x": "Es una decisión del proyecto, no de los datos: un motor con 200 ciclos de vida restante se evalúa como si le quedaran 125."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como un contador de kilómetros que, mientras el coche es nuevo, siempre dice «más de 125»: solo empieza a contar de verdad cuando el desgaste se nota."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "TOPE = 125                                   # a partir de aquí, un motor se considera «sano»\ntrain[\"rul\"] = (train.groupby(\"motor\")[\"ciclo\"].transform(\"max\") - train[\"ciclo\"]).clip(upper=TOPE)   # ciclos que le quedan, con tope\n\nutiles = [s for s in sensores if s not in constantes]          # nos quedamos con los sensores que sí cambian\nescala = StandardScaler().fit(train[utiles])                   # la escala se aprende SOLO con el entrenamiento\ntrain[utiles] = escala.transform(train[utiles])\ntest[utiles] = escala.transform(test[utiles])                  # y se aplica igual a la prueba\n\nreal = rul_test.clip(upper=TOPE).to_numpy()                    # RUL real de prueba, con el mismo tope\nprint(f\"Sensores útiles: {len(utiles)} de 21\")\nprint(f\"Filas de entrenamiento con RUL en el tope ({TOPE}): {(train['rul'] == TOPE).mean() * 100:.0f} %\")\nprint(f\"RUL real de los motores de prueba (con tope): mínimo {real.min()}, media {real.mean():.1f}, máximo {real.max()}\")\nprint(\"Media de los sensores escalados en entrenamiento:\", round(float(train[utiles].mean().abs().max()), 6), \"(debe ser casi 0)\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "TOPE = 125",
+         "El valor a partir del cual un motor se considera sano."
+        ],
+        [
+         "transform(\"max\") - train[\"ciclo\"]",
+         "Los ciclos que le quedan a cada fila: la vida total menos el ciclo actual."
+        ],
+        [
+         "clip(upper=TOPE)",
+         "Corta la RUL en 125."
+        ],
+        [
+         "StandardScaler().fit(train[utiles])",
+         "Aprende media y desviación solo con el entrenamiento."
+        ],
+        [
+         "escala.transform(test[utiles])",
+         "Aplica a la prueba lo aprendido del entrenamiento."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4. Los pasos 6 a 9 tardan varios minutos porque entrenan varias redes; en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con varias ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Sensores útiles: 15 de 21\nFilas de entrenamiento con RUL en el tope (125): 39 %\nRUL real de los motores de prueba (con tope): mínimo 7, media 74.5, máximo 125\nMedia de los sensores escalados en entrenamiento: 0.0 (debe ser casi 0)"
+      },
+      {
+       "t": "leer",
+       "ver": "Las cuatro líneas",
+       "leer": "Comprueba que quedan 15 sensores útiles, que el 39 % de las filas está en el tope y que la media de los sensores escalados es casi cero.",
+       "dice": "Los datos están listos para formar ventanas.",
+       "ojo": "La prueba tiene su propia RUL real, con el mismo tope: de 7 a 125 ciclos, 74,5 de media."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Sensores útiles",
+         "15 de 21"
+        ],
+        [
+         "Filas con RUL en el tope",
+         "39 %"
+        ],
+        [
+         "RUL real de prueba",
+         "mínimo 7, media 74,5, máximo 125"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos sensores quedan?",
+      "ok": "15",
+      "mal": [
+       "21",
+       "6",
+       "125"
+      ],
+      "exp": "Se quitan los 6 constantes."
+     },
+     {
+      "q": "¿Qué es el tope de 125?",
+      "ok": "El valor máximo que puede tener la RUL",
+      "mal": [
+       "El número de motores",
+       "El tamaño de la ventana",
+       "El número de sensores"
+      ],
+      "exp": "A partir de ahí se considera sano."
+     },
+     {
+      "q": "¿Qué porcentaje de filas de entrenamiento está en el tope?",
+      "ok": "El 39 %",
+      "mal": [
+       "El 0 %",
+       "El 100 %",
+       "El 5 %"
+      ],
+      "exp": "Son los ciclos en que el motor aún está sano."
+     },
+     {
+      "q": "¿Cómo se calcula la RUL de una fila?",
+      "ok": "La vida total del motor menos su ciclo",
+      "mal": [
+       "El ciclo más uno",
+       "La media de los sensores",
+       "La desviación"
+      ],
+      "exp": "Antes de aplicar el tope."
+     },
+     {
+      "q": "¿Con qué datos aprende el escalador?",
+      "ok": "Solo con el entrenamiento",
+      "mal": [
+       "Con la prueba",
+       "Con todos los datos",
+       "Con la RUL real"
+      ],
+      "exp": "Si no, la prueba influye."
+     },
+     {
+      "q": "¿Se aplica el tope a la RUL real de prueba?",
+      "ok": "Sí, el mismo",
+      "mal": [
+       "No",
+       "Solo al entrenamiento",
+       "Solo a la validación"
+      ],
+      "exp": "Para comparar lo mismo con lo mismo."
+     },
+     {
+      "q": "¿Qué hace clip(upper=125)?",
+      "ok": "Corta los valores mayores de 125",
+      "mal": [
+       "Borra filas",
+       "Escala",
+       "Suma 125"
+      ],
+      "exp": "Deja 125 donde había más."
+     },
+     {
+      "q": "¿Por qué escalar los sensores?",
+      "ok": "Porque las redes aprenden mal con escalas muy distintas",
+      "mal": [
+       "Porque lo manda la NASA",
+       "Porque son pocos",
+       "Porque son 21"
+      ],
+      "exp": "Como en el circuito hidráulico."
+     },
+     {
+      "q": "¿Qué implica el tope para la red?",
+      "ok": "Que nunca predice más de 125 ciclos",
+      "mal": [
+       "Que predice siempre 125",
+       "Que no predice nada",
+       "Que predice el doble"
+      ],
+      "exp": "Es una decisión del proyecto."
+     },
+     {
+      "q": "¿Cuánto vale la media de los sensores escalados en entrenamiento?",
+      "ok": "Casi cero",
+      "mal": [
+       "125",
+       "Uno",
+       "Diez"
+      ],
+      "exp": "Es lo que hace el escalador."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Secuencias: ventanas de 30 ciclos y motores de validación",
+   "fuente": "Cuaderno de Colab · Vida restante de un motor turbofán (NASA C-MAPSS, FD001, datos simulados)",
+   "intro": "Convertimos cada motor en ventanas de 30 ciclos y apartamos motores enteros para vigilar el aprendizaje.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Crear una secuencia de 30 ciclos por cada ciclo posible y separar 80 motores para ajustar y 20 para validar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle que recorre cada motor y GroupShuffleSplit con groups = el motor."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red recurrente espera una tabla de tamaño (ciclos, sensores) por ejemplo. Y la validación no puede compartir motores con el ajuste."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener datos con la forma que pide la LSTM y una validación honesta."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Qué contiene",
+        "Tamaño"
+       ],
+       "filas": [
+        [
+         "Ajuste",
+         "Secuencias de 80 motores",
+         "14.115"
+        ],
+        [
+         "Validación",
+         "Secuencias de otros 20 motores",
+         "3.616"
+        ],
+        [
+         "Prueba",
+         "La última ventana de cada motor de prueba",
+         "100"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "La forma de los datos",
+       "x": "X_train tiene forma (17731, 30, 15): 17.731 secuencias, de 30 ciclos cada una, con 15 sensores en cada ciclo. Solo se usan los ciclos a partir del 30, para que la ventana esté completa."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La prueba son 100 ventanas",
+       "x": "En la prueba se evalúa solo la última ventana de cada motor, que es el momento en que habría que decidir. Son pocas: lo veremos en el margen del paso 10."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es cortar la película de cada motor en tiras de 30 fotogramas. Cada tira es un ejemplo y la etiqueta es la vida que le queda al motor en el último fotograma."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "N = 30                                       # una ventana son las lecturas de los últimos 30 ciclos\n\ndef secuencias(tabla, objetivo):\n    \"\"\"Una secuencia por cada ciclo >= N: las lecturas de los últimos N ciclos y la RUL de ese ciclo.\"\"\"\n    X, y, motores = [], [], []\n    for motor, g in tabla.groupby(\"motor\"):\n        a = g[utiles].to_numpy(np.float32)\n        for i in range(N - 1, len(a)):\n            X.append(a[i - N + 1:i + 1]); y.append(g[objetivo].iloc[i]); motores.append(motor)\n    return np.array(X), np.array(y, dtype=np.float32), np.array(motores)\n\nX_train, y_train, m_train = secuencias(train, \"rul\")\n# En la prueba solo hace falta la ÚLTIMA ventana de cada motor: es el momento en que hay que decidir\nX_test = np.array([g[utiles].to_numpy(np.float32)[-N:] for _, g in test.groupby(\"motor\")])\n\n# Validación: motores ENTEROS que la red no ve al ajustarse (y que tampoco son los de prueba)\ni_aj, i_val = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=0).split(X_train, groups=m_train))\nassert set(m_train[i_aj]).isdisjoint(set(m_train[i_val])), \"Un motor está en ajuste y en validación\"\n\nprint(\"Forma de X_train:\", X_train.shape, \"(secuencias, ciclos por ventana, sensores)\")\nprint(\"Forma de X_test: \", X_test.shape, \"(un motor = una secuencia)\")\nprint(\"Para ajustar:\", len(i_aj), \"secuencias de\", len(set(m_train[i_aj])), \"motores\")\nprint(\"Validación:  \", len(i_val), \"secuencias de\", len(set(m_train[i_val])), \"motores\")\nprint(\"Prueba:      \", len(X_test), \"motores\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "N = 30",
+         "Los ciclos de cada ventana."
+        ],
+        [
+         "a[i - N + 1:i + 1]",
+         "Las lecturas de los últimos N ciclos hasta el ciclo i."
+        ],
+        [
+         "np.array(X)",
+         "Una tabla de tres dimensiones: secuencias × ciclos × sensores."
+        ],
+        [
+         "GroupShuffleSplit(test_size=0.2, groups=m_train)",
+         "Reparte motores enteros: el 20 % de los motores para validar."
+        ],
+        [
+         "assert ... isdisjoint(...)",
+         "Detiene el programa si un motor está en ajuste y en validación."
+        ],
+        [
+         "g[utiles].to_numpy()[-N:]",
+         "En la prueba, solo la última ventana de cada motor."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5. Los pasos 6 a 9 tardan varios minutos porque entrenan varias redes; en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con varias ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Forma de X_train: (17731, 30, 15) (secuencias, ciclos por ventana, sensores)\nForma de X_test:  (100, 30, 15) (un motor = una secuencia)\nPara ajustar: 14115 secuencias de 80 motores\nValidación:   3616 secuencias de 20 motores\nPrueba:       100 motores"
+      },
+      {
+       "t": "img",
+       "archivo": "ventana.png",
+       "x": "Salida real de plt.plot() y axvspan(): una ventana de 30 ciclos sobre tres sensores del motor 1."
+      },
+      {
+       "t": "leer",
+       "ver": "Las cinco líneas",
+       "leer": "Comprueba las formas de los datos y que ajuste y validación no comparten motores.",
+       "dice": "Hay 14.115 secuencias para ajustar, 3.616 para validar y 100 motores para la prueba.",
+       "ojo": "Las secuencias de un mismo motor se parecen mucho: por eso se reparten motores, no secuencias."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Forma de X_train",
+         "(17731, 30, 15)"
+        ],
+        [
+         "Forma de X_test",
+         "(100, 30, 15)"
+        ],
+        [
+         "Ajuste",
+         "14.115 secuencias de 80 motores"
+        ],
+        [
+         "Validación",
+         "3.616 secuencias de 20 motores"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos ciclos tiene cada secuencia?",
+      "ok": "30",
+      "mal": [
+       "15",
+       "100",
+       "17.731"
+      ],
+      "exp": "N = 30."
+     },
+     {
+      "q": "¿Cuántos sensores tiene cada ciclo?",
+      "ok": "15",
+      "mal": [
+       "30",
+       "21",
+       "100"
+      ],
+      "exp": "Los sensores útiles."
+     },
+     {
+      "q": "¿Qué forma tiene X_train?",
+      "ok": "(17731, 30, 15)",
+      "mal": [
+       "(100, 30, 15)",
+       "(30, 15)",
+       "(17731, 15)"
+      ],
+      "exp": "Secuencias, ciclos y sensores."
+     },
+     {
+      "q": "¿Cuántos motores hay en el ajuste?",
+      "ok": "80",
+      "mal": [
+       "20",
+       "100",
+       "14.115"
+      ],
+      "exp": "Y 20 en la validación."
+     },
+     {
+      "q": "¿Por qué se reparten motores y no secuencias?",
+      "ok": "Porque secuencias del mismo motor son casi idénticas",
+      "mal": [
+       "Por velocidad",
+       "Porque Keras no admite otra cosa",
+       "Porque hay pocos datos"
+      ],
+      "exp": "Comparten 29 de sus 30 ciclos."
+     },
+     {
+      "q": "¿Qué comprueba el assert?",
+      "ok": "Que ningún motor está en ajuste y validación a la vez",
+      "mal": [
+       "Que hay 100 motores",
+       "Que no hay vacíos",
+       "Que la red es buena"
+      ],
+      "exp": "Si falla, hay fuga."
+     },
+     {
+      "q": "¿Qué ventana se usa en la prueba?",
+      "ok": "La última de cada motor",
+      "mal": [
+       "Todas",
+       "La primera",
+       "Una al azar"
+      ],
+      "exp": "Es el momento en que hay que decidir."
+     },
+     {
+      "q": "¿Por qué solo desde el ciclo 30?",
+      "ok": "Para que la ventana esté completa",
+      "mal": [
+       "Porque antes no hay datos",
+       "Por el escalado",
+       "Por el tope"
+      ],
+      "exp": "Antes no hay 30 ciclos."
+     },
+     {
+      "q": "¿Qué es la etiqueta de cada secuencia?",
+      "ok": "La RUL del último ciclo de la ventana",
+      "mal": [
+       "La RUL del primero",
+       "El número de motor",
+       "La media"
+      ],
+      "exp": "Con el tope de 125."
+     },
+     {
+      "q": "¿Cuántas ventanas de prueba hay?",
+      "ok": "100, una por motor",
+      "mal": [
+       "14.115",
+       "3.616",
+       "1.000"
+      ],
+      "exp": "Pocas: limita la fiabilidad."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Puntos de partida: la media, la lineal y el bosque",
+   "fuente": "Cuaderno de Colab · Vida restante de un motor turbofán (NASA C-MAPSS, FD001, datos simulados)",
+   "intro": "Antes de usar una red, medimos lo que consiguen modelos más sencillos sobre los mismos 100 motores de prueba. Así sabremos si la red aporta algo.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir la media, una regresión lineal y dos Random Forest, con ventanas de 10 y de 30 ciclos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Una función evaluar() que calcula el RMSE, el MAE, la puntuación NASA y el porcentaje de motores en que el modelo predice tarde."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red solo se justifica si mejora algo más sencillo. Y con una ventana más larga también mejora el bosque."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener una vara de medir justa para la red."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Qué dice"
+       ],
+       "filas": [
+        [
+         "RMSE",
+         "El error típico en ciclos; castiga más los errores grandes"
+        ],
+        [
+         "MAE",
+         "El error medio en ciclos"
+        ],
+        [
+         "Puntuación NASA",
+         "Suma de errores donde predecir tarde pesa más que predecir pronto; menos es mejor"
+        ],
+        [
+         "Tarde",
+         "Porcentaje de motores en que el modelo predice más vida de la que queda: el error caro en mantenimiento"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Por qué dos bosques",
+       "x": "El del proyecto anterior mira 10 ciclos. Para comparar con una red que mira 30, hay que dar también 30 ciclos al bosque: si no, parte de la «ventaja» de la red sería solo mirar más lejos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Estas cifras dependen de la versión de scikit-learn",
+       "x": "Con scikit-learn 1.6.1 (la de Colab en diciembre de 2026) el bosque con ventana de 10 ciclos da 19,97 de RMSE. Con otras versiones, el bosque puede cambiar varios puntos."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es medir antes de comprar la excavadora: si el bosque con una ventana larga ya cava casi todo el hoyo, la excavadora tiene que justificarse."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def puntuacion_nasa(real, pred):\n    \"\"\"Penaliza más predecir tarde (d > 0) que predecir pronto (d < 0).\"\"\"\n    d = np.asarray(pred) - np.asarray(real)\n    return float(np.sum(np.where(d < 0, np.exp(-d / 13) - 1, np.exp(d / 10) - 1)))\n\ndef evaluar(nombre, pred):\n    \"\"\"Guarda y muestra las medidas de un modelo sobre el último ciclo de los 100 motores de prueba.\"\"\"\n    pred = np.asarray(pred, dtype=float).clip(0, TOPE)\n    resultados[nombre] = dict(rmse=mean_squared_error(real, pred) ** 0.5, mae=float(np.abs(pred - real).mean()),\n                              nasa=puntuacion_nasa(real, pred), tarde=float((pred > real).mean() * 100))\n    predicciones[nombre] = pred\n    r = resultados[nombre]\n    print(f\"{nombre:<34}{r['rmse']:>8.2f}{r['mae']:>8.2f}{r['nasa']:>10.0f}{r['tarde']:>10.0f} %\")\n\ndef ventanas(tabla, n=10):\n    \"\"\"Para cada sensor: media de los últimos n ciclos y cuánto ha cambiado en ese tiempo.\"\"\"\n    g = tabla.groupby(\"motor\")[utiles]\n    media = g.rolling(n, min_periods=1).mean().reset_index(level=0, drop=True)\n    cambio = (tabla[utiles] - g.shift(n - 1).fillna(tabla[utiles])) / n\n    media.columns = [c + \"_media\" for c in utiles]\n    cambio.columns = [c + \"_cambio\" for c in utiles]\n    return pd.concat([tabla[utiles], media, cambio], axis=1)\n\nresultados, predicciones = {}, {}\nultimo = test.groupby(\"motor\").tail(1).index              # la fila del último ciclo de cada motor de prueba\nprint(f\"{'Modelo':<34}{'RMSE':>8}{'MAE':>8}{'Nasa':>10}{'Tarde':>10}\")\n\nevaluar(\"Siempre la media\", np.full(100, train[\"rul\"].mean()))\nlineal = LinearRegression().fit(train[utiles], train[\"rul\"])\nevaluar(\"Lineal (lecturas actuales)\", lineal.predict(test.loc[ultimo, utiles]))\nfor n in (10, 30):\n    F_train, F_test = ventanas(train, n), ventanas(test, n)\n    bosque = RandomForestRegressor(n_estimators=100, min_samples_leaf=5, random_state=42, n_jobs=-1).fit(F_train, train[\"rul\"])\n    evaluar(f\"Random Forest (ventana {n})\", bosque.predict(F_test.loc[ultimo]))\nprint()\nprint(\"Tarde = porcentaje de motores en que el modelo predice más vida de la que queda (el error caro).\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "puntuacion_nasa(real, pred)",
+         "Suma ponderada de errores, con más peso si el modelo predice tarde."
+        ],
+        [
+         "evaluar(nombre, pred)",
+         "Guarda y muestra las medidas de un modelo en los 100 motores de prueba."
+        ],
+        [
+         "ventanas(tabla, n)",
+         "Para cada sensor: lectura actual, media de los últimos n ciclos y tendencia."
+        ],
+        [
+         "test.groupby(\"motor\").tail(1).index",
+         "La fila del último ciclo de cada motor de prueba."
+        ],
+        [
+         "RandomForestRegressor(n_estimators=100, min_samples_leaf=5)",
+         "Un bosque de 100 árboles."
+        ],
+        [
+         "(pred > real).mean()",
+         "El porcentaje de motores en que predice tarde."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6. Los pasos 6 a 9 tardan varios minutos porque entrenan varias redes; en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con varias ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                                RMSE     MAE      Nasa     Tarde\nSiempre la media                     41.94   34.83     33354        50 %\nLineal (lecturas actuales)           20.58   16.36      1225        58 %\nRandom Forest (ventana 10)           19.97   13.56      1985        61 %\nRandom Forest (ventana 30)           16.54   12.73       461        60 %\n\nTarde = porcentaje de motores en que el modelo predice más vida de la que queda (el error caro)."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de cuatro modelos",
+       "leer": "Compara el RMSE de cada modelo y fíjate en que el bosque con ventana de 30 ciclos mejora mucho al de 10.",
+       "dice": "Siempre la media falla unos 42 ciclos; el bosque con 10 ciclos, unos 20; con 30 ciclos, unos 16,5.",
+       "ojo": "Todos predicen tarde en más de la mitad de los motores, salvo la media: es un riesgo en mantenimiento."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Siempre la media",
+         "RMSE 41,94 · MAE 34,83"
+        ],
+        [
+         "Lineal (lecturas actuales)",
+         "RMSE 20,58 · MAE 16,36"
+        ],
+        [
+         "Random Forest (ventana 10)",
+         "RMSE 19,97 · MAE 13,56"
+        ],
+        [
+         "Random Forest (ventana 30)",
+         "RMSE 16,54 · MAE 12,73"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es el RMSE?",
+      "ok": "El error típico, que castiga más los errores grandes",
+      "mal": [
+       "El porcentaje de aciertos",
+       "El número de motores",
+       "El tamaño de la ventana"
+      ],
+      "exp": "En ciclos."
+     },
+     {
+      "q": "¿Qué mide «Tarde»?",
+      "ok": "El porcentaje de motores en que se predice más vida de la que queda",
+      "mal": [
+       "El tiempo de entrenamiento",
+       "Los motores sin datos",
+       "La RUL media"
+      ],
+      "exp": "Es el error caro."
+     },
+     {
+      "q": "¿Por qué es peor predecir tarde que pronto?",
+      "ok": "Porque se puede dejar que el motor falle en servicio",
+      "mal": [
+       "Porque cuesta más cómputo",
+       "Porque la red se rompe",
+       "Porque sube el MAE"
+      ],
+      "exp": "Predecir pronto solo adelanta una revisión."
+     },
+     {
+      "q": "¿Cuánto falla, de media, un modelo que siempre dice la media?",
+      "ok": "Unos 42 ciclos de RMSE",
+      "mal": [
+       "Unos 2",
+       "Unos 20",
+       "Unos 100"
+      ],
+      "exp": "41,94."
+     },
+     {
+      "q": "¿Qué da el bosque con ventana de 10 ciclos?",
+      "ok": "Un RMSE de 19,97",
+      "mal": [
+       "Uno de 5",
+       "Uno de 41,94",
+       "Uno de 100"
+      ],
+      "exp": "Con scikit-learn 1.6.1."
+     },
+     {
+      "q": "¿Por qué se añade un bosque con ventana de 30?",
+      "ok": "Para comparar con la red mirando los mismos ciclos",
+      "mal": [
+       "Porque es más rápido",
+       "Porque lo manda la NASA",
+       "Porque el de 10 falla"
+      ],
+      "exp": "Una comparación justa."
+     },
+     {
+      "q": "¿Mejora el bosque con una ventana más larga?",
+      "ok": "Sí: de 19,97 a 16,54 de RMSE",
+      "mal": [
+       "No",
+       "Empeora",
+       "Igual"
+      ],
+      "exp": "Mirar más ciclos ayuda."
+     },
+     {
+      "q": "¿Qué es la puntuación NASA?",
+      "ok": "Una suma de errores que pesa más el predecir tarde",
+      "mal": [
+       "El número de sensores",
+       "El error medio",
+       "La RUL"
+      ],
+      "exp": "Menos es mejor."
+     },
+     {
+      "q": "¿Qué motores se usan para evaluar?",
+      "ok": "Los 100 de prueba, en su último ciclo",
+      "mal": [
+       "Los de validación",
+       "Todos los ciclos",
+       "Los de ajuste"
+      ],
+      "exp": "Es el momento de decidir."
+     },
+     {
+      "q": "¿Cambian estas cifras entre ejecuciones con las mismas versiones?",
+      "ok": "No: son modelos deterministas",
+      "mal": [
+       "Sí, mucho",
+       "Solo con GPU",
+       "Siempre unas décimas"
+      ],
+      "exp": "Pero cambian con otra versión de scikit-learn."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Primera LSTM",
+   "fuente": "Cuaderno de Colab · Vida restante de un motor turbofán (NASA C-MAPSS, FD001, datos simulados)",
+   "intro": "Construimos la LSTM con Keras y la entrenamos con una parada temprana sobre motores de validación. Es la primera red que lee secuencias.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar una LSTM de 32 unidades, una capa de 16 neuronas y una salida, con la ventana de 30 ciclos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "keras.Sequential con LSTM y Dense, Adam y error cuadrático medio, con la validación dada explícitamente."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Necesitamos una base para ver qué mejora el control del paso 9 y la parada temprana."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir con los mismos 100 motores qué consigue una red que lee secuencias."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Capa",
+        "Qué hace",
+        "Parámetros"
+       ],
+       "filas": [
+        [
+         "Entrada",
+         "30 ciclos × 15 sensores",
+         "—"
+        ],
+        [
+         "LSTM (32)",
+         "Lee la secuencia y resume en 32 números",
+         "6.144"
+        ],
+        [
+         "Dense (16, ReLU)",
+         "Una capa oculta normal",
+         "528"
+        ],
+        [
+         "Dense (1)",
+         "La RUL estimada",
+         "17"
+        ],
+        [
+         "Total",
+         "",
+         "6.689"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Validación por motores, dada a mano",
+       "x": "validation_split de Keras tomaría las últimas filas sin mezclar y no respetaría los motores. Por eso se pasa validation_data con los 20 motores apartados."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una cifra de una semilla no es el resultado",
+       "x": "Con la semilla 0 la LSTM da 13,47 de RMSE; con otras cuatro semillas, entre 14,34 y 15,08. Se cuentan las cinco al comparar."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es un lector que repasa la tira de 30 fotogramas, apunta lo importante en una libreta de 32 casillas y, al final, dice cuántos ciclos de vida cree que quedan."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def construir_lstm(unidades=32):\n    \"\"\"Una LSTM: lee la secuencia ciclo a ciclo y da un número, la RUL.\"\"\"\n    red = keras.Sequential([\n        keras.layers.Input((N, len(utiles))),\n        keras.layers.LSTM(unidades),                      # memoria: resume los 30 ciclos en 32 números\n        keras.layers.Dense(16, activation=\"relu\"),\n        keras.layers.Dense(1)])                           # la RUL estimada\n    red.compile(optimizer=\"adam\", loss=\"mse\")\n    return red\n\ndef entrenar(red, epocas=60, parar=True):\n    pasos = [keras.callbacks.EarlyStopping(patience=8, restore_best_weights=True)] if parar else []\n    return red.fit(X_train[i_aj], y_train[i_aj], epochs=epocas, batch_size=128, verbose=0,\n                   validation_data=(X_train[i_val], y_train[i_val]), callbacks=pasos)\n\nkeras.utils.set_random_seed(0)\nlstm = construir_lstm()\nlstm.summary()\nhist = entrenar(lstm)                                     # tarda menos de un minuto\nprint(\"Épocas entrenadas:\", len(hist.history[\"loss\"]))\nprint()\nprint(f\"{'Modelo':<34}{'RMSE':>8}{'MAE':>8}{'Nasa':>10}{'Tarde':>10}\")\nevaluar(\"LSTM (32)\", lstm.predict(X_test, verbose=0).ravel())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "keras.layers.Input((N, len(utiles)))",
+         "La entrada: 30 ciclos por 15 sensores."
+        ],
+        [
+         "keras.layers.LSTM(unidades)",
+         "La capa recurrente: devuelve un resumen de 32 números."
+        ],
+        [
+         "Dense(16, activation=\"relu\")",
+         "Una capa normal que combina ese resumen."
+        ],
+        [
+         "Dense(1)",
+         "La salida: la RUL estimada, sin activación."
+        ],
+        [
+         "compile(optimizer=\"adam\", loss=\"mse\")",
+         "Cómo aprende y qué error minimiza."
+        ],
+        [
+         "validation_data=(X_val, y_val)",
+         "La validación, con motores enteros apartados."
+        ],
+        [
+         "EarlyStopping(patience=8, restore_best_weights=True)",
+         "Para si la validación no mejora en 8 épocas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7. Los pasos 6 a 9 tardan varios minutos porque entrenan varias redes; en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con varias ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Model: \"sequential\"\n┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓\n┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃\n┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩\n│ lstm (LSTM)                     │ (None, 32)             │         6,144 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense (Dense)                   │ (None, 16)             │           528 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_1 (Dense)                 │ (None, 1)              │            17 │\n└─────────────────────────────────┴────────────────────────┴───────────────┘\n Total params: 6,689 (26.13 KB)\n Trainable params: 6,689 (26.13 KB)\n Non-trainable params: 0 (0.00 B)\nÉpocas entrenadas: 19\n\nModelo                                RMSE     MAE      Nasa     Tarde\nLSTM (32)                            13.47   10.58       332        65 %"
+      },
+      {
+       "t": "leer",
+       "ver": "El resumen de la red y la tabla",
+       "leer": "Comprueba que la red tiene 6.689 parámetros, cuántas épocas entrenó y mira el RMSE en prueba.",
+       "dice": "La LSTM da un RMSE de 13,5 a 15,1 ciclos según la semilla, menos que los dos bosques (19,97 y 16,54) en las cinco semillas; el margen del paso 10 dirá si esa diferencia es mayor que el ruido.",
+       "ojo": "Predice tarde en el 62-67 % de los motores: no evita el error caro."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Parámetros",
+         "6.689"
+        ],
+        [
+         "Épocas entrenadas",
+         "entre 18 y 22 (5 ejecuciones)"
+        ],
+        [
+         "RMSE de prueba",
+         "entre 13,47 y 15,08 (5 semillas)"
+        ],
+        [
+         "MAE de prueba",
+         "entre 10,58 y 11,48"
+        ],
+        [
+         "Motores en que predice tarde",
+         "entre 62 y 67 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos parámetros tiene la red?",
+      "ok": "6.689",
+      "mal": [
+       "32",
+       "100",
+       "17.731"
+      ],
+      "exp": "6.144 + 528 + 17."
+     },
+     {
+      "q": "¿Qué devuelve la capa LSTM?",
+      "ok": "Un resumen de la secuencia en 32 números",
+      "mal": [
+       "La RUL",
+       "Los 30 ciclos",
+       "El error"
+      ],
+      "exp": "Con unidades=32."
+     },
+     {
+      "q": "¿Qué activación lleva la capa final?",
+      "ok": "Ninguna",
+      "mal": [
+       "ReLU",
+       "Sigmoide",
+       "Softmax"
+      ],
+      "exp": "Es regresión: un número."
+     },
+     {
+      "q": "¿Por qué se da validation_data y no validation_split?",
+      "ok": "Porque validation_split no respeta los motores",
+      "mal": [
+       "Porque es más rápido",
+       "Porque lo pide la NASA",
+       "Por estética"
+      ],
+      "exp": "Toma las últimas filas sin agrupar."
+     },
+     {
+      "q": "¿Qué hace EarlyStopping?",
+      "ok": "Para cuando la validación deja de mejorar",
+      "mal": [
+       "Escala",
+       "Reparte datos",
+       "Borra neuronas"
+      ],
+      "exp": "Con paciencia 8."
+     },
+     {
+      "q": "¿Entre qué valores queda el RMSE de la LSTM con cinco semillas?",
+      "ok": "Entre 13,47 y 15,08 ciclos",
+      "mal": [
+       "Entre 1 y 2",
+       "Entre 40 y 42",
+       "Entre 100 y 200"
+      ],
+      "exp": "Cambia con la semilla."
+     },
+     {
+      "q": "¿Qué porcentaje de motores se predice tarde?",
+      "ok": "Entre el 62 y el 67 %",
+      "mal": [
+       "Ninguno",
+       "El 5 %",
+       "Todos"
+      ],
+      "exp": "Es un riesgo."
+     },
+     {
+      "q": "¿Por qué se cuentan cinco semillas?",
+      "ok": "Porque una red empieza con pesos al azar",
+      "mal": [
+       "Porque Keras lo exige",
+       "Para tardar más",
+       "Porque hay cinco sensores"
+      ],
+      "exp": "Una sola semilla puede engañar."
+     },
+     {
+      "q": "¿Qué pérdida minimiza la red?",
+      "ok": "El error cuadrático medio",
+      "mal": [
+       "La entropía cruzada",
+       "La exactitud",
+       "El MAE de la NASA"
+      ],
+      "exp": "mse."
+     },
+     {
+      "q": "¿Qué lee la LSTM en cada paso?",
+      "ok": "Las lecturas de un ciclo, en orden",
+      "mal": [
+       "Todos los ciclos a la vez sin orden",
+       "Solo el último",
+       "La RUL"
+      ],
+      "exp": "Y mantiene una memoria entre ciclos."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "La curva de aprendizaje y la parada temprana",
+   "fuente": "Cuaderno de Colab · Vida restante de un motor turbofán (NASA C-MAPSS, FD001, datos simulados)",
+   "intro": "Vigilamos a la red mientras aprende y comprobamos qué pasa si no la paramos: la misma LSTM, 60 épocas seguidas.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dibujar el error de ajuste y de validación por época y repetir el entrenamiento sin parada."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "hist.history con la pérdida de cada época, plt.plot en escala logarítmica y entrenar con parar=False."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una LSTM memoriza deprisa: con 80 motores puede aprenderse las trayectorias."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir el sobreajuste y comprobar que la parada temprana importa."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué mide la separación entre las curvas",
+       "x": "Cuánto mejor se ajusta la red a los motores que ve que a los que no ve. Aquí la validación mejora hasta la época 10-14 y después empeora, mientras el ajuste sigue bajando: es sobreajuste."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Sin parar, la prueba empeora en las cinco semillas",
+       "x": "Con la parada temprana, el RMSE de prueba va de 13,47 a 15,08. Sin ella (60 épocas), de 15,54 a 17,95. En las cinco semillas, parar mejora el resultado. El error de validación mínimo está entre 148 y 175 y al final de las 60 épocas, entre 246 y 268."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es un alumno que sigue estudiando de memoria las trayectorias de 80 motores: cada vez saca mejor nota con esos, pero peor con motores que no ha visto."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "mejor = int(np.argmin(hist.history[\"val_loss\"])) + 1\nprint(\"Mejor época según la validación:\", mejor, \"de\", len(hist.history[\"loss\"]))\nprint(f\"Error al final (ajuste):     {hist.history['loss'][-1]:.1f}\")\nprint(f\"Error al final (validación): {hist.history['val_loss'][-1]:.1f}\")\n\nplt.figure(figsize=(7, 4))\nplt.plot(hist.history[\"loss\"], label=\"ajuste\"); plt.plot(hist.history[\"val_loss\"], label=\"validación\")\nplt.axvline(mejor - 1, color=\"gray\", linestyle=\":\", label=\"mejor época\")\nplt.yscale(\"log\"); plt.xlabel(\"Época\"); plt.ylabel(\"Error cuadrático medio (escala log)\")\nplt.title(\"Curva de aprendizaje de la LSTM\"); plt.legend(); plt.tight_layout(); plt.show()\n\n# ¿Qué pasa si no paramos? La misma red, 60 épocas seguidas y sin parada temprana\nkeras.utils.set_random_seed(0)\nlstm_larga = construir_lstm()\nh_larga = entrenar(lstm_larga, epocas=60, parar=False)\nprint()\nprint(f\"{'Modelo':<34}{'RMSE':>8}{'MAE':>8}{'Nasa':>10}{'Tarde':>10}\")\nevaluar(\"LSTM (32), 60 épocas sin parar\", lstm_larga.predict(X_test, verbose=0).ravel())\nprint(f\"Error de validación: mejor {min(h_larga.history['val_loss']):.1f} (época {int(np.argmin(h_larga.history['val_loss'])) + 1}), al final {h_larga.history['val_loss'][-1]:.1f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.argmin(hist.history[\"val_loss\"]) + 1",
+         "La época con menor error de validación."
+        ],
+        [
+         "plt.yscale(\"log\")",
+         "Escala logarítmica para ver las dos curvas a la vez."
+        ],
+        [
+         "entrenar(lstm_larga, epocas=60, parar=False)",
+         "El mismo entrenamiento, pero sin parada temprana."
+        ],
+        [
+         "min(h_larga.history[\"val_loss\"])",
+         "El mejor error de validación que se llegó a tener."
+        ],
+        [
+         "h_larga.history[\"val_loss\"][-1]",
+         "El error de validación al final de las 60 épocas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8. Los pasos 6 a 9 tardan varios minutos porque entrenan varias redes; en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con varias ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Mejor época según la validación: 11 de 19\nError al final (ajuste):     107.1\nError al final (validación): 195.9\n\nModelo                                RMSE     MAE      Nasa     Tarde\nLSTM (32), 60 épocas sin parar       17.07   12.57       697        54 %\nError de validación: mejor 174.9 (época 11), al final 262.9"
+      },
+      {
+       "t": "img",
+       "archivo": "curva-aprendizaje.png",
+       "x": "Salida real de plt.plot(): error de ajuste y de validación de la LSTM."
+      },
+      {
+       "t": "leer",
+       "ver": "La curva y la tabla sin parar",
+       "leer": "Mira en qué época está el mínimo de la validación y cómo es después, y compara el RMSE de prueba con el del paso 7.",
+       "dice": "La validación empeora tras la mejor época, y sin parar la LSTM da entre medio punto y casi 4 puntos más de RMSE de prueba.",
+       "ojo": "Los errores se miden en escala cuadrática y logarítmica: una pequeña diferencia visual es una diferencia grande en ciclos."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Mejor época",
+         "entre la 10 y la 14 (5 ejecuciones)"
+        ],
+        [
+         "Épocas con parada temprana",
+         "entre 18 y 22"
+        ],
+        [
+         "RMSE de prueba sin parar",
+         "entre 15,54 y 17,95 (5 semillas)"
+        ],
+        [
+         "RMSE de prueba con parada",
+         "entre 13,47 y 15,08"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es el sobreajuste?",
+      "ok": "Aprenderse el entrenamiento de memoria",
+      "mal": [
+       "Entrenar poco",
+       "Escalar mal",
+       "No tener validación"
+      ],
+      "exp": "Falla con motores nuevos."
+     },
+     {
+      "q": "¿Cómo se ve en la curva?",
+      "ok": "El ajuste baja y la validación sube",
+      "mal": [
+       "Las dos bajan igual",
+       "Las dos suben",
+       "No se ve"
+      ],
+      "exp": "Después de la mejor época."
+     },
+     {
+      "q": "¿En qué época está el mínimo de la validación?",
+      "ok": "Entre la 10 y la 14",
+      "mal": [
+       "En la 1",
+       "En la 60",
+       "En la 100"
+      ],
+      "exp": "Según la semilla."
+     },
+     {
+      "q": "¿Qué pasa si se entrena 60 épocas sin parar?",
+      "ok": "El RMSE de prueba empeora",
+      "mal": [
+       "Mejora",
+       "No cambia",
+       "No entrena"
+      ],
+      "exp": "En las cinco semillas."
+     },
+     {
+      "q": "¿Cuánto empeora, más o menos?",
+      "ok": "Entre medio punto y casi cuatro puntos de RMSE",
+      "mal": [
+       "Nada",
+       "Diez ciclos",
+       "Cincuenta ciclos"
+      ],
+      "exp": "De 13,5-15,1 a 15,5-18,0, según la semilla."
+     },
+     {
+      "q": "¿Qué hace restore_best_weights=True?",
+      "ok": "Vuelve a los pesos de la mejor época",
+      "mal": [
+       "Reinicia la red",
+       "Escala",
+       "Borra la validación"
+      ],
+      "exp": "La mejor según la validación."
+     },
+     {
+      "q": "¿Por qué una escala logarítmica?",
+      "ok": "Para ver a la vez dos curvas de tamaños muy distintos",
+      "mal": [
+       "Porque es más bonita",
+       "Por obligación de Keras",
+       "Para escalar"
+      ],
+      "exp": "El error baja mucho."
+     },
+     {
+      "q": "¿Qué mide la separación entre las curvas?",
+      "ok": "Cuánto memoriza la red",
+      "mal": [
+       "Las épocas",
+       "El tamaño",
+       "El azar"
+      ],
+      "exp": "Es el sobreajuste."
+     },
+     {
+      "q": "¿Cuántas épocas entrena la LSTM con parada temprana?",
+      "ok": "Entre 18 y 22",
+      "mal": [
+       "60",
+       "1",
+       "200"
+      ],
+      "exp": "En cinco ejecuciones."
+     },
+     {
+      "q": "¿Por qué la validación son motores enteros?",
+      "ok": "Para que no haya ventanas casi idénticas en ajuste y validación",
+      "mal": [
+       "Por velocidad",
+       "Porque Keras lo exige",
+       "Para tener más datos"
+      ],
+      "exp": "Si no, la curva engañaría."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Control: una red sin memoria y el tamaño de la ventana",
+   "fuente": "Cuaderno de Colab · Vida restante de un motor turbofán (NASA C-MAPSS, FD001, datos simulados)",
+   "intro": "Medimos si la memoria de la LSTM es lo que ayuda, comparándola con una red sin memoria que ve las mismas 30 lecturas, y probamos ventanas de 10, 20 y 30 ciclos.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar una red sin memoria (aplana las 30 lecturas) y la LSTM con cinco semillas, y la LSTM con ventanas de 20 y 10 ciclos con tres."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "keras.layers.Flatten y Dense, y cortar las ventanas con X[:, -n:] para usar solo los últimos n ciclos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si una red sin memoria rinde igual, la ventaja no viene de que la red sea recurrente."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Atribuir la mejora a lo que de verdad la produce."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué es el control",
+       "x": "Una red sin memoria recibe los mismos 30 ciclos pero aplanados en una fila de 450 números (30 × 15), sin un orden que respetar. Si aprende igual de bien, la memoria no es lo que ayuda."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Resultado: la memoria no se distingue",
+       "x": "Con cinco semillas, la LSTM da de 13,47 a 15,08 ciclos de RMSE y la red sin memoria, de 13,63 a 14,78. Los rangos se solapan casi por completo. En este problema, mirar 30 ciclos ayuda; que la red sea recurrente no se demuestra."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La ventana importa mucho",
+       "x": "Con ventana de 20 ciclos la LSTM da de 16,43 a 17,67 y con 10 ciclos, de 17,89 a 18,26. El bosque pasa de 19,97 a 16,54 al pasar de 10 a 30. Mirar más ciclos ayuda a los dos tipos de modelo."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es dar el mismo libro a dos alumnos: uno lo lee en orden y otro recibe las páginas sueltas con su número. Si sacan la misma nota, leer en orden no era lo importante."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def construir_mlp(n):\n    \"\"\"Control: una red SIN memoria. Aplana las n lecturas de cada sensor en una fila larga.\"\"\"\n    red = keras.Sequential([keras.layers.Input((n, len(utiles))), keras.layers.Flatten(),\n                            keras.layers.Dense(32, activation=\"relu\"), keras.layers.Dense(16, activation=\"relu\"), keras.layers.Dense(1)])\n    red.compile(optimizer=\"adam\", loss=\"mse\")\n    return red\n\ndef prueba(construir, n, semilla):\n    \"\"\"Entrena una red con la ventana de los últimos n ciclos y devuelve su RMSE y sus predicciones en los 100 motores de prueba.\"\"\"\n    keras.utils.set_random_seed(semilla)\n    red = construir(n)\n    red.fit(X_train[i_aj][:, -n:], y_train[i_aj], epochs=60, batch_size=128, verbose=0,\n            validation_data=(X_train[i_val][:, -n:], y_train[i_val]),\n            callbacks=[keras.callbacks.EarlyStopping(patience=8, restore_best_weights=True)])\n    p = red.predict(X_test[:, -n:], verbose=0).ravel().clip(0, TOPE)\n    return mean_squared_error(real, p) ** 0.5, p\n\nlstm_n = lambda n: construir_lstm()              # la LSTM acepta cualquier longitud de ventana\nsemillas_rmse, semillas_pred = {}, {}                   # aquí guardamos cada red entrenada para compararlas después\nprint(f\"{'Red':<28}{'Ventana':>8}   RMSE de prueba, una cifra por semilla\")\nfor nombre, constructor, n, semillas in [(\"LSTM (32)\", lstm_n, 30, range(5)), (\"MLP sin memoria\", construir_mlp, 30, range(5)),\n                                          (\"LSTM (32)\", lstm_n, 20, range(3)), (\"LSTM (32)\", lstm_n, 10, range(3))]:\n    salidas = [prueba(constructor, n, s) for s in semillas]\n    cifras = [c for c, _ in salidas]\n    semillas_rmse[(nombre, n)] = cifras; semillas_pred[(nombre, n)] = [p for _, p in salidas]\n    print(f\"{nombre:<28}{n:>8}   \" + \"  \".join(f\"{c:5.2f}\" for c in cifras) + f\"   -> de {min(cifras):.2f} a {max(cifras):.2f}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "keras.layers.Flatten()",
+         "Convierte la tabla de 30 × 15 en una fila de 450 números."
+        ],
+        [
+         "X_train[i_aj][:, -n:]",
+         "Se queda con los últimos n ciclos de cada secuencia."
+        ],
+        [
+         "prueba(constructor, n, semilla)",
+         "Entrena una red y devuelve su RMSE y sus predicciones en prueba."
+        ],
+        [
+         "range(5)",
+         "Cinco semillas distintas."
+        ],
+        [
+         "semillas_rmse[(nombre, n)]",
+         "Guarda las cifras de cada red para compararlas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9. Los pasos 6 a 9 tardan varios minutos porque entrenan varias redes; en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con varias ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Red                          Ventana   RMSE de prueba, una cifra por semilla\nLSTM (32)                         30   13.47  14.34  14.82  14.96  15.08   -> de 13.47 a 15.08\nMLP sin memoria                   30   14.78  13.92  14.38  14.65  13.63   -> de 13.63 a 14.78\nLSTM (32)                         20   16.43  17.67  16.82   -> de 16.43 a 17.67\nLSTM (32)                         10   18.26  17.89  17.97   -> de 17.89 a 18.26"
+      },
+      {
+       "t": "img",
+       "archivo": "ventana-rmse.png",
+       "x": "Salida real de plt.plot(): RMSE de prueba según los ciclos de la ventana."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de cuatro filas",
+       "leer": "Compara los rangos de la LSTM y del MLP con ventana de 30 ciclos y después cómo empeora la LSTM con ventanas más cortas.",
+       "dice": "Los rangos de la LSTM y de la red sin memoria se solapan; con ventanas de 20 y de 10 ciclos la LSTM empeora de forma clara.",
+       "ojo": "Con cinco semillas y 100 motores de prueba, una diferencia de un ciclo no es una conclusión."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "LSTM, ventana 30",
+         "entre 13,47 y 15,08 (5 semillas)"
+        ],
+        [
+         "Red sin memoria, ventana 30",
+         "entre 13,63 y 14,78 (5 semillas)"
+        ],
+        [
+         "LSTM, ventana 20",
+         "entre 16,43 y 17,67 (3 semillas)"
+        ],
+        [
+         "LSTM, ventana 10",
+         "entre 17,89 y 18,26 (3 semillas)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué hace Flatten?",
+      "ok": "Aplana la tabla de 30 × 15 en una fila de 450 números",
+      "mal": [
+       "Escala",
+       "Reparte motores",
+       "Quita sensores"
+      ],
+      "exp": "Así la red no ve el orden."
+     },
+     {
+      "q": "¿Qué es la red sin memoria?",
+      "ok": "Una red que ve los mismos 30 ciclos aplanados",
+      "mal": [
+       "Una red sin capas",
+       "Un bosque",
+       "Un escalador"
+      ],
+      "exp": "Es el control."
+     },
+     {
+      "q": "¿Quién gana, la LSTM o la red sin memoria?",
+      "ok": "No se distinguen: los rangos se solapan",
+      "mal": [
+       "La LSTM siempre",
+       "La red sin memoria siempre",
+       "Ninguna entrena"
+      ],
+      "exp": "13,47-15,08 frente a 13,63-14,78."
+     },
+     {
+      "q": "¿Qué se concluye de ese resultado?",
+      "ok": "Que la memoria no se ha demostrado útil aquí",
+      "mal": [
+       "Que la LSTM es inútil",
+       "Que la red sin memoria es mejor",
+       "Que no hay diferencias entre ventanas"
+      ],
+      "exp": "Mirar 30 ciclos sí ayuda."
+     },
+     {
+      "q": "¿Qué pasa con ventanas más cortas?",
+      "ok": "La LSTM empeora",
+      "mal": [
+       "Mejora",
+       "No cambia",
+       "No entrena"
+      ],
+      "exp": "17,89-18,26 con 10 ciclos."
+     },
+     {
+      "q": "¿Y el bosque?",
+      "ok": "También mejora al ver más ciclos: de 19,97 a 16,54",
+      "mal": [
+       "Empeora",
+       "No cambia",
+       "No admite ventanas"
+      ],
+      "exp": "De ventana 10 a ventana 30."
+     },
+     {
+      "q": "¿Qué hace X[:, -n:]?",
+      "ok": "Se queda con los últimos n ciclos de cada secuencia",
+      "mal": [
+       "Quita n sensores",
+       "Quita n motores",
+       "Mezcla los ciclos"
+      ],
+      "exp": "Se corta el eje de los ciclos."
+     },
+     {
+      "q": "¿Por qué cinco semillas y no una?",
+      "ok": "Porque una sola puede dar un resultado casual",
+      "mal": [
+       "Porque Keras lo pide",
+       "Por estética",
+       "Porque hay cinco motores"
+      ],
+      "exp": "Cada red empieza con pesos al azar."
+     },
+     {
+      "q": "¿Cuántas semillas se usan con las ventanas de 20 y 10?",
+      "ok": "Tres",
+      "mal": [
+       "Una",
+       "Cinco",
+       "Cien"
+      ],
+      "exp": "Para no alargar el cuaderno."
+     },
+     {
+      "q": "¿Qué es lo que parece ayudar más en este problema?",
+      "ok": "Mirar más ciclos hacia atrás",
+      "mal": [
+       "La memoria recurrente",
+       "Escalar menos",
+       "Tener más sensores"
+      ],
+      "exp": "Con ventanas de 30 ciclos, todos mejoran."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Conclusiones: comparación final y margen",
+   "fuente": "Cuaderno de Colab · Vida restante de un motor turbofán (NASA C-MAPSS, FD001, datos simulados)",
+   "intro": "Comparamos todos los modelos, medimos cuánto del resultado puede ser solo ruido de tener 100 motores de prueba y escribimos el informe: lo que puede hacer la red, lo que no, sus límites y qué probar para mejorarla.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Ordenar los modelos por RMSE, calcular el margen de la ventaja de las redes sobre el bosque y escribir el informe."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Repetir 2.000 veces el examen con otros 100 motores sacados al azar de los mismos 100 (bootstrap) y calcular el intervalo del 95 %."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Con 100 motores, una diferencia de un par de ciclos puede ser casualidad."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decir qué ventaja es real y cuál no está demostrada."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Cómo se lee el intervalo",
+       "x": "Si el intervalo del 95 % de la diferencia de RMSE no incluye el cero, la ventaja de la red sobre el bosque queda fuera del ruido de tener solo 100 motores. Si incluye el cero, no se puede asegurar que la red sea mejor."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué demuestra y qué no",
+       "x": "Frente al bosque con ventana de 10 ciclos, la LSTM de la semilla 0 gana por 6,5 ciclos (intervalo de 3,3 a 9,9): fuera del ruido. Pero la comparación justa es con el bosque que mira los mismos 30 ciclos: ahí la LSTM gana por 1,5 a 3,1 ciclos y la ventaja queda fuera del ruido solo en 1 de las 5 semillas. La red sin memoria, en 3 de 5. Las redes parecen algo mejores, pero con 100 motores no se puede asegurar."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El error caro sigue ahí",
+       "x": "La LSTM predice más vida de la que queda en el 62-67 % de los motores de prueba. Para mantenimiento, ese es el error peligroso, y ninguna medida de este proyecto lo corrige."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es tirar la moneda 2.000 veces para ver cuánto puede bailar una diferencia solo por haber elegido estos 100 motores. Si baila más que la propia diferencia, no se puede fiar de ella."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Comparación final, ordenada por RMSE (los motores de prueba son solo 100: ver el margen de abajo)\nprint(f\"{'Modelo':<34}{'RMSE':>8}{'MAE':>8}{'Nasa':>10}{'Tarde':>10}\")\nfor nombre, r in sorted(resultados.items(), key=lambda t: t[1][\"rmse\"]):\n    print(f\"{nombre:<34}{r['rmse']:>8.2f}{r['mae']:>8.2f}{r['nasa']:>10.0f}{r['tarde']:>8.0f} %\")\n\n# ¿La ventaja de las redes sobre el bosque es real o ruido de tener solo 100 motores?\n# Repetimos 2.000 veces el examen con otros 100 motores sacados al azar (con reemplazo) de los mismos 100.\nrng = np.random.default_rng(0)\nexámenes = [rng.integers(0, 100, 100) for _ in range(2000)]        # los mismos 2.000 exámenes para todas las redes\n\ndef intervalo(pred_red, pred_ref):\n    \"\"\"Diferencia de RMSE (referencia - red) en los 2.000 exámenes: media e intervalo del 95 %. Positiva = gana la red.\"\"\"\n    d = [mean_squared_error(real[i], pred_ref[i]) ** 0.5 - mean_squared_error(real[i], pred_red[i]) ** 0.5 for i in exámenes]\n    bajo, alto = np.percentile(d, [2.5, 97.5])\n    return float(np.mean(d)), float(bajo), float(alto)\n\nprint()\nprint(\"Diferencia de RMSE frente al Random Forest con ventana de 30 ciclos (positiva = gana la red):\")\nfuera = {}\nfor nombre in (\"LSTM (32)\", \"MLP sin memoria\"):\n    fuera[nombre] = 0\n    for semilla, pred in enumerate(semillas_pred[(nombre, 30)]):\n        media_d, bajo, alto = intervalo(pred, predicciones[\"Random Forest (ventana 30)\"])\n        fuera[nombre] += bajo > 0\n        print(f\"   {nombre:<18} semilla {semilla}: {media_d:5.1f} ciclos (intervalo del 95 %: de {bajo:5.1f} a {alto:5.1f})\")\n    print(f\"   -> la ventaja queda fuera del ruido en {fuera[nombre]} de 5 semillas\")\nmedia_d, bajo, alto = intervalo(predicciones[\"LSTM (32)\"], predicciones[\"Random Forest (ventana 10)\"])\nprint(f\"Frente al Random Forest con ventana de 10 ciclos (LSTM de la semilla 0): {media_d:.1f} ciclos (intervalo del 95 %: de {bajo:.1f} a {alto:.1f})\")\n\n# Un motor concreto\nm = 34\nlo, hi = predicciones[\"LSTM (32)\"][m - 1], real[m - 1]\nprint()\nprint(f\"Motor {m}: la LSTM estima {lo:.0f} ciclos de vida (real, con tope: {hi:.0f})\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "sorted(resultados.items(), key=...)",
+         "Ordena los modelos de menor a mayor RMSE."
+        ],
+        [
+         "rng.integers(0, 100, 100)",
+         "Un examen nuevo: 100 motores elegidos al azar, con reemplazo, de los mismos 100."
+        ],
+        [
+         "np.percentile(d, [2.5, 97.5])",
+         "El intervalo en el que cae el 95 % de las diferencias."
+        ],
+        [
+         "bajo > 0",
+         "La ventaja queda fuera del ruido si el límite inferior del intervalo es positivo."
+        ],
+        [
+         "semillas_pred[(nombre, 30)]",
+         "Las predicciones de cada red entrenada en el paso 9."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10. Los pasos 6 a 9 tardan varios minutos porque entrenan varias redes; en total, unos 10 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las exactitudes de las redes cambian unas décimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos con varias ejecuciones, no valores exactos."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                                RMSE     MAE      Nasa     Tarde\nLSTM (32)                            13.47   10.58       332      65 %\nRandom Forest (ventana 30)           16.54   12.73       461      60 %\nLSTM (32), 60 épocas sin parar       17.07   12.57       697      54 %\nRandom Forest (ventana 10)           19.97   13.56      1985      61 %\nLineal (lecturas actuales)           20.58   16.36      1225      58 %\nSiempre la media                     41.94   34.83     33354      50 %\n\nDiferencia de RMSE frente al Random Forest con ventana de 30 ciclos (positiva = gana la red):\n   LSTM (32)          semilla 0:   3.1 ciclos (intervalo del 95 %: de   0.6 a   5.7)\n   LSTM (32)          semilla 1:   2.2 ciclos (intervalo del 95 %: de  -0.2 a   4.6)\n   LSTM (32)          semilla 2:   1.7 ciclos (intervalo del 95 %: de  -0.6 a   4.1)\n   LSTM (32)          semilla 3:   1.6 ciclos (intervalo del 95 %: de  -1.2 a   4.4)\n   LSTM (32)          semilla 4:   1.5 ciclos (intervalo del 95 %: de  -1.0 a   4.1)\n   -> la ventaja queda fuera del ruido en 1 de 5 semillas\n   MLP sin memoria    semilla 0:   1.8 ciclos (intervalo del 95 %: de  -0.8 a   4.1)\n   MLP sin memoria    semilla 1:   2.6 ciclos (intervalo del 95 %: de   0.2 a   5.1)\n   MLP sin memoria    semilla 2:   2.2 ciclos (intervalo del 95 %: de   0.0 a   4.4)\n   MLP sin memoria    semilla 3:   1.9 ciclos (intervalo del 95 %: de  -0.6 a   4.4)\n   MLP sin memoria    semilla 4:   2.9 ciclos (intervalo del 95 %: de   0.5 a   5.4)\n   -> la ventaja queda fuera del ruido en 3 de 5 semillas\nFrente al Random Forest con ventana de 10 ciclos (LSTM de la semilla 0): 6.5 ciclos (intervalo del 95 %: de 3.3 a 9.9)\n\nMotor 34: la LSTM estima 10 ciclos de vida (real, con tope: 7)"
+      },
+      {
+       "t": "img",
+       "archivo": "comparacion.png",
+       "x": "Salida real de scatter(): RMSE de prueba de cada modelo; cada punto es una semilla."
+      },
+      {
+       "t": "img",
+       "archivo": "real-vs-predicho.png",
+       "x": "Salida real de plt.scatter(): RUL real frente a predicha para la LSTM; en rojo, los motores en que predice tarde."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla, los intervalos y el informe",
+       "leer": "Mira primero el orden de los modelos, luego en cuántas semillas la ventaja sobre el bosque de 30 ciclos queda fuera del ruido y por último el informe.",
+       "dice": "Las dos redes quedan por delante del bosque, pero la ventaja sobre el bosque con la misma ventana solo se confirma en 1 de 5 semillas para la LSTM y en 3 de 5 para la red sin memoria.",
+       "ojo": "El motor 34 es un solo caso: sirve de ejemplo, no de prueba."
+      },
+      {
+       "t": "h",
+       "x": "Informe final: lo que calcula tu código"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python (celda «Informe final»)",
+       "x": "r = resultados\nlstm_r, bosque10, bosque30, media_ = r[\"LSTM (32)\"], r[\"Random Forest (ventana 10)\"], r[\"Random Forest (ventana 30)\"], r[\"Siempre la media\"]\nerr = predicciones[\"LSTM (32)\"] - real\ndentro = float((np.abs(err) <= 10).mean() * 100)\nprint(\"1. QUÉ PUEDE HACER\")\nr_l = semillas_rmse[(\"LSTM (32)\", 30)]\nprint(f\"   - Estimar la vida restante de un motor de la flota simulada con un error típico (RMSE) de {lstm_r['rmse']:.1f} ciclos (semilla 0; con cinco semillas, de {min(r_l):.1f} a {max(r_l):.1f}) y un error medio (MAE) de {lstm_r['mae']:.1f}, en los 100 motores de prueba.\")\nprint(f\"   - Mejorar la línea base de decir siempre la media ({media_['rmse']:.1f} ciclos de RMSE) y al Random Forest con ventana de 10 ciclos ({bosque10['rmse']:.1f}).\")\nprint(f\"   - Acertar a menos de 10 ciclos en el {dentro:.0f} % de los motores de prueba (semilla 0).\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(f\"   - Demostrar que la memoria de la LSTM es lo que ayuda: una red sin memoria con la misma ventana de 30 ciclos da de {min(semillas_rmse[('MLP sin memoria', 30)]):.1f} a {max(semillas_rmse[('MLP sin memoria', 30)]):.1f} ciclos de RMSE, frente a {min(r_l):.1f} a {max(r_l):.1f} de la LSTM.\")\nprint(f\"   - Evitar el error caro: predice más vida de la que queda en el {lstm_r['tarde']:.0f} % de los motores de prueba.\")\nprint(f\"   - Valer para motores reales, otras condiciones de operación u otros tipos de fallo: los datos son simulados y de una sola condición (FD001).\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Solo hay 100 motores de prueba: una diferencia de uno o dos ciclos de RMSE entre dos redes no se distingue del ruido.\")\nprint(f\"   - Frente al Random Forest con la misma ventana de 30 ciclos ({bosque30['rmse']:.1f} de RMSE), la ventaja de la LSTM queda fuera del ruido en {fuera['LSTM (32)']} de 5 semillas y la de la red sin memoria, en {fuera['MLP sin memoria']} de 5. Parte de la ventaja sobre el de 10 ciclos viene de mirar más ciclos hacia atrás.\")\nprint(f\"   - Cada entrenamiento empieza con pesos al azar: la misma red cambia de resultado con otra semilla.\")\nprint(f\"   - La RUL se corta en {TOPE} ciclos: la red nunca predice más, aunque el motor tenga más vida.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre en los 100 motores de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Fácil] Repetir con cinco semillas distintas → cuánto varía el RMSE de la LSTM y del MLP sin memoria (paso 9)\")\nprint(\"   b) [Fácil] Cambiar la ventana a 10 o 20 ciclos → cuánto empeora la LSTM con ventanas más cortas (paso 9)\")\nprint(\"   c) [Medio] Probar 64 unidades en vez de 32 → si una LSTM más grande mejora (no medido)\")\nprint(\"   d) [Medio] Usar una GRU en vez de una LSTM → si una memoria más sencilla da lo mismo (no medido)\")\nprint(\"   e) [Difícil] Entrenar con una pérdida que castigue más predecir tarde que pronto → si baja el porcentaje de motores en que predice tarde (no medido)\")\nprint(\"   f) [Difícil] Repetir con FD002, que mezcla seis condiciones de operación → cuánto empeora cada modelo (no medido)\")"
+      },
+      {
+       "t": "salida",
+       "x": "1. QUÉ PUEDE HACER\n   - Estimar la vida restante de un motor de la flota simulada con un error típico (RMSE) de 13.5 ciclos (semilla 0; con cinco semillas, de 13.5 a 15.1) y un error medio (MAE) de 10.6, en los 100 motores de prueba.\n   - Mejorar la línea base de decir siempre la media (41.9 ciclos de RMSE) y al Random Forest con ventana de 10 ciclos (20.0).\n   - Acertar a menos de 10 ciclos en el 61 % de los motores de prueba (semilla 0).\n\n2. QUÉ NO PUEDE HACER\n   - Demostrar que la memoria de la LSTM es lo que ayuda: una red sin memoria con la misma ventana de 30 ciclos da de 13.6 a 14.8 ciclos de RMSE, frente a 13.5 a 15.1 de la LSTM.\n   - Evitar el error caro: predice más vida de la que queda en el 65 % de los motores de prueba.\n   - Valer para motores reales, otras condiciones de operación u otros tipos de fallo: los datos son simulados y de una sola condición (FD001).\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Solo hay 100 motores de prueba: una diferencia de uno o dos ciclos de RMSE entre dos redes no se distingue del ruido.\n   - Frente al Random Forest con la misma ventana de 30 ciclos (16.5 de RMSE), la ventaja de la LSTM queda fuera del ruido en 1 de 5 semillas y la de la red sin memoria, en 3 de 5. Parte de la ventaja sobre el de 10 ciclos viene de mirar más ciclos hacia atrás.\n   - Cada entrenamiento empieza con pesos al azar: la misma red cambia de resultado con otra semilla.\n   - La RUL se corta en 125 ciclos: la red nunca predice más, aunque el motor tenga más vida.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre en los 100 motores de prueba; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Fácil] Repetir con cinco semillas distintas → cuánto varía el RMSE de la LSTM y del MLP sin memoria (paso 9)\n   b) [Fácil] Cambiar la ventana a 10 o 20 ciclos → cuánto empeora la LSTM con ventanas más cortas (paso 9)\n   c) [Medio] Probar 64 unidades en vez de 32 → si una LSTM más grande mejora (no medido)\n   d) [Medio] Usar una GRU en vez de una LSTM → si una memoria más sencilla da lo mismo (no medido)\n   e) [Difícil] Entrenar con una pérdida que castigue más predecir tarde que pronto → si baja el porcentaje de motores en que predice tarde (no medido)\n   f) [Difícil] Repetir con FD002, que mezcla seis condiciones de operación → cuánto empeora cada modelo (no medido)"
+      },
+      {
+       "t": "leer",
+       "ver": "Los cuatro apartados",
+       "leer": "Lee primero «Qué puede hacer» y «Qué no puede hacer», y después los límites.",
+       "dice": "Todas las cifras salen de tus datos de prueba y de las cinco semillas del paso 9.",
+       "ojo": "Los ejercicios con cifras están medidos con cinco semillas; los marcados «no medido» solo son una hipótesis."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "LSTM, ventana 30",
+         "RMSE entre 13,47 y 15,08 (5 semillas)"
+        ],
+        [
+         "Red sin memoria, ventana 30",
+         "entre 13,63 y 14,78"
+        ],
+        [
+         "Random Forest (ventana 10 / 30)",
+         "19,97 / 16,54"
+        ],
+        [
+         "Ventaja sobre el bosque de 30 fuera del ruido",
+         "LSTM: 1 de 5 semillas; red sin memoria: 3 de 5"
+        ],
+        [
+         "Motores en que la LSTM predice tarde",
+         "entre el 62 y el 67 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo da el RMSE más bajo en la tabla de la semilla 0?",
+      "ok": "La LSTM, con 13,47",
+      "mal": [
+       "Siempre la media",
+       "La lineal",
+       "El bosque de 10 ciclos"
+      ],
+      "exp": "Y el bosque de 30 ciclos, 16,54."
+     },
+     {
+      "q": "¿Qué es el intervalo del 95 % de la diferencia?",
+      "ok": "El rango en el que cae la diferencia al repetir el examen con otros 100 motores",
+      "mal": [
+       "El error de la red",
+       "El tamaño de la ventana",
+       "El número de semillas"
+      ],
+      "exp": "Se calcula con 2.000 repeticiones."
+     },
+     {
+      "q": "¿Cuándo queda una ventaja fuera del ruido?",
+      "ok": "Cuando el intervalo no incluye el cero",
+      "mal": [
+       "Cuando es mayor que 10",
+       "Cuando hay cinco semillas",
+       "Siempre"
+      ],
+      "exp": "El límite inferior es positivo."
+     },
+     {
+      "q": "¿En cuántas semillas gana la LSTM con claridad al bosque de 30 ciclos?",
+      "ok": "En 1 de 5",
+      "mal": [
+       "En todas",
+       "En ninguna",
+       "En 4 de 5"
+      ],
+      "exp": "1,5 a 3,1 ciclos de ventaja."
+     },
+     {
+      "q": "¿Y la red sin memoria?",
+      "ok": "En 3 de 5",
+      "mal": [
+       "En 5 de 5",
+       "En ninguna",
+       "En 1 de 5"
+      ],
+      "exp": "1,8 a 2,9 ciclos de ventaja."
+     },
+     {
+      "q": "¿Qué se puede decir de la memoria de la LSTM?",
+      "ok": "Que no se ha demostrado que ayude aquí",
+      "mal": [
+       "Que es la clave",
+       "Que empeora",
+       "Que no existe"
+      ],
+      "exp": "La red sin memoria rinde igual."
+     },
+     {
+      "q": "¿Por qué la comparación con el bosque de 30 ciclos es la justa?",
+      "ok": "Porque mira los mismos ciclos que la red",
+      "mal": [
+       "Porque es más rápido",
+       "Porque lo manda la NASA",
+       "Porque es peor"
+      ],
+      "exp": "El de 10 mira menos."
+     },
+     {
+      "q": "¿Qué porcentaje de motores se predice tarde con la LSTM?",
+      "ok": "Entre el 62 y el 67 %",
+      "mal": [
+       "Ninguno",
+       "El 5 %",
+       "Todos"
+      ],
+      "exp": "Es el error caro."
+     },
+     {
+      "q": "¿Es la RUL realista para un motor real?",
+      "ok": "No se ha comprobado: los datos son simulados",
+      "mal": [
+       "Sí",
+       "Solo en prueba",
+       "Solo en validación"
+      ],
+      "exp": "Un límite del proyecto."
+     },
+     {
+      "q": "¿Qué lección deja el proyecto?",
+      "ok": "Compara la red con un modelo sencillo que vea lo mismo y mide el margen",
+      "mal": [
+       "Las redes ganan siempre",
+       "La memoria siempre ayuda",
+       "Con 100 motores todo es fiable"
+      ],
+      "exp": "El bosque de 30 ciclos y la red sin memoria lo muestran."
+     }
+    ]
+   }
+  }
  }
 }

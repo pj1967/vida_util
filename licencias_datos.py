@@ -43,6 +43,11 @@ HID=dict(nombre="Condition Monitoring of Hydraulic Systems",autores="Nikolai Hel
 e("enfriador-hidraulico-binario",uso="Prácticas de clasificación binaria: enfriador sano o degradado.",**HID)
 e("estado-circuito-hidraulico",uso="Prácticas de clasificación del estado de los componentes de un circuito hidráulico.",**HID)
 e("mlp-circuito-hidraulico",uso="Prácticas de redes neuronales: estado de los componentes de un circuito hidráulico con una red de cuatro salidas.",**HID)
+e("lstm-vida-util",nombre="CMAPSS Jet Engine Simulated Data (subconjunto FD001)",autores="A. Saxena, K. Goebel, D. Simon y N. Eklund",anio=2008,url="https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data",
+ ref="Saxena, A., Goebel, K., Simon, D. y Eklund, N. (2008). Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation. Proceedings of the 1st International Conference on Prognostics and Health Management (PHM08), Denver, CO.",doi="",lic="No indicada en la ficha de la NASA (revisada el 17/12/2026). Se cita a los autores; uso educativo, pendiente de aclarar con la fuente.",licurl="",
+ desc="Simulación de una flota de motores turbofán que se degradan hasta el fallo, con 3 ajustes de operación y 21 sensores medidos ciclo a ciclo. El subconjunto FD001 tiene 100 motores de entrenamiento y 100 de prueba, con una condición de operación y un tipo de fallo. Datos simulados, no de motores reales.",
+ orig="Ninguna conocida.",mod="Datos descargados de la NASA sin cambios. En el proyecto se quitan los 6 sensores que no cambian, se escalan los 15 restantes con el entrenamiento y se limita la vida restante a 125 ciclos.",
+ uso="Prácticas de redes recurrentes: estimar la vida restante de un motor simulado con una LSTM.",verificada=False,fecha="2026-12-17",fuente="NASA Open Data Portal (PCoE)")
 e("fallos-semiconductores",nombre="SECOM",autores="Michael McCann y Adrian Johnston",anio=2008,url="https://archive.ics.uci.edu/dataset/179/secom",
  ref="McCann, M. y Johnston, A. (2008). SECOM [Dataset]. UCI Machine Learning Repository.",doi="https://doi.org/10.24432/C54305",lic=SINLIC,licurl="",
  desc="1.567 lotes de un proceso de fabricación de semiconductores con 590 sensores anónimos, la fecha y el resultado de la prueba final.",orig="Ninguna conocida.",

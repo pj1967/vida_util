@@ -105,3 +105,11 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - Hallazgo: un único reparto de 29 configuraciones de prueba daba resultados muy inestables (válvula 37-82 %); por eso se usa validación cruzada por configuraciones. Con cinco repartos distintos de las configuraciones, la logística da válvula 57,5-72,6 % y acumulador 74,8-84,4 %.
 - La ficha de la UCI nº 447 no indica licencia (consultado el 16-12-2026 en la API de la UCI): se cita a los autores y la licencia queda como no verificada.
 - Pendiente: confirmación en Colab (pasos 5-10).
+
+## lstm-vida-util (17-12-2026)
+- Entorno equivalente a Colab (scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3) con Keras 3.16 / TensorFlow 2.22 (CPU). Semilla 0 = salida de la guía; semillas 0-4 para los rangos de la LSTM y del control sin memoria (paso 9); semillas 0-4 también en los pasos 7 y 8.
+- Resultado clave: una red sin memoria con las mismas 30 lecturas rinde parecido a la LSTM (13,63-14,78 frente a 13,47-15,08 de RMSE); la ventaja sobre el Random Forest con la misma ventana queda fuera del ruido en 1 de 5 semillas (LSTM) y 3 de 5 (sin memoria). Lo que ayuda es mirar 30 ciclos: el bosque pasa de 19,97 a 16,54 al pasar de 10 a 30.
+- El bosque depende de la versión de scikit-learn (19,97 con 1.6.1).
+- Descubierto durante la revisión: el intervalo por bootstrap calculado solo con la semilla 0 (la mejor de las cinco) favorecía a la LSTM; se calcula con cada semilla.
+- La ficha de la NASA (catalog.data.gov, consultada el 17-12-2026) no indica licencia; pide citar a Saxena, Goebel, Simon y Eklund (2008).
+- Pendiente: confirmación en Colab (pasos 6-10).

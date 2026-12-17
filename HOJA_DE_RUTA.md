@@ -187,3 +187,4 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - Siguiente: mlp-circuito-hidraulico (básico), LSTM de vida útil, autoencoder, series de Jena (descarga de Kaggle por Pedro), CNN de espectrogramas, CNN de acero (NEU-CLS, descarga por Pedro), CNN de plantas o incendios (a elegir).
 
 - 16-12-2026: mlp-circuito-hidraulico terminado (validación cruzada por configuraciones, 5 ejecuciones; la red no supera de forma consistente a logística/bosque; la ficha de la UCI nº 447 no indica licencia). Pendiente: Colab pasos 5-10.
+- 17-12-2026: lstm-vida-util terminado (la memoria de la LSTM no se distingue de una red sin memoria; lo que ayuda es la ventana de 30 ciclos). Pendiente: Colab pasos 6-10. Siguiente: autoencoder-hidraulico.

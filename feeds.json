@@ -5434,36 +5434,33 @@
   },
   {
    "id": "lstm-vida-util",
-   "titulo": "Vida útil con redes recurrentes",
-   "estado": "idea",
+   "titulo": "Una red recurrente (LSTM) para la vida útil de un motor",
+   "estado": "proximo",
    "nivel": "medio",
    "area": "mantenimiento",
-   "tipo": "Regresión",
-   "tecnica": "LSTM / GRU",
-   "descripcion": "Resolver el problema del proyecto de vida útil con Random Forest con redes neuronales recurrentes y comparar resultados.",
+   "tipo": "Regresión con secuencias",
+   "tecnica": "Red recurrente (LSTM) con Keras",
+   "descripcion": "Estimar la vida restante de un motor turbofán con una LSTM que lee las lecturas de los últimos 30 ciclos, validarla por motores enteros, compararla con un Random Forest que mira los mismos 30 ciclos y con una red sin memoria, y medir cuánto de la diferencia puede ser ruido de tener solo 100 motores de prueba.",
    "dataset": {
-    "nombre": "NASA C-MAPSS (los cuatro subconjuntos)",
-    "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+    "nombre": "NASA C-MAPSS (A. Saxena, K. Goebel, D. Simon y N. Eklund, 2008), subconjunto FD001",
+    "url": "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data",
     "verificado": false
    },
-   "objetivo": "Aprender a usar redes sobre series temporales y ver si mejoran al Random Forest.",
-   "datos": "Los mismos datos simulados del proyecto de vida útil con Random Forest, ampliados.",
+   "objetivo": "Construir una red recurrente con Keras, preparar secuencias, vigilar el sobreajuste con una validación por motores y comprobar con números si la memoria de la LSTM aporta algo frente a una red sin memoria y a un bosque con la misma ventana.",
+   "datos": "Simulación de una flota de motores turbofán (FD001: una condición de operación y un tipo de fallo): 100 motores de entrenamiento (20.631 filas, con la vida completa) y 100 de prueba (13.096 filas, cortados antes del fallo, con su RUL real aparte). 15 sensores útiles de 21. RUL limitada a 125 ciclos. Datos simulados, no de motores reales. La ficha de la NASA pide citar a los autores y no indica licencia.",
    "herramientas": [
     "Python",
-    "PyTorch o TensorFlow"
+    "scikit-learn",
+    "Keras"
    ],
-   "metrica": "RMSE y puntuación de la NASA, comparados con el proyecto de vida útil con Random Forest.",
-   "esquema": [
-    "Preparar secuencias de entrada.",
-    "Definir una LSTM pequeña.",
-    "Entrenar y vigilar el sobreajuste.",
-    "Comparar con el proyecto de vida útil con Random Forest.",
-    "Anotar límites."
-   ],
-   "resultados": "Pendiente.",
-   "limitaciones": "Datos simulados.",
-   "codigo": "",
-   "entrega": {},
+   "metrica": "RMSE y MAE en ciclos sobre el último ciclo de los 100 motores de prueba, puntuación NASA y porcentaje de motores en que el modelo predice más vida de la que queda, con intervalos del 95 % por bootstrap sobre los motores.",
+   "esquema": null,
+   "resultados": "Medido en los 100 motores de prueba, con scikit-learn 1.6.1: siempre la media, RMSE 41,94; regresión lineal con las lecturas actuales, 20,58; Random Forest con ventana de 10 ciclos, 19,97; con ventana de 30 ciclos, 16,54. La LSTM (6.689 parámetros, ventana de 30 ciclos), con cinco semillas, da un RMSE de entre 13,47 y 15,08 y una red sin memoria con las mismas 30 lecturas, de entre 13,63 y 14,78. Con ventana de 20 ciclos la LSTM da entre 16,43 y 17,67 y con 10 ciclos, entre 17,89 y 18,26. Sin parada temprana (60 épocas) la LSTM da entre 15,54 y 17,95. Frente al bosque con la misma ventana de 30 ciclos, la ventaja de la LSTM queda fuera del ruido en 1 de 5 semillas y la de la red sin memoria, en 3 de 5. La LSTM predice más vida de la que queda en el 62-67 % de los motores.",
+   "limitaciones": "Datos simulados, no de motores reales, y de una sola condición de operación (FD001). Solo hay 100 motores de prueba: diferencias de uno o dos ciclos de RMSE no se distinguen del ruido. No se demuestra que la memoria recurrente sea lo que ayuda: una red sin memoria con las mismas 30 lecturas rinde parecido, y parte de la mejora frente al bosque original viene de mirar 30 ciclos en vez de 10. La red predice tarde en la mayoría de motores, que es el error caro en mantenimiento. La RUL está cortada en 125 ciclos. Las cifras de las redes cambian con la semilla, el entorno y la versión de Keras; las del bosque, con la versión de scikit-learn. No se han ajustado los hiperparámetros ni probado GRU, redes más grandes o una pérdida que penalice más predecir tarde.",
+   "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+   "entrega": {
+    "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb"
+   },
    "noticias_palabras": [
     "lstm",
     "remaining useful life",
@@ -5471,7 +5468,195 @@
    ],
    "bloque": "redes",
    "tiempo": "2 h",
-   "dificultad": 1
+   "dificultad": 4,
+   "registros": "33.727 filas simuladas · NASA",
+   "flujo": {
+    "entrada": [
+     "📡",
+     "15 sensores × 30 ciclos",
+     "ventana de lecturas"
+    ],
+    "modelo": [
+     "🧠",
+     "LSTM (32)",
+     "lee la secuencia ciclo a ciclo"
+    ],
+    "salida": [
+     "⏳",
+     "RUL",
+     "ciclos de vida restante"
+    ]
+   },
+   "conclusion": "Una LSTM con una ventana de 30 ciclos estima la vida restante con un error típico de entre 13,5 y 15,1 ciclos, por debajo de un Random Forest con la misma ventana (16,5) y del que mira 10 ciclos (20,0). Pero la ventaja frente al bosque de la misma ventana solo se confirma en 1 de 5 semillas, y una red sin memoria rinde igual: lo que ayuda es mirar 30 ciclos, no que la red sea recurrente. Parar el entrenamiento a tiempo mejora el resultado en las cinco semillas. Y la red predice más vida de la que queda en la mayoría de motores.",
+   "graficos_texto": [
+    [
+     "1 · Un sensor a lo largo de la vida",
+     "El sensor s11 de cinco motores: sube con la edad pero con mucho ruido y a ritmos distintos."
+    ],
+    [
+     "2 · Una ventana de 30 ciclos",
+     "Lo que ve la red en cada ejemplo: las lecturas de los últimos 30 ciclos."
+    ],
+    [
+     "3 · Curva de aprendizaje",
+     "Error de ajuste y de validación por época; la validación empeora después de la mejor época."
+    ],
+    [
+     "4 · Tamaño de la ventana",
+     "RMSE de prueba según los ciclos que mira el modelo: más ciclos ayudan a la red y al bosque."
+    ],
+    [
+     "5 · Comparación de modelos",
+     "RMSE de cada modelo; cada punto es una semilla."
+    ],
+    [
+     "6 · Real frente a predicho",
+     "La RUL real y la que predice la LSTM; en rojo, los motores en que predice tarde."
+    ]
+   ],
+   "pasos": [
+    {
+     "titulo": "De las ventanas a mano a una red que lee secuencias",
+     "que": "Entender qué hace una red recurrente y qué no se puede prometer de ella.",
+     "como": "Explicación sin código: secuencias, memoria y reparto por motores.",
+     "porque": "Evita ver la LSTM como magia.",
+     "para": "Llegar al código sabiendo qué se mide."
+    },
+    {
+     "titulo": "Cargar los motores y comprobar que tienen sentido",
+     "que": "Cargar los ficheros de la NASA y comprobarlos.",
+     "como": "pd.read_csv con nombres de columna y assert.",
+     "porque": "Los ficheros no traen cabecera.",
+     "para": "Partir de datos fiables."
+    },
+    {
+     "titulo": "Explorar: la vida de los motores y los sensores",
+     "que": "Ver la vida de los motores y los sensores que no cambian.",
+     "como": "groupby, std y un gráfico.",
+     "porque": "La ventana no puede ser más larga que el motor de prueba más corto.",
+     "para": "Elegir la ventana y quitar sensores sin información."
+    },
+    {
+     "titulo": "RUL con tope y sensores escalados",
+     "que": "Calcular la RUL, limitarla a 125 y escalar.",
+     "como": "clip y StandardScaler ajustado solo con el entrenamiento.",
+     "porque": "Distinguir 300 de 250 ciclos no sirve; las redes aprenden mal con escalas distintas.",
+     "para": "Que la red aprenda lo que importa."
+    },
+    {
+     "titulo": "Secuencias: ventanas de 30 ciclos y motores de validación",
+     "que": "Formar las ventanas y apartar motores enteros.",
+     "como": "Un bucle por motor y GroupShuffleSplit.",
+     "porque": "Ventanas del mismo motor son casi idénticas.",
+     "para": "Datos con la forma que pide la LSTM y una validación honesta."
+    },
+    {
+     "titulo": "Puntos de partida: la media, la lineal y el bosque",
+     "que": "Fijar con qué se compara la red.",
+     "como": "Cuatro modelos con los mismos 100 motores de prueba.",
+     "porque": "Una red solo se justifica si mejora algo sencillo.",
+     "para": "Tener una vara de medir justa."
+    },
+    {
+     "titulo": "Primera LSTM",
+     "que": "Construir y entrenar la primera red recurrente.",
+     "como": "keras.Sequential con LSTM y Dense.",
+     "porque": "Tener una base para el control del paso 9.",
+     "para": "Medir qué consigue una red que lee secuencias."
+    },
+    {
+     "titulo": "La curva de aprendizaje y la parada temprana",
+     "que": "Vigilar el aprendizaje y probar sin parar.",
+     "como": "hist.history y EarlyStopping.",
+     "porque": "Una LSTM memoriza deprisa.",
+     "para": "Medir el sobreajuste."
+    },
+    {
+     "titulo": "Control: una red sin memoria y el tamaño de la ventana",
+     "que": "Comprobar si la memoria ayuda y cuánto importa la ventana.",
+     "como": "Flatten, cortar ventanas y cinco semillas.",
+     "porque": "Si una red sin memoria rinde igual, la ventaja no viene de la recurrencia.",
+     "para": "Atribuir la mejora a lo que la produce."
+    },
+    {
+     "titulo": "Conclusiones: comparación final y margen",
+     "que": "Comparar modelos y medir el ruido de los 100 motores.",
+     "como": "Bootstrap sobre los motores de prueba y un informe.",
+     "porque": "Con 100 motores, una diferencia pequeña puede ser casualidad.",
+     "para": "Decir qué ventaja es real y cuál no está demostrada."
+    }
+   ],
+   "metodo": "LSTM de 32 unidades, una capa de 16 neuronas y una salida (Adam, error cuadrático medio), con ventana de 30 ciclos y parada temprana sobre 20 motores de validación; comparada con la media, una regresión lineal, un Random Forest con ventanas de 10 y de 30 ciclos y una red sin memoria con las mismas lecturas.",
+   "validacion": {
+    "revisado": "2026-12-17",
+    "puntos": [
+     {
+      "k": "problema",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "datos",
+      "e": "parcial",
+      "n": "Datos simulados; la ficha de la NASA no indica licencia, se cita a los autores y la licencia queda sin verificar."
+     },
+     {
+      "k": "preparacion",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "metodo",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "referencia",
+      "e": "cumple",
+      "n": "Siempre la media, regresión lineal, dos Random Forest y una red sin memoria."
+     },
+     {
+      "k": "separacion",
+      "e": "cumple",
+      "n": "Motores enteros en ajuste, validación y prueba; la prueba es el conjunto oficial."
+     },
+     {
+      "k": "fugas",
+      "e": "cumple",
+      "n": "Escalador ajustado solo con el entrenamiento; ventanas de un mismo motor nunca se reparten entre ajuste y validación."
+     },
+     {
+      "k": "metricas",
+      "e": "cumple",
+      "n": "RMSE, MAE, puntuación NASA y porcentaje de predicciones tardías."
+     },
+     {
+      "k": "comparacion",
+      "e": "cumple",
+      "n": "Se compara con un bosque que mira los mismos 30 ciclos y con una red sin memoria; intervalos del 95 % por bootstrap."
+     },
+     {
+      "k": "interpretacion",
+      "e": "parcial",
+      "n": "Una red no se interpreta como una recta; se muestran curvas, real frente a predicho y el control sin memoria."
+     },
+     {
+      "k": "limitaciones",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "reproducibilidad",
+      "e": "parcial",
+      "n": "Se miden cinco semillas en un entorno equivalente a Colab (scikit-learn 1.6.1, numpy 2.4.6, Keras 3.16); las cifras de las redes cambian con la semilla, el entorno y la versión de Keras. No se ha confirmado todavía en Colab."
+     },
+     {
+      "k": "aplicacion",
+      "e": "parcial",
+      "n": "Datos simulados de una sola condición de operación; no se ha probado con motores reales."
+     }
+    ]
+   }
   },
   {
    "id": "autoencoder-hidraulico",
