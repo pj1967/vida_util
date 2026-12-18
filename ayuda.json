@@ -87489,5 +87489,2773 @@
     ]
    }
   }
+ },
+ "autoencoder-hidraulico": {
+  "1": {
+   "titulo": "Detectar lo raro aprendiendo solo lo normal",
+   "fuente": "Teoría previa · sin código en este paso",
+   "intro": "Antes de programar, entiende qué es un autoencoder, por qué se entrena solo con ciclos normales y con qué lo vamos a comparar, porque aquí lo importante no es la red sino si de verdad hace falta.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema"
+    },
+    {
+     "t": "p",
+     "x": "En un banco hidráulico, o en un avión, los ciclos sanos abundan y los fallos de cada tipo son pocos y muy variados. No siempre hay ejemplos de todos los fallos para enseñarlos uno a uno. La idea de la detección de anomalías es aprender cómo es lo normal y dar la alarma cuando algo no encaja."
+    },
+    {
+     "t": "sec",
+     "x": "2. Qué es un autoencoder"
+    },
+    {
+     "t": "p",
+     "x": "Es una red que recibe los 17 sensores de un ciclo y tiene que devolver esos mismos 17 números. Parece inútil, pero en medio hay un cuello de botella: una capa con muy pocas neuronas. La red está obligada a resumir el ciclo en pocos números y a reconstruirlo a partir del resumen."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🗜️ Cuello de botella",
+       "x": "Una capa con pocas neuronas (aquí entre 2 y 12) por la que pasa todo. Obliga a quedarse con lo esencial."
+      },
+      {
+       "t": "🧪 Entrenar solo con lo normal",
+       "x": "La red solo ve ciclos normales. Aprende a reconstruirlos bien, porque es lo único que conoce."
+      },
+      {
+       "t": "📏 Error de reconstrucción",
+       "x": "Es la diferencia entre el ciclo real y el que reconstruye la red. Un ciclo normal se reconstruye bien (error pequeño). Un ciclo raro, que la red no ha visto, se reconstruye peor (error grande)."
+      },
+      {
+       "t": "🚨 Umbral",
+       "x": "Se elige un valor: si el error lo supera, se da la alarma. Elegirlo bien es tan importante como la red."
+      }
+     ]
+    },
+    {
+     "t": "sec",
+     "x": "3. Con qué la comparamos"
+    },
+    {
+     "t": "p",
+     "x": "Una red solo se justifica si hace algo que un método más sencillo no hace. Por eso, en cada componente, comparamos el autoencoder con tres detectores que no usan redes:"
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Detector",
+      "Idea en una frase"
+     ],
+     "filas": [
+      [
+       "Distancia de Mahalanobis",
+       "Mide cuánto se aleja un ciclo del centro de los normales, teniendo en cuenta que los sensores se mueven juntos."
+      ],
+      [
+       "PCA",
+       "Resume los 17 sensores en unas pocas combinaciones lineales y mide el error al reconstruir. Es un autoencoder lineal y sin red."
+      ],
+      [
+       "Isolation Forest",
+       "Un bosque de árboles que aísla con pocos cortes los ciclos raros."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "4. Cómo se mide: el AUC"
+    },
+    {
+     "t": "p",
+     "x": "Para cada ciclo de prueba el detector da un número (el error). El AUC es la probabilidad de que un ciclo degradado elegido al azar reciba un número más alto que un ciclo normal elegido al azar. Vale 1,00 si los separa siempre y 0,50 si es como tirar una moneda. Si sale por debajo de 0,50, el detector funciona al revés: da errores más bajos a los ciclos degradados."
+    },
+    {
+     "t": "p",
+     "x": "El AUC no necesita elegir umbral. Por eso se usa para comparar detectores. Después, en el paso 7, elegiremos un umbral y veremos qué ocurre de verdad."
+    },
+    {
+     "t": "sec",
+     "x": "5. El reparto de los datos"
+    },
+    {
+     "t": "p",
+     "x": "El banco tiene 2.205 ciclos y 144 configuraciones (combinaciones de estado de los cuatro componentes). Los ciclos de una misma configuración se parecen mucho. Repartimos configuraciones enteras y usamos validación cruzada de cinco rondas, como en el proyecto del circuito hidráulico. En cada ronda el autoencoder se entrena solo con ciclos normales de las configuraciones de entrenamiento y se prueba con todo lo que cae en las configuraciones de prueba."
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Qué se llama «normal» aquí",
+     "x": "Solo hay 21 ciclos con los cuatro componentes sanos a la vez: no bastan para entrenar. Por eso se mira un componente cada vez: «normal» es que ese componente está sano, y los otros tres pueden estar en cualquier estado. Eso hace el problema más difícil, porque los ciclos «normales» no son todos iguales."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Explicación sencilla",
+     "x": "Es como un guardia de seguridad que solo ha visto trabajar a la plantilla. No sabe cómo es un ladrón, pero se da cuenta cuando alguien no encaja. La pregunta del proyecto es si hace falta contratar a un guardia sofisticado (la red) o si basta con uno que mira una lista (Mahalanobis)."
+    }
+   ],
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus propios esquemas del autoencoder…",
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Con qué ciclos se entrena el autoencoder?",
+      "ok": "Solo con ciclos normales",
+      "mal": [
+       "Con todos",
+       "Solo con los degradados",
+       "Con la mitad de cada tipo"
+      ],
+      "exp": "No necesita ver ningún fallo."
+     },
+     {
+      "q": "¿Qué es el cuello de botella?",
+      "ok": "Una capa con pocas neuronas por la que pasa todo el ciclo",
+      "mal": [
+       "Una época",
+       "Un sensor",
+       "El umbral"
+      ],
+      "exp": "Obliga a resumir el ciclo."
+     },
+     {
+      "q": "¿Qué es el error de reconstrucción?",
+      "ok": "La diferencia entre el ciclo real y el reconstruido",
+      "mal": [
+       "El número de épocas",
+       "La media de los sensores",
+       "El número de capas"
+      ],
+      "exp": "Es grande en los ciclos que la red no conoce."
+     },
+     {
+      "q": "¿Qué mide el AUC?",
+      "ok": "Si el detector da errores más altos a los degradados que a los normales",
+      "mal": [
+       "El tiempo de entrenamiento",
+       "El número de neuronas",
+       "El umbral"
+      ],
+      "exp": "1,00 es separarlos siempre."
+     },
+     {
+      "q": "¿Qué significa un AUC de 0,50?",
+      "ok": "Que el detector es como tirar una moneda",
+      "mal": [
+       "Que es perfecto",
+       "Que falla siempre",
+       "Que tarda mucho"
+      ],
+      "exp": "No separa nada."
+     },
+     {
+      "q": "¿Y un AUC por debajo de 0,50?",
+      "ok": "Que funciona al revés: da errores más bajos a los degradados",
+      "mal": [
+       "Que es perfecto",
+       "Que no se puede calcular",
+       "Que hay un error de programa"
+      ],
+      "exp": "Es peor que el azar."
+     },
+     {
+      "q": "¿Por qué comparamos con Mahalanobis, PCA e Isolation Forest?",
+      "ok": "Porque una red solo se justifica si mejora algo más sencillo",
+      "mal": [
+       "Porque son obligatorios",
+       "Porque son más modernos",
+       "Porque Keras los exige"
+      ],
+      "exp": "Es la vara de medir."
+     },
+     {
+      "q": "¿Por qué se mira un componente cada vez?",
+      "ok": "Porque solo hay 21 ciclos con los cuatro sanos a la vez",
+      "mal": [
+       "Porque la red solo tiene una salida",
+       "Porque faltan sensores",
+       "Porque es más rápido"
+      ],
+      "exp": "Son pocos para entrenar."
+     },
+     {
+      "q": "¿Qué es una configuración del banco?",
+      "ok": "Una combinación de estados de los cuatro componentes",
+      "mal": [
+       "Un sensor",
+       "Una época",
+       "Una capa"
+      ],
+      "exp": "Hay 144 distintas."
+     },
+     {
+      "q": "¿Qué se repartirá entero entre entrenamiento y prueba?",
+      "ok": "Cada configuración",
+      "mal": [
+       "Cada ciclo suelto",
+       "Cada sensor",
+       "Cada época"
+      ],
+      "exp": "Los ciclos de una configuración se parecen mucho."
+     }
+    ]
+   }
+  },
+  "2": {
+   "titulo": "Cargar el banco y definir qué es «normal»",
+   "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Cargamos los 2.205 ciclos, definimos para cada componente qué ciclos son normales y comprobamos que los datos tienen sentido.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cargar la tabla, definir cuatro máscaras de «normal» (una por componente) y numerar las 144 configuraciones."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, comparaciones como df[\"enfriador\"] == 100 y groupby().ngroup()."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El autoencoder solo debe ver ciclos normales, y necesitamos saber a qué configuración pertenece cada ciclo para repartirlas enteras."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Partir de datos fiables y de un reparto sin trampas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Componente",
+        "Normal (sano)",
+        "Degradado (lo que queremos detectar)"
+       ],
+       "filas": [
+        [
+         "Enfriador",
+         "Eficiencia 100",
+         "Menos de 100"
+        ],
+        [
+         "Válvula",
+         "Conmutación óptima (100)",
+         "Menos de 100"
+        ],
+        [
+         "Bomba (fuga)",
+         "Sin fuga (0)",
+         "Fuga (más de 0)"
+        ],
+        [
+         "Acumulador",
+         "Presión óptima (130)",
+         "Menos de 130"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "De dónde vienen los datos",
+       "x": "Son los del conjunto «Condition monitoring of hydraulic systems» de la UCI (N. Helwig, E. Pignanelli y A. Schütze, 2015). La ficha de la UCI no indica ninguna licencia: se cita a los autores y no se redistribuyen los datos originales, solo el resumen por ciclo del proyecto (la media de cada sensor en cada ciclo)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Solo 21 ciclos con todo sano",
+       "x": "Con los cuatro componentes sanos a la vez solo hay 21 ciclos, pocos para entrenar una red. Por eso el proyecto mira un componente cada vez, y los otros tres pueden estar en cualquier estado."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Datos de banco, no de servicio",
+       "x": "Los fallos están provocados y los estados son combinaciones fijas. No es un circuito real con desgaste gradual y ruido de uso."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/enfriador-hidraulico.csv\"\ndf = pd.read_csv(URL)                     # un ciclo del banco por fila: 17 sensores (medias) y el estado de 4 componentes\nsensores = [c for c in df.columns if c.endswith(\"_media\")]\ncomponentes = [\"enfriador\", \"valvula\", \"bomba_fuga\", \"acumulador\"]\n\n# «Normal» = el componente está en su estado sano (los otros tres pueden estar en cualquier estado)\nnormal = {\n    \"enfriador\":  df[\"enfriador\"] == 100,     # 100 = eficiencia plena\n    \"valvula\":    df[\"valvula\"] == 100,       # 100 = conmutación óptima\n    \"bomba_fuga\": df[\"bomba_fuga\"] == 0,      # 0 = sin fuga\n    \"acumulador\": df[\"acumulador\"] == 130,    # 130 = presión óptima\n}\n# Cada combinación de estados de los cuatro componentes es una configuración del banco\ndf[\"config\"] = df.groupby(componentes).ngroup()\ntodo_sano = (df[\"enfriador\"] == 100) & (df[\"valvula\"] == 100) & (df[\"bomba_fuga\"] == 0) & (df[\"acumulador\"] == 130)\n\n# Comprobaciones: si algo está mal, el programa se detiene aquí\nassert len(sensores) == 17, \"Deberían ser 17 sensores\"\nassert not df[sensores].isna().any().any(), \"Hay valores vacíos\"\nassert df[\"PS1_media\"].between(100, 200).all() and df[\"TS1_media\"].between(15, 60).all(), \"Presión o temperatura fuera de lo razonable\"\n\nprint(\"Ciclos y sensores:\", len(df), \"ciclos,\", len(sensores), \"sensores\")\nprint(\"Configuraciones distintas del banco:\", df[\"config\"].nunique())\nprint(\"Ciclos con los cuatro componentes sanos a la vez:\", int(todo_sano.sum()), \"(demasiado pocos para entrenar solos)\")\nprint(\"Ciclos «normales» y degradados al mirar cada componente por separado:\")\nfor c in componentes:\n    print(f\"   {c:<11}normales {int(normal[c].sum()):>5}   degradados {int((~normal[c]).sum()):>5}\")\nprint(\"Comprobaciones superadas\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "pd.read_csv(URL)",
+         "Lee la tabla desde la copia del proyecto."
+        ],
+        [
+         "c.endswith(\"_media\")",
+         "Se queda con las 17 columnas de sensores."
+        ],
+        [
+         "normal = {...}",
+         "Para cada componente, una máscara que marca los ciclos en que está sano."
+        ],
+        [
+         "groupby(componentes).ngroup()",
+         "Numera cada combinación de estados: son las configuraciones."
+        ],
+        [
+         "todo_sano.sum()",
+         "Cuenta los ciclos con los cuatro componentes sanos a la vez."
+        ],
+        [
+         "assert ...",
+         "Detiene el programa si faltan sensores, hay vacíos o los rangos son imposibles."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2. Los pasos 6 a 10 tardan varios minutos porque entrenan muchas redes pequeñas (cinco rondas y, en los pasos 8 a 10, varias semillas); en total, de 20 a 30 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que los AUC de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de Mahalanobis, PCA e Isolation Forest salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Ciclos y sensores: 2205 ciclos, 17 sensores\nConfiguraciones distintas del banco: 144\nCiclos con los cuatro componentes sanos a la vez: 21 (demasiado pocos para entrenar solos)\nCiclos «normales» y degradados al mirar cada componente por separado:\n   enfriador  normales   741   degradados  1464\n   valvula    normales  1125   degradados  1080\n   bomba_fuga normales  1221   degradados   984\n   acumulador normales   599   degradados  1606\nComprobaciones superadas"
+      },
+      {
+       "t": "leer",
+       "ver": "Los recuentos",
+       "leer": "Comprueba las 144 configuraciones, los 21 ciclos totalmente sanos y los ciclos normales y degradados de cada componente.",
+       "dice": "Hay entre 599 (acumulador) y 1.221 (bomba) ciclos normales por componente: suficientes para entrenar una red pequeña.",
+       "ojo": "Los ciclos «normales» de un componente tienen los otros tres en cualquier estado."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ciclos y sensores",
+         "2.205 y 17"
+        ],
+        [
+         "Configuraciones",
+         "144"
+        ],
+        [
+         "Ciclos con los cuatro sanos",
+         "21"
+        ],
+        [
+         "Normales: enfriador / válvula",
+         "741 / 1.125"
+        ],
+        [
+         "Normales: bomba / acumulador",
+         "1.221 / 599"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos ciclos hay?",
+      "ok": "2.205",
+      "mal": [
+       "144",
+       "17",
+       "4"
+      ],
+      "exp": "Son las filas de la tabla."
+     },
+     {
+      "q": "¿Cuántas configuraciones hay?",
+      "ok": "144",
+      "mal": [
+       "17",
+       "2.205",
+       "4"
+      ],
+      "exp": "Combinaciones de estado de los cuatro componentes."
+     },
+     {
+      "q": "¿Cuántos ciclos tienen los cuatro componentes sanos?",
+      "ok": "21",
+      "mal": [
+       "1.000",
+       "0",
+       "741"
+      ],
+      "exp": "Demasiados pocos para entrenar."
+     },
+     {
+      "q": "¿Cuántos ciclos normales hay para la bomba?",
+      "ok": "1.221",
+      "mal": [
+       "741",
+       "599",
+       "21"
+      ],
+      "exp": "Los que no tienen fuga."
+     },
+     {
+      "q": "¿Cuántos para el acumulador?",
+      "ok": "599",
+      "mal": [
+       "1.221",
+       "741",
+       "1.125"
+      ],
+      "exp": "Los de presión óptima (130)."
+     },
+     {
+      "q": "¿Qué es «normal» en el proyecto?",
+      "ok": "Que el componente que miramos está sano; los otros pueden estar en cualquier estado",
+      "mal": [
+       "Que los cuatro están sanos",
+       "Que no hay sensores",
+       "Que el ciclo es corto"
+      ],
+      "exp": "Si no, habría solo 21 ciclos."
+     },
+     {
+      "q": "¿Qué hace ngroup()?",
+      "ok": "Numera cada combinación de estados",
+      "mal": [
+       "Entrena la red",
+       "Escala",
+       "Dibuja"
+      ],
+      "exp": "Son las configuraciones."
+     },
+     {
+      "q": "¿Qué hace assert?",
+      "ok": "Detiene el programa si algo está mal",
+      "mal": [
+       "Entrena",
+       "Dibuja",
+       "Escala"
+      ],
+      "exp": "Comprueba los datos."
+     },
+     {
+      "q": "¿Qué licencia indica la ficha de la UCI?",
+      "ok": "Ninguna",
+      "mal": [
+       "CC BY 4.0",
+       "MIT",
+       "Dominio público"
+      ],
+      "exp": "Se cita a los autores."
+     },
+     {
+      "q": "¿Qué no se puede concluir de estos datos?",
+      "ok": "Que valgan para un circuito en servicio",
+      "mal": [
+       "Que haya 17 sensores",
+       "Que haya 144 configuraciones",
+       "Que haya 4 componentes"
+      ],
+      "exp": "Son fallos provocados en un banco."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Explorar: qué sensores notan cada fallo",
+   "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Medimos cuánto se separa cada sensor entre ciclos normales y degradados. Es la mejor pista de qué detector tendrá más fácil o más difícil cada componente.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular, para cada sensor y cada componente, la diferencia entre la media de los ciclos degradados y la de los normales, en desviaciones típicas de los normales."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Medias y desviaciones de pandas y un mapa de calor con imshow."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si ningún sensor se mueve cuando el componente falla, ningún detector podrá verlo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber de antemano qué componentes son fáciles y cuáles difíciles."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Separación",
+        "Cómo se lee"
+       ],
+       "filas": [
+        [
+         "Menos de 1",
+         "El sensor apenas se mueve: los degradados caen dentro de lo normal."
+        ],
+        [
+         "Entre 1 y 3",
+         "Se mueve algo; un detector puede notarlo sumando varios sensores."
+        ],
+        [
+         "Más de 3",
+         "Se mueve claramente; casi cualquier detector lo ve."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Cómo se lee la tabla",
+       "x": "Cada número dice cuántas desviaciones típicas de los ciclos normales se desplaza la media de ese sensor cuando el componente está degradado. Con 42 desviaciones, el sensor CE del enfriador se sale de lo normal sin ambigüedad; con 0,6, el sensor SE de la válvula está dentro del ruido."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Es una pista, no una prueba",
+       "x": "Este número mira cada sensor por separado. Un detector puede notar un fallo mirando cómo se mueven varios sensores a la vez, aunque ninguno se desvíe mucho. Por eso la tabla orienta, pero el resultado lo da el paso 5 en adelante."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Cuánto se separa cada sensor entre ciclos normales y degradados (en desviaciones típicas de los normales)\nefecto = pd.DataFrame({\n    c: (df.loc[~normal[c], sensores].mean() - df.loc[normal[c], sensores].mean()) / df.loc[normal[c], sensores].std()\n    for c in componentes})\nefecto.index = efecto.index.str.replace(\"_media\", \"\")\nprint(\"Separación de cada sensor (desviaciones típicas), sin signo:\")\nprint(efecto.abs().round(1).to_string())\nprint()\nfor c in componentes:\n    top = efecto[c].abs().sort_values(ascending=False).head(3)\n    print(f\"{c:<11} lo ven sobre todo: \" + \", \".join(f\"{s} ({v:.1f})\" for s, v in top.items()))\nprint(\"Filas repetidas:\", int(df[sensores].duplicated().sum()))\n\nplt.figure(figsize=(8, 5))\nplt.imshow(efecto.abs().T.values, aspect=\"auto\", cmap=\"Blues\")\nplt.xticks(range(17), efecto.index, rotation=90); plt.yticks(range(4), componentes)\nplt.colorbar(label=\"separación (desv. típicas)\")\nplt.title(\"Qué sensores notan cada componente degradado\"); plt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "efecto = pd.DataFrame({...})",
+         "Diferencia de medias dividida por la desviación típica de los normales, para cada sensor y componente."
+        ],
+        [
+         "efecto[c].abs().sort_values()",
+         "Ordena los sensores de mayor a menor separación."
+        ],
+        [
+         "df[sensores].duplicated().sum()",
+         "Cuenta filas repetidas (no se eliminan)."
+        ],
+        [
+         "plt.imshow(...)",
+         "Dibuja la tabla como mapa de calor."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3. Los pasos 6 a 10 tardan varios minutos porque entrenan muchas redes pequeñas (cinco rondas y, en los pasos 8 a 10, varias semillas); en total, de 20 a 30 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que los AUC de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de Mahalanobis, PCA e Isolation Forest salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Separación de cada sensor (desviaciones típicas), sin signo:\n      enfriador  valvula  bomba_fuga  acumulador\nPS1         1.6      0.4         1.3         1.5\nPS2         0.6      0.3         1.4         1.7\nPS3         8.5      0.4         1.3         0.3\nPS4         1.9      0.4         0.4         0.1\nPS5        16.3      0.0         0.0         0.4\nPS6        16.3      0.0         0.0         0.4\nEPS1        6.6      0.4         1.0         0.9\nFS1         4.7      0.5         2.4         1.6\nFS2        14.2      0.1         0.1         0.3\nTS1        21.0      0.1         0.1         0.4\nTS2        18.9      0.0         0.0         0.4\nTS3        18.3      0.1         0.1         0.4\nTS4        27.8      0.1         0.1         0.4\nVS1         8.6      0.2         0.4         0.3\nCE         42.2      0.0         0.0         0.5\nCP          8.4      0.0         0.0         0.5\nSE          2.4      0.6         2.6         1.6\n\nenfriador   lo ven sobre todo: CE (42.2), TS4 (27.8), TS1 (21.0)\nvalvula     lo ven sobre todo: SE (0.6), FS1 (0.5), PS3 (0.4)\nbomba_fuga  lo ven sobre todo: SE (2.6), FS1 (2.4), PS2 (1.4)\nacumulador  lo ven sobre todo: PS2 (1.7), FS1 (1.6), SE (1.6)\nFilas repetidas: 0"
+      },
+      {
+       "t": "img",
+       "archivo": "mapa-sensores.png",
+       "x": "Salida real de plt.imshow(): cuanto más oscuro, más se separa el sensor entre ciclos normales y degradados."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla y el mapa de calor",
+       "leer": "Busca en cada columna el número más alto y compara las cuatro columnas.",
+       "dice": "El enfriador se ve con claridad (hasta 42 desviaciones en CE). La fuga de la bomba y el acumulador se mueven poco (máximo 2,6 y 1,7). La válvula casi nada: su sensor más sensible se mueve 0,6 desviaciones.",
+       "ojo": "Una posible explicación de por qué la válvula será difícil de detectar es que apenas mueve los sensores; no está demostrada, solo es coherente con los resultados de los pasos 5 a 10."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Enfriador: sensor que más se mueve",
+         "CE, 42,2 desviaciones"
+        ],
+        [
+         "Válvula: máximo",
+         "SE, 0,6"
+        ],
+        [
+         "Bomba: máximo",
+         "SE, 2,6"
+        ],
+        [
+         "Acumulador: máximo",
+         "PS2, 1,7"
+        ],
+        [
+         "Filas repetidas",
+         "0"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué mide la separación de cada sensor?",
+      "ok": "Cuántas desviaciones típicas se mueve cuando el componente está degradado",
+      "mal": [
+       "La media del sensor",
+       "El tiempo de entrenamiento",
+       "El número de ciclos"
+      ],
+      "exp": "Se compara con los normales."
+     },
+     {
+      "q": "¿Qué componente se ve con más claridad?",
+      "ok": "El enfriador",
+      "mal": [
+       "La válvula",
+       "La bomba",
+       "El acumulador"
+      ],
+      "exp": "Hasta 42 desviaciones."
+     },
+     {
+      "q": "¿Qué sensor lo ve mejor?",
+      "ok": "CE",
+      "mal": [
+       "SE",
+       "PS2",
+       "FS1"
+      ],
+      "exp": "42,2 desviaciones."
+     },
+     {
+      "q": "¿Qué componente mueve menos los sensores?",
+      "ok": "La válvula",
+      "mal": [
+       "El enfriador",
+       "La bomba",
+       "Ninguno"
+      ],
+      "exp": "Máximo 0,6."
+     },
+     {
+      "q": "¿Qué esperamos entonces de la válvula?",
+      "ok": "Que sea difícil de detectar",
+      "mal": [
+       "Que sea la más fácil",
+       "Que no tenga fallos",
+       "Que no se pueda medir"
+      ],
+      "exp": "Casi no mueve ningún sensor."
+     },
+     {
+      "q": "¿Es esta tabla una prueba definitiva?",
+      "ok": "No: mira cada sensor por separado y un detector puede combinar varios",
+      "mal": [
+       "Sí",
+       "Solo con la bomba",
+       "Solo con la red"
+      ],
+      "exp": "Es una pista."
+     },
+     {
+      "q": "¿Cuántas filas repetidas hay?",
+      "ok": "Ninguna",
+      "mal": [
+       "21",
+       "144",
+       "1.000"
+      ],
+      "exp": "No se elimina nada."
+     },
+     {
+      "q": "¿Qué es una desviación típica?",
+      "ok": "Una medida de lo dispersos que están los valores",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El número de sensores"
+      ],
+      "exp": "Sirve de regla para medir distancias."
+     },
+     {
+      "q": "¿Qué hace imshow?",
+      "ok": "Dibuja una tabla como mapa de colores",
+      "mal": [
+       "Entrena",
+       "Escala",
+       "Reparte"
+      ],
+      "exp": "Más oscuro es más separación."
+     },
+     {
+      "q": "¿Qué no demuestra este paso?",
+      "ok": "Por qué falla un detector concreto",
+      "mal": [
+       "Que el enfriador se ve bien",
+       "Que hay 17 sensores",
+       "Que no hay repetidos"
+      ],
+      "exp": "Solo da una pista."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Separar por configuraciones y entrenar solo con lo normal",
+   "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Repartimos configuraciones enteras en cinco rondas, entrenamos solo con ciclos normales y aprendemos el escalado únicamente con ellos.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Crear el reparto: en cada ronda, configuraciones enteras para entrenar y otras distintas para probar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "GroupKFold(5) con la columna config, un assert y un StandardScaler ajustado solo con los normales de entrenamiento."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si una configuración está en los dos lados, la prueba se parece al entrenamiento y la nota se infla. Y si el escalador viera ciclos degradados, la prueba dejaría de ser limpia."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Medir con configuraciones que el detector no ha visto."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Dos reglas del reparto",
+       "x": "Primera: una configuración está o en entrenamiento o en prueba, nunca en los dos. Segunda: el detector solo aprende (escala, entrena, calcula umbrales) con ciclos normales de entrenamiento. La prueba trae ciclos normales y degradados: los normales para medir falsas alarmas y los degradados para medir detecciones."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Los grupos no son iguales",
+       "x": "Cada ronda prueba con entre 22 y 38 configuraciones y entre 154 y 301 ciclos normales. Las rondas son distintas entre sí y por eso se promedian cinco."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como examinar a un vigilante con intrusos que nunca ha visto, no con los mismos que le enseñaron en el curso."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Validación cruzada por CONFIGURACIONES: una configuración entera está o en entrenamiento o en prueba\nSEMILLAS = [0, 1, 2]                      # tres semillas: una red cambia con la semilla\nEPOCAS, PACIENCIA = 100, 10\n\ndef pliegues(comp):\n    \"\"\"Para cada reparto: (entrenamiento solo con ciclos normales, prueba con todo lo que cae en las configuraciones de prueba).\"\"\"\n    y = (~normal[comp]).astype(int).values            # 1 = degradado (lo que queremos detectar)\n    for tr, te in GroupKFold(5).split(df, y, df[\"config\"]):\n        assert not set(df.loc[tr, \"config\"]) & set(df.loc[te, \"config\"]), \"Una configuración está en los dos lados\"\n        tr_normal = tr[y[tr] == 0]                    # el autoencoder NUNCA ve un ciclo degradado al entrenar\n        yield tr_normal, te, y[te]\n\ndef escalar(tr_normal, te):\n    esc = StandardScaler().fit(df.loc[tr_normal, sensores])   # la escala se aprende solo con los normales de entrenamiento\n    return esc.transform(df.loc[tr_normal, sensores]), esc.transform(df.loc[te, sensores])\n\nprint(\"Reparto para detectar la fuga de la bomba:\")\nfor i, (trn, te, yte) in enumerate(pliegues(\"bomba_fuga\")):\n    print(f\"   ronda {i + 1}: entrenamiento con {len(trn):>4} ciclos normales | prueba {len(te):>3} ciclos \"\n          f\"({int((yte == 0).sum())} normales, {int(yte.sum())} degradados) de {df.loc[te, 'config'].nunique()} configuraciones\")\nprint(\"Comprobación superada: ninguna configuración está a la vez en entrenamiento y en prueba\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "SEMILLAS = [0, 1, 2]",
+         "Tres semillas: una red cambia con la semilla."
+        ],
+        [
+         "GroupKFold(5).split(df, y, df[\"config\"])",
+         "Cinco rondas sin partir ninguna configuración."
+        ],
+        [
+         "assert not set(...) & set(...)",
+         "Detiene el programa si una configuración está a la vez en entrenamiento y en prueba."
+        ],
+        [
+         "tr[y[tr] == 0]",
+         "De las configuraciones de entrenamiento, se queda solo con los ciclos normales."
+        ],
+        [
+         "StandardScaler().fit(...)",
+         "El escalador aprende la media y la desviación solo con los normales de entrenamiento."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4. Los pasos 6 a 10 tardan varios minutos porque entrenan muchas redes pequeñas (cinco rondas y, en los pasos 8 a 10, varias semillas); en total, de 20 a 30 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que los AUC de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de Mahalanobis, PCA e Isolation Forest salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Reparto para detectar la fuga de la bomba:\n   ronda 1: entrenamiento con  921 ciclos normales | prueba 440 ciclos (300 normales, 140 degradados) de 22 configuraciones\n   ronda 2: entrenamiento con  920 ciclos normales | prueba 441 ciclos (301 normales, 140 degradados) de 23 configuraciones\n   ronda 3: entrenamiento con  950 ciclos normales | prueba 441 ciclos (271 normales, 170 degradados) de 23 configuraciones\n   ronda 4: entrenamiento con 1026 ciclos normales | prueba 446 ciclos (195 normales, 251 degradados) de 38 configuraciones\n   ronda 5: entrenamiento con 1067 ciclos normales | prueba 437 ciclos (154 normales, 283 degradados) de 38 configuraciones\nComprobación superada: ninguna configuración está a la vez en entrenamiento y en prueba"
+      },
+      {
+       "t": "leer",
+       "ver": "Las cinco rondas",
+       "leer": "Mira cuántos ciclos normales entrenan, cuántos se prueban y cuántas configuraciones tiene cada ronda de prueba.",
+       "dice": "Se entrena con entre 920 y 1.067 ciclos normales y se prueba con unos 440 ciclos de entre 22 y 38 configuraciones.",
+       "ojo": "Las rondas 4 y 5 tienen más configuraciones de prueba, pero menos ciclos normales: cada ronda es distinta."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ciclos normales de entrenamiento",
+         "entre 920 y 1.067"
+        ],
+        [
+         "Ciclos de prueba por ronda",
+         "entre 437 y 446"
+        ],
+        [
+         "Configuraciones de prueba",
+         "entre 22 y 38"
+        ],
+        [
+         "Comprobación de grupos",
+         "superada"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas rondas hay?",
+      "ok": "Cinco",
+      "mal": [
+       "Una",
+       "Diez",
+       "Dos"
+      ],
+      "exp": "GroupKFold(5)."
+     },
+     {
+      "q": "¿Con qué ciclos se entrena?",
+      "ok": "Solo con ciclos normales de las configuraciones de entrenamiento",
+      "mal": [
+       "Con todos",
+       "Con los degradados",
+       "Con los de prueba"
+      ],
+      "exp": "El detector no ve fallos."
+     },
+     {
+      "q": "¿Qué trae la prueba?",
+      "ok": "Ciclos normales y degradados de configuraciones distintas",
+      "mal": [
+       "Solo normales",
+       "Solo degradados",
+       "Los mismos del entrenamiento"
+      ],
+      "exp": "Se miden falsas alarmas y detecciones."
+     },
+     {
+      "q": "¿Qué comprueba el assert?",
+      "ok": "Que ninguna configuración está en entrenamiento y en prueba",
+      "mal": [
+       "Que la red entrena",
+       "Que no hay vacíos",
+       "Que el AUC es alto"
+      ],
+      "exp": "Si no, para el programa."
+     },
+     {
+      "q": "¿Con qué se ajusta el escalador?",
+      "ok": "Solo con los normales de entrenamiento",
+      "mal": [
+       "Con todo",
+       "Con la prueba",
+       "Con los degradados"
+      ],
+      "exp": "Si no, la prueba se filtra."
+     },
+     {
+      "q": "¿Qué pasaría si el escalador viera la prueba?",
+      "ok": "Que parte de la información de la prueba se filtraría al entrenamiento",
+      "mal": [
+       "Nada",
+       "El AUC bajaría",
+       "Habría más configuraciones"
+      ],
+      "exp": "Es una fuga de datos."
+     },
+     {
+      "q": "¿Cuántas semillas se usan?",
+      "ok": "Tres",
+      "mal": [
+       "Una",
+       "Cinco",
+       "Diez"
+      ],
+      "exp": "Una red cambia con la semilla."
+     },
+     {
+      "q": "¿Todas las rondas son iguales?",
+      "ok": "No: cambian el número de configuraciones y de ciclos normales",
+      "mal": [
+       "Sí",
+       "Solo la primera",
+       "Todas dan lo mismo"
+      ],
+      "exp": "Por eso se promedian."
+     },
+     {
+      "q": "¿Por qué no se reparten los ciclos al azar?",
+      "ok": "Porque ciclos de la misma configuración se parecen y la prueba parecería más fácil",
+      "mal": [
+       "Porque es ilegal",
+       "Porque no se puede",
+       "Porque sobran"
+      ],
+      "exp": "El entrenamiento «se chivaría»."
+     },
+     {
+      "q": "¿Qué mide este reparto?",
+      "ok": "Si el detector funciona con configuraciones que no ha visto",
+      "mal": [
+       "Su velocidad",
+       "Su tamaño",
+       "Su memoria"
+      ],
+      "exp": "Dentro de este banco."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Puntos de partida: tres detectores sin red",
+   "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Antes de construir la red medimos qué consiguen tres detectores sencillos en los cuatro componentes. Son la vara con la que se medirá el autoencoder.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular el AUC de la distancia de Mahalanobis, del PCA de 8 componentes y del Isolation Forest en los cuatro componentes."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "np.cov, PCA y IsolationForest, cada uno entrenado solo con ciclos normales."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red solo se justifica si hace algo que un método sencillo no hace."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener números con los que comparar."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Detector",
+        "Cómo puntúa un ciclo"
+       ],
+       "filas": [
+        [
+         "Mahalanobis",
+         "Distancia al centro de los normales, ponderada por cómo se mueven juntos los sensores."
+        ],
+        [
+         "PCA (8 componentes)",
+         "Error al reconstruir el ciclo con solo 8 combinaciones lineales de los sensores."
+        ],
+        [
+         "Isolation Forest",
+         "Cuánto cuesta aislar el ciclo con cortes al azar: lo raro se aísla pronto."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué cifras esperar",
+       "x": "Un AUC de 1,00 es separar siempre; 0,50, el azar. El enfriador y la fuga de la bomba salen casi perfectos con Mahalanobis y con PCA. La válvula y el acumulador salen bastante peores, y el Isolation Forest, en la válvula, queda por debajo del azar."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "AUC por debajo de 0,50",
+       "x": "El Isolation Forest da 0,356 en la válvula: los ciclos con la válvula degradada parecen más normales que los normales para ese detector. No se ha investigado por qué; es una observación, no una explicación."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def error_mahalanobis(Xtr, Xte):\n    \"\"\"Distancia de cada ciclo al centro de los normales, teniendo en cuenta cómo se mueven juntos los sensores.\"\"\"\n    inv = np.linalg.pinv(np.cov(Xtr.T)); d = Xte - Xtr.mean(0)\n    return np.einsum(\"ij,jk,ik->i\", d, inv, d)\n\ndef error_pca(Xtr, Xte, k=8):\n    \"\"\"Error al reconstruir con solo k combinaciones lineales de los sensores.\"\"\"\n    p = PCA(k).fit(Xtr)\n    return ((p.inverse_transform(p.transform(Xte)) - Xte) ** 2).mean(1)\n\ndef error_bosque(Xtr, Xte):\n    return -IsolationForest(random_state=0).fit(Xtr).score_samples(Xte)\n\ndetectores = {\"Mahalanobis\": error_mahalanobis, \"PCA (8 componentes)\": error_pca, \"Isolation Forest\": error_bosque}\nauc_base = {}\nfor nombre, f in detectores.items():\n    auc_base[nombre] = {}\n    for c in componentes:\n        aucs = []\n        for trn, te, yte in pliegues(c):\n            Xtr, Xte = escalar(trn, te)\n            aucs.append(roc_auc_score(yte, f(Xtr, Xte)))\n        auc_base[nombre][c] = float(np.mean(aucs))\n\nprint(\"AUC medio en 5 rondas (1,00 = separa perfectamente; 0,50 = como tirar una moneda):\")\nprint(f\"{'Detector':<22}\" + \"\".join(f\"{c:>12}\" for c in componentes))\nprint(f\"{'Al azar':<22}\" + \"\".join(f\"{0.5:>12.3f}\" for c in componentes))\nfor nombre in detectores:\n    print(f\"{nombre:<22}\" + \"\".join(f\"{auc_base[nombre][c]:>12.3f}\" for c in componentes))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.linalg.pinv(np.cov(Xtr.T))",
+         "Inversa de la matriz de covarianzas de los normales."
+        ],
+        [
+         "PCA(k).fit(Xtr)",
+         "Aprende las k combinaciones lineales que más varianza explican en los normales."
+        ],
+        [
+         "inverse_transform(transform(Xte))",
+         "Reconstruye el ciclo a partir del resumen y se mide el error."
+        ],
+        [
+         "IsolationForest(...).score_samples(...)",
+         "Puntúa cada ciclo; se cambia el signo para que más alto sea más raro."
+        ],
+        [
+         "roc_auc_score(yte, f(Xtr, Xte))",
+         "El AUC de cada detector en cada ronda."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5. Los pasos 6 a 10 tardan varios minutos porque entrenan muchas redes pequeñas (cinco rondas y, en los pasos 8 a 10, varias semillas); en total, de 20 a 30 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que los AUC de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de Mahalanobis, PCA e Isolation Forest salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "AUC medio en 5 rondas (1,00 = separa perfectamente; 0,50 = como tirar una moneda):\nDetector                 enfriador     valvula  bomba_fuga  acumulador\nAl azar                      0.500       0.500       0.500       0.500\nMahalanobis                  0.998       0.848       0.997       0.842\nPCA (8 componentes)          0.998       0.614       0.999       0.699\nIsolation Forest             1.000       0.356       0.797       0.742"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de AUC",
+       "leer": "Compara cada columna: ¿hay un detector que gane en todos los componentes?",
+       "dice": "Mahalanobis es el mejor o casi el mejor en los cuatro: 0,998, 0,848, 0,997 y 0,842. El PCA iguala en enfriador y bomba, pero baja en la válvula (0,614) y el acumulador (0,699). El Isolation Forest es el más irregular.",
+       "ojo": "Ninguna de estas cifras usa redes. Son el listón que tendrá que superar el autoencoder."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Mahalanobis",
+         "0,998 / 0,848 / 0,997 / 0,842"
+        ],
+        [
+         "PCA (8 componentes)",
+         "0,998 / 0,614 / 0,999 / 0,699"
+        ],
+        [
+         "Isolation Forest",
+         "1,000 / 0,356 / 0,797 / 0,742"
+        ],
+        [
+         "Orden de columnas",
+         "enfriador / válvula / bomba / acumulador"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es el AUC de 0,50?",
+      "ok": "El azar",
+      "mal": [
+       "Un detector perfecto",
+       "Un error",
+       "El máximo"
+      ],
+      "exp": "No separa nada."
+     },
+     {
+      "q": "¿Qué detector es el mejor o casi el mejor en los cuatro componentes?",
+      "ok": "Mahalanobis",
+      "mal": [
+       "El Isolation Forest",
+       "El azar",
+       "Ninguno"
+      ],
+      "exp": "0,998, 0,848, 0,997 y 0,842."
+     },
+     {
+      "q": "¿Qué componente detectan casi perfecto Mahalanobis y PCA?",
+      "ok": "El enfriador y la bomba",
+      "mal": [
+       "La válvula",
+       "El acumulador",
+       "Ninguno"
+      ],
+      "exp": "Casi 1,00."
+     },
+     {
+      "q": "¿Qué componente es el peor para el Isolation Forest?",
+      "ok": "La válvula",
+      "mal": [
+       "El enfriador",
+       "La bomba",
+       "El acumulador"
+      ],
+      "exp": "0,356, por debajo del azar."
+     },
+     {
+      "q": "¿Qué significa un AUC de 0,356?",
+      "ok": "Que funciona peor que el azar",
+      "mal": [
+       "Que es perfecto",
+       "Que es normal",
+       "Que no se puede usar"
+      ],
+      "exp": "Da errores más bajos a los degradados."
+     },
+     {
+      "q": "¿Qué usa PCA?",
+      "ok": "Combinaciones lineales de los sensores",
+      "mal": [
+       "Una red neuronal",
+       "Árboles",
+       "Vecinos"
+      ],
+      "exp": "Es un autoencoder lineal."
+     },
+     {
+      "q": "¿Qué usa Isolation Forest?",
+      "ok": "Un bosque de árboles que aísla ciclos",
+      "mal": [
+       "Una red",
+       "Una regresión",
+       "Un umbral fijo"
+      ],
+      "exp": "Lo raro se aísla pronto."
+     },
+     {
+      "q": "¿Con qué ciclos se entrenan estos detectores?",
+      "ok": "Solo con ciclos normales de entrenamiento",
+      "mal": [
+       "Con todos",
+       "Con los degradados",
+       "Con los de prueba"
+      ],
+      "exp": "Igual que el autoencoder."
+     },
+     {
+      "q": "¿Cuál es el valor de los detectores sencillos en el proyecto?",
+      "ok": "Son el listón que debe superar la red",
+      "mal": [
+       "Nada",
+       "Son la solución final",
+       "Son el informe"
+      ],
+      "exp": "Una red debe mejorar algo."
+     },
+     {
+      "q": "¿Qué no explica este paso?",
+      "ok": "Por qué el Isolation Forest falla en la válvula",
+      "mal": [
+       "Que Mahalanobis es bueno",
+       "Que el enfriador es fácil",
+       "Que hay un listón"
+      ],
+      "exp": "Es una observación sin explicar."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Primer autoencoder: el enfriador, un caso demasiado fácil",
+   "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Construimos el autoencoder (17-16-8-16-17), lo entrenamos con ciclos normales de enfriador y medimos si separa los degradados. Veremos que aquí casi todo funciona, y por qué eso no demuestra nada.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Construir y entrenar un autoencoder con un cuello de 8 neuronas y medir su AUC en el enfriador."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "keras.Sequential con capas Dense de 16, 8, 16 y 17 neuronas; pérdida mse; entrenamiento con ciclos normales."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Hay que comprobar que la red aprende a reconstruir y que el error separa normales de degradados."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un primer resultado y compararlo con los detectores sencillos."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Capa",
+        "Neuronas",
+        "Qué hace"
+       ],
+       "filas": [
+        [
+         "Entrada",
+         "17",
+         "Los 17 sensores del ciclo, escalados."
+        ],
+        [
+         "Dense + ReLU",
+         "16",
+         "Empieza a comprimir."
+        ],
+        [
+         "Dense + ReLU (cuello)",
+         "8",
+         "El resumen del ciclo."
+        ],
+        [
+         "Dense + ReLU",
+         "16",
+         "Empieza a reconstruir."
+        ],
+        [
+         "Dense (salida)",
+         "17",
+         "Los 17 sensores reconstruidos."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué es el mse",
+       "x": "Es el error cuadrático medio: la media de los cuadrados de las diferencias entre cada sensor real y el reconstruido. Es lo que la red intenta reducir al entrenar, solo con ciclos normales."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "La validación respeta los grupos",
+       "x": "Para decidir cuándo parar se reserva una parte de las configuraciones de entrenamiento (el 15 %) como validación. Así la validación mide con configuraciones que la red no ha visto en el entrenamiento, no con ciclos casi idénticos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Un caso fácil no demuestra nada",
+       "x": "El enfriador sale con un AUC de 0,998, igual que Mahalanobis. Si todos los detectores aciertan, no sabemos cuál es mejor. Los pasos siguientes usan los componentes difíciles."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def construir_ae(unidades, semilla):\n    keras.utils.set_random_seed(semilla)\n    red = keras.Sequential([\n        keras.layers.Input((17,)),\n        keras.layers.Dense(16, activation=\"relu\"),         # comprime...\n        keras.layers.Dense(unidades, activation=\"relu\"),   # ...hasta el cuello de botella...\n        keras.layers.Dense(16, activation=\"relu\"),         # ...y vuelve a abrir\n        keras.layers.Dense(17)])                           # salida: los 17 sensores reconstruidos\n    red.compile(optimizer=\"adam\", loss=\"mse\")\n    return red\n\ndef entrenar_ae(Xtr, config_tr, unidades, semilla, parar=True, epocas=None):\n    \"\"\"Entrena con una parte de las configuraciones y valida con otra distinta (la validación respeta los grupos).\"\"\"\n    ent, val = next(GroupShuffleSplit(1, test_size=0.15, random_state=0).split(Xtr, groups=config_tr))\n    red = construir_ae(unidades, semilla)\n    cb = [keras.callbacks.EarlyStopping(patience=PACIENCIA, restore_best_weights=True)] if parar else []\n    hist = red.fit(Xtr[ent], Xtr[ent], validation_data=(Xtr[val], Xtr[val]), epochs=epocas or EPOCAS,\n                   batch_size=64, verbose=0, callbacks=cb)\n    return red, hist\n\ndef error_ae(red, X):\n    return ((red.predict(X, verbose=0) - X) ** 2).mean(1)      # error medio al reconstruir cada ciclo\n\nred_demo = construir_ae(8, 0)\nred_demo.summary()\n\naucs, errores = [], None\nfor i, (trn, te, yte) in enumerate(pliegues(\"enfriador\")):\n    Xtr, Xte = escalar(trn, te)\n    red, hist = entrenar_ae(Xtr, df.loc[trn, \"config\"].values, 8, 0)\n    e = error_ae(red, Xte)\n    aucs.append(roc_auc_score(yte, e))\n    if i == 0: errores = (e, yte)\nprint(f\"Enfriador: AUC por ronda {[round(float(a), 3) for a in aucs]}  ->  media {np.mean(aucs):.3f}\")\nprint(\"Con Mahalanobis el AUC era\", round(auc_base[\"Mahalanobis\"][\"enfriador\"], 3), \": el enfriador es un caso fácil, no demuestra nada.\")\n\ne, yte = errores\nplt.figure(figsize=(7, 4))\ntope = np.percentile(e, 99)\nplt.hist(e[yte == 0], bins=40, range=(0, tope), alpha=0.7, label=\"normales\", color=\"#38bdf8\")\nplt.hist(e[yte == 1], bins=40, range=(0, tope), alpha=0.7, label=\"degradados\", color=\"#f87171\")\nplt.xlabel(\"error de reconstrucción\"); plt.ylabel(\"ciclos\"); plt.legend(); plt.title(\"Enfriador: el error separa los dos grupos\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "Input((17,))",
+         "La entrada: 17 sensores."
+        ],
+        [
+         "Dense(8, activation=\"relu\")",
+         "El cuello de botella con 8 neuronas."
+        ],
+        [
+         "Dense(17)",
+         "La salida reconstruye los 17 sensores, sin activación."
+        ],
+        [
+         "red.compile(optimizer=\"adam\", loss=\"mse\")",
+         "Adam ajusta los pesos para reducir el error cuadrático medio."
+        ],
+        [
+         "GroupShuffleSplit(...)",
+         "Reserva el 15 % de las configuraciones de entrenamiento para validar."
+        ],
+        [
+         "error_ae(red, X)",
+         "El error medio al reconstruir cada ciclo."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6. Los pasos 6 a 10 tardan varios minutos porque entrenan muchas redes pequeñas (cinco rondas y, en los pasos 8 a 10, varias semillas); en total, de 20 a 30 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que los AUC de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de Mahalanobis, PCA e Isolation Forest salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Model: \"sequential\"\n┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓\n┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃\n┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩\n│ dense (Dense)                   │ (None, 16)             │           288 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_1 (Dense)                 │ (None, 8)              │           136 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_2 (Dense)                 │ (None, 16)             │           144 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_3 (Dense)                 │ (None, 17)             │           289 │\n└─────────────────────────────────┴────────────────────────┴───────────────┘\n Total params: 857 (3.35 KB)\n Trainable params: 857 (3.35 KB)\n Non-trainable params: 0 (0.00 B)\nEnfriador: AUC por ronda [0.989, 1.0, 1.0, 1.0, 1.0]  ->  media 0.998\nCon Mahalanobis el AUC era 0.998 : el enfriador es un caso fácil, no demuestra nada."
+      },
+      {
+       "t": "img",
+       "archivo": "error-enfriador.png",
+       "x": "Salida real de plt.hist(): errores de reconstrucción de la primera ronda; los ciclos degradados del enfriador quedan muy lejos de los normales."
+      },
+      {
+       "t": "leer",
+       "ver": "El resumen, el AUC y el histograma",
+       "leer": "Comprueba que la red tiene 857 parámetros y mira el AUC de cada ronda y las dos montañas del histograma.",
+       "dice": "El AUC es 0,998 de media: en cuatro rondas de cinco da 1,000 y en la primera 0,989. Es el mismo valor que Mahalanobis.",
+       "ojo": "Un AUC casi perfecto con cualquier detector indica que el enfriador es fácil, no que la red sea buena."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Parámetros del autoencoder",
+         "857"
+        ],
+        [
+         "AUC del enfriador por ronda",
+         "entre 0,989 y 1,000"
+        ],
+        [
+         "AUC medio",
+         "0,998 (puede variar unas milésimas)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos parámetros tiene el autoencoder?",
+      "ok": "857",
+      "mal": [
+       "17",
+       "1.172",
+       "3.364"
+      ],
+      "exp": "288 + 136 + 144 + 289."
+     },
+     {
+      "q": "¿Cuántas neuronas tiene el cuello de botella?",
+      "ok": "8",
+      "mal": [
+       "16",
+       "17",
+       "2"
+      ],
+      "exp": "En este paso."
+     },
+     {
+      "q": "¿Qué pérdida usa?",
+      "ok": "El error cuadrático medio (mse)",
+      "mal": [
+       "La entropía cruzada",
+       "El AUC",
+       "La exactitud"
+      ],
+      "exp": "Reconstruye 17 números."
+     },
+     {
+      "q": "¿Con qué se entrena?",
+      "ok": "Solo con ciclos normales",
+      "mal": [
+       "Con todos",
+       "Con degradados",
+       "Con la prueba"
+      ],
+      "exp": "La red no ve fallos."
+     },
+     {
+      "q": "¿Qué AUC da en el enfriador?",
+      "ok": "0,998 de media",
+      "mal": [
+       "0,50",
+       "0,30",
+       "0,10"
+      ],
+      "exp": "Casi perfecto."
+     },
+     {
+      "q": "¿Qué AUC da Mahalanobis en el enfriador?",
+      "ok": "0,998",
+      "mal": [
+       "0,50",
+       "0,30",
+       "0,10"
+      ],
+      "exp": "Igual que la red."
+     },
+     {
+      "q": "¿Qué demuestra este resultado?",
+      "ok": "Que el enfriador es fácil de detectar con cualquier método",
+      "mal": [
+       "Que la red es la mejor",
+       "Que la red es inútil",
+       "Que hay un fallo"
+      ],
+      "exp": "No distingue entre detectores."
+     },
+     {
+      "q": "¿Qué activación tiene la capa de salida?",
+      "ok": "Ninguna",
+      "mal": [
+       "ReLU",
+       "Sigmoide",
+       "Softmax"
+      ],
+      "exp": "Reconstruye valores que pueden ser negativos."
+     },
+     {
+      "q": "¿Cómo respeta la validación los grupos?",
+      "ok": "Reserva el 15 % de las configuraciones de entrenamiento",
+      "mal": [
+       "Usa ciclos al azar",
+       "No hay validación",
+       "Usa la prueba"
+      ],
+      "exp": "GroupShuffleSplit."
+     },
+     {
+      "q": "¿Qué mide el histograma?",
+      "ok": "Cuántos ciclos tienen cada error de reconstrucción",
+      "mal": [
+       "Cuántas épocas",
+       "Cuántos sensores",
+       "El AUC"
+      ],
+      "exp": "Dos montañas: normales y degradados."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "El umbral: el 5 % de falsas alarmas que no es del 5 %",
+   "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Un detector necesita un umbral para dar la alarma. Probamos tres formas de elegirlo con la fuga de la bomba y vemos cuántas falsas alarmas da de verdad con ciclos nuevos.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Elegir tres umbrales (percentil 95, percentil 99 y el mejor en la prueba) y medir cuántos ciclos degradados detectan y cuántos normales dan falsa alarma."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "np.percentile de los errores de los ciclos normales de entrenamiento, y comparación con los errores de la prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "En la práctica no se usa el AUC: se usa un umbral. El umbral hay que fijarlo antes de ver la prueba."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuántas falsas alarmas dará de verdad el sistema con ciclos nuevos."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Umbral",
+        "Cómo se elige",
+        "Problema"
+       ],
+       "filas": [
+        [
+         "Percentil 95",
+         "El error por debajo del cual está el 95 % de los normales de entrenamiento",
+         "Se mide con ciclos que la red ya conoce: da menos error que con ciclos nuevos"
+        ],
+        [
+         "Percentil 99",
+         "Igual, con el 99 %",
+         "Lo mismo, pero más conservador"
+        ],
+        [
+         "El mejor en la prueba",
+         "El que da mejores resultados mirando la prueba",
+         "Es hacer trampa: en la práctica no se conoce la prueba"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Lo que sale sorprende",
+       "x": "El percentil 95 de los normales de entrenamiento debería dar un 5 % de falsas alarmas. Con ciclos de configuraciones nuevas da un 21,5 %. Una explicación probable, que aquí no se ha comprobado, es que la red reconstruye mejor lo que ha visto que lo que no, y el umbral queda demasiado bajo para ciclos nuevos."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "El dilema",
+       "x": "Con el percentil 99 las falsas alarmas bajan al 4,0 %, pero solo se detecta el 26,8 % de los ciclos degradados. Con el percentil 95 se detecta el 90,0 %, pero con una de cada cinco alarmas falsa. No hay umbral gratis: hay que decidir cuántas falsas alarmas se aceptan."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como regular la sensibilidad de una alarma de coche: si la pones muy baja, deja pasar ladrones; si la pones muy alta, suena con cada gato."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Un detector necesita un umbral: «si el error pasa de aquí, doy la alarma». Probamos tres maneras de elegirlo.\nfilas = []\nfor i, (trn, te, yte) in enumerate(pliegues(\"bomba_fuga\")):\n    Xtr, Xte = escalar(trn, te)\n    red, _ = entrenar_ae(Xtr, df.loc[trn, \"config\"].values, 8, 0)\n    e_ent, e_te = error_ae(red, Xtr), error_ae(red, Xte)\n    umbrales = {\n        \"percentil 95 de los normales de entrenamiento\": np.percentile(e_ent, 95),\n        \"percentil 99 de los normales de entrenamiento\": np.percentile(e_ent, 99),\n        \"el mejor en la prueba (hace trampa)\": max(np.unique(e_te), key=lambda u: (\n            ((e_te > u) & (yte == 1)).sum() / max(yte.sum(), 1) - ((e_te > u) & (yte == 0)).sum() / max((yte == 0).sum(), 1)))}\n    for nombre, u in umbrales.items():\n        alarma = e_te > u\n        filas.append((nombre, alarma[yte == 1].mean(), alarma[yte == 0].mean()))\n\ntabla = pd.DataFrame(filas, columns=[\"umbral\", \"detectados\", \"falsas_alarmas\"]).groupby(\"umbral\", sort=False).mean()\nprint(\"Bomba con fuga, red con cuello de 8 neuronas (media de 5 rondas):\")\nprint(f\"{'Umbral elegido con':<48}{'Detecta':>9}{'Falsas alarmas':>16}\")\nfor nombre, r in tabla.iterrows():\n    print(f\"{nombre:<48}{r['detectados']:>8.1%}{r['falsas_alarmas']:>16.1%}\")\nprint()\nfa95 = tabla.iloc[0][\"falsas_alarmas\"]\nprint(f\"Con el percentil 95 esperaríamos un 5 % de falsas alarmas; con ciclos de configuraciones nuevas dio {fa95:.1%}.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.percentile(e_ent, 95)",
+         "El valor por debajo del cual está el 95 % de los errores de entrenamiento."
+        ],
+        [
+         "e_te > u",
+         "Los ciclos de prueba cuyo error supera el umbral: la alarma."
+        ],
+        [
+         "alarma[yte == 1].mean()",
+         "Fracción de ciclos degradados que da alarma: las detecciones."
+        ],
+        [
+         "alarma[yte == 0].mean()",
+         "Fracción de ciclos normales que da alarma: las falsas alarmas."
+        ],
+        [
+         "max(np.unique(e_te), key=...)",
+         "Busca el umbral que más separa mirando la prueba: la trampa, solo para compararla."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7. Los pasos 6 a 10 tardan varios minutos porque entrenan muchas redes pequeñas (cinco rondas y, en los pasos 8 a 10, varias semillas); en total, de 20 a 30 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que los AUC de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de Mahalanobis, PCA e Isolation Forest salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Bomba con fuga, red con cuello de 8 neuronas (media de 5 rondas):\nUmbral elegido con                                Detecta  Falsas alarmas\npercentil 95 de los normales de entrenamiento      90.0%           21.5%\npercentil 99 de los normales de entrenamiento      26.8%            4.0%\nel mejor en la prueba (hace trampa)                99.2%           13.0%\n\nCon el percentil 95 esperaríamos un 5 % de falsas alarmas; con ciclos de configuraciones nuevas dio 21.5%."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla",
+       "leer": "Mira la columna de falsas alarmas del percentil 95: ¿se parece al 5 % esperado?",
+       "dice": "El percentil 95 da un 21,5 % de falsas alarmas y detecta el 90,0 %. El percentil 99 baja las falsas alarmas al 4,0 % pero solo detecta el 26,8 %. El umbral elegido mirando la prueba detecta el 99,2 % con un 13,0 % de falsas alarmas.",
+       "ojo": "El tercer umbral usa información que en la práctica no se tiene: sirve para ver el techo, no para fiarse."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Percentil 95: detecta / falsas alarmas",
+         "90,0 % / 21,5 %"
+        ],
+        [
+         "Percentil 99: detecta / falsas alarmas",
+         "26,8 % / 4,0 %"
+        ],
+        [
+         "El mejor en la prueba (trampa)",
+         "99,2 % / 13,0 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Para qué sirve el umbral?",
+      "ok": "Para decidir a partir de qué error se da la alarma",
+      "mal": [
+       "Para entrenar",
+       "Para escalar",
+       "Para dibujar"
+      ],
+      "exp": "Sin umbral no hay alarma."
+     },
+     {
+      "q": "¿Cuántas falsas alarmas esperaríamos con el percentil 95?",
+      "ok": "Un 5 %",
+      "mal": [
+       "Un 50 %",
+       "Un 0 %",
+       "Un 21 %"
+      ],
+      "exp": "Es por definición el 5 % de los normales de entrenamiento."
+     },
+     {
+      "q": "¿Cuántas da con ciclos nuevos?",
+      "ok": "Un 21,5 %",
+      "mal": [
+       "Un 5 %",
+       "Un 50 %",
+       "Un 0 %"
+      ],
+      "exp": "Cuatro veces más."
+     },
+     {
+      "q": "¿Cuál es la explicación probable de que dé más?",
+      "ok": "Que la red reconstruye mejor lo que ha visto que lo que no (no comprobado aquí)",
+      "mal": [
+       "Que el umbral es fijo",
+       "Que hay más sensores",
+       "Que falla Keras"
+      ],
+      "exp": "El error con ciclos nuevos suele ser mayor."
+     },
+     {
+      "q": "¿Qué ocurre con el percentil 99?",
+      "ok": "Casi no hay falsas alarmas, pero se detectan pocos degradados",
+      "mal": [
+       "Todo mejora",
+       "Todo empeora",
+       "Nada cambia"
+      ],
+      "exp": "Detecta solo el 26,8 %."
+     },
+     {
+      "q": "¿Por qué es trampa el tercer umbral?",
+      "ok": "Porque se elige mirando la prueba, que en la práctica no se conoce",
+      "mal": [
+       "Porque es muy alto",
+       "Porque da cero",
+       "Porque usa más sensores"
+      ],
+      "exp": "Es un techo, no un resultado."
+     },
+     {
+      "q": "¿Existe un umbral que detecte todo sin falsas alarmas?",
+      "ok": "No: hay que decidir cuántas falsas alarmas se aceptan",
+      "mal": [
+       "Sí",
+       "Siempre",
+       "Con más épocas"
+      ],
+      "exp": "Es un equilibrio."
+     },
+     {
+      "q": "¿Qué mide alarma[yte == 0].mean()?",
+      "ok": "Las falsas alarmas",
+      "mal": [
+       "Las detecciones",
+       "El AUC",
+       "Las épocas"
+      ],
+      "exp": "Normales que dan alarma."
+     },
+     {
+      "q": "¿Qué es una falsa alarma?",
+      "ok": "Un ciclo normal que se marca como degradado",
+      "mal": [
+       "Un ciclo degradado que se marca como normal",
+       "Un sensor roto",
+       "Una época perdida"
+      ],
+      "exp": "Cuesta tiempo de revisión."
+     },
+     {
+      "q": "¿Qué límite tiene esta tabla?",
+      "ok": "Es la fuga de la bomba con un solo cuello y una semilla",
+      "mal": [
+       "Usa todos los componentes",
+       "Usa mil semillas",
+       "No usa configuraciones"
+      ],
+      "exp": "Otro componente o cuello darían otras cifras."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Cuántas épocas: la curva de aprendizaje no cuenta toda la historia",
+   "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Entrenamos el autoencoder durante 20, 100 y 300 épocas y comparamos el error de reconstrucción con la capacidad de detectar. Veremos que un error de reconstrucción más bajo no garantiza mejor detección.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dibujar la curva de aprendizaje de 300 épocas y medir el AUC de la bomba con 20, 100 y 300 épocas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "model.fit con distinto número de épocas, sin parada temprana, y validación con configuraciones reservadas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una época es una pasada completa por los datos de entrenamiento. Pocas épocas dejan la red sin aprender; muchas pueden memorizar."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir cuánto entrenar mirando lo que de verdad importa: detectar."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué mide la curva",
+       "x": "La línea azul es el error de reconstrucción en los ciclos de entrenamiento. La roja, en configuraciones reservadas que la red no ve al entrenar. Si la roja se separa mucho de la azul o sube, la red está memorizando."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Aquí la validación no sube",
+       "x": "En esta red pequeña el error de validación sigue bajando hasta la época 300 (0,0022): no hay sobreajuste visible. Por eso la parada temprana, que busca el mínimo de la validación, no se activa con 100 épocas y no cambia el resultado. Hay que decir esto porque no es lo que ocurre en otras redes."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Menor error no es mejor detección",
+       "x": "Pasar de 100 a 300 épocas baja el error de validación, pero el AUC apenas cambia (0,931 a 0,934) y en la primera ronda empeora (de 0,934 a 0,809). El objetivo no es reconstruir bien, sino que los ciclos degradados se reconstruyan peor que los normales."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Cuántas épocas (pasadas por los datos) hacen falta? Comparamos 20, 100 y 300, siempre sin parada temprana.\ntrn, te, yte = next(iter(pliegues(\"bomba_fuga\")))\nXtr, Xte = escalar(trn, te)\nred_c, h_c = entrenar_ae(Xtr, df.loc[trn, \"config\"].values, 8, 0, parar=False, epocas=300)\nmejor_ep = int(np.argmin(h_c.history[\"val_loss\"])) + 1\nprint(f\"Curva de 300 épocas (ronda 1): el error de validación es mínimo en la época {mejor_ep} ({min(h_c.history['val_loss']):.4f}) y al final vale {h_c.history['val_loss'][-1]:.4f}\")\n\nauc_epocas = {}\nfor ep in (20, 100, 300):\n    v = []\n    for trn_, te_, yte_ in pliegues(\"bomba_fuga\"):\n        Xtr_, Xte_ = escalar(trn_, te_)\n        r, _ = entrenar_ae(Xtr_, df.loc[trn_, \"config\"].values, 8, 0, parar=False, epocas=ep)\n        v.append(roc_auc_score(yte_, error_ae(r, Xte_)))\n    auc_epocas[ep] = v\n    print(f\"AUC de la bomba con {ep:>3} épocas: {np.mean(v):.3f}  (rondas: {[round(float(a), 3) for a in v]})\")\n\nplt.figure(figsize=(7, 4))\nplt.plot(h_c.history[\"loss\"], label=\"ajuste (ciclos que ve)\", color=\"#38bdf8\")\nplt.plot(h_c.history[\"val_loss\"], label=\"validación (configuraciones nuevas)\", color=\"#f87171\")\nplt.axvline(mejor_ep - 1, ls=\"--\", color=\"gray\", label=\"mínimo de la validación\")\nplt.yscale(\"log\"); plt.xlabel(\"época\"); plt.ylabel(\"error\"); plt.legend(); plt.title(\"Curva de aprendizaje del autoencoder\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "entrenar_ae(..., parar=False, epocas=300)",
+         "Entrena 300 épocas completas, sin detenerse."
+        ],
+        [
+         "h_c.history[\"val_loss\"]",
+         "El error en las configuraciones reservadas, época a época."
+        ],
+        [
+         "np.argmin(...)",
+         "La época en la que la validación es mínima."
+        ],
+        [
+         "for ep in (20, 100, 300)",
+         "Repite el experimento con tres duraciones."
+        ],
+        [
+         "plt.yscale(\"log\")",
+         "Escala logarítmica para ver bien un error que baja mucho."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8. Los pasos 6 a 10 tardan varios minutos porque entrenan muchas redes pequeñas (cinco rondas y, en los pasos 8 a 10, varias semillas); en total, de 20 a 30 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que los AUC de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de Mahalanobis, PCA e Isolation Forest salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Curva de 300 épocas (ronda 1): el error de validación es mínimo en la época 300 (0.0022) y al final vale 0.0022\nAUC de la bomba con  20 épocas: 0.803  (rondas: [0.508, 0.91, 0.867, 0.836, 0.896])\nAUC de la bomba con 100 épocas: 0.931  (rondas: [0.934, 0.947, 0.846, 0.974, 0.953])\nAUC de la bomba con 300 épocas: 0.934  (rondas: [0.809, 0.975, 0.897, 0.992, 0.999])"
+      },
+      {
+       "t": "img",
+       "archivo": "curva-aprendizaje.png",
+       "x": "Salida real de plt.plot(): error de ajuste y de validación durante 300 épocas en la primera ronda."
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres líneas de AUC y la curva",
+       "leer": "Mira cómo cambia el AUC de 20 a 100 y de 100 a 300 épocas, y compara con la curva.",
+       "dice": "Con 20 épocas el AUC es 0,803 (en la primera ronda, 0,508, como el azar); con 100, 0,931; con 300, 0,934. La curva baja hasta el final.",
+       "ojo": "Más épocas bajan el error de reconstrucción, pero la ganancia al detectar es casi nula entre 100 y 300 y varía mucho por ronda."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "AUC con 20 épocas",
+         "0,803 (primera ronda 0,508)"
+        ],
+        [
+         "AUC con 100 épocas",
+         "0,931"
+        ],
+        [
+         "AUC con 300 épocas",
+         "0,934 (primera ronda 0,809)"
+        ],
+        [
+         "Época de mínima validación",
+         "la 300 (0,0022)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es una época?",
+      "ok": "Una pasada completa por los datos de entrenamiento",
+      "mal": [
+       "Un sensor",
+       "Un ciclo",
+       "Una capa"
+      ],
+      "exp": "La red se ajusta en cada pasada."
+     },
+     {
+      "q": "¿Qué pasa con 20 épocas?",
+      "ok": "La red aprende poco y detecta peor",
+      "mal": [
+       "Detecta perfecto",
+       "No entrena",
+       "Se sobreajusta"
+      ],
+      "exp": "AUC de 0,803."
+     },
+     {
+      "q": "¿Y entre 100 y 300 épocas?",
+      "ok": "El AUC apenas cambia",
+      "mal": [
+       "Se duplica",
+       "Se hunde",
+       "Se vuelve 1,00"
+      ],
+      "exp": "0,931 frente a 0,934."
+     },
+     {
+      "q": "¿Qué hace la línea roja de la curva?",
+      "ok": "Mide el error en configuraciones reservadas",
+      "mal": [
+       "Mide el AUC",
+       "Mide las épocas",
+       "Mide los sensores"
+      ],
+      "exp": "No las ve al entrenar."
+     },
+     {
+      "q": "¿Hay sobreajuste visible en esta curva?",
+      "ok": "No: la validación sigue bajando",
+      "mal": [
+       "Sí, desde la época 10",
+       "Sí, desde la 100",
+       "Sí, siempre"
+      ],
+      "exp": "Mínimo en la época 300."
+     },
+     {
+      "q": "¿Por qué no actúa la parada temprana con 100 épocas?",
+      "ok": "Porque la validación sigue mejorando",
+      "mal": [
+       "Porque no existe",
+       "Porque falla",
+       "Porque hay pocos datos"
+      ],
+      "exp": "Solo para si deja de mejorar."
+     },
+     {
+      "q": "¿Un error de reconstrucción más bajo significa mejor detección?",
+      "ok": "No necesariamente",
+      "mal": [
+       "Siempre",
+       "Nunca",
+       "Solo en el enfriador"
+      ],
+      "exp": "Lo que importa es que los degradados reconstruyan peor."
+     },
+     {
+      "q": "¿Qué pasó en la primera ronda con 300 épocas?",
+      "ok": "El AUC bajó de 0,934 a 0,809",
+      "mal": [
+       "Subió a 1,00",
+       "No cambió",
+       "Se quedó en 0,50"
+      ],
+      "exp": "Una ronda concreta puede empeorar."
+     },
+     {
+      "q": "¿Qué mide plt.yscale(\"log\")?",
+      "ok": "Nada: cambia la escala del eje para ver mejor",
+      "mal": [
+       "El AUC",
+       "Las épocas",
+       "El umbral"
+      ],
+      "exp": "Útil cuando el error baja mucho."
+     },
+     {
+      "q": "¿Qué no se puede concluir de este paso?",
+      "ok": "Que 100 épocas sean lo mejor para cualquier red o problema",
+      "mal": [
+       "Que 20 épocas son pocas",
+       "Que hay curva",
+       "Que el AUC cambia"
+      ],
+      "exp": "Se ha medido con una red, una bomba y una semilla."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "Tamaño del cuello de botella: la red frente al PCA",
+   "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Probamos cuellos de 2, 4, 8 y 12 neuronas con tres semillas y los comparamos con un PCA del mismo tamaño. Es la prueba de si la red aporta algo sobre un método lineal.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir el AUC de la bomba con autoencoders de cuello 2, 4, 8 y 12 (tres semillas) y con PCA de 2, 4, 8 y 12 componentes."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle sobre tamaños y semillas, con el mismo reparto en cinco rondas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El cuello decide cuánta información pasa. Si es muy pequeño, la red no reconstruye ni los ciclos normales."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver si una red no lineal supera a un PCA lineal."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Autoencoder y PCA",
+       "x": "Un autoencoder sin activaciones y con la pérdida mse equivale a un PCA. Con ReLU puede aprender cosas no lineales. La pregunta es si en estos datos lo no lineal aporta algo."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El PCA gana",
+       "x": "Con 8 y 12 componentes el PCA da un AUC de 0,999 y 1,000; el autoencoder, de 0,900 y 0,933 (media de tres semillas). Con 2 y 4 neuronas, los dos están cerca (0,771 y 0,844 frente a 0,747 y 0,852). No se ha investigado por qué la red no alcanza al PCA; podría mejorar con más épocas, otro tamaño de capas intermedias u otro optimizador."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una cifra por semilla",
+       "x": "Con 8 neuronas las tres semillas dan 0,931, 0,878 y 0,891. Si solo se hubiera ejecutado la primera, el AUC parecería 0,931. Por eso se muestran las tres."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# El tamaño del cuello de botella: ¿cuántas neuronas hacen falta? Comparamos con el PCA del mismo tamaño.\ntamanos = [2, 4, 8, 12]\nres_ae = {k: [[] for _ in SEMILLAS] for k in tamanos}\nres_pca = {k: [] for k in tamanos}\nfor trn, te, yte in pliegues(\"bomba_fuga\"):\n    Xtr, Xte = escalar(trn, te)\n    for k in tamanos:\n        res_pca[k].append(roc_auc_score(yte, error_pca(Xtr, Xte, k)))\n        for j, s in enumerate(SEMILLAS):\n            red, _ = entrenar_ae(Xtr, df.loc[trn, \"config\"].values, k, s)\n            res_ae[k][j].append(roc_auc_score(yte, error_ae(red, Xte)))\n\nauc_ae = {k: [float(np.mean(v)) for v in res_ae[k]] for k in tamanos}      # un AUC por semilla\nprint(\"AUC de la bomba con fuga (media de 5 rondas; una cifra por semilla en el autoencoder)\")\nprint(f\"{'Cuello':>7}  {'Autoencoder, una cifra por semilla':<40}{'Media AE':>9}{'PCA':>8}\")\nfor k in tamanos:\n    print(f\"{k:>7}  {'  '.join(f'{a:.3f}' for a in auc_ae[k]):<40}{np.mean(auc_ae[k]):>9.3f}{np.mean(res_pca[k]):>8.3f}\")\n\nplt.figure(figsize=(7, 4))\nplt.plot(tamanos, [np.mean(auc_ae[k]) for k in tamanos], \"o-\", label=\"autoencoder (media de 3 semillas)\", color=\"#38bdf8\")\nplt.plot(tamanos, [np.mean(res_pca[k]) for k in tamanos], \"s-\", label=\"PCA\", color=\"#fbbf24\")\nplt.xlabel(\"tamaño del cuello de botella\"); plt.ylabel(\"AUC en la bomba\"); plt.legend(); plt.title(\"El PCA lineal iguala al autoencoder\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "tamanos = [2, 4, 8, 12]",
+         "Los cuatro tamaños del cuello."
+        ],
+        [
+         "for j, s in enumerate(SEMILLAS)",
+         "Repite cada red con tres semillas."
+        ],
+        [
+         "res_pca[k].append(...)",
+         "El AUC del PCA del mismo tamaño."
+        ],
+        [
+         "auc_ae = {k: [...]}",
+         "Un AUC por semilla: la media de las cinco rondas."
+        ],
+        [
+         "plt.plot(...)",
+         "Dibuja la media del autoencoder y del PCA según el tamaño."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9. Los pasos 6 a 10 tardan varios minutos porque entrenan muchas redes pequeñas (cinco rondas y, en los pasos 8 a 10, varias semillas); en total, de 20 a 30 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que los AUC de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de Mahalanobis, PCA e Isolation Forest salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "AUC de la bomba con fuga (media de 5 rondas; una cifra por semilla en el autoencoder)\n Cuello  Autoencoder, una cifra por semilla       Media AE     PCA\n      2  0.729  0.815  0.769                         0.771   0.747\n      4  0.788  0.876  0.868                         0.844   0.852\n      8  0.931  0.878  0.891                         0.900   0.999\n     12  0.956  0.925  0.917                         0.933   1.000"
+      },
+      {
+       "t": "img",
+       "archivo": "cuello-pca.png",
+       "x": "Salida real de plt.plot(): AUC de la bomba según el tamaño del cuello, autoencoder frente a PCA."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de tamaños",
+       "leer": "Compara la columna «Media AE» con la columna «PCA» fila a fila y mira cuánto varían las tres semillas.",
+       "dice": "Con cuello 2 y 4 están parecidos. Con 8 y 12, el PCA llega a 0,999 y 1,000 mientras el autoencoder se queda en 0,900 y 0,933.",
+       "ojo": "Una red más grande o entrenada más tiempo podría acercarse al PCA. No se ha medido."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Autoencoder, cuello 2 / 4",
+         "0,771 / 0,844 (entre semillas: 0,729-0,815 / 0,788-0,876)"
+        ],
+        [
+         "Autoencoder, cuello 8 / 12",
+         "0,900 / 0,933 (0,878-0,931 / 0,917-0,956)"
+        ],
+        [
+         "PCA, cuello 2 / 4 / 8 / 12",
+         "0,747 / 0,852 / 0,999 / 1,000"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué mide el cuello de botella?",
+      "ok": "Cuánta información pasa de la entrada a la salida",
+      "mal": [
+       "El tiempo",
+       "Los sensores",
+       "El umbral"
+      ],
+      "exp": "Menos neuronas, más compresión."
+     },
+     {
+      "q": "¿Qué pasa con cuello 2?",
+      "ok": "El AUC es bajo: la red no reconstruye bien ni los normales",
+      "mal": [
+       "Es perfecto",
+       "Es 1,00",
+       "No se puede entrenar"
+      ],
+      "exp": "0,771 de media."
+     },
+     {
+      "q": "¿Qué da el PCA con 8 componentes en la bomba?",
+      "ok": "0,999",
+      "mal": [
+       "0,50",
+       "0,90",
+       "0,75"
+      ],
+      "exp": "Casi perfecto."
+     },
+     {
+      "q": "¿Y el autoencoder con 8?",
+      "ok": "0,900 de media",
+      "mal": [
+       "0,999",
+       "1,000",
+       "0,50"
+      ],
+      "exp": "Peor que el PCA."
+     },
+     {
+      "q": "¿Qué demuestra la tabla?",
+      "ok": "Que en la bomba un PCA lineal supera al autoencoder",
+      "mal": [
+       "Que la red siempre gana",
+       "Que el PCA no sirve",
+       "Que no hay diferencia"
+      ],
+      "exp": "Con estos tamaños y esta red."
+     },
+     {
+      "q": "¿Por qué se usan tres semillas?",
+      "ok": "Porque una red cambia con la semilla",
+      "mal": [
+       "Porque es obligatorio",
+       "Porque es más rápido",
+       "Para tener más datos"
+      ],
+      "exp": "Si no, la cifra puede ser casual."
+     },
+     {
+      "q": "¿Cuánto varían las semillas con cuello 8?",
+      "ok": "De 0,878 a 0,931",
+      "mal": [
+       "De 0,50 a 1,00",
+       "No varían",
+       "De 0,99 a 1,00"
+      ],
+      "exp": "Una semilla sola engaña."
+     },
+     {
+      "q": "¿Por qué podría el autoencoder igualar al PCA?",
+      "ok": "Porque sin activaciones es un PCA",
+      "mal": [
+       "Porque es igual",
+       "Porque usa más sensores",
+       "Porque tiene más épocas"
+      ],
+      "exp": "Con ReLU puede aprender más."
+     },
+     {
+      "q": "¿Se ha investigado por qué la red no alcanza al PCA?",
+      "ok": "No",
+      "mal": [
+       "Sí, es por el optimizador",
+       "Sí, es por los datos",
+       "Sí, es por el umbral"
+      ],
+      "exp": "Se puede probar con más épocas o capas."
+     },
+     {
+      "q": "¿Qué no puede concluirse?",
+      "ok": "Que ninguna red pueda igualar al PCA",
+      "mal": [
+       "Que el PCA gana aquí",
+       "Que 8 neuronas dan 0,900",
+       "Que 2 neuronas son pocas"
+      ],
+      "exp": "Solo se ha probado esta red."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Conclusiones: cuándo hace falta un autoencoder",
+   "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
+   "intro": "Comparamos el autoencoder con los tres detectores sencillos en los cuatro componentes y escribimos el informe: lo que puede hacer, lo que no, sus límites y qué probar para mejorarlo.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir el autoencoder (cuello 8, tres semillas) en los cuatro componentes y compararlo con Mahalanobis, PCA e Isolation Forest."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un bucle sobre los componentes con el mismo reparto en cinco rondas y un gráfico de barras."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un resultado solo se entiende comparado y con sus límites."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuándo conviene una red y cuándo un método sencillo."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Dónde queda el autoencoder",
+       "x": "En esta ejecución, el autoencoder no supera claramente (más de 0,01) a ninguno de los tres detectores sencillos en ninguno de los cuatro componentes. En la válvula queda por debajo del azar (0,450). Mahalanobis es el mejor o casi el mejor en los cuatro."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué se puede decir y qué no",
+       "x": "Se puede decir que, con las medias de 17 sensores de 2.205 ciclos y este autoencoder pequeño, una red no aporta nada sobre una distancia de Mahalanobis. No se puede decir que los autoencoders no sirvan: con la señal completa de cada ciclo, con más datos o con una red mejor ajustada, podría cambiar."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Lo que no detecta nadie",
+       "x": "La válvula degradada no la detecta ninguno de los cuatro con fiabilidad (el mejor llega a 0,848) y el acumulador, tampoco (0,842). Para esos dos componentes harían falta otros datos, no otro detector."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es la misma lección de otros proyectos: para clavar un clavo pequeño no hace falta una excavadora. Aquí la excavadora es la red, y el clavo, una distancia que cabe en una línea de código."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Comparación final en los cuatro componentes: autoencoder (cuello de 8) con tres semillas frente a los detectores sencillos\nauc_final = {c: [] for c in componentes}\nfor c in componentes:\n    por_semilla = [[] for _ in SEMILLAS]\n    for trn, te, yte in pliegues(c):\n        Xtr, Xte = escalar(trn, te)\n        for j, s in enumerate(SEMILLAS):\n            red, _ = entrenar_ae(Xtr, df.loc[trn, \"config\"].values, 8, s)\n            por_semilla[j].append(roc_auc_score(yte, error_ae(red, Xte)))\n    auc_final[c] = [float(np.mean(v)) for v in por_semilla]\n\nprint(f\"{'AUC':<26}\" + \"\".join(f\"{c:>12}\" for c in componentes))\nprint(f\"{'Autoencoder (media)':<26}\" + \"\".join(f\"{np.mean(auc_final[c]):>12.3f}\" for c in componentes))\nprint(f\"{'   rango entre semillas':<26}\" + \"\".join(f\"{min(auc_final[c]):>6.2f}-{max(auc_final[c]):<5.2f}\" for c in componentes))\nfor nombre in detectores:\n    print(f\"{nombre:<26}\" + \"\".join(f\"{auc_base[nombre][c]:>12.3f}\" for c in componentes))\ngana = [c for c in componentes if np.mean(auc_final[c]) > max(auc_base[n][c] for n in detectores) + 0.01]\nprint()\nprint(\"Componentes en que el autoencoder supera claramente (más de 0,01) a los tres detectores sencillos:\", gana if gana else \"ninguno\")\n\nplt.figure(figsize=(8, 4))\nancho = 0.2\nfor i, (nombre, vals) in enumerate([(\"Autoencoder\", [np.mean(auc_final[c]) for c in componentes])] +\n                                   [(n, [auc_base[n][c] for c in componentes]) for n in detectores]):\n    plt.bar(np.arange(4) + i * ancho, vals, ancho, label=nombre)\nplt.xticks(np.arange(4) + 0.3, componentes); plt.ylim(0.3, 1.02); plt.axhline(0.5, color=\"gray\", ls=\":\")\nplt.ylabel(\"AUC\"); plt.legend(fontsize=8); plt.title(\"Cuatro componentes, cuatro detectores\"); plt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "auc_final[c]",
+         "Los tres AUC del autoencoder (uno por semilla) para cada componente."
+        ],
+        [
+         "auc_base[nombre][c]",
+         "Los AUC de los tres detectores sencillos, del paso 5."
+        ],
+        [
+         "gana = [c for c in componentes if ...]",
+         "Componentes en que la red supera en más de 0,01 al mejor detector sencillo."
+        ],
+        [
+         "plt.bar(...)",
+         "Barras agrupadas: cuatro detectores en cuatro componentes."
+        ],
+        [
+         "max(((n, todos[n][c]) ...))",
+         "En el informe, el mejor detector de cada componente."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10. Los pasos 6 a 10 tardan varios minutos porque entrenan muchas redes pequeñas (cinco rondas y, en los pasos 8 a 10, varias semillas); en total, de 20 a 30 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que los AUC de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de Mahalanobis, PCA e Isolation Forest salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "AUC                          enfriador     valvula  bomba_fuga  acumulador\nAutoencoder (media)              0.998       0.450       0.900       0.717\n   rango entre semillas     1.00-1.00   0.42-0.48   0.88-0.93   0.71-0.73 \nMahalanobis                      0.998       0.848       0.997       0.842\nPCA (8 componentes)              0.998       0.614       0.999       0.699\nIsolation Forest                 1.000       0.356       0.797       0.742\n\nComponentes en que el autoencoder supera claramente (más de 0,01) a los tres detectores sencillos: ninguno"
+      },
+      {
+       "t": "img",
+       "archivo": "cuatro-detectores.png",
+       "x": "Salida real de plt.bar(): AUC de los cuatro detectores en los cuatro componentes."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla y el mensaje final",
+       "leer": "Mira la fila del autoencoder frente a las otras tres y la última línea.",
+       "dice": "Enfriador: todos al 0,998 o más. Bomba: Mahalanobis 0,997 y PCA 0,999 frente a 0,900 de la red. Válvula: 0,848 de Mahalanobis frente a 0,450 de la red. Acumulador: 0,842 de Mahalanobis frente a 0,717.",
+       "ojo": "El mensaje final dice «ninguno»: la red no supera claramente a los detectores sencillos en ningún componente."
+      },
+      {
+       "t": "h",
+       "x": "Informe final: lo que calcula tu código"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python (celda «Informe final»)",
+       "x": "print(\"=\" * 74)\nprint(\"INFORME: detectar componentes degradados entrenando solo con ciclos normales\")\nprint(\"=\" * 74)\ntodos = {\"Autoencoder\": {c: float(np.mean(auc_final[c])) for c in componentes}, **auc_base}\nprint(\"1. QUÉ PUEDE HACER\")\nfor c in componentes:\n    n, v = max(((n, todos[n][c]) for n in todos), key=lambda t: t[1])\n    if v >= 0.95: print(f\"   - {c}: el mejor detector ({n}) llega a AUC {v:.2f} en configuraciones que no vio; el autoencoder, a {todos['Autoencoder'][c]:.2f}.\")\nprint(\"2. QUÉ NO PUEDE HACER\")\nfor c in componentes:\n    n, v = max(((n, todos[n][c]) for n in todos), key=lambda t: t[1])\n    if v < 0.95: print(f\"   - {c}: el mejor detector ({n}) solo llega a AUC {v:.2f}; el autoencoder, a {todos['Autoencoder'][c]:.2f}. No es fiable.\")\nprint(\"   - Decir qué componente falla ni cuánto: solo da una alarma de «esto no es normal».\")\nprint(\"   - Garantizar el 5 % de falsas alarmas: con ciclos nuevos da más (paso 7).\")\nprint(\"3. LÍMITES\")\nprint(\"   - Un solo banco de pruebas, 144 configuraciones y 2.205 ciclos; tres semillas por red.\")\nprint(\"   - Las medias por ciclo pierden la forma de la señal; con la señal completa podrían verse más fallos.\")\nprint(\"4. EJERCICIOS PARA MEJORARLO (elige uno y compara el AUC)\")\nprint(\"   a) Probar un cuello de 16 neuronas y capas intermedias de 32.\")\nprint(\"   b) Añadir ruido a la entrada al entrenar (autoencoder de eliminación de ruido).\")\nprint(\"   c) Tomar la distancia de Mahalanobis como punto de partida y exigir que la red la supere.\")"
+      },
+      {
+       "t": "salida",
+       "x": "==========================================================================\nINFORME: detectar componentes degradados entrenando solo con ciclos normales\n==========================================================================\n1. QUÉ PUEDE HACER\n   - enfriador: el mejor detector (Isolation Forest) llega a AUC 1.00 en configuraciones que no vio; el autoencoder, a 1.00.\n   - bomba_fuga: el mejor detector (PCA (8 componentes)) llega a AUC 1.00 en configuraciones que no vio; el autoencoder, a 0.90.\n2. QUÉ NO PUEDE HACER\n   - valvula: el mejor detector (Mahalanobis) solo llega a AUC 0.85; el autoencoder, a 0.45. No es fiable.\n   - acumulador: el mejor detector (Mahalanobis) solo llega a AUC 0.84; el autoencoder, a 0.72. No es fiable.\n   - Decir qué componente falla ni cuánto: solo da una alarma de «esto no es normal».\n   - Garantizar el 5 % de falsas alarmas: con ciclos nuevos da más (paso 7).\n3. LÍMITES\n   - Un solo banco de pruebas, 144 configuraciones y 2.205 ciclos; tres semillas por red.\n   - Las medias por ciclo pierden la forma de la señal; con la señal completa podrían verse más fallos.\n4. EJERCICIOS PARA MEJORARLO (elige uno y compara el AUC)\n   a) Probar un cuello de 16 neuronas y capas intermedias de 32.\n   b) Añadir ruido a la entrada al entrenar (autoencoder de eliminación de ruido).\n   c) Tomar la distancia de Mahalanobis como punto de partida y exigir que la red la supere."
+      },
+      {
+       "t": "leer",
+       "ver": "Los cuatro apartados",
+       "leer": "Lee primero «Qué puede hacer» y «Qué no puede hacer», y después los límites.",
+       "dice": "Todas las cifras salen de tu validación cruzada.",
+       "ojo": "Los ejercicios son propuestas sin medir: no se asegura que mejoren."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Autoencoder (media de 3 semillas)",
+         "1,00 / 0,45 / 0,90 / 0,72 (enfriador / válvula / bomba / acumulador)"
+        ],
+        [
+         "Rango entre semillas",
+         "1,00-1,00 / 0,42-0,48 / 0,88-0,93 / 0,71-0,73"
+        ],
+        [
+         "Mahalanobis",
+         "0,998 / 0,848 / 0,997 / 0,842"
+        ],
+        [
+         "PCA (8) / Isolation Forest",
+         "0,998 / 0,614 / 0,999 / 0,699 y 1,000 / 0,356 / 0,797 / 0,742"
+        ],
+        [
+         "Componentes en que la red gana a los sencillos",
+         "ninguno"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Supera el autoencoder a los detectores sencillos?",
+      "ok": "No, en ninguno de los cuatro componentes con más de 0,01",
+      "mal": [
+       "Sí, en todos",
+       "Solo en la válvula",
+       "Solo en el enfriador"
+      ],
+      "exp": "Con esta red y estos datos."
+     },
+     {
+      "q": "¿Qué detector es el mejor o casi el mejor en los cuatro?",
+      "ok": "Mahalanobis",
+      "mal": [
+       "El Isolation Forest",
+       "El autoencoder",
+       "El azar"
+      ],
+      "exp": "0,998, 0,848, 0,997 y 0,842."
+     },
+     {
+      "q": "¿Qué AUC da el autoencoder en la válvula?",
+      "ok": "0,450, por debajo del azar",
+      "mal": [
+       "0,95",
+       "0,50 exacto",
+       "1,00"
+      ],
+      "exp": "Funciona al revés."
+     },
+     {
+      "q": "¿Qué componentes se detectan bien con casi cualquier método?",
+      "ok": "El enfriador y la bomba",
+      "mal": [
+       "La válvula",
+       "El acumulador",
+       "Ninguno"
+      ],
+      "exp": "Mahalanobis y PCA, casi 1,00."
+     },
+     {
+      "q": "¿Qué componentes no se detectan con fiabilidad?",
+      "ok": "La válvula y el acumulador",
+      "mal": [
+       "El enfriador",
+       "La bomba",
+       "Ninguno"
+      ],
+      "exp": "Máximo 0,848 y 0,842."
+     },
+     {
+      "q": "¿Cuándo se podría justificar un autoencoder aquí?",
+      "ok": "Si superase a Mahalanobis con claridad: no ha ocurrido",
+      "mal": [
+       "Siempre",
+       "Nunca",
+       "Solo con más sensores"
+      ],
+      "exp": "Es el criterio del proyecto."
+     },
+     {
+      "q": "¿Por qué no se puede decir que los autoencoders no sirvan?",
+      "ok": "Porque solo se ha probado una red pequeña con las medias de cada sensor",
+      "mal": [
+       "Porque Keras falla",
+       "Porque faltan épocas",
+       "Porque hay demasiados datos"
+      ],
+      "exp": "Con la señal completa podría cambiar."
+     },
+     {
+      "q": "¿Qué límite tiene el banco?",
+      "ok": "Son fallos provocados, no un circuito en servicio",
+      "mal": [
+       "Es demasiado grande",
+       "No tiene sensores",
+       "No hay estados"
+      ],
+      "exp": "No se ha probado en servicio."
+     },
+     {
+      "q": "¿Qué hace el informe final?",
+      "ok": "Resume lo que puede y no puede hacer con las cifras medidas",
+      "mal": [
+       "Entrena una red",
+       "Dibuja un gráfico",
+       "Cambia el umbral"
+      ],
+      "exp": "Los números salen de tus resultados."
+     },
+     {
+      "q": "¿Qué lección deja el proyecto?",
+      "ok": "Compara siempre una red con métodos sencillos antes de usarla",
+      "mal": [
+       "Las redes siempre ganan",
+       "Mahalanobis siempre gana",
+       "No hay que validar"
+      ],
+      "exp": "Y elige el umbral sin mirar la prueba."
+     }
+    ]
+   }
+  }
  }
 }

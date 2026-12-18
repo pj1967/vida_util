@@ -481,5 +481,22 @@
   "uso": "Prácticas de redes neuronales: estado de los componentes de un circuito hidráulico con una red de cuatro salidas.",
   "comprobada": false,
   "fecha": "2026-12-08"
+ },
+ "autoencoder-hidraulico": {
+  "nombre": "Condition Monitoring of Hydraulic Systems",
+  "autores": "Nikolai Helwig, Eliseo Pignanelli y Andreas Schütze",
+  "anio": 2015,
+  "fuente_origen": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
+  "referencia": "Helwig, N., Pignanelli, E. y Schütze, A. (2015). Condition Monitoring of Hydraulic Systems [Dataset]. UCI Machine Learning Repository.",
+  "doi": "https://doi.org/10.24432/C5CW21",
+  "licencia": "No indicada en la ficha de UCI (revisada el 08/12/2026). Uso educativo con atribución completa; pendiente de aclarar con la fuente.",
+  "licencia_url": "",
+  "descripcion": "2.205 ciclos de 60 segundos de un banco de pruebas hidráulico, con 17 sensores y el estado de enfriador, válvula, bomba y acumulador.",
+  "modificaciones_origen": "Ninguna conocida.",
+  "modificaciones": "Datos descargados de UCI. Cada serie temporal de cada sensor se resume en su media por ciclo y las etiquetas de estado se unen en una sola tabla CSV.",
+  "uso": "Prácticas de redes neuronales: detección de componentes degradados en un circuito hidráulico con un autoencoder entrenado solo con ciclos normales.",
+  "comprobada": false,
+  "fecha": "2026-12-08"
  }
 }

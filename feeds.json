@@ -5660,44 +5660,225 @@
   },
   {
    "id": "autoencoder-hidraulico",
-   "titulo": "Anomalías con un autoencoder",
-   "estado": "idea",
+   "titulo": "Un autoencoder para detectar componentes degradados en un circuito hidráulico",
+   "estado": "proximo",
    "nivel": "medio",
    "area": "mantenimiento",
-   "tipo": "Anomalías",
-   "tecnica": "Red neuronal autoencoder",
-   "descripcion": "Detectar comportamientos raros del banco hidráulico sin usar etiquetas.",
+   "tipo": "Detección de anomalías",
+   "tecnica": "Autoencoder con Keras (detección de anomalías)",
+   "descripcion": "Entrenar un autoencoder con Keras solo con ciclos normales de un banco hidráulico, usar su error de reconstrucción para detectar el fallo de cada componente, elegir un umbral sin mirar la prueba y comprobar con validación cruzada por configuraciones si la red mejora a una distancia de Mahalanobis, a un PCA y a un Isolation Forest.",
    "dataset": {
-    "nombre": "Condition monitoring of hydraulic systems (UCI)",
+    "nombre": "Condition monitoring of hydraulic systems (UCI nº 447), Helwig, Pignanelli y Schütze (2015)",
     "url": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
     "verificado": true
    },
-   "objetivo": "Entrenar una red que aprende a reconstruir lo normal y marca lo que no sabe reconstruir.",
-   "datos": "Los mismos datos del proyecto del circuito hidráulico.",
+   "objetivo": "Entender qué es un autoencoder y cómo se usa para detectar lo raro entrenando solo con lo normal, medir con AUC y con un umbral realista, y comprobar con números si una red aporta algo sobre métodos sencillos.",
+   "datos": "2.205 ciclos de un banco de pruebas hidráulico, cada uno resumido en la media de 17 sensores, con el estado de cuatro componentes y 144 configuraciones. Para cada componente, «normal» es que ese componente está sano (solo hay 21 ciclos con los cuatro sanos a la vez). Validación cruzada de 5 rondas repartiendo configuraciones enteras; el detector se entrena solo con ciclos normales de entrenamiento. La ficha de la UCI no indica licencia.",
    "herramientas": [
     "Python",
-    "PyTorch o TensorFlow"
+    "scikit-learn",
+    "Keras"
    ],
-   "metrica": "Error de reconstrucción y curva de aciertos y falsas alarmas.",
-   "esquema": [
-    "Elegir ciclos sanos.",
-    "Definir el autoencoder.",
-    "Entrenar con datos sanos.",
-    "Fijar un umbral de error.",
-    "Probar con ciclos degradados y anotar límites."
-   ],
-   "resultados": "Pendiente.",
-   "limitaciones": "Banco de pruebas, no un circuito en servicio.",
-   "codigo": "",
-   "entrega": {},
+   "metrica": "AUC de cada detector por componente (1,00 separa siempre, 0,50 es el azar), y detecciones y falsas alarmas con un umbral fijado solo con datos de entrenamiento.",
+   "esquema": null,
+   "resultados": "Medido con validación cruzada por configuraciones (el autoencoder con tres semillas; en un entorno con scikit-learn 1.6.1): el enfriador se detecta con un AUC de 0,998 con el autoencoder y con Mahalanobis. En la bomba con fuga, el autoencoder (cuello de 8 neuronas) da entre 0,88 y 0,93 según la semilla, Mahalanobis 0,997 y un PCA de 8 componentes 0,999. En la válvula, el autoencoder da entre 0,42 y 0,48 (peor que el azar), Mahalanobis 0,848 y un Isolation Forest 0,356. En el acumulador, el autoencoder da entre 0,71 y 0,73 y Mahalanobis 0,842. Con un umbral en el percentil 95 de los errores de entrenamiento, la red detecta el 90,0 % de los ciclos degradados de la bomba pero da un 21,5 % de falsas alarmas con ciclos de configuraciones nuevas, y no el 5 % esperado. El autoencoder no supera en más de 0,01 al mejor detector sencillo en ningún componente.",
+   "limitaciones": "Banco de pruebas con fallos provocados, no un circuito en servicio. Solo 2.205 ciclos y 144 configuraciones, resumidos en la media de cada sensor: la señal completa podría permitir más. Se mira un componente cada vez y los otros tres pueden estar en cualquier estado. Se prueba un autoencoder pequeño con tres semillas: otras arquitecturas, más épocas u otro ajuste podrían cambiar el resultado. Los AUC de las redes varían con la semilla y el entorno. No se ha investigado por qué falla en la válvula.",
+   "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
+   "entrega": {
+    "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb"
+   },
    "noticias_palabras": [
     "autoencoder",
     "anomaly detection",
     "detección de anomalías"
    ],
    "bloque": "redes",
-   "tiempo": "2 h",
-   "dificultad": 2
+   "tiempo": "3 h",
+   "dificultad": 4,
+   "registros": "2.205 ciclos reales · UCI",
+   "flujo": {
+    "entrada": [
+     "📟",
+     "17 sensores",
+     "medias de un ciclo normal"
+    ],
+    "modelo": [
+     "🧠",
+     "Autoencoder 17-16-8-16-17",
+     "reconstruye el ciclo; el error mide lo raro"
+    ],
+    "salida": [
+     "🚨",
+     "Alarma",
+     "si el error supera el umbral"
+    ]
+   },
+   "conclusion": "En este banco, un autoencoder entrenado solo con ciclos normales detecta bien el enfriador y bastante bien la fuga de la bomba, pero no mejora a una distancia de Mahalanobis ni a un PCA, y falla en la válvula, donde queda por debajo del azar. La válvula y el acumulador no los detecta con fiabilidad ningún método. Además, el umbral elegido con datos de entrenamiento da cuatro veces más falsas alarmas de las esperadas. La lección es doble: comparar siempre una red con métodos sencillos y fijar el umbral sin mirar la prueba.",
+   "graficos_texto": [
+    [
+     "1 · Qué sensores notan cada fallo",
+     "Separación de cada sensor entre ciclos normales y degradados: el enfriador se ve claramente y la válvula casi nada."
+    ],
+    [
+     "2 · Error de reconstrucción",
+     "Histograma del error en el enfriador: los degradados quedan lejos de los normales."
+    ],
+    [
+     "3 · Curva de aprendizaje",
+     "Error de ajuste y de validación durante 300 épocas en la primera ronda."
+    ],
+    [
+     "4 · Cuello de botella y PCA",
+     "AUC de la bomba según el tamaño del cuello: el PCA iguala o supera al autoencoder."
+    ],
+    [
+     "5 · Cuatro detectores",
+     "AUC de los cuatro detectores en los cuatro componentes."
+    ]
+   ],
+   "pasos": [
+    {
+     "titulo": "Detectar lo raro aprendiendo solo lo normal",
+     "que": "Entender qué es un autoencoder y por qué se entrena solo con lo normal.",
+     "como": "Explicación sin código: cuello de botella, error de reconstrucción, umbral y AUC.",
+     "porque": "Para saber qué se mide y con qué se compara.",
+     "para": "Llegar al código sabiendo qué es lo importante."
+    },
+    {
+     "titulo": "Cargar el banco y definir qué es «normal»",
+     "que": "Cargar los ciclos y definir los ciclos normales de cada componente.",
+     "como": "pd.read_csv, máscaras booleanas y groupby().ngroup().",
+     "porque": "Solo hay 21 ciclos con los cuatro componentes sanos.",
+     "para": "Partir de datos fiables y de un reparto sin trampas."
+    },
+    {
+     "titulo": "Explorar: qué sensores notan cada fallo",
+     "que": "Medir cuánto se mueve cada sensor cuando falla cada componente.",
+     "como": "Diferencia de medias en desviaciones típicas y un mapa de calor.",
+     "porque": "Si ningún sensor se mueve, ningún detector lo verá.",
+     "para": "Saber qué componentes serán fáciles y cuáles difíciles."
+    },
+    {
+     "titulo": "Separar por configuraciones y entrenar solo con lo normal",
+     "que": "Repartir configuraciones enteras y entrenar solo con ciclos normales.",
+     "como": "GroupKFold, un assert y un StandardScaler ajustado con los normales.",
+     "porque": "Un reparto sin trampa mide configuraciones que no se han visto.",
+     "para": "Medir de forma honesta."
+    },
+    {
+     "titulo": "Puntos de partida: tres detectores sin red",
+     "que": "Medir Mahalanobis, PCA e Isolation Forest.",
+     "como": "El AUC de cada uno en los cuatro componentes.",
+     "porque": "Una red solo se justifica si mejora algo más sencillo.",
+     "para": "Tener un listón."
+    },
+    {
+     "titulo": "Primer autoencoder: el enfriador, un caso demasiado fácil",
+     "que": "Construir y entrenar el autoencoder.",
+     "como": "keras.Sequential 17-16-8-16-17 con mse y validación por configuraciones.",
+     "porque": "Tener un primer resultado.",
+     "para": "Ver que un caso fácil no distingue detectores."
+    },
+    {
+     "titulo": "El umbral: el 5 % de falsas alarmas que no es del 5 %",
+     "que": "Elegir un umbral y medir detecciones y falsas alarmas.",
+     "como": "Percentiles del error de entrenamiento frente a la prueba.",
+     "porque": "En la práctica hay que fijar un umbral antes de ver la prueba.",
+     "para": "Saber cuántas falsas alarmas dará de verdad el sistema."
+    },
+    {
+     "titulo": "Cuántas épocas: la curva de aprendizaje no cuenta toda la historia",
+     "que": "Comparar 20, 100 y 300 épocas.",
+     "como": "Curva de aprendizaje y AUC con distinto número de épocas.",
+     "porque": "Un error de reconstrucción menor no garantiza mejor detección.",
+     "para": "Decidir cuánto entrenar mirando lo que importa."
+    },
+    {
+     "titulo": "Tamaño del cuello de botella: la red frente al PCA",
+     "que": "Comparar cuellos de 2, 4, 8 y 12 con un PCA del mismo tamaño.",
+     "como": "Un bucle sobre tamaños y semillas con el mismo reparto.",
+     "porque": "Para ver si lo no lineal aporta algo.",
+     "para": "Saber si una red mejora a un método lineal."
+    },
+    {
+     "titulo": "Conclusiones: cuándo hace falta un autoencoder",
+     "que": "Comparar los cuatro detectores en los cuatro componentes y escribir el informe.",
+     "como": "Tabla, gráfico de barras e informe con las cifras de la validación.",
+     "porque": "Un resultado solo se entiende comparado y con sus límites.",
+     "para": "Saber cuándo conviene una red y cuándo un método sencillo."
+    }
+   ],
+   "metodo": "Autoencoder 17-16-8-16-17 con Keras (ReLU, Adam, mse) entrenado solo con ciclos normales y evaluado con validación cruzada de 5 rondas por configuraciones; su error de reconstrucción se compara, mediante el AUC, con la distancia de Mahalanobis, un PCA y un Isolation Forest en cada componente.",
+   "validacion": {
+    "revisado": "2026-12-18",
+    "puntos": [
+     {
+      "k": "problema",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "datos",
+      "e": "parcial",
+      "n": "La ficha de la UCI no indica licencia; se cita a los autores y la licencia queda sin verificar."
+     },
+     {
+      "k": "preparacion",
+      "e": "cumple",
+      "n": "El escalador se ajusta solo con los ciclos normales de entrenamiento de cada ronda."
+     },
+     {
+      "k": "metodo",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "referencia",
+      "e": "cumple",
+      "n": "Se compara con Mahalanobis, PCA e Isolation Forest."
+     },
+     {
+      "k": "separacion",
+      "e": "cumple",
+      "n": "Configuraciones enteras en cada ronda; la validación del entrenamiento también por configuraciones."
+     },
+     {
+      "k": "fugas",
+      "e": "parcial",
+      "n": "Ninguna configuración está a la vez en entrenamiento y en prueba, pero configuraciones parecidas sí pueden estar en lados distintos."
+     },
+     {
+      "k": "metricas",
+      "e": "cumple",
+      "n": "AUC por componente, y detecciones y falsas alarmas con tres umbrales."
+     },
+     {
+      "k": "comparacion",
+      "e": "cumple",
+      "n": "Tres detectores sencillos con el mismo reparto; la red no los supera."
+     },
+     {
+      "k": "interpretacion",
+      "e": "parcial",
+      "n": "El motivo del fallo en la válvula y de la diferencia con el PCA no se ha investigado; se dice expresamente."
+     },
+     {
+      "k": "limitaciones",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "reproducibilidad",
+      "e": "parcial",
+      "n": "Se fijan las semillas y se miden tres por red, en un entorno con scikit-learn 1.6.1 y keras 3.16; los AUC de las redes cambian con la semilla y el entorno. No se ha confirmado todavía en Colab."
+     },
+     {
+      "k": "aplicacion",
+      "e": "parcial",
+      "n": "Banco de pruebas con fallos provocados; no se ha probado en servicio."
+     }
+    ]
+   }
   },
   {
    "id": "temperatura-series-jena",
