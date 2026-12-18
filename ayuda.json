@@ -89204,13 +89204,13 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Lo que sale sorprende",
-       "x": "El percentil 95 de los normales de entrenamiento debería dar un 5 % de falsas alarmas. Con ciclos de configuraciones nuevas da un 21,5 %. Una explicación probable, que aquí no se ha comprobado, es que la red reconstruye mejor lo que ha visto que lo que no, y el umbral queda demasiado bajo para ciclos nuevos."
+       "x": "El percentil 95 de los normales de entrenamiento debería dar un 5 % de falsas alarmas. Con ciclos de configuraciones nuevas da entre un 21,5 % y un 22,3 % (según el entorno). Una explicación probable, que aquí no se ha comprobado, es que la red reconstruye mejor lo que ha visto que lo que no, y el umbral queda demasiado bajo para ciclos nuevos."
       },
       {
        "t": "etq",
        "k": "regla",
        "titulo": "El dilema",
-       "x": "Con el percentil 99 las falsas alarmas bajan al 4,0 %, pero solo se detecta el 26,8 % de los ciclos degradados. Con el percentil 95 se detecta el 90,0 %, pero con una de cada cinco alarmas falsa. No hay umbral gratis: hay que decidir cuántas falsas alarmas se aceptan."
+       "x": "Con el percentil 99 las falsas alarmas bajan (entre el 4,0 % y el 10,4 %), pero solo se detecta entre el 22,6 % y el 26,8 % de los ciclos degradados. Con el percentil 95 se detecta entre el 88,8 % y el 90,0 %, pero con una de cada cinco alarmas falsa. No hay umbral gratis: hay que decidir cuántas falsas alarmas se aceptan."
       },
       {
        "t": "etq",
@@ -89289,7 +89289,7 @@
        "t": "leer",
        "ver": "La tabla",
        "leer": "Mira la columna de falsas alarmas del percentil 95: ¿se parece al 5 % esperado?",
-       "dice": "El percentil 95 da un 21,5 % de falsas alarmas y detecta el 90,0 %. El percentil 99 baja las falsas alarmas al 4,0 % pero solo detecta el 26,8 %. El umbral elegido mirando la prueba detecta el 99,2 % con un 13,0 % de falsas alarmas.",
+       "dice": "El percentil 95 da entre un 21,5 % y un 22,3 % de falsas alarmas y detecta entre el 88,8 % y el 90,0 %. El percentil 99 baja las falsas alarmas (4,0 %–10,4 %) pero solo detecta entre el 22,6 % y el 26,8 %. El umbral elegido mirando la prueba detecta el 99,2–99,4 % con entre un 13,0 % y un 24,5 % de falsas alarmas.",
        "ojo": "El tercer umbral usa información que en la práctica no se tiene: sirve para ver el techo, no para fiarse."
       }
      ]
@@ -89305,15 +89305,15 @@
        "items": [
         [
          "Percentil 95: detecta / falsas alarmas",
-         "90,0 % / 21,5 %"
+         "88,8–90,0 % / 21,5–22,3 %"
         ],
         [
          "Percentil 99: detecta / falsas alarmas",
-         "26,8 % / 4,0 %"
+         "22,6–26,8 % / 4,0–10,4 %"
         ],
         [
          "El mejor en la prueba (trampa)",
-         "99,2 % / 13,0 %"
+         "99,2–99,4 % / 13,0–24,5 %"
         ]
        ]
       }
@@ -89346,7 +89346,7 @@
      },
      {
       "q": "¿Cuántas da con ciclos nuevos?",
-      "ok": "Un 21,5 %",
+      "ok": "Entre un 21 % y un 22 %",
       "mal": [
        "Un 5 %",
        "Un 50 %",
@@ -89372,7 +89372,7 @@
        "Todo empeora",
        "Nada cambia"
       ],
-      "exp": "Detecta solo el 26,8 %."
+      "exp": "Detecta solo entre el 23 % y el 27 %."
      },
      {
       "q": "¿Por qué es trampa el tercer umbral?",
@@ -89430,7 +89430,7 @@
   "8": {
    "titulo": "Cuántas épocas: la curva de aprendizaje no cuenta toda la historia",
    "fuente": "Cuaderno de Colab · Detección de anomalías en un circuito hidráulico (UCI nº 447, Condition monitoring of hydraulic systems)",
-   "intro": "Entrenamos el autoencoder durante 20, 100 y 300 épocas y comparamos el error de reconstrucción con la capacidad de detectar. Veremos que un error de reconstrucción más bajo no garantiza mejor detección.",
+   "intro": "Entrenamos el autoencoder durante 20, 100 y 300 épocas y comparamos el error de reconstrucción con la capacidad de detectar. Veremos que la curva de aprendizaje no dice cuánto entrenar para detectar mejor, y que el resultado con 100 épocas depende mucho del entorno.",
    "secciones": [
     {
      "icono": "📖",
@@ -89469,13 +89469,13 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Aquí la validación no sube",
-       "x": "En esta red pequeña el error de validación sigue bajando hasta la época 300 (0,0022): no hay sobreajuste visible. Por eso la parada temprana, que busca el mínimo de la validación, no se activa con 100 épocas y no cambia el resultado. Hay que decir esto porque no es lo que ocurre en otras redes."
+       "x": "En esta red pequeña el error de validación sigue bajando hasta la época 300 (0,0022): no hay sobreajuste visible (en Colab el mínimo también es la época 300, con 0,0026). Por eso la parada temprana, que busca el mínimo de la validación, no se activa con 100 épocas y no cambia el resultado. Hay que decir esto porque no es lo que ocurre en otras redes."
       },
       {
        "t": "etq",
        "k": "atencion",
-       "titulo": "Menor error no es mejor detección",
-       "x": "Pasar de 100 a 300 épocas baja el error de validación, pero el AUC apenas cambia (0,931 a 0,934) y en la primera ronda empeora (de 0,934 a 0,809). El objetivo no es reconstruir bien, sino que los ciclos degradados se reconstruyan peor que los normales."
+       "titulo": "El AUC con 100 épocas no es estable",
+       "x": "Con 100 épocas el AUC de la bomba es 0,931 en mi entorno y 0,855 en Colab, sobre todo por la primera ronda (0,934 frente a 0,550); con 300 épocas es 0,934 en los dos, aunque la primera ronda sigue siendo la peor (0,809 y 0,828). Con estos datos no se puede decir que 300 épocas mejoren siempre a 100, pero en las dos ejecuciones no empeoran la media. Lo que la curva mide es cuánto se parecen entrada y salida en ciclos normales, no cuánto se separan los degradados."
       }
      ]
     },
@@ -89553,8 +89553,8 @@
        "t": "leer",
        "ver": "Las tres líneas de AUC y la curva",
        "leer": "Mira cómo cambia el AUC de 20 a 100 y de 100 a 300 épocas, y compara con la curva.",
-       "dice": "Con 20 épocas el AUC es 0,803 (en la primera ronda, 0,508, como el azar); con 100, 0,931; con 300, 0,934. La curva baja hasta el final.",
-       "ojo": "Más épocas bajan el error de reconstrucción, pero la ganancia al detectar es casi nula entre 100 y 300 y varía mucho por ronda."
+       "dice": "Con 20 épocas el AUC es 0,803 (en la primera ronda, 0,508, como el azar); con 100, entre 0,855 y 0,931 según el entorno; con 300, 0,934. La curva baja hasta el final.",
+       "ojo": "Más épocas bajan el error de reconstrucción; el AUC con 100 épocas cambia mucho de un entorno a otro y el de 300 es más estable, aunque la primera ronda siempre es la peor."
       }
      ]
     },
@@ -89569,19 +89569,19 @@
        "items": [
         [
          "AUC con 20 épocas",
-         "0,803 (primera ronda 0,508)"
+         "0,792–0,803 (primera ronda 0,49–0,51)"
         ],
         [
          "AUC con 100 épocas",
-         "0,931"
+         "0,855–0,931"
         ],
         [
          "AUC con 300 épocas",
-         "0,934 (primera ronda 0,809)"
+         "0,934 (primera ronda 0,81–0,83)"
         ],
         [
          "Época de mínima validación",
-         "la 300 (0,0022)"
+         "la 300 (0,0022–0,0026)"
         ]
        ]
       }
@@ -89610,17 +89610,17 @@
        "No entrena",
        "Se sobreajusta"
       ],
-      "exp": "AUC de 0,803."
+      "exp": "AUC de 0,79 a 0,80."
      },
      {
-      "q": "¿Y entre 100 y 300 épocas?",
-      "ok": "El AUC apenas cambia",
+      "q": "¿Qué se observa con 100 épocas frente a 300?",
+      "ok": "Con 100 el AUC depende mucho del entorno (0,855 a 0,931); con 300 es 0,934 en los dos",
       "mal": [
-       "Se duplica",
-       "Se hunde",
-       "Se vuelve 1,00"
+       "Con 100 siempre es mejor",
+       "Con 300 baja siempre",
+       "No hay diferencias en ningún caso"
       ],
-      "exp": "0,931 frente a 0,934."
+      "exp": "La primera ronda es la que más cambia."
      },
      {
       "q": "¿Qué hace la línea roja de la curva?",
@@ -89664,13 +89664,13 @@
      },
      {
       "q": "¿Qué pasó en la primera ronda con 300 épocas?",
-      "ok": "El AUC bajó de 0,934 a 0,809",
+      "ok": "El AUC fue de 0,81 a 0,83, la peor de las cinco rondas",
       "mal": [
-       "Subió a 1,00",
-       "No cambió",
-       "Se quedó en 0,50"
+       "Fue 1,00",
+       "Fue la mejor de las cinco",
+       "Fue 0,50 exacto"
       ],
-      "exp": "Una ronda concreta puede empeorar."
+      "exp": "Una ronda concreta puede ser mala."
      },
      {
       "q": "¿Qué mide plt.yscale(\"log\")?",
@@ -89737,13 +89737,13 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "El PCA gana",
-       "x": "Con 8 y 12 componentes el PCA da un AUC de 0,999 y 1,000; el autoencoder, de 0,900 y 0,933 (media de tres semillas). Con 2 y 4 neuronas, los dos están cerca (0,771 y 0,844 frente a 0,747 y 0,852). No se ha investigado por qué la red no alcanza al PCA; podría mejorar con más épocas, otro tamaño de capas intermedias u otro optimizador."
+       "x": "Con 8 y 12 componentes el PCA da un AUC de 0,999 y 1,000; el autoencoder, de 0,889–0,900 y 0,933–0,936 (media de tres semillas, según el entorno). Con 2 y 4 neuronas, los dos están cerca (0,771–0,774 y 0,844–0,864 frente a 0,747 y 0,852). No se ha investigado por qué la red no alcanza al PCA; podría mejorar con más épocas, otro tamaño de capas intermedias u otro optimizador."
       },
       {
        "t": "etq",
        "k": "atencion",
        "titulo": "Una cifra por semilla",
-       "x": "Con 8 neuronas las tres semillas dan 0,931, 0,878 y 0,891. Si solo se hubiera ejecutado la primera, el AUC parecería 0,931. Por eso se muestran las tres."
+       "x": "Con 8 neuronas las tres semillas dan 0,931, 0,878 y 0,891 en mi entorno, y 0,854, 0,931 y 0,883 en Colab. Con una sola semilla el AUC podría parecer 0,854 o 0,931 según dónde se ejecute. Además, la misma semilla da resultados distintos entre entornos. Por eso se muestran las tres."
       }
      ]
     },
@@ -89821,7 +89821,7 @@
        "t": "leer",
        "ver": "La tabla de tamaños",
        "leer": "Compara la columna «Media AE» con la columna «PCA» fila a fila y mira cuánto varían las tres semillas.",
-       "dice": "Con cuello 2 y 4 están parecidos. Con 8 y 12, el PCA llega a 0,999 y 1,000 mientras el autoencoder se queda en 0,900 y 0,933.",
+       "dice": "Con cuello 2 y 4 están parecidos. Con 8 y 12, el PCA llega a 0,999 y 1,000 mientras el autoencoder se queda en 0,889–0,900 y 0,933–0,936.",
        "ojo": "Una red más grande o entrenada más tiempo podría acercarse al PCA. No se ha medido."
       }
      ]
@@ -89837,11 +89837,11 @@
        "items": [
         [
          "Autoencoder, cuello 2 / 4",
-         "0,771 / 0,844 (entre semillas: 0,729-0,815 / 0,788-0,876)"
+         "0,771–0,774 / 0,844–0,864 (entre semillas: 0,705-0,855 / 0,788-0,909)"
         ],
         [
          "Autoencoder, cuello 8 / 12",
-         "0,900 / 0,933 (0,878-0,931 / 0,917-0,956)"
+         "0,889–0,900 / 0,933–0,936 (0,854-0,931 / 0,914-0,956)"
         ],
         [
          "PCA, cuello 2 / 4 / 8 / 12",
@@ -89874,7 +89874,7 @@
        "Es 1,00",
        "No se puede entrenar"
       ],
-      "exp": "0,771 de media."
+      "exp": "0,77 de media."
      },
      {
       "q": "¿Qué da el PCA con 8 componentes en la bomba?",
@@ -89888,7 +89888,7 @@
      },
      {
       "q": "¿Y el autoencoder con 8?",
-      "ok": "0,900 de media",
+      "ok": "Entre 0,889 y 0,900 de media",
       "mal": [
        "0,999",
        "1,000",
@@ -89918,7 +89918,7 @@
      },
      {
       "q": "¿Cuánto varían las semillas con cuello 8?",
-      "ok": "De 0,878 a 0,931",
+      "ok": "De 0,854 a 0,931 (entre entornos y semillas)",
       "mal": [
        "De 0,50 a 1,00",
        "No varían",
@@ -89951,7 +89951,7 @@
       "ok": "Que ninguna red pueda igualar al PCA",
       "mal": [
        "Que el PCA gana aquí",
-       "Que 8 neuronas dan 0,900",
+       "Que 8 neuronas dan 0,90 exactamente",
        "Que 2 neuronas son pocas"
       ],
       "exp": "Solo se ha probado esta red."
@@ -89995,7 +89995,7 @@
        "t": "etq",
        "k": "regla",
        "titulo": "Dónde queda el autoencoder",
-       "x": "En esta ejecución, el autoencoder no supera claramente (más de 0,01) a ninguno de los tres detectores sencillos en ninguno de los cuatro componentes. En la válvula queda por debajo del azar (0,450). Mahalanobis es el mejor o casi el mejor en los cuatro."
+       "x": "En esta ejecución, el autoencoder no supera claramente (más de 0,01) a ninguno de los tres detectores sencillos en ninguno de los cuatro componentes. En la válvula queda por debajo del azar (0,450–0,460). Mahalanobis es el mejor o casi el mejor en los cuatro."
       },
       {
        "t": "etq",
@@ -90091,7 +90091,7 @@
        "t": "leer",
        "ver": "La tabla y el mensaje final",
        "leer": "Mira la fila del autoencoder frente a las otras tres y la última línea.",
-       "dice": "Enfriador: todos al 0,998 o más. Bomba: Mahalanobis 0,997 y PCA 0,999 frente a 0,900 de la red. Válvula: 0,848 de Mahalanobis frente a 0,450 de la red. Acumulador: 0,842 de Mahalanobis frente a 0,717.",
+       "dice": "Enfriador: todos al 0,998 o más. Bomba: Mahalanobis 0,997 y PCA 0,999 frente a 0,889–0,900 de la red. Válvula: 0,848 de Mahalanobis frente a 0,450–0,460 de la red. Acumulador: 0,842 de Mahalanobis frente a 0,713–0,717.",
        "ojo": "El mensaje final dice «ninguno»: la red no supera claramente a los detectores sencillos en ningún componente."
       },
       {
@@ -90127,11 +90127,11 @@
        "items": [
         [
          "Autoencoder (media de 3 semillas)",
-         "1,00 / 0,45 / 0,90 / 0,72 (enfriador / válvula / bomba / acumulador)"
+         "1,00 / 0,45–0,46 / 0,89–0,90 / 0,71–0,72 (enfriador / válvula / bomba / acumulador)"
         ],
         [
          "Rango entre semillas",
-         "1,00-1,00 / 0,42-0,48 / 0,88-0,93 / 0,71-0,73"
+         "1,00-1,00 / 0,42-0,49 / 0,85-0,93 / 0,70-0,73"
         ],
         [
          "Mahalanobis",
@@ -90176,7 +90176,7 @@
      },
      {
       "q": "¿Qué AUC da el autoencoder en la válvula?",
-      "ok": "0,450, por debajo del azar",
+      "ok": "Entre 0,45 y 0,46, por debajo del azar",
       "mal": [
        "0,95",
        "0,50 exacto",

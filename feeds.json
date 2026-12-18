@@ -5681,7 +5681,7 @@
    ],
    "metrica": "AUC de cada detector por componente (1,00 separa siempre, 0,50 es el azar), y detecciones y falsas alarmas con un umbral fijado solo con datos de entrenamiento.",
    "esquema": null,
-   "resultados": "Medido con validación cruzada por configuraciones (el autoencoder con tres semillas; en un entorno con scikit-learn 1.6.1): el enfriador se detecta con un AUC de 0,998 con el autoencoder y con Mahalanobis. En la bomba con fuga, el autoencoder (cuello de 8 neuronas) da entre 0,88 y 0,93 según la semilla, Mahalanobis 0,997 y un PCA de 8 componentes 0,999. En la válvula, el autoencoder da entre 0,42 y 0,48 (peor que el azar), Mahalanobis 0,848 y un Isolation Forest 0,356. En el acumulador, el autoencoder da entre 0,71 y 0,73 y Mahalanobis 0,842. Con un umbral en el percentil 95 de los errores de entrenamiento, la red detecta el 90,0 % de los ciclos degradados de la bomba pero da un 21,5 % de falsas alarmas con ciclos de configuraciones nuevas, y no el 5 % esperado. El autoencoder no supera en más de 0,01 al mejor detector sencillo en ningún componente.",
+   "resultados": "Medido con validación cruzada por configuraciones (el autoencoder con tres semillas, en mi entorno y en Google Colab): el enfriador se detecta con un AUC de 0,998 con el autoencoder y con Mahalanobis. En la bomba con fuga, el autoencoder (cuello de 8 neuronas) da entre 0,85 y 0,93 según la semilla y el entorno, Mahalanobis 0,997 y un PCA de 8 componentes 0,999. En la válvula, el autoencoder da entre 0,42 y 0,49 (peor que el azar), Mahalanobis 0,848 y un Isolation Forest 0,356. En el acumulador, el autoencoder da entre 0,70 y 0,73 y Mahalanobis 0,842. Con un umbral en el percentil 95 de los errores de entrenamiento, la red detecta entre el 88,8 % y el 90,0 % de los ciclos degradados de la bomba pero da entre un 21,5 % y un 22,3 % de falsas alarmas con ciclos de configuraciones nuevas, y no el 5 % esperado. El autoencoder no supera en más de 0,01 al mejor detector sencillo en ningún componente.",
    "limitaciones": "Banco de pruebas con fallos provocados, no un circuito en servicio. Solo 2.205 ciclos y 144 configuraciones, resumidos en la media de cada sensor: la señal completa podría permitir más. Se mira un componente cada vez y los otros tres pueden estar en cualquier estado. Se prueba un autoencoder pequeño con tres semillas: otras arquitecturas, más épocas u otro ajuste podrían cambiar el resultado. Los AUC de las redes varían con la semilla y el entorno. No se ha investigado por qué falla en la válvula.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/autoencoder-hidraulico.ipynb",
    "entrega": {
@@ -5870,7 +5870,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Se fijan las semillas y se miden tres por red, en un entorno con scikit-learn 1.6.1 y keras 3.16; los AUC de las redes cambian con la semilla y el entorno. No se ha confirmado todavía en Colab."
+      "n": "Se fijan las semillas y se miden tres por red; los pasos 2 a 5 salen idénticos en Colab y en mi entorno, y los de las redes cambian con el entorno (la misma semilla da otros resultados). Las conclusiones principales se repiten en los dos; el paso 6 aún no se ha comparado con Colab."
      },
      {
       "k": "aplicacion",
