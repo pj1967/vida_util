@@ -247,9 +247,21 @@
  },
  "temperatura-series-jena": {
   "fuente": "Jena Climate (Instituto Max Planck, por confirmar)",
-  "licencia": "",
+  "licencia": "No indicada en la ficha de UCI (revisada el 08/12/2026). Uso educativo con atribución completa; pendiente de aclarar con la fuente.",
   "comprobada": false,
-  "fecha": ""
+  "fecha": "2026-12-08",
+  "nombre": "Jena Climate 2009-2016 (estación meteorológica del Instituto Max Planck de Biogeoquímica)",
+  "autores": "Instituto Max Planck de Biogeoquímica (Jena); copia preparada por François Chollet",
+  "anio": 2017,
+  "fuente_origen": "Instituto Max Planck de Biogeoquímica (Jena)",
+  "url": "https://www.bgc-jena.mpg.de/wetter/",
+  "referencia": "Max Planck Institute for Biogeochemistry, Jena. Datos de la estación meteorológica del tejado del instituto (www.bgc-jena.mpg.de/wetter/). Subconjunto 2009-2016 preparado por François Chollet para «Deep Learning with Python» y distribuido en https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip.",
+  "doi": "",
+  "licencia_url": "",
+  "descripcion": "Una lectura cada 10 minutos de 14 variables meteorológicas (presión, temperatura, humedad, viento y derivadas) entre 2009 y 2016: 420.551 filas.",
+  "modificaciones_origen": "Ninguna conocida de la copia del servidor de TensorFlow; la documentación de la estación indica que los datos están disponibles libremente, sin licencia ni forma de citarlos.",
+  "modificaciones": "El cuaderno descarga el archivo directamente del servidor de TensorFlow; no se redistribuye. Se quitan 327 filas repetidas, se marcan como datos perdidos los valores -9999 del viento, se conserva una lectura por hora (la de las :00) y se rellenan solo huecos de hasta 3 horas.",
+  "uso": "Prácticas de series temporales: predicción de la temperatura con redes recurrentes."
  },
  "cnn-espectrogramas-rodamientos": {
   "fuente": "Case Western Reserve University Bearing Data Center",

@@ -5882,35 +5882,32 @@
   },
   {
    "id": "temperatura-series-jena",
-   "titulo": "Predecir la temperatura con series temporales",
-   "estado": "idea",
+   "titulo": "Predecir la temperatura de mañana con una red recurrente (GRU)",
+   "estado": "proximo",
    "area": "energía",
-   "tipo": "Regresión",
-   "tecnica": "Redes recurrentes (GRU)",
-   "descripcion": "Predecir la temperatura de las próximas horas con datos meteorológicos reales.",
+   "tipo": "Regresión de series temporales",
+   "tecnica": "Red recurrente GRU con Keras (series temporales)",
+   "descripcion": "Predecir la temperatura de dentro de 24 horas con las últimas 48 horas de una estación meteorológica de Jena. Limpiar una serie real con repetidos, códigos de dato perdido y huecos; repartir por fechas; y comprobar con un intervalo por bloques si una GRU mejora a la persistencia, a una regresión lineal y a un MLP.",
    "dataset": {
-    "nombre": "Jena Climate (Instituto Max Planck, por confirmar)",
+    "nombre": "Jena Climate 2009-2016 (estación del Instituto Max Planck de Biogeoquímica; copia de François Chollet)",
     "url": "https://www.bgc-jena.mpg.de/wetter/",
-    "verificado": false
+    "verificado": true
    },
-   "objetivo": "Aprender a preparar series y comparar una red con una referencia ingenua.",
-   "datos": "Medidas meteorológicas cada diez minutos de una estación real.",
+   "objetivo": "Entender cómo se predice una serie temporal: limpiarla, repartirla por fechas, compararse con reglas sencillas y medir con intervalos si una red recurrente aporta algo.",
+   "datos": "420.551 lecturas de 10 minutos (2009-2016) de la estación del tejado del Instituto Max Planck de Biogeoquímica de Jena. Tras limpiar (327 repetidas, 38 valores -9999 en el viento, 5 huecos) se usa un dato por hora (70.128 horas, 89 sin dato) y 10 variables, con ventanas de 48 horas para predecir la temperatura 24 horas después. Entrenamiento 2009-2014, validación 2015 y prueba 2016. La documentación de la estación dice que los datos están disponibles libremente, sin licencia ni forma de citarlos; la copia la prepara François Chollet y el cuaderno la descarga del servidor de TensorFlow.",
    "herramientas": [
     "Python",
-    "PyTorch o TensorFlow"
+    "scikit-learn",
+    "Keras"
    ],
-   "metrica": "MAE frente a «repetir el último valor».",
-   "esquema": [
-    "Cargar y reducir la frecuencia.",
-    "Crear ventanas de tiempo.",
-    "Referencia ingenua.",
-    "Entrenar una GRU.",
-    "Anotar límites."
-   ],
-   "resultados": "Pendiente.",
-   "limitaciones": "Una estación, una ciudad.",
-   "codigo": "",
-   "entrega": {},
+   "metrica": "MAE (error medio absoluto) en grados en la prueba de 2016, junto con el RMSE, y un intervalo por bloques de una semana para la diferencia entre modelos.",
+   "esquema": null,
+   "resultados": "Medido en mi entorno con reparto por fechas (prueba: 2016, 8.640 ventanas; la GRU y el MLP con tres semillas): siempre la media falla 6,92 °C, la climatología 3,82, la persistencia («igual que ahora») 2,47, la regresión lineal 2,23 y los árboles 2,23. El MLP da entre 2,37 y 2,42 °C y no mejora a la lineal. La GRU da entre 2,11 y 2,13 °C: un 14 % menos que la persistencia y un 5 % menos que la regresión lineal, con una ventaja de 0,10 a 0,12 °C cuyo intervalo del 95 % (bloques de una semana) queda por encima de cero en las tres semillas. La GRU gana en 10 de los 12 meses; con ventanas de 24, 48 y 96 horas el error va de 2,08 a 2,13 °C sin diferencia clara.",
+   "limitaciones": "Una sola estación, en el tejado de un instituto de Jena. Un solo horizonte (24 horas), un solo año de prueba (2016) y tres semillas por red. Se usa una lectura puntual por hora y se rellenan huecos de hasta 3 horas. La mejora de la GRU sobre la regresión lineal es real pero pequeña. Las cifras de las redes cambian con la semilla y el entorno y aún no se han comparado con Colab. Las causas de las filas repetidas no se han comprobado.",
+   "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+   "entrega": {
+    "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb"
+   },
    "noticias_palabras": [
     "weather",
     "clima",
@@ -5918,8 +5915,188 @@
    ],
    "bloque": "redes",
    "nivel": "medio",
-   "tiempo": "2 h 30 min",
-   "dificultad": 3
+   "tiempo": "3 h",
+   "dificultad": 4,
+   "registros": "70.128 horas reales · Instituto Max Planck",
+   "flujo": {
+    "entrada": [
+     "🌡️",
+     "48 horas",
+     "presión, temperatura, humedad, viento y calendario"
+    ],
+    "modelo": [
+     "🔁",
+     "GRU de 32 unidades",
+     "lee la ventana hora a hora"
+    ],
+    "salida": [
+     "📈",
+     "Temperatura a 24 h",
+     "con su error medio en grados"
+    ]
+   },
+   "conclusion": "Para predecir la temperatura de mañana a la misma hora, la regla «igual que ahora» ya da un error de 2,47 °C y una regresión lineal con las últimas 48 horas lo baja a 2,23. Una GRU pequeña lo baja a 2,11: una mejora real, con intervalos por encima de cero en las tres semillas, pero de solo el 5 % sobre la lineal. Un MLP no mejora a la lineal. La lección es doble: limpiar y repartir por fechas antes de modelar, y comparar siempre una red con reglas y modelos sencillos.",
+   "graficos_texto": [
+    [
+     "1 · Ciclo diario",
+     "Temperatura media por hora en enero y julio, y cuánto se parece la temperatura de ahora a la de dentro de h horas."
+    ],
+    [
+     "2 · Curva de aprendizaje",
+     "Error de ajuste y de validación de la GRU: la validación deja de mejorar hacia la época 10."
+    ],
+    [
+     "3 · Error por mes",
+     "MAE de prueba de la persistencia, la regresión lineal y la GRU en cada mes de 2016."
+    ],
+    [
+     "4 · Comparación",
+     "MAE de prueba de todos los modelos."
+    ]
+   ],
+   "pasos": [
+    {
+     "titulo": "Predecir el futuro con series temporales",
+     "que": "Entender qué es predecir una serie temporal y qué es una GRU.",
+     "como": "Explicación sin código: horizonte, ventana, persistencia y reparto por fechas.",
+     "porque": "Para saber con qué compararse y por qué no se reparte al azar.",
+     "para": "Llegar al código sabiendo qué se mide."
+    },
+    {
+     "titulo": "Cargar los datos y auditarlos",
+     "que": "Descargar la serie y buscar sus defectos.",
+     "como": "pd.read_csv, duplicated(), comparaciones con -9999 y diff() de las fechas.",
+     "porque": "Los datos reales traen errores.",
+     "para": "Saber qué limpiar."
+    },
+    {
+     "titulo": "Limpiar y pasar a un dato por hora",
+     "que": "Quitar repetidas, ordenar, marcar los -9999 y rellenar huecos cortos.",
+     "como": "drop_duplicates, asfreq, interpolate y asserts de rango.",
+     "porque": "Cada arreglo evita un problema concreto.",
+     "para": "Tener una serie limpia y honesta."
+    },
+    {
+     "titulo": "Explorar: el ciclo diario y cuánto se parece el futuro",
+     "que": "Medir la correlación entre la temperatura de ahora y la de dentro de h horas.",
+     "como": "T.corr(T.shift(-h)) y dos gráficos.",
+     "porque": "El ciclo diario explica por qué la persistencia acierta.",
+     "para": "Fijar qué debe aprender el modelo."
+    },
+    {
+     "titulo": "Variables, ventanas y reparto por fechas",
+     "que": "Crear 10 variables, ventanas de 48 horas y el reparto 2009-2014 / 2015 / 2016.",
+     "como": "Seno y coseno, escalado con el entrenamiento y reparto por la fecha del destino.",
+     "porque": "La red no debe ver el futuro.",
+     "para": "Comparar modelos con los mismos datos."
+    },
+    {
+     "titulo": "El listón: cuatro reglas sin aprendizaje",
+     "que": "Medir la media, la persistencia, la climatología y la climatología con el desvío de hoy.",
+     "como": "Cuatro predictores sin entrenar, con MAE y RMSE.",
+     "porque": "Una red solo se justifica si mejora una regla.",
+     "para": "Tener el número que hay que bajar."
+    },
+    {
+     "titulo": "Modelos clásicos: regresión lineal y árboles",
+     "que": "Entrenar Ridge y árboles con las 48 horas aplanadas.",
+     "como": "reshape, fit con el entrenamiento y medida en validación y prueba.",
+     "porque": "Antes de una red hay que ver qué da algo sencillo.",
+     "para": "Tener un listón más alto."
+    },
+    {
+     "titulo": "Dos redes: un MLP y una GRU",
+     "que": "Entrenar un MLP y una GRU con tres semillas.",
+     "como": "keras.Sequential, pérdida MAE y parada temprana con la validación de 2015.",
+     "porque": "Una red cambia con la semilla.",
+     "para": "Saber si la memoria aporta algo."
+    },
+    {
+     "titulo": "¿Es real la mejora? Intervalos, meses y ventanas",
+     "que": "Medir con un intervalo por bloques la ventaja de la GRU, el error por mes y el efecto de la ventana.",
+     "como": "Remuestreo de semanas completas y un bucle sobre ventanas.",
+     "porque": "La prueba es un solo año.",
+     "para": "Decidir si la mejora justifica la red."
+    },
+    {
+     "titulo": "Conclusiones: cuándo compensa una red recurrente",
+     "que": "Comparar todos los modelos y escribir el informe.",
+     "como": "Tabla, gráfico de barras e informe con las cifras medidas.",
+     "porque": "Una cifra solo se entiende junto a las demás.",
+     "para": "Saber cuándo conviene una red y cuándo basta algo más sencillo."
+    }
+   ],
+   "metodo": "GRU de 32 unidades con Keras (pérdida MAE, Adam, parada temprana con la validación de 2015) sobre ventanas de 48 horas de 10 variables, comparada con la persistencia, la climatología, una regresión lineal Ridge, árboles y un MLP, con reparto por fechas (2009-2014 / 2015 / 2016) y un intervalo del 95 % por bloques de una semana.",
+   "validacion": {
+    "revisado": "2026-12-19",
+    "puntos": [
+     {
+      "k": "problema",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "datos",
+      "e": "parcial",
+      "n": "La documentación de la estación no indica licencia ni forma de citarla; la copia de TensorFlow la prepara François Chollet. La licencia queda sin verificar."
+     },
+     {
+      "k": "preparacion",
+      "e": "cumple",
+      "n": "Se quitan repetidas y -9999, solo se rellenan huecos de hasta 3 horas y las ventanas con huecos largos se descartan."
+     },
+     {
+      "k": "metodo",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "referencia",
+      "e": "cumple",
+      "n": "Persistencia, climatología, regresión lineal, árboles y MLP."
+     },
+     {
+      "k": "separacion",
+      "e": "cumple",
+      "n": "Reparto por fechas, por la fecha del destino de cada ventana; el escalado se aprende solo con 2009-2014."
+     },
+     {
+      "k": "fugas",
+      "e": "cumple",
+      "n": "Ningún periodo se solapa con el anterior (assert) y la validación solo decide cuándo parar."
+     },
+     {
+      "k": "metricas",
+      "e": "cumple",
+      "n": "MAE y RMSE; la prueba solo informa."
+     },
+     {
+      "k": "comparacion",
+      "e": "cumple",
+      "n": "Cinco modelos con el mismo reparto."
+     },
+     {
+      "k": "interpretacion",
+      "e": "parcial",
+      "n": "La causa de las filas repetidas es una hipótesis sin comprobar, y no se investiga por qué el MLP no mejora a la lineal."
+     },
+     {
+      "k": "limitaciones",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "reproducibilidad",
+      "e": "parcial",
+      "n": "Se fijan semillas y se miden tres por red, en un entorno con keras 3.16 y scikit-learn 1.6.1; las cifras de las redes cambian con la semilla y el entorno. Aún no se ha comparado con Colab."
+     },
+     {
+      "k": "aplicacion",
+      "e": "parcial",
+      "n": "Una sola estación y un solo año de prueba; no se ha probado en otros climas."
+     }
+    ]
+   }
   },
   {
    "id": "cnn-espectrogramas-rodamientos",

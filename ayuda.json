@@ -90257,5 +90257,2849 @@
     ]
    }
   }
+ },
+ "temperatura-series-jena": {
+  "1": {
+   "titulo": "Predecir el futuro con series temporales",
+   "fuente": "Teoría previa · sin código en este paso",
+   "intro": "Antes de programar, entiende qué es predecir una serie temporal, por qué se reparten los datos por fechas y con qué hay que compararse, porque aquí lo difícil es ganar a una regla casi gratuita.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema"
+    },
+    {
+     "t": "p",
+     "x": "Una estación meteorológica del tejado del Instituto Max Planck de Biogeoquímica, en Jena (Alemania), mide cada diez minutos la presión, la temperatura, la humedad y el viento. Con las últimas 48 horas queremos predecir la temperatura de dentro de 24 horas, es decir, la de mañana a esta misma hora."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "⏱️ Serie temporal",
+       "x": "Datos ordenados en el tiempo. El orden importa: la temperatura de ahora se parece mucho a la de hace una hora."
+      },
+      {
+       "t": "🔭 Horizonte",
+       "x": "Cuánto adelante se predice. Aquí, 24 horas."
+      },
+      {
+       "t": "🪟 Ventana",
+       "x": "Cuánto pasado se mira. Aquí, las últimas 48 horas, una lectura por hora."
+      },
+      {
+       "t": "📏 MAE",
+       "x": "Error medio absoluto: cuántos grados se equivoca de media. Si el MAE es 2,1 °C, falla unos dos grados."
+      }
+     ]
+    },
+    {
+     "t": "sec",
+     "x": "2. Con qué hay que compararse"
+    },
+    {
+     "t": "p",
+     "x": "La regla más simple es la persistencia: «mañana a esta hora hará lo mismo que ahora». No necesita ningún modelo y, como la temperatura tiene un ciclo diario muy marcado, acierta bastante. Cualquier modelo debe batirla para justificarse. Otra regla es la climatología: la temperatura media de ese día del año y esa hora en los años de entrenamiento."
+    },
+    {
+     "t": "sec",
+     "x": "3. Qué es una GRU"
+    },
+    {
+     "t": "p",
+     "x": "Una red neuronal normal mira sus entradas de golpe. Una red recurrente como la GRU lee la ventana hora a hora y guarda en cada paso un pequeño resumen de lo que ha visto («memoria»). En cada hora decide qué conservar y qué olvidar con dos puertas internas. Al llegar a la última hora, ese resumen es lo que usa para predecir. La LSTM es una red parecida con tres puertas; la GRU es algo más sencilla."
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Una red recurrente no es mágica",
+     "x": "El proyecto la compara con una regresión lineal sobre las mismas 48 horas. La pregunta honesta no es si la GRU funciona, sino cuánto mejora a algo que cuesta cien veces menos."
+    },
+    {
+     "t": "sec",
+     "x": "4. Repartir por fechas, no al azar"
+    },
+    {
+     "t": "p",
+     "x": "En una serie temporal las horas vecinas se parecen muchísimo. Si se repartieran los datos al azar entre entrenamiento y prueba, casi cada hora de la prueba tendría vecinas muy parecidas en el entrenamiento y la nota saldría inflada. Y además se usaría el futuro para predecir el pasado. Por eso se reparte por fechas: entrenamiento 2009-2014, validación 2015 y prueba 2016. El modelo solo se prueba con un año que nunca ha visto y que es posterior a todo lo que aprendió."
+    },
+    {
+     "t": "etq",
+     "k": "regla",
+     "titulo": "Para qué sirve cada periodo",
+     "x": "El entrenamiento ajusta la red. La validación (2015) decide cuándo parar de entrenar. La prueba (2016) solo se usa para informar del resultado, nunca para elegir."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Explicación sencilla",
+     "x": "Es como aprender a predecir el tiempo con los años 2009 a 2014 y examinarse con el 2016. Si te examinaras con un día elegido al azar de esos años, ya habrías visto los días de alrededor."
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Cíclico no es lineal",
+     "x": "Las 23:00 y las 00:00 están a una hora de distancia, pero como números (23 y 0) parecen lejanas. Lo mismo pasa con la dirección del viento (359° y 1°) o con el día del año. Por eso estas variables se pasan a seno y coseno, que cierran el círculo."
+    }
+   ],
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, tus esquemas de la ventana y el horizonte…",
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué predice el proyecto?",
+      "ok": "La temperatura de dentro de 24 horas",
+      "mal": [
+       "La lluvia",
+       "El viento de ahora",
+       "La presión de mañana"
+      ],
+      "exp": "Con las últimas 48 horas."
+     },
+     {
+      "q": "¿Qué es la persistencia?",
+      "ok": "Predecir que mañana a esta hora hará lo mismo que ahora",
+      "mal": [
+       "Predecir la media",
+       "Predecir con una red",
+       "Predecir al azar"
+      ],
+      "exp": "No necesita modelo."
+     },
+     {
+      "q": "¿Qué es el MAE?",
+      "ok": "El error medio absoluto, en grados",
+      "mal": [
+       "El número de épocas",
+       "La media de la temperatura",
+       "La velocidad del viento"
+      ],
+      "exp": "Cuántos grados se equivoca de media."
+     },
+     {
+      "q": "¿Por qué se compara con la persistencia?",
+      "ok": "Porque es una regla gratuita que cualquier modelo debe batir",
+      "mal": [
+       "Porque es obligatoria",
+       "Porque es la más moderna",
+       "Porque es la más lenta"
+      ],
+      "exp": "Si no la bate, no aporta."
+     },
+     {
+      "q": "¿Qué lee una GRU?",
+      "ok": "La ventana hora a hora, guardando un resumen en cada paso",
+      "mal": [
+       "Solo la última hora",
+       "Todo de golpe",
+       "Solo los máximos"
+      ],
+      "exp": "Tiene memoria."
+     },
+     {
+      "q": "¿Por qué no se reparten los datos al azar?",
+      "ok": "Porque horas vecinas se parecen y se usaría el futuro para predecir el pasado",
+      "mal": [
+       "Porque es ilegal",
+       "Porque no se puede",
+       "Porque sobran datos"
+      ],
+      "exp": "La nota saldría inflada."
+     },
+     {
+      "q": "¿Qué periodo se usa para decidir cuándo parar el entrenamiento?",
+      "ok": "La validación (2015)",
+      "mal": [
+       "La prueba (2016)",
+       "El entrenamiento",
+       "Ninguno"
+      ],
+      "exp": "La prueba solo informa."
+     },
+     {
+      "q": "¿Para qué se usan seno y coseno con la hora?",
+      "ok": "Para que las 23:00 y las 00:00 queden cerca",
+      "mal": [
+       "Para ahorrar memoria",
+       "Para predecir el viento",
+       "Para escalar"
+      ],
+      "exp": "El día es un círculo."
+     },
+     {
+      "q": "¿Qué es el horizonte?",
+      "ok": "Cuánto adelante se predice",
+      "mal": [
+       "Cuánto pasado se mira",
+       "El número de capas",
+       "La velocidad"
+      ],
+      "exp": "Aquí, 24 horas."
+     },
+     {
+      "q": "¿Qué es la ventana?",
+      "ok": "Cuánto pasado se mira",
+      "mal": [
+       "Cuánto futuro se predice",
+       "El tamaño de la red",
+       "El año de prueba"
+      ],
+      "exp": "Aquí, 48 horas."
+     }
+    ]
+   }
+  },
+  "2": {
+   "titulo": "Cargar los datos y auditarlos",
+   "fuente": "Cuaderno de Colab · Temperatura de la estación del Instituto Max Planck de Biogeoquímica (Jena, 2009-2016)",
+   "intro": "Descargamos la serie, miramos qué tiene y buscamos lo que puede estar mal antes de usarla. Hay cinco cosas raras.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Leer el archivo de 420.551 filas y comprobar duplicados, códigos de dato perdido, saltos del reloj y huecos."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "pd.read_csv, duplicated(), comparaciones con -9999, diff() de las fechas y un assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los datos reales traen errores. Encontrarlos antes evita que la red los aprenda."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber qué hay que limpiar en el paso siguiente."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Defecto",
+        "Qué pasa si no se arregla"
+       ],
+       "filas": [
+        [
+         "327 filas repetidas",
+         "Trozos de la serie cuentan dos veces y el reloj retrocede: las ventanas mezclan horas desordenadas."
+        ],
+        [
+         "-9999 en el viento",
+         "Es un código de «dato perdido». Leído como número es un viento de −9999 m/s y descoloca el escalado."
+        ],
+        [
+         "Huecos de datos",
+         "Una ventana con un hueco no tiene sentido: la red recibiría números inventados o vacíos."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "De dónde vienen los datos",
+       "x": "Son de la estación meteorológica del Instituto Max Planck de Biogeoquímica de Jena. La documentación de la estación dice que los datos están disponibles libremente, pero no indica ninguna licencia ni cómo citarlos. Esta copia, de 2009 a 2016, la preparó François Chollet para su libro «Deep Learning with Python» y se descarga del servidor de TensorFlow: el cuaderno la descarga directamente y no la redistribuimos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Las causas no se conocen",
+       "x": "Se ve que hay dos zonas donde el reloj retrocede (1 de julio de 2010 y 20 de marzo de 2014), compatibles con trozos copiados dos veces. No se ha comprobado cuál es la causa: es una hipótesis, no un hecho."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Una estación, un tejado",
+       "x": "Es una sola estación, en el tejado de un edificio de Jena. Lo que se aprenda aquí no vale para otro clima ni otro lugar."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip\"\ncrudo = pd.read_csv(URL)                  # pandas descomprime el zip él solo\ncrudo[\"fecha\"] = pd.to_datetime(crudo[\"Date Time\"], format=\"%d.%m.%Y %H:%M:%S\")\n\nprint(\"Filas y columnas:\", crudo.shape)\nprint(\"Periodo:\", crudo[\"fecha\"].min(), \"->\", crudo[\"fecha\"].max())\nprint()\nprint(\"AUDITORÍA DE LOS DATOS ORIGINALES\")\ndup = int(crudo.drop(columns=\"fecha\").duplicated().sum())\nprint(\"1. Filas repetidas por completo:\", dup)\nfor c in [\"wv (m/s)\", \"max. wv (m/s)\"]:\n    malos = crudo[crudo[c] == -9999]\n    print(f\"2. «{c}» con el valor -9999 (código de dato perdido): {len(malos)} filas\"\n          + (f\", del {malos['fecha'].min()} al {malos['fecha'].max()}\" if len(malos) else \"\"))\nsalto = crudo[\"fecha\"].diff()\natras = crudo.loc[salto < pd.Timedelta(0), \"fecha\"]\nprint(\"3. Veces que el reloj retrocede:\", len(atras))\nhuecos = salto[salto > pd.Timedelta(minutes=10)]\nprint(\"4. Huecos de más de 10 minutos:\", len(huecos), \"| el más largo:\", huecos.max())\nesperadas = int((crudo[\"fecha\"].max() - crudo[\"fecha\"].min()) / pd.Timedelta(minutes=10)) + 1\nprint(f\"5. Filas esperadas con un dato cada 10 minutos: {esperadas:,} | filas que hay: {len(crudo):,}\".replace(\",\", \".\"))\n\n# Comprobación: si los datos descargados no son los de siempre, el programa se detiene aquí\nassert crudo.shape == (420551, 16), \"El archivo no es el esperado\"\nassert crudo[\"fecha\"].min() == pd.Timestamp(\"2009-01-01 00:10:00\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "pd.read_csv(URL)",
+         "Descarga y lee el CSV; pandas descomprime el zip él solo."
+        ],
+        [
+         "pd.to_datetime(..., format=...)",
+         "Convierte el texto de la fecha en una fecha de verdad."
+        ],
+        [
+         "drop(columns=\"fecha\").duplicated().sum()",
+         "Cuenta las filas que se repiten por completo."
+        ],
+        [
+         "crudo[c] == -9999",
+         "Busca el código de dato perdido."
+        ],
+        [
+         "crudo[\"fecha\"].diff()",
+         "Diferencia de fechas entre filas consecutivas: negativa si el reloj retrocede, grande si hay un hueco."
+        ],
+        [
+         "assert crudo.shape == (420551, 16)",
+         "Detiene el programa si el archivo no es el esperado."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2. Los pasos 8 y 9 tardan varios minutos porque entrenan redes con 50.000 ventanas de 48 horas (la GRU, un minuto y medio por semilla); en total, unos 15 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de la persistencia, la climatología, la regresión lineal y los árboles salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Filas y columnas: (420551, 16)\nPeriodo: 2009-01-01 00:10:00 -> 2017-01-01 00:00:00\n\nAUDITORÍA DE LOS DATOS ORIGINALES\n1. Filas repetidas por completo: 327\n2. «wv (m/s)» con el valor -9999 (código de dato perdido): 18 filas, del 2015-07-13 09:10:00 al 2015-07-13 12:00:00\n2. «max. wv (m/s)» con el valor -9999 (código de dato perdido): 20 filas, del 2015-07-13 09:00:00 al 2015-07-13 12:10:00\n3. Veces que el reloj retrocede: 2\n4. Huecos de más de 10 minutos: 5 | el más largo: 3 days 02:20:00\n5. Filas esperadas con un dato cada 10 minutos: 420.768 | filas que hay: 420.551"
+      },
+      {
+       "t": "leer",
+       "ver": "Los cinco puntos de la auditoría",
+       "leer": "Lee cada línea numerada y mira cuántas filas, qué fechas y cuántos huecos hay.",
+       "dice": "Hay 327 filas repetidas, 18 y 20 filas con -9999 en el viento (todas el 13 de julio de 2015 entre las 9 y las 12 horas), el reloj retrocede 2 veces y hay 5 huecos, el mayor de 3 días y 2 horas.",
+       "ojo": "Los -9999 caen en 2015, el año de validación: sin limpiar descolocarían la validación, no el entrenamiento."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas y columnas",
+         "(420551, 16)"
+        ],
+        [
+         "Periodo",
+         "2009-01-01 00:10 a 2017-01-01 00:00"
+        ],
+        [
+         "Filas repetidas",
+         "327"
+        ],
+        [
+         "Filas con -9999",
+         "18 (viento) y 20 (racha máxima)"
+        ],
+        [
+         "Veces que el reloj retrocede",
+         "2"
+        ],
+        [
+         "Huecos de más de 10 minutos",
+         "5, el mayor de 3 días 02:20"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas tiene el archivo?",
+      "ok": "420.551",
+      "mal": [
+       "70.128",
+       "52.435",
+       "8.760"
+      ],
+      "exp": "Una cada diez minutos con algunos huecos."
+     },
+     {
+      "q": "¿Cuántas filas están repetidas por completo?",
+      "ok": "327",
+      "mal": [
+       "0",
+       "18",
+       "2"
+      ],
+      "exp": "Se descubren con duplicated()."
+     },
+     {
+      "q": "¿Qué significa -9999 en el viento?",
+      "ok": "Un código de dato perdido",
+      "mal": [
+       "Un viento muy fuerte",
+       "Un viento al revés",
+       "Un error de Keras"
+      ],
+      "exp": "No es un valor físico."
+     },
+     {
+      "q": "¿Cuándo aparecen los -9999?",
+      "ok": "El 13 de julio de 2015",
+      "mal": [
+       "En 2009",
+       "En 2016",
+       "Cada día"
+      ],
+      "exp": "Entre las 9 y las 12 horas."
+     },
+     {
+      "q": "¿En qué periodo caen?",
+      "ok": "En la validación (2015)",
+      "mal": [
+       "En el entrenamiento",
+       "En la prueba",
+       "En ninguno"
+      ],
+      "exp": "Descolocarían la validación."
+     },
+     {
+      "q": "¿Qué indica que el reloj retroceda?",
+      "ok": "Que hay trozos de la serie copiados u ordenados mal",
+      "mal": [
+       "Que cambia la hora de verano",
+       "Que hay un huevo",
+       "Que falta un sensor"
+      ],
+      "exp": "Causa sin comprobar."
+     },
+     {
+      "q": "¿Cuál es el hueco más largo?",
+      "ok": "3 días y 2 horas",
+      "mal": [
+       "10 minutos",
+       "16 días",
+       "1 hora"
+      ],
+      "exp": "Al final de octubre de 2016."
+     },
+     {
+      "q": "¿Qué licencia indica el Instituto para los datos?",
+      "ok": "Ninguna",
+      "mal": [
+       "CC BY 4.0",
+       "MIT",
+       "Dominio público"
+      ],
+      "exp": "Solo dice que están disponibles libremente."
+     },
+     {
+      "q": "¿Redistribuye el proyecto los datos originales?",
+      "ok": "No: el cuaderno los descarga del servidor de TensorFlow",
+      "mal": [
+       "Sí, todos",
+       "Solo la mitad",
+       "Solo la prueba"
+      ],
+      "exp": "Se cita su origen."
+     },
+     {
+      "q": "¿Qué hace el assert del código?",
+      "ok": "Detiene el programa si el archivo no es el esperado",
+      "mal": [
+       "Entrena la red",
+       "Limpia los datos",
+       "Dibuja un gráfico"
+      ],
+      "exp": "Comprueba la forma y la primera fecha."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Limpiar y pasar a un dato por hora",
+   "fuente": "Cuaderno de Colab · Temperatura de la estación del Instituto Max Planck de Biogeoquímica (Jena, 2009-2016)",
+   "intro": "Quitamos lo repetido, ordenamos, cambiamos el -9999 por «sin dato», nos quedamos con una lectura por hora y rellenamos solo los huecos cortos.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Cinco pasos: quitar repetidas, ordenar, marcar los -9999 como vacíos, un dato por hora y rellenar huecos de hasta 3 horas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "drop_duplicates, sort_values, asfreq(\"10min\"), interpolate y comprobaciones físicas con assert."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Cada arreglo evita un problema concreto del paso anterior."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener una serie limpia, regular y honesta sobre lo que no se sabe."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Decisión",
+        "Por qué"
+       ],
+       "filas": [
+        [
+         "Un dato por hora, el de las :00",
+         "Reduce 420.000 filas a 70.000 sin perder el ciclo diario. Es una lectura puntual, no una media."
+        ],
+        [
+         "Rellenar solo huecos de hasta 3 horas",
+         "Una interpolación recta entre dos horas cercanas es razonable. Entre dos días no: sería inventar el tiempo."
+        ],
+        [
+         "No rellenar los huecos largos",
+         "Las ventanas que los toquen se descartan. Es mejor tener menos muestras que muestras falsas."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué se comprueba al final",
+       "x": "Que el viento no sea negativo, que la humedad esté entre 0 y 100, la temperatura entre −40 y 45 °C y la presión entre 900 y 1.100 mbar. Si algo se sale, el programa se detiene."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Las comprobaciones ignoran los vacíos",
+       "x": "Las comparaciones se hacen solo con los datos que existen (dropna). Un vacío no es un error de rango; es un dato que falta."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como completar un cuaderno de apuntes: si falta una hora, la copias de una vecina; si falta una tarde entera, dejas el hueco en blanco y no te la inventas."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# 1) quitar repetidas, 2) ordenar, 3) cambiar -9999 por «sin dato», 4) un dato por hora, 5) rellenar solo huecos cortos\nx = crudo.drop_duplicates(subset=crudo.columns.drop(\"Date Time\")).sort_values(\"fecha\").set_index(\"fecha\")\nassert x.index.is_monotonic_increasing and not x.index.duplicated().any(), \"Quedan fechas repetidas o desordenadas\"\nfor c in [\"wv (m/s)\", \"max. wv (m/s)\"]:\n    x.loc[x[c] == -9999, c] = np.nan\n\ncuadricula = x.asfreq(\"10min\")                              # una fila cada 10 minutos, vacía donde faltaba\nhora = cuadricula.loc[cuadricula.index.minute == 0, [\"p (mbar)\", \"T (degC)\", \"rh (%)\", \"wv (m/s)\", \"wd (deg)\"]]\nhora.columns = [\"p\", \"T\", \"rh\", \"wv\", \"wd\"]                 # presión, temperatura, humedad, viento, dirección\n\nvacia = hora.isna().any(axis=1)\nracha = vacia.groupby((vacia != vacia.shift()).cumsum()).transform(\"sum\")    # longitud de cada racha de horas vacías\nprint(f\"Filas originales {len(crudo):,} -> sin repetidas {len(x):,} -> una por hora {len(hora):,}\".replace(\",\", \".\"))\nprint(\"Horas con algún dato perdido:\", int(vacia.sum()), \"| longitudes de las rachas (horas):\", sorted(racha[vacia].unique().astype(int).tolist()))\n\ncorta = vacia & (racha <= 3)                                # solo se rellenan huecos de hasta 3 horas\nhora = hora.where(~corta, hora.interpolate(limit_area=\"inside\"), axis=0)\nprint(\"Horas rellenadas por interpolación (huecos de hasta 3 h):\", int(corta.sum()))\nprint(\"Horas que siguen vacías (huecos largos, no se inventan):\", int(hora.isna().any(axis=1).sum()))\n\n# Comprobaciones de que lo que queda es físicamente razonable\nassert hora[\"wv\"].min() >= 0, \"Velocidad del viento negativa\"\nassert hora[\"rh\"].dropna().between(0, 100).all() and hora[\"T\"].dropna().between(-40, 45).all() and hora[\"p\"].dropna().between(900, 1100).all()\nprint(\"Comprobaciones superadas\")\nprint()\nprint(hora.describe().round(2).to_string())"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "crudo.drop_duplicates(subset=...)",
+         "Quita las filas repetidas (se compara todo menos el texto de la fecha, que ya está en «fecha»)."
+        ],
+        [
+         "sort_values(\"fecha\").set_index(\"fecha\")",
+         "Ordena por fecha y usa la fecha como índice."
+        ],
+        [
+         "assert x.index.is_monotonic_increasing ...",
+         "Detiene el programa si quedan fechas repetidas o desordenadas."
+        ],
+        [
+         "x.loc[x[c] == -9999, c] = np.nan",
+         "Cambia el código de dato perdido por «sin dato»."
+        ],
+        [
+         "x.asfreq(\"10min\")",
+         "Una fila cada 10 minutos, vacía donde faltaba."
+        ],
+        [
+         "cuadricula.index.minute == 0",
+         "Se queda con la lectura de las :00 de cada hora."
+        ],
+        [
+         "racha = vacia.groupby(...).transform(\"sum\")",
+         "Longitud de cada racha de horas vacías."
+        ],
+        [
+         "hora.where(~corta, hora.interpolate(...), axis=0)",
+         "Rellena por interpolación solo las rachas de hasta 3 horas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3. Los pasos 8 y 9 tardan varios minutos porque entrenan redes con 50.000 ventanas de 48 horas (la GRU, un minuto y medio por semilla); en total, unos 15 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de la persistencia, la climatología, la regresión lineal y los árboles salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Filas originales 420.551 -> sin repetidas 420.224 -> una por hora 70.128\nHoras con algún dato perdido: 94 | longitudes de las rachas (horas): [1, 3, 15, 74]\nHoras rellenadas por interpolación (huecos de hasta 3 h): 5\nHoras que siguen vacías (huecos largos, no se inventan): 89\nComprobaciones superadas\n\n              p         T        rh        wv        wd\ncount  70039.00  70039.00  70039.00  70039.00  70039.00\nmean     989.21      9.44     76.03      2.13    174.94\nstd        8.36      8.42     16.46      1.54     86.62\nmin      918.50    -22.76     13.06      0.00      0.00\n25%      984.20      3.35     65.29      0.99    125.50\n50%      989.58      9.41     79.30      1.76    198.40\n75%      994.73     15.46     89.50      2.86    234.30\nmax     1015.29     37.28    100.00     12.58    360.00"
+      },
+      {
+       "t": "leer",
+       "ver": "Los recuentos y la tabla",
+       "leer": "Mira cuántas filas quedan en cada fase y las rachas de horas sin dato.",
+       "dice": "Se pasa de 420.551 filas a 420.224 sin repetidas y a 70.128 horas. Hay 94 horas con algún vacío, en rachas de 1, 3, 15 y 74 horas. Se rellenan 5 y quedan 89 vacías.",
+       "ojo": "Los vacíos que quedan son huecos largos: las ventanas que los toquen se descartarán en el paso 5."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas originales / sin repetidas",
+         "420.551 / 420.224"
+        ],
+        [
+         "Horas (un dato por hora)",
+         "70.128"
+        ],
+        [
+         "Horas con algún dato perdido",
+         "94 (rachas de 1, 3, 15 y 74 horas)"
+        ],
+        [
+         "Horas rellenadas",
+         "5"
+        ],
+        [
+         "Horas que siguen vacías",
+         "89"
+        ],
+        [
+         "Temperatura: media y desviación",
+         "9,44 y 8,42 °C"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas filas quedan sin repetidas?",
+      "ok": "420.224",
+      "mal": [
+       "420.551",
+       "70.128",
+       "327"
+      ],
+      "exp": "420.551 menos 327."
+     },
+     {
+      "q": "¿Cuántas horas hay tras pasar a un dato por hora?",
+      "ok": "70.128",
+      "mal": [
+       "420.224",
+       "8.760",
+       "94"
+      ],
+      "exp": "Ocho años de horas."
+     },
+     {
+      "q": "¿Qué se hace con los -9999?",
+      "ok": "Se cambian por «sin dato»",
+      "mal": [
+       "Se dejan",
+       "Se suman",
+       "Se multiplican"
+      ],
+      "exp": "Y luego se rellenan si el hueco es corto."
+     },
+     {
+      "q": "¿Qué huecos se rellenan?",
+      "ok": "Los de hasta 3 horas",
+      "mal": [
+       "Todos",
+       "Ninguno",
+       "Solo los de un día"
+      ],
+      "exp": "Más allá sería inventar."
+     },
+     {
+      "q": "¿Cuántas horas se rellenaron?",
+      "ok": "5",
+      "mal": [
+       "89",
+       "94",
+       "0"
+      ],
+      "exp": "Rachas cortas."
+     },
+     {
+      "q": "¿Cuántas horas siguen vacías?",
+      "ok": "89",
+      "mal": [
+       "5",
+       "94",
+       "0"
+      ],
+      "exp": "Son los huecos largos."
+     },
+     {
+      "q": "¿Qué pasa con las ventanas que tocan un hueco largo?",
+      "ok": "Se descartan",
+      "mal": [
+       "Se rellenan con ceros",
+       "Se duplican",
+       "Se usan igual"
+      ],
+      "exp": "Mejor menos muestras que falsas."
+     },
+     {
+      "q": "¿Qué hace asfreq(\"10min\")?",
+      "ok": "Crea una fila cada 10 minutos, vacía donde faltaba",
+      "mal": [
+       "Entrena la red",
+       "Escala",
+       "Dibuja"
+      ],
+      "exp": "Hace regular la serie."
+     },
+     {
+      "q": "¿La lectura de cada hora es una media?",
+      "ok": "No: es la lectura puntual de las :00",
+      "mal": [
+       "Sí, de 6 lecturas",
+       "Sí, del día",
+       "Es el máximo"
+      ],
+      "exp": "Es una decisión del proyecto."
+     },
+     {
+      "q": "¿Por qué las comprobaciones usan dropna()?",
+      "ok": "Porque un vacío no es un valor fuera de rango",
+      "mal": [
+       "Porque es más rápido",
+       "Porque lo exige Keras",
+       "Porque quita datos"
+      ],
+      "exp": "Si no, un vacío haría fallar el assert."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Explorar: el ciclo diario y cuánto se parece el futuro",
+   "fuente": "Cuaderno de Colab · Temperatura de la estación del Instituto Max Planck de Biogeoquímica (Jena, 2009-2016)",
+   "intro": "Antes de modelar miramos la temperatura: cómo se reparte, cómo cambia a lo largo del día y cuánto se parece a la de dentro de h horas.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular la media y la dispersión de la temperatura y la correlación entre la temperatura de ahora y la de h horas después."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "T.corr(T.shift(-h)) para varios h y dos gráficos con matplotlib."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si entendemos el ciclo diario sabremos por qué una regla tan simple como la persistencia acierta bastante."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Fijar qué debe aprender el modelo y qué ya sabe cualquiera."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Correlación",
+        "Cómo se lee"
+       ],
+       "filas": [
+        [
+         "Cerca de 1,00",
+         "La temperatura de ahora y la del futuro casi coinciden."
+        ],
+        [
+         "Alrededor de 0,75",
+         "Se parecen, pero con diferencias claras."
+        ],
+        [
+         "Cerca de 0",
+         "No hay relación."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué hace el desplazamiento",
+       "x": "T.shift(-h) pone en cada fila la temperatura de h horas después. T.corr(...) mide la correlación entre las dos columnas. Si h = 24, compara cada hora con la misma hora del día siguiente."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La correlación baja y vuelve a subir",
+       "x": "A las 12 horas la correlación cae a 0,76 porque se compara el día con la noche. A las 24 horas sube a 0,92 porque se vuelve a la misma hora del día siguiente. Por eso decir «mañana hará lo mismo que hoy» funciona: el ciclo diario hace gran parte del trabajo."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "La temperatura sube y baja como un péndulo cada día. Si hoy a las cuatro de la tarde hace 15 °C, mañana a las cuatro de la tarde es probable que ande cerca de 15 °C. Lo difícil es acertar los grados de diferencia."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "T = hora[\"T\"]\nprint(f\"Temperatura: media {T.mean():.1f} °C, desviación típica {T.std():.1f} °C, de {T.min():.1f} a {T.max():.1f} °C\")\nprint()\nprint(\"Cuánto se parece la temperatura de ahora a la de dentro de h horas (correlación):\")\nfor h in (1, 6, 12, 24, 48, 72):\n    print(f\"   h = {h:>2} horas: {T.corr(T.shift(-h)):.3f}\")\n\nfig, ax = plt.subplots(1, 2, figsize=(11, 4))\npor_hora = T.groupby([T.index.month, T.index.hour]).mean().unstack(0)\nax[0].plot(por_hora[1], label=\"enero\", color=\"#38bdf8\"); ax[0].plot(por_hora[7], label=\"julio\", color=\"#f87171\")\nax[0].set_xlabel(\"hora del día\"); ax[0].set_ylabel(\"temperatura media (°C)\"); ax[0].legend(); ax[0].set_title(\"Ciclo diario\")\nretardos = range(1, 97)\nax[1].plot(retardos, [T.corr(T.shift(-h)) for h in retardos], color=\"#0284c7\")\nax[1].axvline(24, ls=\"--\", color=\"gray\"); ax[1].set_xlabel(\"horas hacia adelante\"); ax[1].set_ylabel(\"correlación\"); ax[1].set_title(\"Parecido con el futuro\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "T.mean(), T.std()",
+         "Temperatura media y desviación típica."
+        ],
+        [
+         "T.corr(T.shift(-h))",
+         "Correlación entre la temperatura de ahora y la de h horas después."
+        ],
+        [
+         "groupby([mes, hora]).mean().unstack(0)",
+         "Temperatura media de cada hora del día para cada mes."
+        ],
+        [
+         "ax[1].axvline(24, ...)",
+         "Marca las 24 horas en el gráfico de parecidos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4. Los pasos 8 y 9 tardan varios minutos porque entrenan redes con 50.000 ventanas de 48 horas (la GRU, un minuto y medio por semilla); en total, unos 15 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de la persistencia, la climatología, la regresión lineal y los árboles salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Temperatura: media 9.4 °C, desviación típica 8.4 °C, de -22.8 a 37.3 °C\n\nCuánto se parece la temperatura de ahora a la de dentro de h horas (correlación):\n   h =  1 horas: 0.993\n   h =  6 horas: 0.872\n   h = 12 horas: 0.764\n   h = 24 horas: 0.918\n   h = 48 horas: 0.862\n   h = 72 horas: 0.827"
+      },
+      {
+       "t": "img",
+       "archivo": "ciclo-diario.png",
+       "x": "Salida real de plt.plot(): ciclo diario en enero y julio (izquierda) y correlación con el futuro según las horas (derecha)."
+      },
+      {
+       "t": "leer",
+       "ver": "Las correlaciones y los gráficos",
+       "leer": "Mira cómo cambia la correlación de 1 a 72 horas y dónde está el pico de las 24 horas en el gráfico.",
+       "dice": "La correlación baja a 0,76 a las 12 horas, sube a 0,92 a las 24 y baja a 0,86 y 0,83 a las 48 y 72 horas. El ciclo es más marcado en julio que en enero.",
+       "ojo": "Lo que el modelo debe aprender no es el ciclo diario, que ya se conoce, sino los cambios de tiempo que se salen de él."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Temperatura: media y desviación",
+         "9,4 y 8,4 °C"
+        ],
+        [
+         "Rango",
+         "−22,8 a 37,3 °C"
+        ],
+        [
+         "Correlación a 1 / 6 / 12 horas",
+         "0,993 / 0,872 / 0,764"
+        ],
+        [
+         "Correlación a 24 / 48 / 72 horas",
+         "0,918 / 0,862 / 0,827"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué hace T.shift(-24)?",
+      "ok": "Pone en cada fila la temperatura de 24 horas después",
+      "mal": [
+       "Retrasa 24 horas",
+       "Multiplica por 24",
+       "Quita 24 filas"
+      ],
+      "exp": "Es el objetivo del proyecto."
+     },
+     {
+      "q": "¿Qué correlación hay a 1 hora?",
+      "ok": "0,993",
+      "mal": [
+       "0,50",
+       "0,10",
+       "−1"
+      ],
+      "exp": "La temperatura apenas cambia en una hora."
+     },
+     {
+      "q": "¿Por qué baja a las 12 horas?",
+      "ok": "Porque se compara el día con la noche",
+      "mal": [
+       "Porque hay menos datos",
+       "Porque falla el reloj",
+       "Porque es invierno"
+      ],
+      "exp": "El ciclo diario."
+     },
+     {
+      "q": "¿Y por qué vuelve a subir a las 24?",
+      "ok": "Porque se vuelve a la misma hora del día siguiente",
+      "mal": [
+       "Porque hay más sensores",
+       "Por casualidad",
+       "Porque es verano"
+      ],
+      "exp": "El ciclo se repite."
+     },
+     {
+      "q": "¿Qué correlación hay a 24 horas?",
+      "ok": "0,918",
+      "mal": [
+       "0,50",
+       "0,10",
+       "1,00"
+      ],
+      "exp": "Es muy alta."
+     },
+     {
+      "q": "¿Qué implica para la persistencia?",
+      "ok": "Que acierta bastante porque el ciclo diario hace parte del trabajo",
+      "mal": [
+       "Que es inútil",
+       "Que es perfecta",
+       "Que no sirve de línea base"
+      ],
+      "exp": "Por eso es un listón alto."
+     },
+     {
+      "q": "¿En qué mes es más marcado el ciclo diario?",
+      "ok": "En julio, comparado con enero",
+      "mal": [
+       "En enero",
+       "En ambos igual",
+       "En ninguno"
+      ],
+      "exp": "Se ve en el gráfico de la izquierda."
+     },
+     {
+      "q": "¿Qué debe aprender entonces el modelo?",
+      "ok": "Los cambios de tiempo que se salen del ciclo diario",
+      "mal": [
+       "El ciclo diario",
+       "El reloj",
+       "El código de dato perdido"
+      ],
+      "exp": "Lo demás ya lo sabe la persistencia."
+     },
+     {
+      "q": "¿Qué temperatura media tiene la serie?",
+      "ok": "9,4 °C",
+      "mal": [
+       "20 °C",
+       "0 °C",
+       "15 °C"
+      ],
+      "exp": "Jena es fría en invierno."
+     },
+     {
+      "q": "¿Qué mide la desviación típica?",
+      "ok": "Cuánto se dispersan los valores alrededor de la media",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El número de horas"
+      ],
+      "exp": "Aquí, 8,4 °C."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "Variables, ventanas y reparto por fechas",
+   "fuente": "Cuaderno de Colab · Temperatura de la estación del Instituto Max Planck de Biogeoquímica (Jena, 2009-2016)",
+   "intro": "Preparamos lo que verá la red: diez variables por hora, escaladas, agrupadas en ventanas de 48 horas, con su temperatura de dentro de 24 horas, y repartidas por fechas.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Crear 10 variables por hora, escalarlas, formar ventanas de 48 horas con su objetivo a 24 horas y repartir en entrenamiento (2009-2014), validación (2015) y prueba (2016)."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "seno y coseno para la dirección, la hora y el día del año; media y desviación del entrenamiento; sliding_window_view; máscaras por fecha."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La red solo entiende números parecidos entre sí y no debe ver el futuro."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Que los pasos siguientes comparen modelos con exactamente los mismos datos."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Variable",
+        "Qué es"
+       ],
+       "filas": [
+        [
+         "T, p, rh, wv",
+         "Temperatura, presión, humedad relativa y velocidad del viento."
+        ],
+        [
+         "wd_sin, wd_cos",
+         "Dirección del viento en seno y coseno (359° y 1° quedan juntas)."
+        ],
+        [
+         "h_sin, h_cos",
+         "La hora del día en seno y coseno."
+        ],
+        [
+         "d_sin, d_cos",
+         "La época del año en seno y coseno."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "El escalado y el reparto",
+       "x": "La media y la desviación para escalar se calculan solo con el entrenamiento (2009-2014). La validación y la prueba se escalan con esos mismos valores. El reparto se hace por la fecha del destino de cada ventana (24 horas después de su última hora), no por la fecha en que empieza."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Por qué por la fecha del destino",
+       "x": "Una ventana que acaba el 31 de diciembre de 2014 a las 12:00 predice el 1 de enero de 2015 a las 12:00. Su objetivo es de 2015: si se contara como entrenamiento, la red habría visto un dato de la validación. Repartir por el destino lo evita."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Se pierden ventanas",
+       "x": "De las 70.128 horas se descartan las ventanas que tocan un hueco largo o cuyo objetivo está vacío. Quedan 69.835 muestras."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "HORIZONTE = 24                            # predecimos la temperatura dentro de 24 horas\nd = pd.DataFrame(index=hora.index)\nd[\"T\"], d[\"p\"], d[\"rh\"], d[\"wv\"] = hora[\"T\"], hora[\"p\"], hora[\"rh\"], hora[\"wv\"]\nrad = np.deg2rad(hora[\"wd\"])\nd[\"wd_sin\"], d[\"wd_cos\"] = np.sin(rad), np.cos(rad)        # 359° y 1° están pegados: la dirección se pasa a seno y coseno\nh_, dia = hora.index.hour.values, hora.index.dayofyear.values\nd[\"h_sin\"], d[\"h_cos\"] = np.sin(2 * np.pi * h_ / 24), np.cos(2 * np.pi * h_ / 24)           # hora del día\nd[\"d_sin\"], d[\"d_cos\"] = np.sin(2 * np.pi * dia / 365.25), np.cos(2 * np.pi * dia / 365.25)  # época del año\nNOMBRES = list(d.columns)\n\nentren = d.index < \"2015-01-01\"                            # entrenamiento: 2009-2014; validación: 2015; prueba: 2016\nmedia, desv = d[entren].mean(), d[entren].std()            # el escalado se aprende SOLO con el entrenamiento\nZ = ((d - media) / desv).values.astype(\"float32\")\nobjetivo = hora[\"T\"].shift(-HORIZONTE).values.astype(\"float32\")\ninvalido = np.isnan(Z).any(axis=1)\n\ndef construir(W):\n    \"\"\"Ventanas de las últimas W horas -> temperatura 24 h después de la última hora de la ventana.\"\"\"\n    acum = np.concatenate([[0], np.cumsum(invalido)])\n    fin = np.arange(W - 1, len(d))\n    bien = (acum[fin + 1] - acum[fin + 1 - W] == 0) & ~np.isnan(objetivo[fin])   # ventanas sin ningún hueco y con objetivo\n    fin = fin[bien]\n    X = sliding_window_view(Z, (W, Z.shape[1]))[:, 0][fin - (W - 1)]\n    return X, objetivo[fin], hora[\"T\"].values[fin], hora.index[fin]\n\nX, Y, T0, ts = construir(48)\ndestino = ts + pd.Timedelta(hours=HORIZONTE)               # el reparto se hace por la fecha del DESTINO, no la del inicio\nm_ent, m_val, m_pru = destino < \"2015-01-01\", (destino >= \"2015-01-01\") & (destino < \"2016-01-01\"), destino >= \"2016-01-01\"\nassert m_ent.sum() + m_val.sum() + m_pru.sum() == len(Y)\nassert destino[m_ent].max() < destino[m_val].min() and destino[m_val].max() < destino[m_pru].min(), \"Los periodos se solapan\"\nprint(\"Variables por hora:\", NOMBRES)\nprint(f\"Muestras (ventana de 48 h -> temperatura a 24 h): {len(Y):,}\".replace(\",\", \".\"), \"| forma de X:\", X.shape)\nprint(f\"Entrenamiento {m_ent.sum():,} (2009-2014) | validación {m_val.sum():,} (2015) | prueba {m_pru.sum():,} (2016)\".replace(\",\", \".\"))\nprint(\"Comprobación superada: el destino de cada periodo es posterior al del anterior\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.sin(rad), np.cos(rad)",
+         "Dirección del viento como dos números que cierran el círculo."
+        ],
+        [
+         "(d - media) / desv",
+         "Escalado: media 0 y desviación 1, con los valores del entrenamiento."
+        ],
+        [
+         "hora[\"T\"].shift(-HORIZONTE)",
+         "El objetivo: la temperatura de 24 horas después."
+        ],
+        [
+         "sliding_window_view(Z, (W, ...))",
+         "Todas las ventanas de W horas seguidas, sin copiar los datos."
+        ],
+        [
+         "bien = (...) & ~np.isnan(objetivo[fin])",
+         "Se queda con las ventanas sin ningún hueco y con objetivo."
+        ],
+        [
+         "destino = ts + pd.Timedelta(hours=...)",
+         "La fecha del destino de cada ventana."
+        ],
+        [
+         "assert destino[m_ent].max() < destino[m_val].min() ...",
+         "Detiene el programa si los periodos se solapan."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5. Los pasos 8 y 9 tardan varios minutos porque entrenan redes con 50.000 ventanas de 48 horas (la GRU, un minuto y medio por semilla); en total, unos 15 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de la persistencia, la climatología, la regresión lineal y los árboles salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Variables por hora: ['T', 'p', 'rh', 'wv', 'wd_sin', 'wd_cos', 'h_sin', 'h_cos', 'd_sin', 'd_cos']\nMuestras (ventana de 48 h -> temperatura a 24 h): 69.835 | forma de X: (69835, 48, 10)\nEntrenamiento 52.435 (2009-2014) | validación 8.760 (2015) | prueba 8.640 (2016)\nComprobación superada: el destino de cada periodo es posterior al del anterior"
+      },
+      {
+       "t": "leer",
+       "ver": "Las diez variables y los tres periodos",
+       "leer": "Mira la forma de X (muestras, horas, variables) y cuántas muestras hay en cada periodo.",
+       "dice": "X tiene 69.835 ventanas de 48 horas con 10 variables. Entrenamiento 52.435, validación 8.760 y prueba 8.640.",
+       "ojo": "La comprobación final confirma que cada periodo termina antes de que empiece el siguiente."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Variables por hora",
+         "10"
+        ],
+        [
+         "Muestras",
+         "69.835"
+        ],
+        [
+         "Forma de X",
+         "(69835, 48, 10)"
+        ],
+        [
+         "Entrenamiento / validación / prueba",
+         "52.435 / 8.760 / 8.640"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas variables por hora se usan?",
+      "ok": "10",
+      "mal": [
+       "5",
+       "48",
+       "70.128"
+      ],
+      "exp": "Cuatro medidas, dos de viento y cuatro de calendario."
+     },
+     {
+      "q": "¿Por qué se usa seno y coseno?",
+      "ok": "Para que 359° y 1° (o las 23:00 y las 00:00) queden cerca",
+      "mal": [
+       "Para ahorrar memoria",
+       "Para predecir mejor el viento",
+       "Porque lo exige Keras"
+      ],
+      "exp": "Cierran el círculo."
+     },
+     {
+      "q": "¿Con qué datos se calcula la media para escalar?",
+      "ok": "Solo con el entrenamiento",
+      "mal": [
+       "Con todos",
+       "Con la prueba",
+       "Con la validación"
+      ],
+      "exp": "Si no, se filtra información."
+     },
+     {
+      "q": "¿Cuántas horas de pasado tiene cada ventana?",
+      "ok": "48",
+      "mal": [
+       "24",
+       "10",
+       "8.760"
+      ],
+      "exp": "Dos días."
+     },
+     {
+      "q": "¿Cuántas muestras quedan?",
+      "ok": "69.835",
+      "mal": [
+       "70.128",
+       "52.435",
+       "8.640"
+      ],
+      "exp": "Se descartan las ventanas que tocan huecos."
+     },
+     {
+      "q": "¿Qué año es la validación?",
+      "ok": "2015",
+      "mal": [
+       "2009",
+       "2016",
+       "2014"
+      ],
+      "exp": "Sirve para decidir cuándo parar."
+     },
+     {
+      "q": "¿Qué año es la prueba?",
+      "ok": "2016",
+      "mal": [
+       "2015",
+       "2009",
+       "2012"
+      ],
+      "exp": "Solo se usa para informar."
+     },
+     {
+      "q": "¿Por qué se reparte por la fecha del destino?",
+      "ok": "Para que ningún objetivo de la validación caiga en el entrenamiento",
+      "mal": [
+       "Porque es más fácil",
+       "Porque es obligatorio",
+       "Porque hay menos datos"
+      ],
+      "exp": "Una ventana de fin de año predice el año siguiente."
+     },
+     {
+      "q": "¿Qué hace el assert final?",
+      "ok": "Comprueba que los periodos no se solapan",
+      "mal": [
+       "Entrena la red",
+       "Dibuja",
+       "Escala"
+      ],
+      "exp": "El destino de cada periodo es posterior."
+     },
+     {
+      "q": "¿Qué es una ventana?",
+      "ok": "Las últimas 48 horas de las diez variables",
+      "mal": [
+       "Un día",
+       "Una época",
+       "Un modelo"
+      ],
+      "exp": "La entrada de la red."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "El listón: cuatro reglas sin aprendizaje",
+   "fuente": "Cuaderno de Colab · Temperatura de la estación del Instituto Max Planck de Biogeoquímica (Jena, 2009-2016)",
+   "intro": "Medimos cuatro reglas que no usan redes y que cualquier modelo debe batir: la media, la persistencia, la climatología y la climatología corregida con el desvío de hoy.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular el error de cuatro reglas simples, en validación y en prueba."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Predecir con la media, con la temperatura de ahora, con la media de ese día y hora en años anteriores y con esa media más el desvío de hoy."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red solo se justifica si hace algo que una regla no hace."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener el número que hay que bajar."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Regla",
+        "Idea"
+       ],
+       "filas": [
+        [
+         "Siempre la media",
+         "Predecir 9,4 °C todos los días."
+        ],
+        [
+         "Persistencia",
+         "Mañana a esta hora hará lo mismo que ahora."
+        ],
+        [
+         "Climatología",
+         "La temperatura media de ese día del año y esa hora en 2009-2014."
+        ],
+        [
+         "Climatología + desvío de hoy",
+         "La climatología de mañana más cuánto se desvía hoy de la climatología."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué columna mirar",
+       "x": "Las decisiones se toman con la validación y la prueba solo informa. Aquí no hay nada que ajustar, pero se enseñan las dos para acostumbrarse a mirarlas juntas."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La climatología pierde contra la persistencia",
+       "x": "Saber que en esa fecha suele hacer 10 °C da un error de 3,8 °C. Saber que ahora hace 12 da un error de 2,5 °C. El tiempo de hoy es mejor pista que el promedio histórico, incluso a 24 horas."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El desvío de hoy no mejora a la persistencia",
+       "x": "Corregir la climatología con el desvío de hoy da casi lo mismo que la persistencia (2,466 frente a 2,468 °C): a 24 horas, las dos reglas dicen casi lo mismo."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "res = {}                                  # aquí guardamos el error de cada modelo\ndef metricas(p):\n    e = np.abs(Y - p)\n    return float(e[m_val].mean()), float(e[m_pru].mean()), float(np.sqrt(((Y - p)[m_pru] ** 2).mean()))\ndef evalua(nombre, p):\n    res[nombre] = metricas(p)\ndef evalua_semillas(nombre, predicciones):                 # media de las métricas de cada red (no de sus predicciones)\n    res[nombre] = tuple(float(np.mean(c)) for c in zip(*[metricas(p) for p in predicciones]))\n\n# Línea base 1: siempre la media de entrenamiento\nevalua(\"Siempre la media\", np.full(len(Y), Y[m_ent].mean()))\n# Línea base 2: «mañana a esta hora hará lo mismo que ahora» (persistencia)\nevalua(\"Persistencia (igual que ahora)\", T0)\n# Línea base 3: climatología = temperatura media de ese día del año y esa hora en los años de entrenamiento\nclave = lambda i: i.dayofyear.values * 24 + i.hour.values\ntabla = hora[\"T\"][entren].groupby(clave(hora.index[entren])).mean().reindex(range(0, 368 * 24 + 24)).interpolate(limit_direction=\"both\")\ntabla = tabla.rolling(24 * 15, center=True, min_periods=1).mean()          # suavizada en 15 días\nclima = tabla.reindex(clave(destino)).values\nevalua(\"Climatología\", clima)\n# Línea base 4: climatología de mañana + lo que hoy se desvía de la climatología\nevalua(\"Climatología + desvío de hoy\", clima + (T0 - tabla.reindex(clave(ts)).values))\n\nprint(f\"{'Modelo':<32}{'MAE validación':>15}{'MAE prueba':>12}{'RMSE prueba':>13}   (en °C)\")\nfor n, (v, t, r) in res.items():\n    print(f\"{n:<32}{v:>15.3f}{t:>12.3f}{r:>13.3f}\")\nprint()\nprint(\"El error de la persistencia es el listón: cualquier modelo debe bajar de\", round(res[\"Persistencia (igual que ahora)\"][1], 2), \"°C en la prueba.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "Y[m_ent].mean()",
+         "La media de entrenamiento."
+        ],
+        [
+         "T0",
+         "La temperatura de ahora: la persistencia."
+        ],
+        [
+         "groupby(clave(...)).mean()",
+         "Temperatura media por día del año y hora en los años de entrenamiento."
+        ],
+        [
+         "rolling(24 * 15, center=True)",
+         "Suaviza la tabla con una ventana de 15 días."
+        ],
+        [
+         "tabla.reindex(clave(destino))",
+         "La climatología de la fecha de destino."
+        ],
+        [
+         "evalua(nombre, p)",
+         "Guarda el error de validación, el de prueba y el RMSE."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6. Los pasos 8 y 9 tardan varios minutos porque entrenan redes con 50.000 ventanas de 48 horas (la GRU, un minuto y medio por semilla); en total, unos 15 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de la persistencia, la climatología, la regresión lineal y los árboles salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                           MAE validación  MAE prueba  RMSE prueba   (en °C)\nSiempre la media                          6.390       6.923        8.300\nPersistencia (igual que ahora)            2.757       2.468        3.240\nClimatología                              4.024       3.822        4.913\nClimatología + desvío de hoy              2.758       2.466        3.241\n\nEl error de la persistencia es el listón: cualquier modelo debe bajar de 2.47 °C en la prueba."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla",
+       "leer": "Compara el error de cada regla, sobre todo el de la prueba, y fíjate en la última línea.",
+       "dice": "La media falla 6,9 °C. La climatología, 3,8. La persistencia, 2,47. Climatología más desvío, 2,47.",
+       "ojo": "La frase final fija el listón: un modelo debe bajar de 2,47 °C en la prueba."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Siempre la media: validación / prueba",
+         "6,390 / 6,923 °C"
+        ],
+        [
+         "Persistencia",
+         "2,757 / 2,468 °C"
+        ],
+        [
+         "Climatología",
+         "4,024 / 3,822 °C"
+        ],
+        [
+         "Climatología + desvío de hoy",
+         "2,758 / 2,466 °C"
+        ],
+        [
+         "RMSE de la persistencia en la prueba",
+         "3,240 °C"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué error da la persistencia en la prueba?",
+      "ok": "2,47 °C",
+      "mal": [
+       "6,9 °C",
+       "3,8 °C",
+       "0 °C"
+      ],
+      "exp": "El listón."
+     },
+     {
+      "q": "¿Qué error da la media?",
+      "ok": "6,9 °C",
+      "mal": [
+       "2,5 °C",
+       "3,8 °C",
+       "1 °C"
+      ],
+      "exp": "Predecir siempre lo mismo."
+     },
+     {
+      "q": "¿Qué es la climatología?",
+      "ok": "La temperatura media de ese día y hora en los años de entrenamiento",
+      "mal": [
+       "La temperatura de ahora",
+       "El viento",
+       "La media del año"
+      ],
+      "exp": "Solo años de entrenamiento."
+     },
+     {
+      "q": "¿Cuál es mejor, la persistencia o la climatología?",
+      "ok": "La persistencia",
+      "mal": [
+       "La climatología",
+       "Son iguales",
+       "Ninguna"
+      ],
+      "exp": "2,47 frente a 3,82 °C."
+     },
+     {
+      "q": "¿Qué significa «bajar el listón»?",
+      "ok": "Bajar de 2,47 °C en la prueba",
+      "mal": [
+       "Subir de 2,47",
+       "Igualar a la media",
+       "Bajar de 6,9"
+      ],
+      "exp": "Un modelo debe batir la persistencia."
+     },
+     {
+      "q": "¿Qué añade el desvío de hoy a la climatología?",
+      "ok": "Casi nada respecto a la persistencia",
+      "mal": [
+       "Mejora mucho",
+       "Empeora mucho",
+       "Elimina el error"
+      ],
+      "exp": "2,466 frente a 2,468."
+     },
+     {
+      "q": "¿Qué reparto se usa para las reglas?",
+      "ok": "El mismo que para los modelos",
+      "mal": [
+       "Uno distinto",
+       "Aleatorio",
+       "Ninguno"
+      ],
+      "exp": "Mismas muestras."
+     },
+     {
+      "q": "¿Por qué se mira también la validación?",
+      "ok": "Para acostumbrarse a mirar las dos juntas",
+      "mal": [
+       "Porque la prueba falla",
+       "Porque es obligatorio",
+       "Por tradición"
+      ],
+      "exp": "La prueba solo informa."
+     },
+     {
+      "q": "¿Qué tabla se usa para la climatología?",
+      "ok": "Una con la media de cada día del año y hora, suavizada",
+      "mal": [
+       "La media del año",
+       "Una al azar",
+       "La temperatura de ayer"
+      ],
+      "exp": "Con 15 días de suavizado."
+     },
+     {
+      "q": "¿Qué lección da este paso?",
+      "ok": "Una regla sin modelo ya acierta bastante",
+      "mal": [
+       "Las reglas no sirven",
+       "Todo se resuelve con una red",
+       "La media gana"
+      ],
+      "exp": "Hay que batirla."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Modelos clásicos: regresión lineal y árboles",
+   "fuente": "Cuaderno de Colab · Temperatura de la estación del Instituto Max Planck de Biogeoquímica (Jena, 2009-2016)",
+   "intro": "Probamos dos modelos que no son redes: una regresión lineal (Ridge) y un conjunto de árboles, ambos con las 48 horas aplanadas. Son el segundo listón.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar Ridge y HistGradientBoosting con las ventanas aplanadas y medir su error."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "reshape para aplanar cada ventana en 480 números, fit con el entrenamiento y predicción de todo."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Antes de una red hay que ver qué da un modelo rápido y sencillo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un listón más alto que la persistencia."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Modelo",
+        "Cómo piensa"
+       ],
+       "filas": [
+        [
+         "Ridge",
+         "Una regresión lineal con una pequeña penalización que evita coeficientes enormes. Combina las 480 entradas con una suma ponderada."
+        ],
+        [
+         "HistGradientBoosting",
+         "Un conjunto de árboles que se corrigen unos a otros. Puede captar relaciones no lineales."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Ajustes",
+       "x": "Los dos van con sus ajustes por defecto, sin afinar. Así no se hace trampa eligiendo ajustes con la prueba, pero tampoco se saca todo de ellos."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El calendario importa",
+       "x": "Quitar la hora y la época del año sube el error de la regresión de 2,23 a 2,35 °C: esas cuatro variables aportan unos 0,12 °C. Es un ejemplo de variable que hace falta aunque parezca redundante."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La lineal ya gana",
+       "x": "La regresión lineal baja el error un 9,7 % respecto a la persistencia. Los árboles dan lo mismo (2,231 frente a 2,228 °C). Si una red quiere justificarse, tiene que batir esto."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "Xf = X.reshape(len(X), -1)                # cada ventana se aplana: 48 horas x 10 variables = 480 números\nlineal = Ridge(alpha=1.0).fit(Xf[m_ent], Y[m_ent])\nevalua(\"Regresión lineal (Ridge)\", lineal.predict(Xf))\nsin_cal = Ridge(alpha=1.0).fit(X[m_ent][:, :, :6].reshape(m_ent.sum(), -1), Y[m_ent])\nevalua(\"   Ridge sin hora ni época del año\", sin_cal.predict(X[:, :, :6].reshape(len(X), -1)))\narboles = HistGradientBoostingRegressor(random_state=0).fit(Xf[m_ent], Y[m_ent])\nevalua(\"Árboles (HistGradientBoosting)\", arboles.predict(Xf))\n\nprint(f\"{'Modelo':<36}{'MAE validación':>15}{'MAE prueba':>12}{'RMSE prueba':>13}   (en °C)\")\nfor n in [\"Persistencia (igual que ahora)\", \"Regresión lineal (Ridge)\", \"   Ridge sin hora ni época del año\", \"Árboles (HistGradientBoosting)\"]:\n    v, t, r = res[n]\n    print(f\"{n:<36}{v:>15.3f}{t:>12.3f}{r:>13.3f}\")\nmejora = 1 - res[\"Regresión lineal (Ridge)\"][1] / res[\"Persistencia (igual que ahora)\"][1]\nprint(f\"\\nLa regresión lineal baja el error de la prueba un {mejora:.1%} respecto a la persistencia.\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "X.reshape(len(X), -1)",
+         "Aplana cada ventana de 48×10 en 480 números."
+        ],
+        [
+         "Ridge(alpha=1.0).fit(Xf[m_ent], Y[m_ent])",
+         "Entrena la regresión solo con el entrenamiento."
+        ],
+        [
+         "X[..., :6]",
+         "Solo las seis primeras variables (sin hora ni época del año)."
+        ],
+        [
+         "HistGradientBoostingRegressor(random_state=0)",
+         "Árboles con ajustes por defecto."
+        ],
+        [
+         "1 - res[...][1] / res[...][1]",
+         "Mejora relativa respecto a la persistencia."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7. Los pasos 8 y 9 tardan varios minutos porque entrenan redes con 50.000 ventanas de 48 horas (la GRU, un minuto y medio por semilla); en total, unos 15 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de la persistencia, la climatología, la regresión lineal y los árboles salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                               MAE validación  MAE prueba  RMSE prueba   (en °C)\nPersistencia (igual que ahora)                2.757       2.468        3.240\nRegresión lineal (Ridge)                      2.504       2.228        2.851\n   Ridge sin hora ni época del año            2.586       2.352        3.007\nÁrboles (HistGradientBoosting)                2.433       2.231        2.858\n\nLa regresión lineal baja el error de la prueba un 9.7% respecto a la persistencia."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla",
+       "leer": "Compara la regresión lineal con la persistencia y con los árboles, y mira la fila «sin hora ni época del año».",
+       "dice": "La lineal da 2,228 °C y los árboles 2,231. Sin calendario, la lineal sube a 2,352.",
+       "ojo": "La frase final resume la mejora: un 9,7 % menos de error que la persistencia."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Regresión lineal: validación / prueba",
+         "2,504 / 2,228 °C"
+        ],
+        [
+         "Ridge sin hora ni época",
+         "2,586 / 2,352 °C"
+        ],
+        [
+         "Árboles",
+         "2,433 / 2,231 °C"
+        ],
+        [
+         "RMSE de la lineal en la prueba",
+         "2,851 °C"
+        ],
+        [
+         "Mejora respecto a la persistencia",
+         "9,7 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué error da la regresión lineal en la prueba?",
+      "ok": "2,228 °C",
+      "mal": [
+       "2,47 °C",
+       "6,9 °C",
+       "1 °C"
+      ],
+      "exp": "Mejor que la persistencia."
+     },
+     {
+      "q": "¿Y los árboles?",
+      "ok": "2,231 °C",
+      "mal": [
+       "1,5 °C",
+       "2,9 °C",
+       "6 °C"
+      ],
+      "exp": "Casi igual que la lineal."
+     },
+     {
+      "q": "¿Cuánto mejora la lineal a la persistencia?",
+      "ok": "Un 9,7 %",
+      "mal": [
+       "Un 50 %",
+       "Un 0 %",
+       "Un 90 %"
+      ],
+      "exp": "De 2,468 a 2,228."
+     },
+     {
+      "q": "¿Qué hace reshape?",
+      "ok": "Aplana cada ventana en una fila de 480 números",
+      "mal": [
+       "Entrena",
+       "Dibuja",
+       "Escala"
+      ],
+      "exp": "48 horas por 10 variables."
+     },
+     {
+      "q": "¿Qué pasa sin la hora ni la época del año?",
+      "ok": "El error sube a 2,35 °C",
+      "mal": [
+       "Baja",
+       "No cambia",
+       "Se duplica"
+      ],
+      "exp": "El calendario aporta unos 0,12 °C."
+     },
+     {
+      "q": "¿Qué es Ridge?",
+      "ok": "Una regresión lineal con una penalización",
+      "mal": [
+       "Un árbol",
+       "Una red",
+       "Una media"
+      ],
+      "exp": "Evita coeficientes enormes."
+     },
+     {
+      "q": "¿Qué son los ajustes por defecto?",
+      "ok": "Los que el programa trae, sin afinar",
+      "mal": [
+       "Los óptimos",
+       "Los de la prueba",
+       "Los de la validación"
+      ],
+      "exp": "Evita elegir con la prueba."
+     },
+     {
+      "q": "¿Por qué importa este paso?",
+      "ok": "Es el listón que una red debe batir",
+      "mal": [
+       "Es el resultado final",
+       "No importa",
+       "Es obligatorio"
+      ],
+      "exp": "Tras la persistencia."
+     },
+     {
+      "q": "¿Qué mide el RMSE?",
+      "ok": "Un error que penaliza más los fallos grandes",
+      "mal": [
+       "La media",
+       "El máximo",
+       "El número de épocas"
+      ],
+      "exp": "2,851 °C en la lineal."
+     },
+     {
+      "q": "¿Se usó la prueba para elegir los ajustes?",
+      "ok": "No",
+      "mal": [
+       "Sí",
+       "Solo en parte",
+       "Siempre"
+      ],
+      "exp": "Se usan los de por defecto."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "Dos redes: un MLP y una GRU",
+   "fuente": "Cuaderno de Colab · Temperatura de la estación del Instituto Max Planck de Biogeoquímica (Jena, 2009-2016)",
+   "intro": "Entrenamos una red densa (MLP) y una red recurrente (GRU) con tres semillas cada una, usando la validación de 2015 para decidir cuándo parar.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar un MLP y una GRU con las ventanas de 48 horas y comparar con la regresión lineal."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "keras.Sequential, pérdida MAE, Adam, EarlyStopping con paciencia 4 y tres semillas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red cambia con la semilla. Con tres vemos cuánto."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber si la memoria de la GRU aporta algo sobre la regresión lineal."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Red",
+        "Estructura",
+        "Parámetros entrenables"
+       ],
+       "filas": [
+        [
+         "MLP",
+         "Aplana las 48 horas, Dense 64, Dense 32 y una salida",
+         "32.897"
+        ],
+        [
+         "GRU",
+         "GRU de 32 unidades y una salida",
+         "4.257"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Parada temprana",
+       "x": "El entrenamiento se detiene cuando el error en 2015 no mejora durante 4 épocas seguidas, y la red vuelve a los pesos de la mejor época. Así se evita entrenar de más."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Por qué el error es el MAE",
+       "x": "La pérdida de la red es el mismo MAE con que se mide el resultado: la red intenta reducir justo lo que se evalúa."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El MLP no mejora a la regresión lineal",
+       "x": "El MLP da entre 2,37 y 2,42 °C. La regresión lineal da 2,23. Una red más compleja no es mejor por ser red."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La GRU sí baja",
+       "x": "La GRU da entre 2,11 y 2,13 °C con las tres semillas. Es unos 0,11 °C mejor que la lineal. En el paso 9 se comprueba si esa diferencia es ruido."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "SEMILLAS = [0, 1, 2]                      # tres semillas: una red cambia con la semilla\nym, ys = Y[m_ent].mean(), Y[m_ent].std()\n\ndef entrenar(tipo, semilla, Xv=None, Yv=None, masc=None):\n    \"\"\"Entrena una red con las ventanas Xv (por defecto, las de 48 horas) y devuelve la red, su historial y sus predicciones.\"\"\"\n    Xv, Yv = (X if Xv is None else Xv), (Y if Yv is None else Yv)\n    me, mv, _ = (m_ent, m_val, m_pru) if masc is None else masc\n    keras.utils.set_random_seed(semilla)\n    capas = [keras.layers.Input(Xv.shape[1:])]\n    if tipo == \"MLP\":\n        capas += [keras.layers.Flatten(), keras.layers.Dense(64, activation=\"relu\"), keras.layers.Dense(32, activation=\"relu\")]\n    else:                                  # GRU: una capa con memoria que lee la ventana hora a hora\n        capas += [keras.layers.GRU(32)]\n    red = keras.Sequential(capas + [keras.layers.Dense(1)])\n    red.compile(optimizer=\"adam\", loss=\"mae\")\n    yv = (Yv - ym) / ys\n    hist = red.fit(Xv[me], yv[me], validation_data=(Xv[mv], yv[mv]), epochs=30, batch_size=256, verbose=0,\n                   callbacks=[keras.callbacks.EarlyStopping(patience=4, restore_best_weights=True)])\n    return red, hist, red.predict(Xv, verbose=0)[:, 0] * ys + ym\n\npred = {\"MLP\": [], \"GRU\": []}\ncurva = None\nfor tipo in (\"MLP\", \"GRU\"):\n    for s in SEMILLAS:\n        red, hist, p = entrenar(tipo, s)\n        pred[tipo].append(p)\n        if tipo == \"GRU\" and s == SEMILLAS[0]: curva = hist.history; resumen_gru = red\n        e = np.abs(Y - p)\n        print(f\"{tipo} semilla {s}: {len(hist.history['loss']):>2} épocas | MAE validación {e[m_val].mean():.3f} | MAE prueba {e[m_pru].mean():.3f}\")\nresumen_gru.summary()\nfor tipo in (\"MLP\", \"GRU\"):\n    evalua_semillas(tipo + \" (media de 3 semillas)\", pred[tipo])\n    t = [np.abs(Y - p)[m_pru].mean() for p in pred[tipo]]\n    print(f\"{tipo}: MAE de prueba entre semillas de {min(t):.3f} a {max(t):.3f}\")\n\nplt.figure(figsize=(7, 4))\nplt.plot(curva[\"loss\"], label=\"ajuste (2009-2014)\", color=\"#38bdf8\"); plt.plot(curva[\"val_loss\"], label=\"validación (2015)\", color=\"#f87171\")\nplt.xlabel(\"época\"); plt.ylabel(\"error (escalado)\"); plt.legend(); plt.title(\"Curva de aprendizaje de la GRU\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "keras.layers.Input(Xv.shape[1:])",
+         "La entrada: ventanas de 48 horas con 10 variables."
+        ],
+        [
+         "keras.layers.Flatten()",
+         "El MLP aplana la ventana."
+        ],
+        [
+         "keras.layers.GRU(32)",
+         "Capa recurrente de 32 unidades."
+        ],
+        [
+         "red.compile(optimizer=\"adam\", loss=\"mae\")",
+         "Adam ajusta los pesos para reducir el MAE."
+        ],
+        [
+         "keras.callbacks.EarlyStopping(patience=4, ...)",
+         "Para si la validación no mejora 4 épocas y se queda con la mejor."
+        ],
+        [
+         "evalua_semillas(nombre, pred[tipo])",
+         "Media de las métricas de las tres redes."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8. Los pasos 8 y 9 tardan varios minutos porque entrenan redes con 50.000 ventanas de 48 horas (la GRU, un minuto y medio por semilla); en total, unos 15 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de la persistencia, la climatología, la regresión lineal y los árboles salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "MLP semilla 0:  9 épocas | MAE validación 2.628 | MAE prueba 2.368\nMLP semilla 1:  8 épocas | MAE validación 2.612 | MAE prueba 2.398\nMLP semilla 2: 10 épocas | MAE validación 2.679 | MAE prueba 2.416\nGRU semilla 0: 14 épocas | MAE validación 2.374 | MAE prueba 2.110\nGRU semilla 1: 14 épocas | MAE validación 2.364 | MAE prueba 2.125\nGRU semilla 2: 14 épocas | MAE validación 2.360 | MAE prueba 2.111\nModel: \"sequential_3\"\n┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓\n┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃\n┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩\n│ gru (GRU)                       │ (None, 32)             │         4,224 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_9 (Dense)                 │ (None, 1)              │            33 │\n└─────────────────────────────────┴────────────────────────┴───────────────┘\n Total params: 12,773 (49.90 KB)\n Trainable params: 4,257 (16.63 KB)\n Non-trainable params: 0 (0.00 B)\n Optimizer params: 8,516 (33.27 KB)\nMLP: MAE de prueba entre semillas de 2.368 a 2.416\nGRU: MAE de prueba entre semillas de 2.110 a 2.125"
+      },
+      {
+       "t": "img",
+       "archivo": "curva-aprendizaje.png",
+       "x": "Salida real de plt.plot(): error de ajuste y de validación de la GRU (semilla 0) época a época."
+      },
+      {
+       "t": "leer",
+       "ver": "Las líneas por semilla y la curva",
+       "leer": "Mira cuántas épocas hace cada red y cómo cambia el error de validación respecto al de ajuste.",
+       "dice": "El MLP se detiene a las 8-10 épocas con 2,37 a 2,42 °C en la prueba. La GRU, a las 14 épocas, con 2,11 a 2,13.",
+       "ojo": "La curva de la GRU deja de mejorar en validación hacia la época 10 aunque el ajuste siga bajando."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Épocas del MLP / de la GRU",
+         "8-10 / 14"
+        ],
+        [
+         "MAE de prueba del MLP",
+         "2,368 / 2,398 / 2,416 °C"
+        ],
+        [
+         "MAE de prueba de la GRU",
+         "2,110 / 2,125 / 2,111 °C"
+        ],
+        [
+         "Parámetros entrenables de la GRU",
+         "4.257"
+        ],
+        [
+         "MAE de validación de la GRU",
+         "entre 2,36 y 2,37 °C"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas semillas se usan por red?",
+      "ok": "Tres",
+      "mal": [
+       "Una",
+       "Diez",
+       "Cien"
+      ],
+      "exp": "Para ver cuánto cambia."
+     },
+     {
+      "q": "¿Qué hace la parada temprana?",
+      "ok": "Detiene el entrenamiento cuando la validación deja de mejorar",
+      "mal": [
+       "Entrena para siempre",
+       "Reinicia",
+       "Dibuja"
+      ],
+      "exp": "Y vuelve a la mejor época."
+     },
+     {
+      "q": "¿Qué error da el MLP en la prueba?",
+      "ok": "Entre 2,37 y 2,42 °C",
+      "mal": [
+       "2,10",
+       "1,5",
+       "3,5"
+      ],
+      "exp": "Peor que la lineal."
+     },
+     {
+      "q": "¿Y la GRU?",
+      "ok": "Entre 2,11 y 2,13 °C",
+      "mal": [
+       "2,40",
+       "3,5",
+       "1,0"
+      ],
+      "exp": "Mejor que la lineal."
+     },
+     {
+      "q": "¿Mejora el MLP a la regresión lineal?",
+      "ok": "No",
+      "mal": [
+       "Sí, mucho",
+       "Sí, poco",
+       "Igual"
+      ],
+      "exp": "2,39 frente a 2,23."
+     },
+     {
+      "q": "¿Qué tiene de especial una GRU?",
+      "ok": "Lee la ventana hora a hora con memoria",
+      "mal": [
+       "Es más rápida",
+       "Usa menos datos",
+       "No usa pesos"
+      ],
+      "exp": "Es una red recurrente."
+     },
+     {
+      "q": "¿Cuántos parámetros tiene la GRU?",
+      "ok": "4.257",
+      "mal": [
+       "32.897",
+       "12",
+       "100.000"
+      ],
+      "exp": "Es pequeña."
+     },
+     {
+      "q": "¿Qué pérdida usa?",
+      "ok": "El MAE",
+      "mal": [
+       "La entropía cruzada",
+       "El AUC",
+       "La exactitud"
+      ],
+      "exp": "Igual que la métrica."
+     },
+     {
+      "q": "¿Qué periodo decide cuándo parar?",
+      "ok": "La validación (2015)",
+      "mal": [
+       "La prueba (2016)",
+       "El entrenamiento",
+       "Ninguno"
+      ],
+      "exp": "La prueba solo informa."
+     },
+     {
+      "q": "¿Qué no demuestra este paso?",
+      "ok": "Que la diferencia con la lineal sea real: eso se mide en el paso 9",
+      "mal": [
+       "Que la GRU entrena",
+       "Que el MLP entrena",
+       "Que hay curva"
+      ],
+      "exp": "Hay que descartar el ruido."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "¿Es real la mejora? Intervalos, meses y ventanas",
+   "fuente": "Cuaderno de Colab · Temperatura de la estación del Instituto Max Planck de Biogeoquímica (Jena, 2009-2016)",
+   "intro": "Comprobamos con un intervalo por bloques si la ventaja de la GRU sobre la regresión lineal es real, en qué meses se nota y si más pasado ayuda.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular un intervalo de confianza de la ventaja, el error por mes y el error con ventanas de 24, 48 y 96 horas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Remuestreo por bloques de una semana (2.000 veces) y un bucle de ventanas con dos semillas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La prueba es un solo año: la diferencia podría deberse a la suerte de ese año."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir si la mejora justifica una red."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Por qué bloques de una semana",
+       "x": "Las horas de un mismo día se parecen mucho: si se remuestrearan horas sueltas, el intervalo saldría demasiado estrecho. Se remuestrean semanas enteras (bloques de 168 horas), que respetan esa cercanía."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Cómo se lee el intervalo",
+       "x": "Cada número es la diferencia entre el error de la regresión lineal y el de la GRU, en grados. Si el intervalo del 95 % queda entero por encima de 0, la ventaja no se explica por el ruido de ese año."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Real, pero pequeña",
+       "x": "La GRU mejora a la lineal unos 0,10 a 0,12 °C, es decir, un 5 %. El intervalo queda por encima de cero en las tres semillas. Es una mejora real pero pequeña, a cambio de un modelo mucho más caro de entrenar."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "No gana todos los meses",
+       "x": "La GRU gana en 10 de los 12 meses. En marzo y abril la regresión lineal se equivoca menos (1,62 frente a 1,67 °C y 2,09 frente a 2,19 °C)."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Más pasado no ayuda claramente",
+       "x": "Con 24, 48 y 96 horas el error de la GRU va de 2,08 a 2,13 °C. Las diferencias son del tamaño de lo que ya cambia de una semilla a otra, así que no se puede decir que una ventana sea mejor."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# (a) ¿La mejora de la GRU sobre la regresión lineal es real o es ruido? Intervalo por bloques de una semana\nrng = np.random.default_rng(0)\nerr_lineal = np.abs(Y - lineal.predict(Xf))\npos = np.where(m_pru)[0]\nbloques = np.array_split(pos, len(pos) // 168)            # bloques de 168 horas seguidas: respetan que horas vecinas se parecen\nprint(\"Diferencia de MAE en la prueba (lineal menos GRU; positivo = la GRU es mejor), intervalo del 95 %:\")\nfuera = 0\nfor s, p in zip(SEMILLAS, pred[\"GRU\"]):\n    dif = err_lineal - np.abs(Y - p)\n    medias = [np.mean(dif[np.concatenate([bloques[j] for j in rng.integers(0, len(bloques), len(bloques))])]) for _ in range(2000)]\n    lo, hi = np.percentile(medias, [2.5, 97.5]); fuera += lo > 0\n    print(f\"   GRU semilla {s}: {dif[m_pru].mean():+.3f} °C (de {lo:+.3f} a {hi:+.3f})\")\nprint(f\"   -> la ventaja queda fuera del ruido en {fuera} de {len(SEMILLAS)} semillas\")\n\n# (b) ¿En qué meses acierta más la GRU? Error medio de prueba por mes\nerr_gru = np.mean([np.abs(Y - p) for p in pred[\"GRU\"]], axis=0)      # error de la GRU, media de las 3 semillas\nmes = destino[m_pru].month\ntabla_mes = pd.DataFrame({\"Persistencia\": np.abs(Y - T0)[m_pru], \"Regresión lineal\": err_lineal[m_pru], \"GRU\": err_gru[m_pru]}).groupby(mes.values).mean()\nprint()\nprint(\"MAE de prueba por mes del destino (°C):\")\nprint(tabla_mes.round(2).to_string())\n\n# (c) ¿Cuántas horas de pasado necesita? La GRU con ventanas de 24, 48 y 96 horas (dos semillas)\nprint()\nbarrido = {48: [np.abs(Y - p)[m_pru].mean() for p in pred[\"GRU\"][:2]]}\nfor W in (24, 96):\n    XW, YW, _, tsW = construir(W)\n    dW = tsW + pd.Timedelta(hours=HORIZONTE)\n    masc = (dW < \"2015-01-01\", (dW >= \"2015-01-01\") & (dW < \"2016-01-01\"), dW >= \"2016-01-01\")\n    barrido[W] = []\n    for s in SEMILLAS[:2]:\n        _, _, p = entrenar(\"GRU\", s, XW, YW, masc)\n        barrido[W].append(float(np.abs(YW - p)[masc[2]].mean()))\nprint(\"MAE de prueba de la GRU según las horas de pasado (dos semillas, °C):\")\nfor W in (24, 48, 96):\n    print(f\"   {W:>2} horas: \" + \"  \".join(f\"{v:.3f}\" for v in barrido[W]))\n\nplt.figure(figsize=(8, 4))\ntabla_mes.plot(kind=\"bar\", ax=plt.gca(), color=[\"#fbbf24\", \"#a78bfa\", \"#38bdf8\"], width=0.8)\nplt.xlabel(\"mes de 2016\"); plt.ylabel(\"MAE (°C)\"); plt.xticks(rotation=0); plt.title(\"Error de prueba por mes\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.array_split(pos, len(pos) // 168)",
+         "Divide la prueba en bloques de 168 horas seguidas."
+        ],
+        [
+         "rng.integers(0, len(bloques), len(bloques))",
+         "Elige bloques al azar con repetición."
+        ],
+        [
+         "np.percentile(medias, [2.5, 97.5])",
+         "Los extremos del intervalo del 95 %."
+        ],
+        [
+         "groupby(mes.values).mean()",
+         "Error medio por mes del destino."
+        ],
+        [
+         "for W in (24, 96): construir(W)",
+         "Repite el experimento con otras ventanas."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9. Los pasos 8 y 9 tardan varios minutos porque entrenan redes con 50.000 ventanas de 48 horas (la GRU, un minuto y medio por semilla); en total, unos 15 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de la persistencia, la climatología, la regresión lineal y los árboles salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Diferencia de MAE en la prueba (lineal menos GRU; positivo = la GRU es mejor), intervalo del 95 %:\n   GRU semilla 0: +0.118 °C (de +0.031 a +0.208)\n   GRU semilla 1: +0.103 °C (de +0.027 a +0.181)\n   GRU semilla 2: +0.117 °C (de +0.034 a +0.198)\n   -> la ventaja queda fuera del ruido en 3 de 3 semillas\n\nMAE de prueba por mes del destino (°C):\n    Persistencia  Regresión lineal   GRU\n1           3.00              2.71  2.59\n2           2.95              2.80  2.65\n3           1.81              1.62  1.67\n4           2.45              2.09  2.19\n5           2.55              2.11  2.01\n6           2.04              1.79  1.71\n7           2.91              2.57  2.40\n8           2.78              2.38  2.23\n9           2.05              2.02  1.69\n10          1.70              1.66  1.59\n11          2.57              2.25  2.11\n12          2.67              2.63  2.46\n\nMAE de prueba de la GRU según las horas de pasado (dos semillas, °C):\n   24 horas: 2.134  2.104\n   48 horas: 2.110  2.125\n   96 horas: 2.082  2.094"
+      },
+      {
+       "t": "img",
+       "archivo": "error-por-mes.png",
+       "x": "Salida real de plt.bar(): error de prueba por mes con la persistencia, la regresión lineal y la GRU."
+      },
+      {
+       "t": "leer",
+       "ver": "Los intervalos, la tabla por meses y las ventanas",
+       "leer": "Mira el intervalo de cada semilla, la columna de la GRU en cada mes y el error con cada ventana.",
+       "dice": "La ventaja sobre la lineal va de +0,10 a +0,12 °C y queda fuera del ruido en las tres semillas. La GRU gana en 10 meses. Las tres ventanas dan entre 2,08 y 2,13 °C.",
+       "ojo": "Es una mejora estadísticamente clara pero pequeña, y no depende claramente de la ventana."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ventaja sobre la lineal, semilla 0 / 1 / 2",
+         "+0,118 / +0,103 / +0,117 °C"
+        ],
+        [
+         "Intervalos del 95 %",
+         "de +0,031 a +0,208 / de +0,027 a +0,181 / de +0,034 a +0,198"
+        ],
+        [
+         "Semillas con ventaja fuera del ruido",
+         "3 de 3"
+        ],
+        [
+         "MAE de la GRU con 24 / 48 / 96 horas",
+         "2,104-2,134 / 2,110-2,125 / 2,082-2,094 °C"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué mide el intervalo?",
+      "ok": "Si la ventaja de la GRU es real o ruido",
+      "mal": [
+       "La velocidad",
+       "La edad",
+       "El tamaño"
+      ],
+      "exp": "Si queda por encima de 0, no es ruido."
+     },
+     {
+      "q": "¿Por qué bloques de una semana?",
+      "ok": "Porque horas vecinas se parecen",
+      "mal": [
+       "Porque es más rápido",
+       "Porque es obligatorio",
+       "Porque hay pocos datos"
+      ],
+      "exp": "Si no, el intervalo sale demasiado estrecho."
+     },
+     {
+      "q": "¿Cuánto mejora la GRU a la lineal?",
+      "ok": "Unos 0,10 a 0,12 °C",
+      "mal": [
+       "Unos 5 °C",
+       "Nada",
+       "Unos 2 °C"
+      ],
+      "exp": "Un 5 %."
+     },
+     {
+      "q": "¿En cuántas semillas queda fuera del ruido?",
+      "ok": "En las tres",
+      "mal": [
+       "En ninguna",
+       "En una",
+       "En dos"
+      ],
+      "exp": "Los intervalos son todos positivos."
+     },
+     {
+      "q": "¿En qué meses gana la lineal?",
+      "ok": "En marzo y abril",
+      "mal": [
+       "En julio",
+       "En enero",
+       "En ninguno"
+      ],
+      "exp": "La GRU gana en 10 meses."
+     },
+     {
+      "q": "¿Ayuda más pasado?",
+      "ok": "No se puede decir: las diferencias son del tamaño del ruido",
+      "mal": [
+       "Sí, mucho",
+       "Siempre empeora",
+       "Siempre mejora"
+      ],
+      "exp": "2,08 a 2,13 °C."
+     },
+     {
+      "q": "¿Cuántas veces se remuestrea?",
+      "ok": "2.000",
+      "mal": [
+       "10",
+       "100.000",
+       "1"
+      ],
+      "exp": "Para estimar el intervalo."
+     },
+     {
+      "q": "¿Es la mejora grande?",
+      "ok": "Pequeña: un 5 %",
+      "mal": [
+       "Enorme",
+       "Nula",
+       "Del 90 %"
+      ],
+      "exp": "Real, pero modesta."
+     },
+     {
+      "q": "¿Qué es un intervalo del 95 %?",
+      "ok": "El rango donde cae la verdad el 95 % de las veces",
+      "mal": [
+       "El 95 % de los datos",
+       "Un error",
+       "Una media"
+      ],
+      "exp": "Con las limitaciones de una sola prueba."
+     },
+     {
+      "q": "¿Qué limite tiene este paso?",
+      "ok": "La prueba es un solo año (2016)",
+      "mal": [
+       "Hay demasiados años",
+       "No hay semillas",
+       "No hay bloques"
+      ],
+      "exp": "Otro año podría dar otras cifras."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Conclusiones: cuándo compensa una red recurrente",
+   "fuente": "Cuaderno de Colab · Temperatura de la estación del Instituto Max Planck de Biogeoquímica (Jena, 2009-2016)",
+   "intro": "Reunimos todos los modelos con el mismo reparto, comparamos el error en la prueba y escribimos el informe: lo que puede hacer, lo que no, sus límites y qué probar para mejorarlo.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Tabla y gráfico con todos los modelos e informe final."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Las métricas guardadas en res y un gráfico de barras horizontales."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una cifra solo se entiende al lado de las demás."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuándo conviene una red y cuándo basta algo más sencillo."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Dónde queda la GRU",
+       "x": "Es el mejor de los modelos medidos (2,11 °C de media frente a 2,47 de la persistencia y 2,23 de la regresión lineal), pero la mejora sobre la lineal es del 5 %."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué se puede decir y qué no",
+       "x": "Se puede decir que, con las lecturas de una estación de Jena y una GRU pequeña, la memoria de la red aporta una mejora real pero modesta sobre la regresión lineal. No se puede decir que valga para otro clima, otro horizonte u otra estación, ni que una red mayor o ajustada no la superaría."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Lo que no mide",
+       "x": "El horizonte es de 24 horas y la prueba, un solo año. No se midió cómo falla en días de cambio brusco del tiempo ni cómo envejecería el modelo con los años."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Para predecir mañana a la misma hora, saber lo de hoy da casi todo el acierto. Una regresión lineal añade un poco más. Una red con memoria añade otro poco, y cuesta cien veces más entrenarla."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Comparación final: todos los modelos con el mismo reparto temporal (la validación sirvió para parar, la prueba solo para informar)\norden = [\"Siempre la media\", \"Climatología\", \"Persistencia (igual que ahora)\", \"Climatología + desvío de hoy\",\n         \"Regresión lineal (Ridge)\", \"Árboles (HistGradientBoosting)\", \"MLP (media de 3 semillas)\", \"GRU (media de 3 semillas)\"]\nprint(f\"{'Modelo':<34}{'MAE validación':>15}{'MAE prueba':>12}{'RMSE prueba':>13}\")\nfor n in orden:\n    v, t, r = res[n]\n    print(f\"{n:<34}{v:>15.3f}{t:>12.3f}{r:>13.3f}\")\nmae_gru = [np.abs(Y - p)[m_pru].mean() for p in pred[\"GRU\"]]\nprint(f\"\\nLa GRU, una semilla cada vez: MAE de prueba de {min(mae_gru):.3f} a {max(mae_gru):.3f} °C\")\nprint(f\"Persistencia: {res['Persistencia (igual que ahora)'][1]:.3f} °C | regresión lineal: {res['Regresión lineal (Ridge)'][1]:.3f} °C\")\n\nplt.figure(figsize=(8, 4))\nnombres = [n.replace(\" (media de 3 semillas)\", \"\").replace(\" (igual que ahora)\", \"\").replace(\"Árboles (HistGradientBoosting)\", \"Árboles\") for n in orden]\nplt.barh(nombres, [res[n][1] for n in orden], color=\"#38bdf8\"); plt.gca().invert_yaxis()\nplt.xlabel(\"MAE en la prueba (°C): menos es mejor\"); plt.title(\"Temperatura dentro de 24 horas, 2016\"); plt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "res[n]",
+         "Las tres métricas de cada modelo: validación, prueba y RMSE."
+        ],
+        [
+         "np.mean(mae_gru)",
+         "La media del MAE de prueba de las tres redes."
+        ],
+        [
+         "1 - mgru / pers",
+         "Mejora relativa respecto a la persistencia."
+        ],
+        [
+         "plt.barh(...)",
+         "Barras horizontales con el MAE de prueba de cada modelo."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10. Los pasos 8 y 9 tardan varios minutos porque entrenan redes con 50.000 ventanas de 48 horas (la GRU, un minuto y medio por semilla); en total, unos 15 minutos.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de la persistencia, la climatología, la regresión lineal y los árboles salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                             MAE validación  MAE prueba  RMSE prueba\nSiempre la media                            6.390       6.923        8.300\nClimatología                                4.024       3.822        4.913\nPersistencia (igual que ahora)              2.757       2.468        3.240\nClimatología + desvío de hoy                2.758       2.466        3.241\nRegresión lineal (Ridge)                    2.504       2.228        2.851\nÁrboles (HistGradientBoosting)              2.433       2.231        2.858\nMLP (media de 3 semillas)                   2.639       2.394        3.048\nGRU (media de 3 semillas)                   2.366       2.115        2.723\n\nLa GRU, una semilla cada vez: MAE de prueba de 2.110 a 2.125 °C\nPersistencia: 2.468 °C | regresión lineal: 2.228 °C"
+      },
+      {
+       "t": "img",
+       "archivo": "comparacion.png",
+       "x": "Salida real de plt.barh(): MAE de prueba de todos los modelos en 2016."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla y el gráfico",
+       "leer": "Ordena mentalmente los modelos por el error de prueba y fíjate en la última línea.",
+       "dice": "De peor a mejor: media 6,92; climatología 3,82; persistencia 2,47; regresión lineal 2,23; árboles 2,23; MLP 2,39; GRU 2,11 °C.",
+       "ojo": "El MLP queda por detrás de la regresión lineal: una red densa no mejora si no tiene una buena razón."
+      },
+      {
+       "t": "h",
+       "x": "Informe final: lo que calcula tu código"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python (celda «Informe final»)",
+       "x": "print(\"=\" * 74)\nprint(\"INFORME: predecir la temperatura de dentro de 24 horas (Jena, 2009-2016)\")\nprint(\"=\" * 74)\npers, lin, mgru = res[\"Persistencia (igual que ahora)\"][1], res[\"Regresión lineal (Ridge)\"][1], np.mean(mae_gru)\nprint(\"1. QUÉ PUEDE HACER\")\nprint(f\"   - Predecir la temperatura de mañana a esta hora con un error medio de {mgru:.2f} °C (GRU), frente a {pers:.2f} °C de decir «igual que ahora».\")\nprint(f\"   - Bajar el error un {1 - mgru / pers:.0%} respecto a la persistencia y un {1 - mgru / lin:.0%} respecto a la regresión lineal.\")\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(\"   - Acertar de forma fiable: aun así se equivoca varios grados en días de cambio de tiempo.\")\nprint(\"   - Predecir más allá de un día ni en otro lugar: solo ha visto una estación y ocho años.\")\nprint(\"   - Usar datos del futuro: no tiene previsión meteorológica, solo el pasado de la propia estación.\")\nprint(\"3. LÍMITES\")\nprint(\"   - Una estación en el tejado de un instituto de Jena; las cifras no valen para otros climas.\")\nprint(\"   - Un solo horizonte (24 horas), un solo año de prueba (2016) y tres semillas por red.\")\nprint(\"   - Se tomó un dato por hora (el de :00) y se rellenaron huecos de hasta 3 horas.\")\nprint(\"4. EJERCICIOS PARA MEJORARLO (elige uno y compara el MAE de prueba)\")\nprint(\"   a) Predecir la diferencia con la temperatura de ahora en lugar de la temperatura.\")\nprint(\"   b) Probar una LSTM o una red convolucional 1D en lugar de la GRU.\")\nprint(\"   c) Cambiar el horizonte a 6 y a 72 horas y ver cuánto sube el error.\")"
+      },
+      {
+       "t": "salida",
+       "x": "==========================================================================\nINFORME: predecir la temperatura de dentro de 24 horas (Jena, 2009-2016)\n==========================================================================\n1. QUÉ PUEDE HACER\n   - Predecir la temperatura de mañana a esta hora con un error medio de 2.11 °C (GRU), frente a 2.47 °C de decir «igual que ahora».\n   - Bajar el error un 14% respecto a la persistencia y un 5% respecto a la regresión lineal.\n2. QUÉ NO PUEDE HACER\n   - Acertar de forma fiable: aun así se equivoca varios grados en días de cambio de tiempo.\n   - Predecir más allá de un día ni en otro lugar: solo ha visto una estación y ocho años.\n   - Usar datos del futuro: no tiene previsión meteorológica, solo el pasado de la propia estación.\n3. LÍMITES\n   - Una estación en el tejado de un instituto de Jena; las cifras no valen para otros climas.\n   - Un solo horizonte (24 horas), un solo año de prueba (2016) y tres semillas por red.\n   - Se tomó un dato por hora (el de :00) y se rellenaron huecos de hasta 3 horas.\n4. EJERCICIOS PARA MEJORARLO (elige uno y compara el MAE de prueba)\n   a) Predecir la diferencia con la temperatura de ahora en lugar de la temperatura.\n   b) Probar una LSTM o una red convolucional 1D en lugar de la GRU.\n   c) Cambiar el horizonte a 6 y a 72 horas y ver cuánto sube el error."
+      },
+      {
+       "t": "leer",
+       "ver": "Los cuatro apartados",
+       "leer": "Lee primero «Qué puede hacer» y «Qué no puede hacer», y después los límites.",
+       "dice": "Todas las cifras salen de tu reparto por fechas.",
+       "ojo": "Los ejercicios son propuestas sin medir: no se asegura que mejoren."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Persistencia / regresión lineal / árboles",
+         "2,468 / 2,228 / 2,231 °C"
+        ],
+        [
+         "MLP (media de tres semillas)",
+         "2,394 °C"
+        ],
+        [
+         "GRU (media de tres semillas)",
+         "2,115 °C, de 2,110 a 2,125"
+        ],
+        [
+         "Mejora de la GRU respecto a la persistencia / a la lineal",
+         "14 % / 5 %"
+        ],
+        [
+         "RMSE de la GRU (media de tres semillas)",
+         "2,72 °C"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo da el menor error en la prueba?",
+      "ok": "La GRU",
+      "mal": [
+       "La media",
+       "La climatología",
+       "El MLP"
+      ],
+      "exp": "2,11 °C de media."
+     },
+     {
+      "q": "¿Cuánto mejora la GRU a la persistencia?",
+      "ok": "Un 14 %",
+      "mal": [
+       "Un 90 %",
+       "Un 0 %",
+       "Un 50 %"
+      ],
+      "exp": "De 2,47 a 2,11."
+     },
+     {
+      "q": "¿Y a la regresión lineal?",
+      "ok": "Un 5 %",
+      "mal": [
+       "Un 50 %",
+       "Un 0 %",
+       "Un 90 %"
+      ],
+      "exp": "De 2,23 a 2,11."
+     },
+     {
+      "q": "¿Mejora el MLP a la regresión lineal?",
+      "ok": "No",
+      "mal": [
+       "Sí",
+       "Mucho",
+       "Siempre"
+      ],
+      "exp": "2,39 frente a 2,23."
+     },
+     {
+      "q": "¿Qué horizonte se predice?",
+      "ok": "24 horas",
+      "mal": [
+       "1 hora",
+       "1 semana",
+       "1 año"
+      ],
+      "exp": "Mañana a esta hora."
+     },
+     {
+      "q": "¿Cuánto error tiene la mejor red?",
+      "ok": "Unos 2,1 °C de media",
+      "mal": [
+       "0 °C",
+       "10 °C",
+       "0,1 °C"
+      ],
+      "exp": "Falla unos dos grados."
+     },
+     {
+      "q": "¿Qué no se puede decir?",
+      "ok": "Que valga para otro clima u otra estación",
+      "mal": [
+       "Que la GRU gana a la lineal",
+       "Que hay mejora",
+       "Que se usó validación"
+      ],
+      "exp": "Una sola estación."
+     },
+     {
+      "q": "¿Por qué se mira el MAE de prueba solo al final?",
+      "ok": "Para no elegir el modelo con la prueba",
+      "mal": [
+       "Porque es más lento",
+       "Por tradición",
+       "Porque falla"
+      ],
+      "exp": "La validación sirve para decidir."
+     },
+     {
+      "q": "¿Qué lección deja el proyecto?",
+      "ok": "Compara una red con reglas y modelos sencillos antes de usarla",
+      "mal": [
+       "Las redes siempre ganan",
+       "La media gana",
+       "No hay que validar"
+      ],
+      "exp": "La mejora aquí es real pero pequeña."
+     },
+     {
+      "q": "¿Qué ejercicio propone el informe?",
+      "ok": "Predecir la diferencia con la temperatura de ahora, probar una LSTM o cambiar el horizonte",
+      "mal": [
+       "Quitar la validación",
+       "Usar la prueba para elegir",
+       "Duplicar los datos"
+      ],
+      "exp": "Sin medir."
+     }
+    ]
+   }
+  }
  }
 }
