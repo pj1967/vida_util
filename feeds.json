@@ -5870,7 +5870,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Se fijan las semillas y se miden tres por red; los pasos 2 a 5 salen idénticos en Colab y en mi entorno, y los de las redes cambian con el entorno (la misma semilla da otros resultados). Las conclusiones principales se repiten en los dos; el paso 6 aún no se ha comparado con Colab."
+      "n": "Se fijan las semillas y se miden tres por red; los pasos 2 a 5 salen idénticos en Colab y en mi entorno, y los de las redes cambian con el entorno (la misma semilla da otros resultados). Las conclusiones principales se repiten en los dos, y los pasos 2 a 10 están comparados con Colab."
      },
      {
       "k": "aplicacion",
