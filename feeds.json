@@ -5902,8 +5902,8 @@
    ],
    "metrica": "MAE (error medio absoluto) en grados en la prueba de 2016, junto con el RMSE, y un intervalo por bloques de una semana para la diferencia entre modelos.",
    "esquema": null,
-   "resultados": "Medido en mi entorno con reparto por fechas (prueba: 2016, 8.640 ventanas; la GRU y el MLP con tres semillas): siempre la media falla 6,92 °C, la climatología 3,82, la persistencia («igual que ahora») 2,47, la regresión lineal 2,23 y los árboles 2,23. El MLP da entre 2,37 y 2,42 °C y no mejora a la lineal. La GRU da entre 2,11 y 2,13 °C: un 14 % menos que la persistencia y un 5 % menos que la regresión lineal, con una ventaja de 0,10 a 0,12 °C cuyo intervalo del 95 % (bloques de una semana) queda por encima de cero en las tres semillas. La GRU gana en 10 de los 12 meses; con ventanas de 24, 48 y 96 horas el error va de 2,08 a 2,13 °C sin diferencia clara.",
-   "limitaciones": "Una sola estación, en el tejado de un instituto de Jena. Un solo horizonte (24 horas), un solo año de prueba (2016) y tres semillas por red. Se usa una lectura puntual por hora y se rellenan huecos de hasta 3 horas. La mejora de la GRU sobre la regresión lineal es real pero pequeña. Las cifras de las redes cambian con la semilla y el entorno y aún no se han comparado con Colab. Las causas de las filas repetidas no se han comprobado.",
+   "resultados": "Medido en mi entorno y confirmado en Colab, con reparto por fechas (prueba: 2016, 8.640 ventanas; la GRU y el MLP con tres semillas): siempre la media falla 6,92 °C, la climatología 3,82, la persistencia («igual que ahora») 2,47, la regresión lineal 2,23 y los árboles 2,23. El MLP da entre 2,34 y 2,43 °C y no mejora a la lineal. La GRU da entre 2,10 y 2,13 °C: un 14-15 % menos que la persistencia y un 5 % menos que la regresión lineal, con una ventaja de 0,10 a 0,13 °C cuyo intervalo del 95 % (bloques de una semana) queda por encima de cero en las tres semillas. La GRU gana en 10 de los 12 meses; con ventanas de 24, 48 y 96 horas el error va de 2,08 a 2,14 °C sin diferencia clara.",
+   "limitaciones": "Una sola estación, en el tejado de un instituto de Jena. Un solo horizonte (24 horas), un solo año de prueba (2016) y tres semillas por red. Se usa una lectura puntual por hora y se rellenan huecos de hasta 3 horas. La mejora de la GRU sobre la regresión lineal es real pero pequeña. Las cifras de las redes cambian con la semilla y el entorno (diferencias de hasta 0,03 °C por semilla entre mi entorno y Colab). Las causas de las filas repetidas no se han comprobado.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb",
    "entrega": {
     "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/temperatura-series-jena.ipynb"
@@ -6088,7 +6088,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Se fijan semillas y se miden tres por red, en un entorno con keras 3.16 y scikit-learn 1.6.1; las cifras de las redes cambian con la semilla y el entorno. Aún no se ha comparado con Colab."
+      "n": "Se fijan semillas y se miden tres por red, en un entorno con keras 3.16 y scikit-learn 1.6.1; las cifras de las redes cambian con la semilla y el entorno. Los pasos 2 a 10 están comparados con Colab: los pasos 2 a 7 salen idénticos y los de las redes difieren en centésimas, con las mismas conclusiones."
      },
      {
       "k": "aplicacion",

@@ -92293,13 +92293,13 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "El MLP no mejora a la regresión lineal",
-       "x": "El MLP da entre 2,37 y 2,42 °C. La regresión lineal da 2,23. Una red más compleja no es mejor por ser red."
+       "x": "El MLP da entre 2,34 y 2,43 °C. La regresión lineal da 2,23. Una red más compleja no es mejor por ser red."
       },
       {
        "t": "etq",
        "k": "atencion",
        "titulo": "La GRU sí baja",
-       "x": "La GRU da entre 2,11 y 2,13 °C con las tres semillas. Es unos 0,11 °C mejor que la lineal. En el paso 9 se comprueba si esa diferencia es ruido."
+       "x": "La GRU da entre 2,10 y 2,13 °C con las tres semillas. Es de 0,10 a 0,13 °C mejor que la lineal. En el paso 9 se comprueba si esa diferencia es ruido."
       }
      ]
     },
@@ -92381,8 +92381,8 @@
        "t": "leer",
        "ver": "Las líneas por semilla y la curva",
        "leer": "Mira cuántas épocas hace cada red y cómo cambia el error de validación respecto al de ajuste.",
-       "dice": "El MLP se detiene a las 8-10 épocas con 2,37 a 2,42 °C en la prueba. La GRU, a las 14 épocas, con 2,11 a 2,13.",
-       "ojo": "La curva de la GRU deja de mejorar en validación hacia la época 10 aunque el ajuste siga bajando."
+       "dice": "El MLP se detiene a las 7-12 épocas con 2,34 a 2,43 °C en la prueba. La GRU, a las 12-16 épocas, con 2,10 a 2,13.",
+       "ojo": "En la ejecución de la figura (semilla 0), la curva de la GRU deja de mejorar en validación hacia la época 10 aunque el ajuste siga bajando."
       }
      ]
     },
@@ -92397,15 +92397,15 @@
        "items": [
         [
          "Épocas del MLP / de la GRU",
-         "8-10 / 14"
+         "7-12 / 12-16"
         ],
         [
-         "MAE de prueba del MLP",
-         "2,368 / 2,398 / 2,416 °C"
+         "MAE de prueba del MLP, semillas 0 / 1 / 2 (mi entorno; Colab)",
+         "2,368 / 2,398 / 2,416; 2,340 / 2,419 / 2,429 °C"
         ],
         [
-         "MAE de prueba de la GRU",
-         "2,110 / 2,125 / 2,111 °C"
+         "MAE de prueba de la GRU, semillas 0 / 1 / 2 (mi entorno; Colab)",
+         "2,110 / 2,125 / 2,111; 2,109 / 2,112 / 2,096 °C"
         ],
         [
          "Parámetros entrenables de la GRU",
@@ -92446,7 +92446,7 @@
      },
      {
       "q": "¿Qué error da el MLP en la prueba?",
-      "ok": "Entre 2,37 y 2,42 °C",
+      "ok": "Entre 2,34 y 2,43 °C",
       "mal": [
        "2,10",
        "1,5",
@@ -92456,7 +92456,7 @@
      },
      {
       "q": "¿Y la GRU?",
-      "ok": "Entre 2,11 y 2,13 °C",
+      "ok": "Entre 2,10 y 2,13 °C",
       "mal": [
        "2,40",
        "3,5",
@@ -92575,19 +92575,19 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Real, pero pequeña",
-       "x": "La GRU mejora a la lineal unos 0,10 a 0,12 °C, es decir, un 5 %. El intervalo queda por encima de cero en las tres semillas. Es una mejora real pero pequeña, a cambio de un modelo mucho más caro de entrenar."
+       "x": "La GRU mejora a la lineal de 0,10 a 0,13 °C, es decir, un 5 % (de 4,6 a 5,9 %). El intervalo queda por encima de cero en las tres semillas. Es una mejora real pero pequeña, a cambio de un modelo mucho más caro de entrenar."
       },
       {
        "t": "etq",
        "k": "atencion",
        "titulo": "No gana todos los meses",
-       "x": "La GRU gana en 10 de los 12 meses. En marzo y abril la regresión lineal se equivoca menos (1,62 frente a 1,67 °C y 2,09 frente a 2,19 °C)."
+       "x": "La GRU gana en 10 de los 12 meses. En marzo y abril la regresión lineal se equivoca menos (1,62 frente a 1,65-1,67 °C y 2,09 frente a 2,19-2,26 °C, según el entorno)."
       },
       {
        "t": "etq",
        "k": "atencion",
        "titulo": "Más pasado no ayuda claramente",
-       "x": "Con 24, 48 y 96 horas el error de la GRU va de 2,08 a 2,13 °C. Las diferencias son del tamaño de lo que ya cambia de una semilla a otra, así que no se puede decir que una ventana sea mejor."
+       "x": "Con 24, 48 y 96 horas el error de la GRU va de 2,08 a 2,14 °C. Las diferencias son del tamaño de lo que ya cambia de una semilla a otra, así que no se puede decir que una ventana sea mejor."
       }
      ]
     },
@@ -92665,7 +92665,7 @@
        "t": "leer",
        "ver": "Los intervalos, la tabla por meses y las ventanas",
        "leer": "Mira el intervalo de cada semilla, la columna de la GRU en cada mes y el error con cada ventana.",
-       "dice": "La ventaja sobre la lineal va de +0,10 a +0,12 °C y queda fuera del ruido en las tres semillas. La GRU gana en 10 meses. Las tres ventanas dan entre 2,08 y 2,13 °C.",
+       "dice": "La ventaja sobre la lineal va de +0,10 a +0,13 °C y queda fuera del ruido en las tres semillas, en mi entorno y en Colab. La GRU gana en 10 meses. Las tres ventanas dan entre 2,08 y 2,14 °C.",
        "ojo": "Es una mejora estadísticamente clara pero pequeña, y no depende claramente de la ventana."
       }
      ]
@@ -92680,12 +92680,12 @@
        "t": "esperado",
        "items": [
         [
-         "Ventaja sobre la lineal, semilla 0 / 1 / 2",
-         "+0,118 / +0,103 / +0,117 °C"
+         "Ventaja sobre la lineal, semilla 0 / 1 / 2 (mi entorno; Colab)",
+         "+0,118 / +0,103 / +0,117; +0,118 / +0,116 / +0,132 °C"
         ],
         [
-         "Intervalos del 95 %",
-         "de +0,031 a +0,208 / de +0,027 a +0,181 / de +0,034 a +0,198"
+         "Intervalos del 95 % (mi entorno; Colab)",
+         "de +0,031 a +0,208 / de +0,027 a +0,181 / de +0,034 a +0,198; de +0,032 a +0,211 / de +0,039 a +0,199 / de +0,050 a +0,214"
         ],
         [
          "Semillas con ventaja fuera del ruido",
@@ -92693,7 +92693,7 @@
         ],
         [
          "MAE de la GRU con 24 / 48 / 96 horas",
-         "2,104-2,134 / 2,110-2,125 / 2,082-2,094 °C"
+         "2,104-2,141 / 2,109-2,125 / 2,082-2,118 °C"
         ]
        ]
       }
@@ -92726,7 +92726,7 @@
      },
      {
       "q": "¿Cuánto mejora la GRU a la lineal?",
-      "ok": "Unos 0,10 a 0,12 °C",
+      "ok": "De 0,10 a 0,13 °C",
       "mal": [
        "Unos 5 °C",
        "Nada",
@@ -92762,7 +92762,7 @@
        "Siempre empeora",
        "Siempre mejora"
       ],
-      "exp": "2,08 a 2,13 °C."
+      "exp": "2,08 a 2,14 °C."
      },
      {
       "q": "¿Cuántas veces se remuestrea?",
@@ -92843,7 +92843,7 @@
        "t": "etq",
        "k": "regla",
        "titulo": "Dónde queda la GRU",
-       "x": "Es el mejor de los modelos medidos (2,11 °C de media frente a 2,47 de la persistencia y 2,23 de la regresión lineal), pero la mejora sobre la lineal es del 5 %."
+       "x": "Es el mejor de los modelos medidos (2,11 °C de media, de 2,10 a 2,13 por semilla, frente a 2,47 de la persistencia y 2,23 de la regresión lineal), pero la mejora sobre la lineal es del 5 %."
       },
       {
        "t": "etq",
@@ -92975,15 +92975,15 @@
         ],
         [
          "MLP (media de tres semillas)",
-         "2,394 °C"
+         "2,394-2,396 °C"
         ],
         [
          "GRU (media de tres semillas)",
-         "2,115 °C, de 2,110 a 2,125"
+         "2,106-2,115 °C; por semilla, de 2,096 a 2,125"
         ],
         [
          "Mejora de la GRU respecto a la persistencia / a la lineal",
-         "14 % / 5 %"
+         "14-15 % / 5 %"
         ],
         [
          "RMSE de la GRU (media de tres semillas)",
@@ -93010,7 +93010,7 @@
      },
      {
       "q": "¿Cuánto mejora la GRU a la persistencia?",
-      "ok": "Un 14 %",
+      "ok": "Entre un 14 y un 15 %",
       "mal": [
        "Un 90 %",
        "Un 0 %",
