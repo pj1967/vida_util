@@ -6165,8 +6165,8 @@
    ],
    "metrica": "Exactitud y F1 macro en 357 imágenes de prueba, con intervalo del 95 % de la diferencia entre modelos, cinco repartos y la caída al cambiar el brillo.",
    "esquema": null,
-   "resultados": "Medido en mi entorno, con 357 imágenes de prueba y tres semillas por red: decir siempre la clase más común acierta el 16,2 %, una regresión logística con píxeles el 40,3 %, un bosque con píxeles el 73,1 %, una logística con HOG el 80,4 % y un bosque con HOG el 90,2 %. La CNN da entre 91,9 % y 95,5 % con aumento de datos (media 93,4 %) y entre 89,9 % y 95,0 % sin él (media 92,8 %). La ventaja sobre el bosque va de 1,7 a 5,3 puntos y queda fuera del ruido en 1 de 3 semillas; con cinco repartos la CNN gana en los cinco (92,9 % frente a 88,8 % de media). Pero con +0,15 de brillo en la prueba la CNN cae al 61,9 % y el bosque con HOG al 84,3 %, y solo con el brillo y el contraste un bosque acierta el 68,3 %.",
-   "limitaciones": "1.800 imágenes de un único laboratorio, 200 × 200 en gris, con las clases equilibradas y sin ninguna clase «sin defecto». Una prueba de 357 imágenes, tres semillas por red y una sola semilla en los otros cuatro repartos. No localiza el defecto. La red depende de la iluminación y no se ha medido en otra fábrica. El aumento de datos no demuestra mejorar con tres semillas. Hay 123 imágenes con cajas de otra clase en las etiquetas del zip, cuya causa no se ha comprobado. Las cifras de las redes cambian con la semilla y el entorno y aún no se han comparado con Colab.",
+   "resultados": "Medido en mi entorno y en Colab, con 357 imágenes de prueba y tres semillas por red: decir siempre la clase más común acierta el 16,2 %, una regresión logística con píxeles el 40 %, un bosque con píxeles el 73,1 %, una logística con HOG el 80,4 % y un bosque con HOG el 90,2 %. La CNN da entre 90,2 % y 95,5 % con aumento de datos (media de 93,2 % a 93,4 % según el entorno) y entre 89,9 % y 95,0 % sin él (media de 92,5 % a 92,8 %). La ventaja sobre el bosque va de 0,0 a 5,3 puntos y queda fuera del ruido en 1 o 2 de 3 semillas; con cinco repartos la CNN gana en los cinco (de 92,9 % a 94,6 % de media frente a 88,8 %). Pero con +0,15 de brillo en la prueba la CNN cae a entre el 61,9 % y el 68,1 % y el bosque con HOG al 84,3 %, y solo con el brillo y el contraste un bosque acierta el 68,3 %.",
+   "limitaciones": "1.800 imágenes de un único laboratorio, 200 × 200 en gris, con las clases equilibradas y sin ninguna clase «sin defecto». Una prueba de 357 imágenes, tres semillas por red y una sola semilla en los otros cuatro repartos. La misma semilla da hasta 5 puntos de diferencia entre mi entorno y Colab. No localiza el defecto. La red pierde más que el método clásico con dos de los tres cambios de iluminación probados y no se ha medido en otra fábrica. El aumento de datos no demuestra mejorar con tres semillas. Hay 123 imágenes con cajas de otra clase en las etiquetas del zip, cuya causa no se ha comprobado. En Colab una red llegó al tope de 100 épocas sin que la parada temprana actuara.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
    "entrega": {
     "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb"
@@ -6221,7 +6221,7 @@
      "Exactitud de los siete modelos en la prueba."
     ]
    ],
-   "conclusion": "Una CNN pequeña de 25.574 pesos clasifica el 93 % de las imágenes de prueba, unos 3 puntos más que un bosque aleatorio con HOG, y gana en los cinco repartos probados; pero la ventaja es modesta, depende de la semilla y la red es mucho más sensible a la iluminación que el método clásico. La lección es doble: comparar siempre una red con un método clásico, y medir qué pasa cuando cambian las condiciones antes de fiarse del número.",
+   "conclusion": "Una CNN pequeña de 25.574 pesos clasifica entre el 93 % y el 94 % de las imágenes de prueba, unos 3 puntos más que un bosque aleatorio con HOG, y gana en los cinco repartos probados; pero la ventaja es modesta, depende de la semilla (en una semilla de Colab solo empata) y la red pierde más que el método clásico cuando cambia la iluminación. La lección es doble: comparar siempre una red con un método clásico, y medir qué pasa cuando cambian las condiciones antes de fiarse del número.",
    "pasos": [
     {
      "titulo": "Ver imágenes con una red convolucional",
@@ -6355,7 +6355,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Se fijan semillas y se miden tres por red, en un entorno con keras 3.16 y scikit-learn 1.6.1; las cifras de las redes cambian con la semilla y el entorno. Aún no se ha comparado con Colab."
+      "n": "Se fijan semillas y se miden tres por red. Comparado con Colab (20-12-2026): los pasos 2 a 4 y 6 salen idénticos, el paso 5 difiere en una décima y las redes difieren hasta 5 puntos por semilla, con las mismas conclusiones; los rangos de la guía unen los dos entornos."
      },
      {
       "k": "aplicacion",

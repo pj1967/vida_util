@@ -94282,7 +94282,7 @@
        "t": "leer",
        "ver": "La tabla",
        "leer": "Compara la exactitud de los tres modelos con el azar (16,7 %).",
-       "dice": "Decir siempre la clase más común da 16,2 %, la regresión logística con píxeles 40,3 % y el bosque con píxeles 73,1 %.",
+       "dice": "Decir siempre la clase más común da 16,2 %, la regresión logística con píxeles entre 40,1 % y 40,3 % según el entorno y el bosque con píxeles 73,1 %.",
        "ojo": "El bosque con píxeles ya acierta casi tres de cada cuatro imágenes sin saber nada de formas; una parte puede ser, como vimos en el paso 4, la luz."
       }
      ]
@@ -94302,7 +94302,7 @@
         ],
         [
          "Logística con píxeles 32x32",
-         "40,3 % (F1 0,395)"
+         "40,1-40,3 % (F1 0,392-0,395)"
         ],
         [
          "Bosque con píxeles 32x32",
@@ -94329,13 +94329,13 @@
      },
      {
       "q": "¿Y la logística con píxeles?",
-      "ok": "Un 40,3 %",
+      "ok": "Un 40 %",
       "mal": [
        "Un 90 %",
        "Un 16 %",
        "Un 99 %"
       ],
-      "exp": "Suma píxeles con pesos."
+      "exp": "Suma píxeles con pesos: 40,1 % o 40,3 % según el entorno."
      },
      {
       "q": "¿Y el bosque con píxeles?",
@@ -94591,7 +94591,7 @@
       "ok": "Un 90,2 %",
       "mal": [
        "Un 73,1 %",
-       "Un 40,3 %",
+       "Un 40 %",
        "Un 99 %"
       ],
       "exp": "Mejor que con píxeles."
@@ -94652,7 +94652,7 @@
       "mal": [
        "El 16,2 %",
        "El 100 %",
-       "El 40,3 %"
+       "El 40 %"
       ],
       "exp": "Es la mejor referencia clásica."
      },
@@ -94742,7 +94742,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "El ajuste sale por debajo de la validación",
-       "x": "En la salida, la exactitud de ajuste (0,91) es menor que la de validación (0,94). No es un fallo: al medir el ajuste, Keras tiene activos el Dropout y el volteo al azar, que hacen más difícil cada imagen; al validar, se apagan."
+       "x": "En la salida, la exactitud de ajuste es menor que la de validación (por ejemplo, 0,93 frente a 0,96 en la semilla 0 de Colab). No es un fallo: al medir el ajuste, Keras tiene activos el Dropout y el volteo al azar, que hacen más difícil cada imagen; al validar, se apagan."
       },
       {
        "t": "etq",
@@ -94836,8 +94836,8 @@
        "t": "leer",
        "ver": "Las líneas por semilla y el resumen",
        "leer": "Mira cuántas épocas hace cada semilla, la exactitud de prueba y los pesos entrenables.",
-       "dice": "Las tres semillas llegan a 91,9 %, 92,7 % y 95,5 % en la prueba (media 93,4 %), con 55 a 91 épocas. La red tiene 25.574 pesos entrenables. El bosque con HOG da 90,2 % en el mismo reparto.",
-       "ojo": "La diferencia entre semillas (3,6 puntos) es casi tan grande como la ventaja sobre el bosque. En el paso 9 se mide si esa ventaja es real."
+       "dice": "Las tres semillas dan entre 90,2 % y 95,5 % en la prueba (media de 93,2 % a 93,4 % según el entorno), con 51 a 100 épocas: en Colab una semilla llegó al tope de 100 sin que la parada temprana actuara. La red tiene 25.574 pesos entrenables. El bosque con HOG da 90,2 % en el mismo reparto.",
+       "ojo": "La diferencia entre semillas (hasta 5,3 puntos) es mayor que la ventaja media sobre el bosque. En el paso 9 se mide si esa ventaja es real."
       }
      ]
     },
@@ -94851,16 +94851,16 @@
        "t": "esperado",
        "items": [
         [
-         "Épocas por semilla",
-         "62 / 55 / 91"
+         "Épocas por semilla (mi entorno; Colab)",
+         "62 / 55 / 91; 100 / 51 / 58"
         ],
         [
-         "Exactitud de prueba por semilla",
-         "91,9 % / 92,7 % / 95,5 %"
+         "Exactitud de prueba por semilla (mi entorno; Colab)",
+         "91,9 / 92,7 / 95,5 %; 95,0 / 90,2 / 94,4 %"
         ],
         [
          "Media de las tres semillas",
-         "93,4 %"
+         "93,2-93,4 %"
         ],
         [
          "Pesos entrenables",
@@ -94901,13 +94901,13 @@
      },
      {
       "q": "¿Qué rango de exactitud dan las tres semillas?",
-      "ok": "De 91,9 % a 95,5 %",
+      "ok": "De 90,2 % a 95,5 % según el entorno",
       "mal": [
        "De 50 % a 60 %",
        "De 99 % a 100 %",
        "De 10 % a 20 %"
       ],
-      "exp": "Media 93,4 %."
+      "exp": "Media de 93,2 % a 93,4 %."
      },
      {
       "q": "¿Qué hace la parada temprana?",
@@ -94961,13 +94961,13 @@
      },
      {
       "q": "¿La red gana al bosque con HOG en todas las semillas?",
-      "ok": "Sí en este reparto, pero por poco en una",
+      "ok": "Casi siempre, pero en alguna semilla solo empata",
       "mal": [
        "No, nunca",
        "Por mucho siempre",
        "No se compara"
       ],
-      "exp": "91,9 % frente a 90,2 % en la peor semilla."
+      "exp": "En Colab, la semilla 1 da 90,2 %, igual que el bosque."
      },
      {
       "q": "¿Qué es una época?",
@@ -95024,7 +95024,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "La diferencia es pequeña",
-       "x": "Sin aumento la media es 92,8 % y con aumento 93,4 %: 0,6 puntos, mucho menos que lo que cambia una semilla de otra (de 89,9 % a 95,0 % sin aumento). Con tres semillas no se puede decir que el aumento mejore."
+       "x": "Sin aumento la media es de 92,5 % a 92,8 % y con aumento de 93,2 % a 93,4 % según el entorno: de 0,6 a 0,7 puntos, mucho menos que lo que cambia una semilla de otra (de 89,9 % a 95,0 % sin aumento). Con tres semillas no se puede decir que el aumento mejore."
       }
      ]
     },
@@ -95094,8 +95094,8 @@
        "t": "leer",
        "ver": "Las líneas por semilla y las dos medias",
        "leer": "Compara las semillas con y sin aumento y las dos medias.",
-       "dice": "Sin aumento la prueba va de 89,9 % a 95,0 % (media 92,8 %) y con aumento de 91,9 % a 95,5 % (media 93,4 %). Los dos rangos se solapan casi del todo.",
-       "ojo": "Con tres semillas, el aumento no demuestra mejorar. Lo que sí hace es acortar el rango por abajo; para afirmar algo más habría que repetir con más semillas."
+       "dice": "Sin aumento la prueba va de 89,9 % a 95,0 % (media de 92,5 % a 92,8 %) y con aumento de 90,2 % a 95,5 % (media de 93,2 % a 93,4 %). Los dos rangos se solapan casi del todo.",
+       "ojo": "Con tres semillas, el aumento no demuestra mejorar. Para afirmar algo más habría que repetir con más semillas."
       }
      ]
     },
@@ -95109,20 +95109,20 @@
        "t": "esperado",
        "items": [
         [
-         "Sin aumento: prueba por semilla",
-         "89,9 % / 95,0 % / 93,6 %"
+         "Sin aumento: prueba por semilla (mi entorno; Colab)",
+         "89,9 / 95,0 / 93,6 %; 94,1 / 90,5 / 93,0 %"
         ],
         [
          "Sin aumento: media",
-         "92,8 %"
+         "92,5-92,8 %"
         ],
         [
          "Con aumento: media",
-         "93,4 %"
+         "93,2-93,4 %"
         ],
         [
          "Hueco ajuste-validación sin / con aumento",
-         "−0,045 / −0,032"
+         "−0,045 a −0,057 / −0,024 a −0,032"
         ]
        ]
       }
@@ -95145,13 +95145,13 @@
      },
      {
       "q": "¿Cuánto mejora la media el aumento?",
-      "ok": "Unos 0,6 puntos",
+      "ok": "Menos de 1 punto",
       "mal": [
        "Unos 20 puntos",
        "Nada de nada",
        "Unos 10 puntos"
       ],
-      "exp": "92,8 % a 93,4 %."
+      "exp": "De 0,6 a 0,7 puntos según el entorno."
      },
      {
       "q": "¿Es esa mejora grande frente al ruido de la semilla?",
@@ -95278,13 +95278,13 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Dos lecturas que parecen contradictorias",
-       "x": "En un solo reparto la ventaja queda fuera del ruido solo en 1 de 3 semillas; pero en los cinco repartos la CNN gana siempre, con una media de unos 4 puntos. Las dos son ciertas: la diferencia es real pero modesta, y con 357 imágenes cada medida es ruidosa."
+       "x": "En un solo reparto la ventaja queda fuera del ruido en 1 o 2 de 3 semillas según el entorno (en una semilla de Colab empata); pero en los cinco repartos la CNN gana siempre, con una media de unos 4 a 6 puntos. Las dos son ciertas: la diferencia es real pero modesta, y con 357 imágenes cada medida es ruidosa."
       },
       {
        "t": "etq",
        "k": "atencion",
        "titulo": "La iluminación importa",
-       "x": "Se cambia el brillo de las imágenes de prueba (la red nunca vio ese cambio). Si el modelo reconociera defectos, seguiría acertando. Pero la CNN cae al 61,9 % con solo +0,15 de brillo, mientras el bosque con HOG cae al 84,3 %. No sé por qué el brillo ×1,3 también perjudica al bosque; puede ser que se saturen los píxeles blancos (se recortan en 1), pero no lo he comprobado."
+       "x": "Se cambia el brillo de las imágenes de prueba (la red nunca vio ese cambio). Si el modelo reconociera defectos, seguiría acertando. Pero la CNN cae a entre el 61,9 % y el 68,1 % con solo +0,15 de brillo y a entre el 77,6 % y el 77,9 % con ×0,7, mientras el bosque con HOG cae al 84,3 % y se queda en el 90,2 %. Con ×1,3 los dos bajan por igual. No sé por qué el brillo ×1,3 perjudica al bosque; puede ser que se saturen los píxeles blancos (se recortan en 1), pero no lo he comprobado."
       }
      ]
     },
@@ -95367,8 +95367,8 @@
        "t": "leer",
        "ver": "Los intervalos, los cinco repartos, la matriz y la iluminación",
        "leer": "Mira el intervalo de cada semilla, la tabla de repartos, la diagonal de la matriz y las cuatro filas de brillo.",
-       "dice": "La ventaja de la CNN va de +1,7 a +5,3 puntos y queda fuera del ruido en 1 de 3 semillas. En los cinco repartos la CNN gana siempre (92,9 % de media frente a 88,8 %). Las superficies picadas son la clase más difícil (44 de 58) y se confunden con inclusiones, parches y rayados. Con +0,15 de brillo, la CNN pasa del 91,9 % al 61,9 % y el bosque del 90,2 % al 84,3 %.",
-       "ojo": "La CNN gana en limpio, pero depende más de la iluminación que el método clásico. En otra fábrica o con otra cámara habría que volver a medir."
+       "dice": "La ventaja de la CNN va de 0,0 a +5,3 puntos y queda fuera del ruido en 1 o 2 de 3 semillas. En los cinco repartos la CNN gana siempre (de 92,9 % a 94,6 % de media frente a 88,8 %). Las superficies picadas son la clase más difícil (de 44 a 49 de 58) y se confunden con todas las demás clases. Con +0,15 de brillo, la CNN pasa del 92 %-95 % a entre el 62 % y el 68 % y el bosque del 90,2 % al 84,3 %.",
+       "ojo": "La CNN gana en limpio, pero con dos de los tres cambios de iluminación probados pierde más que el método clásico. En otra fábrica o con otra cámara habría que volver a medir."
       }
      ]
     },
@@ -95382,28 +95382,28 @@
        "t": "esperado",
        "items": [
         [
-         "Ventaja de la CNN sobre el bosque, semillas 0 / 1 / 2",
-         "+1,7 / +2,5 / +5,3 puntos"
+         "Ventaja de la CNN sobre el bosque, semillas 0 / 1 / 2 (mi entorno; Colab)",
+         "+1,7 / +2,5 / +5,3; +4,8 / 0,0 / +4,2 puntos"
         ],
         [
-         "Semillas con ventaja fuera del ruido",
-         "1 de 3"
+         "Semillas con ventaja fuera del ruido (mi entorno; Colab)",
+         "1 de 3; 2 de 3"
         ],
         [
          "Media de cinco repartos: bosque con HOG / CNN",
-         "88,8 % / 92,9 %"
+         "88,8 % / 92,9 % (mi entorno); 88,8 % / 94,6 % (Colab)"
         ],
         [
          "Repartos en que gana la CNN",
-         "5 de 5"
+         "5 de 5 en los dos entornos"
         ],
         [
-         "Recall de las superficies picadas",
-         "44 de 58 (75,9 %)"
+         "Recall de las superficies picadas (mi entorno; Colab)",
+         "44 de 58 (75,9 %); 49 de 58 (84,5 %)"
         ],
         [
-         "Con +0,15 de brillo: bosque / CNN",
-         "84,3 % / 61,9 %"
+         "Con +0,15 de brillo: bosque / CNN (mi entorno; Colab)",
+         "84,3 % / 61,9 %; 84,3 % / 68,1 %"
         ]
        ]
       }
@@ -95416,23 +95416,23 @@
     "preguntas": [
      {
       "q": "¿Cuánto vale la ventaja de la CNN sobre el bosque en un reparto?",
-      "ok": "De +1,7 a +5,3 puntos según la semilla",
+      "ok": "De 0 a +5,3 puntos según la semilla y el entorno",
       "mal": [
        "Más de 20 puntos",
-       "Nula",
+       "Nula siempre",
        "Negativa siempre"
       ],
-      "exp": "Y queda fuera del ruido solo en una semilla."
+      "exp": "En Colab, la semilla 1 empata; las demás ganan."
      },
      {
       "q": "¿Cuántas semillas tienen la ventaja fuera del ruido?",
-      "ok": "1 de 3",
+      "ok": "1 o 2 de 3 según el entorno",
       "mal": [
        "3 de 3",
        "0 de 3",
-       "2 de 3"
+       "Siempre las tres"
       ],
-      "exp": "Solo la semilla 2."
+      "exp": "1 de 3 en mi entorno y 2 de 3 en Colab."
      },
      {
       "q": "¿En cuántos repartos gana la CNN al bosque?",
@@ -95446,7 +95446,7 @@
      },
      {
       "q": "¿Cuál es la media de los cinco repartos de la CNN?",
-      "ok": "92,9 %",
+      "ok": "Entre 92,9 % y 94,6 % según el entorno",
       "mal": [
        "88,8 %",
        "99 %",
@@ -95462,17 +95462,17 @@
        "Los parches",
        "Las grietas"
       ],
-      "exp": "Acierta 44 de 58."
+      "exp": "Acierta de 44 a 49 de 58."
      },
      {
       "q": "¿Qué pasa con la CNN con +0,15 de brillo?",
-      "ok": "Baja al 61,9 %",
+      "ok": "Baja a entre el 62 % y el 68 %",
       "mal": [
        "Sube al 99 %",
        "No cambia",
        "Baja al 5 %"
       ],
-      "exp": "Del 91,9 % original."
+      "exp": "Desde el 92 %-95 % original."
      },
      {
       "q": "¿Qué pasa con el bosque con HOG con +0,15 de brillo?",
@@ -95553,7 +95553,7 @@
        "t": "etq",
        "k": "regla",
        "titulo": "Dónde queda la CNN",
-       "x": "Es el mejor de los modelos medidos (93,4 % de media, de 91,9 % a 95,5 % por semilla, frente al 90,2 % del bosque con HOG), pero tiene dos peros: la ventaja es de unos 3 puntos en un reparto y la red es más sensible a la iluminación."
+       "x": "Es el mejor de los modelos medidos (de 93,2 % a 93,4 % de media, de 90,2 % a 95,5 % por semilla, frente al 90,2 % del bosque con HOG), pero tiene dos peros: la ventaja es de unos 3 puntos en un reparto y la red pierde más que el método clásico con dos de los tres cambios de iluminación probados."
       },
       {
        "t": "etq",
@@ -95633,7 +95633,7 @@
        "t": "leer",
        "ver": "La tabla, el gráfico y el informe",
        "leer": "Ordena los modelos por exactitud y lee en el informe los límites.",
-       "dice": "De peor a mejor: 16,2 %; 40,3 %; 73,1 %; 80,4 %; 90,2 %; CNN sin aumento 92,8 %; CNN con aumento 93,4 %. El informe añade que la CNN cae al 62 % con +0,15 de brillo y que el brillo y el contraste solos acertan el 68 %.",
+       "dice": "De peor a mejor: 16,2 %; 40 %; 73,1 %; 80,4 %; 90,2 %; CNN sin aumento 92,5-92,8 %; CNN con aumento 93,2-93,4 %. El informe añade que la CNN cae a entre el 62 % y el 68 % con +0,15 de brillo y que el brillo y el contraste solos acertan el 68 %.",
        "ojo": "Una red convolucional pequeña mejora unos 3 puntos a un método clásico, a cambio de más tiempo de entrenamiento y más sensibilidad a la luz."
       }
      ]
@@ -95653,15 +95653,15 @@
         ],
         [
          "CNN sin aumento (media)",
-         "92,8 % (F1 0,927)"
+         "92,5-92,8 % (F1 0,923-0,927)"
         ],
         [
          "CNN con aumento (media)",
-         "93,4 % (F1 0,932)"
+         "93,2-93,4 % (F1 0,929-0,932)"
         ],
         [
          "Ventaja de la CNN sobre el bosque en este reparto",
-         "+3,2 puntos"
+         "+3,0 a +3,2 puntos"
         ],
         [
          "Brillo y contraste solos",
@@ -95684,7 +95684,7 @@
        "Decir siempre lo mismo",
        "El bosque con píxeles"
       ],
-      "exp": "93,4 % de media."
+      "exp": "De 93,2 % a 93,4 % de media según el entorno."
      },
      {
       "q": "¿Cuánto mejora la CNN al bosque con HOG en este reparto?",
@@ -95708,13 +95708,13 @@
      },
      {
       "q": "¿Qué debilidad tiene la CNN frente al bosque?",
-      "ok": "Depende más de la iluminación",
+      "ok": "Con algunos cambios de iluminación pierde más",
       "mal": [
        "Es más lenta de usar",
        "No usa imágenes",
        "Necesita más clases"
       ],
-      "exp": "Cae al 62 % con +0,15 de brillo."
+      "exp": "Cae a entre el 62 % y el 68 % con +0,15 de brillo."
      },
      {
       "q": "¿Puede localizar dónde está el defecto?",

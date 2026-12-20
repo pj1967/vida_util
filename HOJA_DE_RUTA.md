@@ -194,3 +194,4 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 ### cnn-defectos-acero (19-12-2026)
 - Construido con NEU-CLS; la CNN (25.574 pesos) mejora unos 3-4 puntos al bosque con HOG pero cae mucho más con cambios de brillo. Pendiente: ejecutar en Colab y comparar. Siguiente: cnn-espectrogramas-rodamientos (CWRU, convertir .mat a .npz en Colab) y cnn-plantas-incendios (elegir dataset con licencia clara).
 - build.py: el enlace de descarga muestra la extensión (ZIP) y el LEEME omite la línea DOI si no hay.
+- cnn-defectos-acero verificado en Colab (20-12-2026): mismas conclusiones, rangos actualizados. Siguiente: mlp-circuito-hidraulico pasos 5–10 en Colab, cnn-espectrogramas-rodamientos y cnn-plantas-incendios.
