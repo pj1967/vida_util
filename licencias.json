@@ -284,7 +284,7 @@
   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "1.800 imágenes en gris de 200 × 200 píxeles de seis defectos superficiales de banda de acero laminado en caliente (agrietamiento, inclusión, parche, superficie picada, cascarilla laminada y rayado), 300 por clase.",
   "modificaciones_origen": "La copia descargada trae, además de las imágenes, un archivo de etiquetas con cajas por imagen y un reparto en train (1.770 imágenes) y valid (30).",
-  "modificaciones": "El archivo neu-cls.zip se redistribuye tal como se descargó de figshare, sin cambios. En el proyecto se juntan train y valid, se pasan a gris con valores de 0 a 1 y se reducen a 32 × 32 y 96 × 96 píxeles; las imágenes originales no se modifican.",
+  "modificaciones": "Las imágenes y las etiquetas se redistribuyen sin cambios, pero repartidas en dos archivos (neu-cls-parte1.zip con agrietamiento, inclusión y parche; neu-cls-parte2.zip con superficie picada, cascarilla laminada y rayado) por el límite de tamaño de GitHub; se han omitido dos archivos auxiliares de caché (labels.cache) que no se usan. En el proyecto se juntan train y valid, se pasan a gris con valores de 0 a 1 y se reducen a 32 × 32 y 96 × 96 píxeles; las imágenes originales no se modifican.",
   "uso": "Prácticas de visión artificial: clasificar el defecto de una superficie de acero con una red convolucional y compararla con modelos clásicos."
  },
  "cnn-plantas-incendios": {

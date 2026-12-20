@@ -6179,7 +6179,7 @@
    "bloque": "redes",
    "tiempo": "4 h",
    "dificultad": 4,
-   "csv": "neu-cls.zip",
+   "csv": "neu-cls-parte1.zip",
    "metodo": "CNN de tres bloques (16, 32 y 64 filtros; 25.574 pesos) con volteo como aumento de datos, entrada de 96 × 96 en gris, pérdida de entropía cruzada y parada temprana con la validación, con tres semillas; comparada con la regresión logística y un bosque aleatorio sobre píxeles y sobre HOG, con intervalo por remuestreo, cinco repartos y cambios de brillo en la prueba.",
    "registros": "1.800 imágenes reales · Universidad del Noreste",
    "flujo": {
@@ -6363,7 +6363,10 @@
       "n": "Un solo laboratorio y una sola cámara; no se ha probado en una línea real ni con superficies sin defecto."
      }
     ]
-   }
+   },
+   "csv_extra": [
+    "neu-cls-parte2.zip"
+   ]
   },
   {
    "id": "cnn-plantas-incendios",

@@ -2870,7 +2870,7 @@ class Sitio:
         else:
             t.append("La ficha de origen no indica licencia: el conjunto se usa aquí con fines educativos y con atribución completa, a la espera de aclararlo con la fuente.")
         t += ["", f"Datos de licencia comprobados en la ficha de origen el {e.get('fecha','')}.", "Mente Máquina · https://pj1967.github.io/vida_util/"]
-        nombre = Path(nom_csv).stem + "-LEEME.txt"
+        nombre = re.sub(r"-parte1$", "", Path(nom_csv).stem) + "-LEEME.txt"
         (self.salida / "datos").mkdir(parents=True, exist_ok=True)
         (self.salida / "datos" / nombre).write_text("\n".join(t) + "\n", encoding="utf-8")
         return nombre
@@ -3351,7 +3351,15 @@ class Sitio:
                     (self.salida / "datos").mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(f, self.salida / "datos" / nom)
                     tipo_f = "CSV" if nom.lower().endswith(".csv") else nom.rsplit(".", 1)[-1].upper()
+                    extra = p.get("csv_extra") or []
+                    if extra:
+                        tipo_f += f", parte 1 de {len(extra) + 1}"
                     dataset += f' · <a href="../datos/{esc(nom)}" download>⬇ descargar los datos ({tipo_f})</a>'
+                    for n_extra, nom_x in enumerate(extra, 2):
+                        fx = RAIZ / nom_x
+                        if fx.is_file():
+                            shutil.copyfile(fx, self.salida / "datos" / nom_x)
+                            dataset += f' · <a href="../datos/{esc(nom_x)}" download>⬇ parte {n_extra} de {len(extra) + 1}</a>'
                     leeme = self.escribir_leeme(p["id"], nom)
                     if leeme:
                         dataset += f' · <a href="../datos/{esc(leeme)}" download>ℹ procedencia y licencia (TXT)</a>'
