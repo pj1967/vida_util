@@ -93101,5 +93101,2683 @@
     ]
    }
   }
+ },
+ "cnn-defectos-acero": {
+  "1": {
+   "titulo": "Ver imágenes con una red convolucional",
+   "fuente": "Teoría previa · sin código en este paso",
+   "intro": "Antes de programar, entiende qué es una imagen para un ordenador, qué hace una red convolucional que no hace una red densa y con qué hay que compararla, porque aquí lo difícil es saber si la red aprende el defecto o aprende otra cosa.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema"
+    },
+    {
+     "t": "p",
+     "x": "En una línea de laminación de acero, una cámara fotografía la superficie de la banda. Algunas zonas tienen defectos: grietas finas (agrietamiento), rayas, picaduras, manchas… Clasificar el defecto a ojo es lento y cansa. La Universidad del Noreste (Shenyang, China) publicó 1.800 fotos de 200 × 200 píxeles en gris con seis tipos de defecto, 300 de cada uno, y las usamos para entrenar un programa que diga de qué tipo es cada imagen."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "🖼️ Imagen",
+       "x": "Una tabla de números: cada píxel es un valor de 0 (negro) a 1 (blanco). Una foto de 96 × 96 son 9.216 números."
+      },
+      {
+       "t": "🏷️ Clasificación",
+       "x": "Elegir una de seis clases para cada imagen. Aquí la medida es la exactitud: qué porcentaje de imágenes nuevas acierta."
+      },
+      {
+       "t": "🔍 Filtro",
+       "x": "Una cuadrícula pequeña de pesos (3 × 3) que se desliza por la imagen y resalta un patrón: un borde, una raya, un punto."
+      },
+      {
+       "t": "🧱 CNN",
+       "x": "Red convolucional: varias capas de filtros que aprenden solos qué patrones sirven para distinguir las clases."
+      }
+     ]
+    },
+    {
+     "t": "sec",
+     "x": "2. Qué hace una red convolucional"
+    },
+    {
+     "t": "p",
+     "x": "Una red densa recibiría los 9.216 píxeles en fila y perdería la forma de la imagen: no sabría que dos píxeles son vecinos. Solo su primera capa de 32 neuronas ya necesitaría unos 295.000 pesos (9.216 × 32 más los sesgos). Una red convolucional, en cambio, usa pocos filtros pequeños y los repite por toda la imagen: el mismo filtro de 3 × 3 busca el mismo patrón arriba, abajo, a la izquierda o a la derecha. Por eso la nuestra tiene solo 25.574 pesos."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Pieza",
+      "Qué hace"
+     ],
+     "filas": [
+      [
+       "Conv2D",
+       "Desliza filtros de 3 × 3 por la imagen y produce un mapa por filtro. Los filtros se aprenden entrenando."
+      ],
+      [
+       "ReLU",
+       "Deja pasar los valores positivos y pone a cero los negativos. Así la red puede aprender cosas que no son rectas."
+      ],
+      [
+       "MaxPooling2D",
+       "Se queda con el valor más alto de cada cuadrado de 2 × 2: reduce la imagen a la mitad y da algo de margen si el patrón se mueve un poco."
+      ],
+      [
+       "GlobalAveragePooling2D",
+       "Resume cada mapa en un solo número (su media)."
+      ],
+      [
+       "Dense + Softmax",
+       "Combina esos números y da seis probabilidades que suman 1, una por clase."
+      ],
+      [
+       "Dropout",
+       "Apaga al azar el 30 % de las neuronas mientras entrena, para que no memorice."
+      ]
+     ],
+     "pie": null,
+     "nota": null
+    },
+    {
+     "t": "sec",
+     "x": "3. Con qué hay que compararse"
+    },
+    {
+     "t": "p",
+     "x": "Una red convolucional parece la herramienta obvia para imágenes, pero hay una alternativa vieja y barata: resumir cada imagen con unas cuantas medidas fijas y usar un bosque aleatorio. Aquí usamos HOG (histograma de gradientes orientados), que mide en qué dirección van los bordes en cada trozo de la imagen. La pregunta honesta no es si la red funciona, sino cuánto mejora a ese método clásico y a qué precio."
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Una red puede acertar por la razón equivocada",
+     "x": "En el paso 4 verás que solo con el brillo y el contraste medios de cada imagen, sin mirar ningún defecto, un bosque acierta bastante más que el azar. Si la luz cambia con la clase, un modelo puede aprender la luz. En el paso 9 se mide qué pasa si cambia la iluminación."
+    },
+    {
+     "t": "sec",
+     "x": "4. Aumento de datos y reparto"
+    },
+    {
+     "t": "p",
+     "x": "El aumento de datos fabrica variantes de cada imagen de entrenamiento (aquí, volteos) para que la red vea más ejemplos distintos. Solo se aplica al entrenar, nunca a la prueba. En cuanto al reparto, hay 11 imágenes con otra casi idéntica: si una cae en entrenamiento y su gemela en prueba, la prueba sería más fácil de lo que debe. Por eso se agrupan antes de repartir."
+    },
+    {
+     "t": "etq",
+     "k": "regla",
+     "titulo": "Para qué sirve cada conjunto",
+     "x": "El entrenamiento ajusta los pesos. La validación decide cuándo parar. La prueba (357 imágenes) solo se usa para informar, nunca para elegir."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Explicación sencilla",
+     "x": "Es como enseñar a un inspector con 1.239 fotos, dejar que se corrija con otras 204 y examinarlo con 357 que nunca ha visto. Si algunas fotos del examen son casi iguales a las de estudio, el examen sale más fácil de lo que es."
+    }
+   ],
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, un esquema de cómo un filtro recorre la imagen…",
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es una imagen en gris para un ordenador?",
+      "ok": "Una tabla de números entre 0 y 1",
+      "mal": [
+       "Un dibujo vectorial",
+       "Una palabra",
+       "Un solo número"
+      ],
+      "exp": "Cada número es un píxel."
+     },
+     {
+      "q": "¿Qué hace un filtro de una capa Conv2D?",
+      "ok": "Se desliza por la imagen resaltando un patrón",
+      "mal": [
+       "Borra la imagen",
+       "Cuenta las clases",
+       "Guarda la imagen"
+      ],
+      "exp": "Y los filtros se aprenden al entrenar."
+     },
+     {
+      "q": "¿Por qué una CNN necesita menos pesos que una red densa?",
+      "ok": "Porque repite los mismos filtros pequeños por toda la imagen",
+      "mal": [
+       "Porque ignora la imagen",
+       "Porque usa menos datos",
+       "Porque no entrena"
+      ],
+      "exp": "El mismo filtro se usa en todas las posiciones."
+     },
+     {
+      "q": "¿Qué hace MaxPooling2D?",
+      "ok": "Reduce la imagen a la mitad quedándose con el valor más alto de cada cuadrado",
+      "mal": [
+       "Duplica la imagen",
+       "Quita el color",
+       "Añade ruido"
+      ],
+      "exp": "Y da algo de margen si el patrón se desplaza."
+     },
+     {
+      "q": "¿Qué es HOG?",
+      "ok": "Un resumen de la dirección de los bordes de cada trozo de la imagen",
+      "mal": [
+       "Una red neuronal",
+       "Un tipo de cámara",
+       "Una clase de defecto"
+      ],
+      "exp": "Se usa con un bosque aleatorio como método clásico."
+     },
+     {
+      "q": "¿Para qué se compara la CNN con un bosque con HOG?",
+      "ok": "Para saber cuánto mejora a un método clásico más barato",
+      "mal": [
+       "Porque es obligatorio",
+       "Porque HOG es más moderno",
+       "Porque la CNN no funciona"
+      ],
+      "exp": "Una red solo se justifica si mejora a algo sencillo."
+     },
+     {
+      "q": "¿Qué es el aumento de datos?",
+      "ok": "Fabricar variantes de las imágenes de entrenamiento, por ejemplo volteadas",
+      "mal": [
+       "Comprar más cámaras",
+       "Aumentar el tamaño de la prueba",
+       "Subir el brillo de todo"
+      ],
+      "exp": "Solo se aplica al entrenar."
+     },
+     {
+      "q": "¿Por qué se agrupan las imágenes casi idénticas antes de repartir?",
+      "ok": "Para que una imagen y su gemela no caigan una en entrenamiento y otra en prueba",
+      "mal": [
+       "Para ahorrar memoria",
+       "Para borrarlas",
+       "Para que sean más claras"
+      ],
+      "exp": "Si no, la prueba sería más fácil."
+     },
+     {
+      "q": "¿Qué hace Dropout?",
+      "ok": "Apaga neuronas al azar al entrenar para que la red no memorice",
+      "mal": [
+       "Borra imágenes",
+       "Aumenta el brillo",
+       "Cambia las clases"
+      ],
+      "exp": "Solo actúa mientras entrena."
+     },
+     {
+      "q": "¿Qué mide la exactitud?",
+      "ok": "El porcentaje de imágenes nuevas que clasifica bien",
+      "mal": [
+       "El tiempo de entrenamiento",
+       "El número de pesos",
+       "El brillo medio"
+      ],
+      "exp": "Aquí, sobre 357 imágenes de prueba."
+     }
+    ]
+   }
+  },
+  "2": {
+   "titulo": "Cargar las imágenes y auditarlas",
+   "fuente": "Cuaderno de Colab · NEU-CLS: defectos en superficies de acero laminado (Universidad del Noreste, Shenyang)",
+   "intro": "Descargamos NEU-CLS, miramos qué trae y buscamos lo que puede estar mal antes de usarlo. Hay cuatro cosas que comprobar.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Abrir las 1.800 imágenes, contarlas por clase y buscar tamaños distintos, archivos idénticos, imágenes casi repetidas y etiquetas dudosas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "zipfile, os.walk, Pillow para abrir cada imagen, un resumen md5 de cada archivo y una comparación de miniaturas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Las imágenes repetidas entre entrenamiento y prueba inflan la nota. Y un archivo distinto del esperado dará resultados que no se pueden comparar."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber qué hay que vigilar en el reparto del paso siguiente."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Comprobación",
+        "Qué pasa si no se hace"
+       ],
+       "filas": [
+        [
+         "Tamaños",
+         "Si hubiera imágenes de distinto tamaño, la red no podría recibirlas juntas."
+        ],
+        [
+         "Archivos idénticos",
+         "Dos copias de la misma imagen pueden acabar una en entrenamiento y otra en prueba."
+        ],
+        [
+         "Casi idénticas",
+         "Lo mismo que lo anterior, pero con imágenes de la misma zona con un pequeño cambio."
+        ],
+        [
+         "Etiquetas",
+         "La clase se saca del nombre del archivo; si las cajas de las etiquetas dicen otra cosa, hay que saberlo."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El zip trae un reparto que no usamos",
+       "x": "Viene partido en «train» (1.770 imágenes) y «valid» (solo 30, 5 por clase). Con 30 imágenes de validación no se puede medir nada fiable, así que las juntamos y hacemos nuestro propio reparto."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Antes de enseñar a alguien con fotos, comprueba que no hay dos iguales repartidas entre los apuntes y el examen."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "URL = \"https://raw.githubusercontent.com/pj1967/vida_util/main/neu-cls.zip\"\nif not os.path.exists(\"neu-cls.zip\"):\n    urllib.request.urlretrieve(URL, \"neu-cls.zip\")        # NEU-CLS: 1.800 imágenes de defectos en acero (CC BY 4.0)\nwith zipfile.ZipFile(\"neu-cls.zip\") as z:\n    z.extractall(\"neu\")\n\n# El zip trae un reparto «train» (1.770) y «valid» (30): lo juntamos y haremos nuestro propio reparto\nrutas = sorted(os.path.join(r, f) for r, _, fs in os.walk(\"neu\") for f in fs if f.endswith(\".jpg\") and \"/images\" in r)\nclases = sorted({re.sub(r\"_\\d+\\.jpg$\", \"\", os.path.basename(r)) for r in rutas})\ny = np.array([clases.index(re.sub(r\"_\\d+\\.jpg$\", \"\", os.path.basename(r))) for r in rutas])   # la clase está en el nombre del archivo\nX = np.array([np.asarray(Image.open(r).convert(\"L\"), dtype=np.float32) / 255 for r in rutas])    # gris, entre 0 y 1\n\nprint(\"Imágenes:\", len(rutas), \"| forma de X:\", X.shape)\nprint(\"Clases y cuántas imágenes tiene cada una:\")\nfor i, c in enumerate(clases):\n    print(f\"   {c:<17}{(y == i).sum():>4}\")\n\nprint()\nprint(\"AUDITORÍA\")\ntamanos = {Image.open(r).size for r in rutas}\nprint(\"1. Tamaños distintos:\", tamanos)\nmd5 = [hashlib.md5(open(r, \"rb\").read()).hexdigest() for r in rutas]\nrep = [(os.path.basename(rutas[i]), os.path.basename(rutas[j])) for i in range(len(md5)) for j in range(i + 1, len(md5)) if md5[i] == md5[j]]\nprint(\"2. Parejas de archivos idénticos:\", len(rep), rep)\n\nmini = np.array([np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((20, 20)), dtype=float).ravel() for a in X])\nmini = (mini - mini.mean(1, keepdims=True)) / (mini.std(1, keepdims=True) + 1e-9)\ndist = 2 - 2 * (mini @ mini.T) / mini.shape[1]            # 0 = misma imagen, 2 = opuestas\nnp.fill_diagonal(dist, 9)\nprint(\"3. Imágenes con otra casi idéntica (distancia < 0,02 en miniatura):\", int((dist.min(1) < 0.02).sum()))\n\notra = 0                                                   # las etiquetas en txt traen cajas: ¿alguna es de otra clase?\nfor r in rutas:\n    txt = r.replace(\"/images/\", \"/labels/\").replace(\".jpg\", \".txt\")\n    ids = {l.split()[0] for l in open(txt) if l.strip()}\n    otra += bool(ids - {str(y[rutas.index(r)])})\nprint(\"4. Imágenes con alguna caja en las etiquetas de una clase distinta a la de su nombre:\", otra)\nassert len(rutas) == 1800 and len(clases) == 6 and all((y == i).sum() == 300 for i in range(6)), \"El archivo no es el esperado\""
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "urllib.request.urlretrieve(URL, \"neu-cls.zip\")",
+         "Descarga el archivo del repositorio del proyecto."
+        ],
+        [
+         "zipfile.ZipFile(...).extractall(\"neu\")",
+         "Descomprime las imágenes y las etiquetas."
+        ],
+        [
+         "np.asarray(Image.open(r).convert(\"L\")) / 255",
+         "Abre cada imagen en gris y pasa sus valores a un número entre 0 y 1."
+        ],
+        [
+         "hashlib.md5(...)",
+         "Un resumen del contenido de cada archivo: dos archivos idénticos dan el mismo."
+        ],
+        [
+         "dist = 2 - 2 * (mini @ mini.T) / ...",
+         "Distancia entre miniaturas de 20 × 20: 0 es la misma imagen."
+        ],
+        [
+         "assert len(rutas) == 1800 ...",
+         "Se para si el archivo no es el esperado."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2. Los pasos 7, 8 y 9 tardan varios minutos porque entrenan 10 redes con 1.239 imágenes (unos 2 o 3 minutos cada una en la CPU de Colab; con una GPU, menos de uno); en total, unos 35 minutos con CPU. Para ir más rápido: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Imágenes: 1800 | forma de X: (1800, 200, 200)\nClases y cuántas imágenes tiene cada una:\n   crazing           300\n   inclusion         300\n   patches           300\n   pitted_surface    300\n   rolled-in_scale   300\n   scratches         300\n\nAUDITORÍA\n1. Tamaños distintos: {(200, 200)}\n2. Parejas de archivos idénticos: 1 [('patches_101.jpg', 'patches_105.jpg')]\n3. Imágenes con otra casi idéntica (distancia < 0,02 en miniatura): 11\n4. Imágenes con alguna caja en las etiquetas de una clase distinta a la de su nombre: 123"
+      },
+      {
+       "t": "leer",
+       "ver": "Los recuentos y la auditoría",
+       "leer": "Mira cuántas imágenes tiene cada clase y los cuatro números de la auditoría.",
+       "dice": "Hay 1.800 imágenes de 200 × 200, 300 por clase. Una pareja de archivos es idéntica (patches_101 y patches_105). Otras 11 imágenes tienen una casi idéntica, y 123 imágenes tienen alguna caja de otra clase en sus etiquetas.",
+       "ojo": "Las etiquetas con cajas no se usan: la clase sale del nombre del archivo. Que haya 123 con cajas de otra clase puede ser un error de etiquetado o defectos mezclados en una imagen; no lo he comprobado."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Imágenes y clases",
+         "1.800, 6 clases de 300"
+        ],
+        [
+         "Tamaños distintos",
+         "solo (200, 200)"
+        ],
+        [
+         "Parejas de archivos idénticos",
+         "1 (patches_101 y patches_105)"
+        ],
+        [
+         "Imágenes con otra casi idéntica",
+         "11"
+        ],
+        [
+         "Imágenes con cajas de otra clase",
+         "123"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas imágenes tiene NEU-CLS?",
+      "ok": "1.800, 300 por clase",
+      "mal": [
+       "300 en total",
+       "18.000",
+       "600 por clase"
+      ],
+      "exp": "Seis clases equilibradas."
+     },
+     {
+      "q": "¿Cuántas imágenes trae el «valid» del zip?",
+      "ok": "30",
+      "mal": [
+       "300",
+       "1.770",
+       "0"
+      ],
+      "exp": "Demasiado pocas para medir."
+     },
+     {
+      "q": "¿Por qué se juntan «train» y «valid»?",
+      "ok": "Porque con 30 imágenes de validación no se puede medir nada fiable",
+      "mal": [
+       "Porque estaban repetidas",
+       "Porque lo exige la licencia",
+       "Porque pesan poco"
+      ],
+      "exp": "Se hace un reparto propio."
+     },
+     {
+      "q": "¿De dónde se saca la clase de cada imagen?",
+      "ok": "Del nombre del archivo",
+      "mal": [
+       "De la imagen",
+       "De un archivo csv",
+       "De la cámara"
+      ],
+      "exp": "Por ejemplo, crazing_10.jpg."
+     },
+     {
+      "q": "¿Qué se hace con las cajas de las etiquetas?",
+      "ok": "Nada: se ignoran",
+      "mal": [
+       "Se usan para recortar",
+       "Se suman",
+       "Se corrigen a mano"
+      ],
+      "exp": "Solo se cuentan las que son de otra clase."
+     },
+     {
+      "q": "¿Cuántas parejas de archivos idénticos hay?",
+      "ok": "1",
+      "mal": [
+       "0",
+       "11",
+       "123"
+      ],
+      "exp": "patches_101 y patches_105."
+     },
+     {
+      "q": "¿Qué es la distancia entre miniaturas?",
+      "ok": "Una medida de lo parecidas que son dos imágenes (0 = iguales)",
+      "mal": [
+       "El tamaño del archivo",
+       "El brillo medio",
+       "El número de píxeles"
+      ],
+      "exp": "Se usa para encontrar casi idénticas."
+     },
+     {
+      "q": "¿Por qué importa que haya imágenes casi idénticas?",
+      "ok": "Porque si caen en entrenamiento y prueba, la prueba sale más fácil",
+      "mal": [
+       "Porque ocupan memoria",
+       "Porque cambian la clase",
+       "Porque no se pueden abrir"
+      ],
+      "exp": "Se agrupan antes de repartir."
+     },
+     {
+      "q": "¿Qué hace el assert final?",
+      "ok": "Detiene el programa si el archivo no es el esperado",
+      "mal": [
+       "Dibuja un gráfico",
+       "Entrena la red",
+       "Borra datos"
+      ],
+      "exp": "Protege de usar datos distintos."
+     },
+     {
+      "q": "¿Qué tamaño tienen todas las imágenes?",
+      "ok": "200 × 200 píxeles",
+      "mal": [
+       "28 × 28",
+       "96 × 96",
+       "1.000 × 1.000"
+      ],
+      "exp": "Luego se reducen."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Agrupar, repartir y preparar las imágenes",
+   "fuente": "Cuaderno de Colab · NEU-CLS: defectos en superficies de acero laminado (Universidad del Noreste, Shenyang)",
+   "intro": "Antes de entrenar hay que decidir qué imágenes se usan para qué y preparar tres versiones de cada una: 32 × 32 píxeles, características HOG y 96 × 96 para la red.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Agrupar las casi idénticas, repartir en entrenamiento, validación y prueba sin separar un grupo, y preparar las versiones de las imágenes."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un grupo por cada conjunto de imágenes parecidas, StratifiedGroupKFold y un assert de que ningún grupo está en dos conjuntos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una prueba solo es honesta si el modelo no ha visto nada parecido durante el entrenamiento."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener 1.239 imágenes para ajustar, 204 para decidir cuándo parar y 357 para informar."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Conjunto",
+        "Para qué sirve",
+        "Imágenes"
+       ],
+       "filas": [
+        [
+         "Entrenamiento",
+         "Ajusta los pesos de la red",
+         "1.239"
+        ],
+        [
+         "Validación",
+         "Decide cuándo parar de entrenar",
+         "204"
+        ],
+        [
+         "Prueba",
+         "Solo informa de la nota final",
+         "357"
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Estratificado y por grupos",
+       "x": "Estratificado: en cada conjunto hay la misma proporción de cada clase (en la prueba, entre 58 y 61 por clase). Por grupos: las casi idénticas van siempre juntas."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Cada versión sirve a un modelo",
+       "x": "Los modelos clásicos no ven la forma de la imagen: reciben 1.024 píxeles (32 × 32) o 1.764 características HOG. La red recibe la imagen de 96 × 96 con su forma. Se reducen para que entrenar sea más rápido; con menos tamaño se pierden detalles finos."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como repartir las fotos en tres montones sin separar nunca dos fotos casi iguales: un montón para estudiar, otro para repasar y otro para el examen."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# 1) agrupar las imágenes casi idénticas, 2) repartir entrenamiento y prueba sin separar un grupo, 3) preparar las tres versiones de las imágenes\ngrupo = np.arange(len(X))                                  # cada imagen empieza en su propio grupo\ndef raiz(i):\n    while grupo[i] != i:\n        grupo[i] = grupo[grupo[i]]; i = grupo[i]\n    return i\nfor i, j in zip(*np.where(dist < 0.02)):\n    grupo[raiz(i)] = raiz(j)                               # las casi idénticas pasan a ser un mismo grupo\ngrupo = np.array([raiz(i) for i in range(len(X))])\nprint(\"Grupos:\", len(set(grupo)), \"| imágenes en grupos de más de una:\", int(sum(c for c in np.bincount(grupo) if c > 1)))\n\ncv = StratifiedGroupKFold(5, shuffle=True, random_state=0)  # 5 repartos de 80 % / 20 %, por clase y sin separar grupos\nrepartos = list(cv.split(X, y, grupo))\nent, pru = repartos[0]                                      # el primero para los pasos 5 a 8\ndef reparto_val(idx):                                       # de un entrenamiento, aparta un 15 % para decidir cuándo parar\n    a, b = next(StratifiedGroupKFold(7, shuffle=True, random_state=0).split(idx, y[idx], grupo[idx]))\n    return idx[a], idx[b]\nent2, val = reparto_val(ent)\nprint(f\"Entrenamiento {len(ent2)} | validación {len(val)} | prueba {len(pru)}\")\nprint(\"Imágenes por clase en la prueba:\", np.bincount(y[pru]).tolist())\nassert not (set(grupo[ent2]) & set(grupo[pru])) and not (set(grupo[val]) & set(grupo[pru])) and not (set(grupo[ent2]) & set(grupo[val])), \"Un grupo está en dos conjuntos\"\n\ndef a_tam(a, n): return np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((n, n)), dtype=np.float32) / 255\nP32 = np.array([a_tam(a, 32).ravel() for a in X])           # 32x32 píxeles en fila: para modelos clásicos\nH = np.array([hog(a, orientations=9, pixels_per_cell=(25, 25), cells_per_block=(2, 2)) for a in X])   # características HOG\nXr = np.array([a_tam(a, 96) for a in X])[..., None]         # 96x96 con un canal: para la red convolucional\nprint(\"Formas -> píxeles 32x32:\", P32.shape, \"| HOG:\", H.shape, \"| imágenes para la red:\", Xr.shape)"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "dist < 0.02",
+         "Dos imágenes con distancia menor de 0,02 se consideran la misma."
+        ],
+        [
+         "grupo[raiz(i)] = raiz(j)",
+         "Une las imágenes parecidas en un mismo grupo."
+        ],
+        [
+         "StratifiedGroupKFold(5, shuffle=True, random_state=0)",
+         "Cinco repartos de 80 % / 20 %, por clase y sin separar grupos."
+        ],
+        [
+         "reparto_val(ent)",
+         "Aparta un 15 % del entrenamiento para decidir cuándo parar."
+        ],
+        [
+         "assert not (set(grupo[ent2]) & set(grupo[pru]))",
+         "Se para si un grupo está en dos conjuntos."
+        ],
+        [
+         "hog(a, orientations=9, pixels_per_cell=(25, 25), ...)",
+         "Resume cada imagen en 1.764 números sobre la dirección de sus bordes."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3. Los pasos 7, 8 y 9 tardan varios minutos porque entrenan 10 redes con 1.239 imágenes (unos 2 o 3 minutos cada una en la CPU de Colab; con una GPU, menos de uno); en total, unos 35 minutos con CPU. Para ir más rápido: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Grupos: 1793 | imágenes en grupos de más de una: 11\nEntrenamiento 1239 | validación 204 | prueba 357\nImágenes por clase en la prueba: [59, 60, 60, 58, 59, 61]\nFormas -> píxeles 32x32: (1800, 1024) | HOG: (1800, 1764) | imágenes para la red: (1800, 96, 96, 1)"
+      },
+      {
+       "t": "leer",
+       "ver": "Los grupos y el reparto",
+       "leer": "Mira cuántos grupos hay y cuántas imágenes de cada clase quedan en la prueba.",
+       "dice": "Hay 1.793 grupos; 11 imágenes están en grupos de más de una. Quedan 1.239 imágenes para entrenar, 204 para validar y 357 para la prueba, con entre 58 y 61 de cada clase. Las tres versiones de las imágenes tienen 1.800 filas.",
+       "ojo": "El assert garantiza que ningún grupo está repartido entre dos conjuntos. Como 11 imágenes son muy pocas, esto cambia poco la nota, pero la evita inflar."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Grupos",
+         "1.793; 11 imágenes en grupos de más de una"
+        ],
+        [
+         "Entrenamiento / validación / prueba",
+         "1.239 / 204 / 357"
+        ],
+        [
+         "Imágenes por clase en la prueba",
+         "59, 60, 60, 58, 59 y 61"
+        ],
+        [
+         "Forma de los píxeles 32x32 / HOG / imágenes para la red",
+         "(1800, 1024) / (1800, 1764) / (1800, 96, 96, 1)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Para qué sirve la validación?",
+      "ok": "Para decidir cuándo parar de entrenar",
+      "mal": [
+       "Para informar de la nota",
+       "Para repartir las clases",
+       "Para ver el brillo"
+      ],
+      "exp": "La prueba solo informa."
+     },
+     {
+      "q": "¿Cuántas imágenes hay en la prueba?",
+      "ok": "357",
+      "mal": [
+       "204",
+       "1.239",
+       "1.800"
+      ],
+      "exp": "El 20 % de 1.800 son unas 360."
+     },
+     {
+      "q": "¿Qué significa estratificado?",
+      "ok": "Que cada conjunto tiene la misma proporción de cada clase",
+      "mal": [
+       "Que se ordena por brillo",
+       "Que se elimina una clase",
+       "Que se mezclan todas"
+      ],
+      "exp": "Entre 58 y 61 por clase en la prueba."
+     },
+     {
+      "q": "¿Qué significa repartir por grupos?",
+      "ok": "Que las imágenes casi idénticas van siempre al mismo conjunto",
+      "mal": [
+       "Que se reparte por fechas",
+       "Que se reparte al azar",
+       "Que se usan solo grupos de 10"
+      ],
+      "exp": "Evita que una imagen y su gemela estén en conjuntos distintos."
+     },
+     {
+      "q": "¿Cuántos grupos hay?",
+      "ok": "1.793",
+      "mal": [
+       "1.800",
+       "11",
+       "6"
+      ],
+      "exp": "Casi todas las imágenes están solas."
+     },
+     {
+      "q": "¿Qué comprueba el assert del reparto?",
+      "ok": "Que ningún grupo está en dos conjuntos",
+      "mal": [
+       "Que hay seis clases",
+       "Que el brillo es igual",
+       "Que la red entrena"
+      ],
+      "exp": "Si falla, el programa se detiene."
+     },
+     {
+      "q": "¿Cuántas características HOG tiene cada imagen?",
+      "ok": "1.764",
+      "mal": [
+       "1.024",
+       "9.216",
+       "6"
+      ],
+      "exp": "Nueve direcciones por bloque."
+     },
+     {
+      "q": "¿Qué tamaño tienen las imágenes que recibe la red?",
+      "ok": "96 × 96 con un canal",
+      "mal": [
+       "200 × 200 con tres canales",
+       "8 × 8",
+       "1.024 × 1"
+      ],
+      "exp": "Se reducen desde 200 × 200."
+     },
+     {
+      "q": "¿Qué se pierde al reducir las imágenes?",
+      "ok": "Detalles finos",
+      "mal": [
+       "Las clases",
+       "El nombre",
+       "El brillo medio"
+      ],
+      "exp": "A cambio, entrenar es más rápido."
+     },
+     {
+      "q": "¿Cuántos repartos distintos se preparan?",
+      "ok": "Cinco, de 80 % / 20 %",
+      "mal": [
+       "Uno",
+       "Dos",
+       "Cien"
+      ],
+      "exp": "Los otros cuatro se usan en el paso 9."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Explorar: las imágenes y la trampa de la luz",
+   "fuente": "Cuaderno de Colab · NEU-CLS: defectos en superficies de acero laminado (Universidad del Noreste, Shenyang)",
+   "intro": "Miramos ejemplos de cada clase y medimos el brillo y el contraste de cada tipo de defecto. Después comprobamos si se podría acertar la clase sin ver ningún defecto.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dibujar dos ejemplos por clase, calcular el brillo y el contraste medios y entrenar un bosque que solo usa esos dos números."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "imshow, mean y std de cada imagen y RandomForestClassifier con dos columnas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si la luz o el contraste cambian con la clase, un modelo puede acertar sin aprender nada del defecto."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber de antes cuánto del acierto puede venir de la iluminación."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué buscamos",
+       "x": "Un modelo debe distinguir defectos, no fotografías. Si las imágenes de una clase son sistemáticamente más oscuras, un modelo puede aprender «oscuro = rayado» y acertar sin ver ninguna raya. En otra fábrica, con otra luz, fallaría."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como adivinar la asignatura de un examen por el color del folio: si todos los de matemáticas son amarillos, aciertas sin leer una pregunta."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "fig, ax = plt.subplots(2, 6, figsize=(12, 4.4))\nfor j, c in enumerate(clases):\n    for k in range(2):\n        ax[k, j].imshow(X[np.where(y == j)[0][k * 7]], cmap=\"gray\", vmin=0, vmax=1); ax[k, j].axis(\"off\")\n    ax[0, j].set_title(c, fontsize=9)\nplt.tight_layout(); plt.show()\n\nbrillo, contraste = X.mean((1, 2)), X.std((1, 2))\nprint(\"Brillo y contraste medios por clase (todas las imágenes):\")\nprint(f\"{'clase':<17}{'brillo':>8}{'± desv.':>9}{'contraste':>11}\")\nfor i, c in enumerate(clases):\n    print(f\"{c:<17}{brillo[y == i].mean():>8.3f}{brillo[y == i].std():>9.3f}{contraste[y == i].mean():>11.3f}\")\n\n# ¿Se podría acertar la clase mirando solo el brillo y el contraste, sin ver ningún defecto?\nF2 = np.c_[brillo, contraste]\nrf2 = RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(F2[ent], y[ent])\nacc_brillo = float(np.mean(rf2.predict(F2[pru]) == y[pru]))\nprint(f\"\\nBosque aleatorio con solo brillo y contraste: exactitud de prueba {acc_brillo:.1%} (al azar: {1/6:.1%})\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "imshow(X[...], cmap=\"gray\", vmin=0, vmax=1)",
+         "Dibuja la imagen en gris con la misma escala."
+        ],
+        [
+         "X.mean((1, 2)), X.std((1, 2))",
+         "Brillo (media) y contraste (desviación) de cada imagen."
+        ],
+        [
+         "F2 = np.c_[brillo, contraste]",
+         "Una tabla con solo esos dos números por imagen."
+        ],
+        [
+         "RandomForestClassifier(300, ...).fit(F2[ent], y[ent])",
+         "Entrena un bosque con solo esas dos columnas."
+        ],
+        [
+         "acc_brillo",
+         "Su exactitud en la prueba, para usarla en el informe."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4. Los pasos 7, 8 y 9 tardan varios minutos porque entrenan 10 redes con 1.239 imágenes (unos 2 o 3 minutos cada una en la CPU de Colab; con una GPU, menos de uno); en total, unos 35 minutos con CPU. Para ir más rápido: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Brillo y contraste medios por clase (todas las imágenes):\nclase              brillo  ± desv.  contraste\ncrazing             0.553    0.112      0.114\ninclusion           0.417    0.133      0.051\npatches             0.520    0.169      0.213\npitted_surface      0.693    0.193      0.105\nrolled-in_scale     0.462    0.096      0.063\nscratches           0.373    0.114      0.085\n\nBosque aleatorio con solo brillo y contraste: exactitud de prueba 68.3% (al azar: 16.7%)"
+      },
+      {
+       "t": "img",
+       "archivo": "muestras.png",
+       "x": "Salida real de plt.imshow(): dos imágenes de cada una de las seis clases, en gris."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla y la exactitud de brillo y contraste",
+       "leer": "Mira cómo cambia el brillo entre clases y la última línea.",
+       "dice": "Las clases se distinguen a simple vista por la luz: la superficie picada es la más clara (0,69) y los rayados y las inclusiones las más oscuras (0,37 y 0,42). Un bosque con solo esos dos números acierta el 68,3 % de la prueba, frente al 16,7 % del azar.",
+       "ojo": "No sé por qué ocurre (puede ser el tipo de superficie, la cámara o cómo se fotografió cada clase). Lo importante es que un modelo podría aprovecharlo sin mirar el defecto."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Brillo de las superficies picadas / rayados",
+         "0,693 / 0,373"
+        ],
+        [
+         "Contraste de parches / inclusiones",
+         "0,213 / 0,051"
+        ],
+        [
+         "Exactitud solo con brillo y contraste",
+         "68,3 %"
+        ],
+        [
+         "Exactitud del azar",
+         "16,7 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuál es la clase más clara?",
+      "ok": "La superficie picada",
+      "mal": [
+       "Las inclusiones",
+       "Los rayados",
+       "El agrietamiento"
+      ],
+      "exp": "Brillo medio de 0,69."
+     },
+     {
+      "q": "¿Qué acierto da un bosque con solo brillo y contraste?",
+      "ok": "Un 68,3 %",
+      "mal": [
+       "Un 16,7 %",
+       "Un 100 %",
+       "Un 5 %"
+      ],
+      "exp": "Mucho más que el azar."
+     },
+     {
+      "q": "¿Cuál es el acierto del azar con seis clases equilibradas?",
+      "ok": "Un 16,7 %",
+      "mal": [
+       "Un 50 %",
+       "Un 6 %",
+       "Un 33 %"
+      ],
+      "exp": "Una de seis."
+     },
+     {
+      "q": "¿Qué significa que el brillo diga tanto de la clase?",
+      "ok": "Que un modelo podría acertar sin mirar el defecto",
+      "mal": [
+       "Que las imágenes están mal",
+       "Que la red no puede entrenar",
+       "Que sobran datos"
+      ],
+      "exp": "Es un posible atajo."
+     },
+     {
+      "q": "¿Es esto un error de los datos?",
+      "ok": "No se sabe: puede ser cómo se fotografió cada clase",
+      "mal": [
+       "Sí, seguro",
+       "No, es imposible",
+       "Sí, lo dice la licencia"
+      ],
+      "exp": "No he comprobado la causa."
+     },
+     {
+      "q": "¿Qué mide el contraste de una imagen?",
+      "ok": "La desviación típica de sus píxeles",
+      "mal": [
+       "La media de sus píxeles",
+       "El número de bordes",
+       "El tamaño"
+      ],
+      "exp": "Cuánto varían los grises."
+     },
+     {
+      "q": "¿Qué mide el brillo de una imagen?",
+      "ok": "La media de sus píxeles",
+      "mal": [
+       "La desviación",
+       "El número de píxeles",
+       "El tamaño"
+      ],
+      "exp": "De 0 (negro) a 1 (blanco)."
+     },
+     {
+      "q": "¿Qué clase tiene más contraste?",
+      "ok": "Los parches",
+      "mal": [
+       "Las inclusiones",
+       "El rolled-in scale",
+       "Los rayados"
+      ],
+      "exp": "0,213 frente a 0,051 de las inclusiones."
+     },
+     {
+      "q": "¿Por qué se mira esto antes de entrenar la red?",
+      "ok": "Para saber cuánto del acierto puede venir solo de la luz",
+      "mal": [
+       "Para ahorrar tiempo",
+       "Para escalar",
+       "Para borrar clases"
+      ],
+      "exp": "Es una referencia de atajos."
+     },
+     {
+      "q": "¿Qué haremos en el paso 9 con esto?",
+      "ok": "Cambiar el brillo de la prueba y ver cuánto cae el acierto",
+      "mal": [
+       "Nada",
+       "Quitar la clase más clara",
+       "Cambiar los pesos"
+      ],
+      "exp": "Para medir si el modelo depende de la luz."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "El listón: modelos sin ver la forma",
+   "fuente": "Cuaderno de Colab · NEU-CLS: defectos en superficies de acero laminado (Universidad del Noreste, Shenyang)",
+   "intro": "Medimos tres modelos muy sencillos que no ven la forma de la imagen. Ponen el listón que cualquier otro modelo tiene que superar.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir decir siempre la clase más común, una regresión logística y un bosque aleatorio con los píxeles de la imagen reducida a 32 × 32."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "np.full, LogisticRegression con escalado y RandomForestClassifier, con exactitud y F1 macro."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red solo se justifica si mejora a algo que cuesta mucho menos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener tres referencias antes de entrenar la CNN."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Exactitud y F1 macro",
+       "x": "La exactitud es el porcentaje de aciertos. El F1 macro mezcla precisión y recall de cada clase y las pesa por igual. Con clases equilibradas dan casi lo mismo; si difieren mucho, hay clases que se descuidan."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Los píxeles en fila pierden la forma",
+       "x": "Si pones los 1.024 píxeles en una fila, el modelo no sabe qué píxeles son vecinos. Una regresión logística solo suma píxeles con pesos y apenas acierta algo más del doble del azar. El bosque lo hace mucho mejor porque mira cortes en brillos concretos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "res = {}                                                    # nombre -> (exactitud, F1 macro) en la prueba\ndef evalua(nombre, pred):\n    res[nombre] = (float(np.mean(pred == y[pru])), float(f1_score(y[pru], pred, average=\"macro\")))\n    print(f\"{nombre:<34} exactitud {res[nombre][0]:.1%} | F1 macro {res[nombre][1]:.3f}\")\n\nevalua(\"Decir siempre la clase más común\", np.full(len(pru), np.bincount(y[ent]).argmax()))\nlog_px = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)).fit(P32[ent], y[ent])\nevalua(\"Logística con píxeles 32x32\", log_px.predict(P32[pru]))\nrf_px = RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(P32[ent], y[ent])\nevalua(\"Bosque aleatorio con píxeles 32x32\", rf_px.predict(P32[pru]))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.bincount(y[ent]).argmax()",
+         "La clase más frecuente en el entrenamiento."
+        ],
+        [
+         "make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))",
+         "Escala los píxeles y entrena la regresión logística."
+        ],
+        [
+         "RandomForestClassifier(300, random_state=0, n_jobs=-1)",
+         "Un bosque de 300 árboles que usa todos los núcleos."
+        ],
+        [
+         "f1_score(y[pru], pred, average=\"macro\")",
+         "F1 de cada clase y media sin pesos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5. Los pasos 7, 8 y 9 tardan varios minutos porque entrenan 10 redes con 1.239 imágenes (unos 2 o 3 minutos cada una en la CPU de Colab; con una GPU, menos de uno); en total, unos 35 minutos con CPU. Para ir más rápido: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Decir siempre la clase más común   exactitud 16.2% | F1 macro 0.047\nLogística con píxeles 32x32        exactitud 40.3% | F1 macro 0.395\nBosque aleatorio con píxeles 32x32 exactitud 73.1% | F1 macro 0.731"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla",
+       "leer": "Compara la exactitud de los tres modelos con el azar (16,7 %).",
+       "dice": "Decir siempre la clase más común da 16,2 %, la regresión logística con píxeles 40,3 % y el bosque con píxeles 73,1 %.",
+       "ojo": "El bosque con píxeles ya acierta casi tres de cada cuatro imágenes sin saber nada de formas; una parte puede ser, como vimos en el paso 4, la luz."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Decir siempre la clase más común",
+         "16,2 % (F1 0,047)"
+        ],
+        [
+         "Logística con píxeles 32x32",
+         "40,3 % (F1 0,395)"
+        ],
+        [
+         "Bosque con píxeles 32x32",
+         "73,1 % (F1 0,731)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuánto acierta decir siempre la misma clase?",
+      "ok": "Un 16,2 %",
+      "mal": [
+       "Un 50 %",
+       "Un 0 %",
+       "Un 90 %"
+      ],
+      "exp": "Una de seis, más o menos."
+     },
+     {
+      "q": "¿Y la logística con píxeles?",
+      "ok": "Un 40,3 %",
+      "mal": [
+       "Un 90 %",
+       "Un 16 %",
+       "Un 99 %"
+      ],
+      "exp": "Suma píxeles con pesos."
+     },
+     {
+      "q": "¿Y el bosque con píxeles?",
+      "ok": "Un 73,1 %",
+      "mal": [
+       "Un 40 %",
+       "Un 16 %",
+       "Un 99 %"
+      ],
+      "exp": "Mejor que la logística."
+     },
+     {
+      "q": "¿Por qué falla la logística con píxeles en fila?",
+      "ok": "No sabe qué píxeles son vecinos y solo los suma con pesos",
+      "mal": [
+       "Porque son pocos",
+       "Porque son rojos",
+       "Porque no hay clases"
+      ],
+      "exp": "Pierde la forma."
+     },
+     {
+      "q": "¿Qué es el F1 macro?",
+      "ok": "El F1 de cada clase promediado sin pesos",
+      "mal": [
+       "El número de clases",
+       "El tiempo",
+       "La exactitud al cuadrado"
+      ],
+      "exp": "Penaliza descuidar una clase."
+     },
+     {
+      "q": "¿Para qué se mide decir siempre la clase más común?",
+      "ok": "Para tener el suelo: cualquier modelo debe superarlo",
+      "mal": [
+       "Para entrenar",
+       "Para reducir la imagen",
+       "Para escalar"
+      ],
+      "exp": "Es la referencia más baja."
+     },
+     {
+      "q": "¿Qué hace StandardScaler?",
+      "ok": "Escala cada columna para que tenga media 0 y desviación 1",
+      "mal": [
+       "Borra columnas",
+       "Dibuja",
+       "Reparte"
+      ],
+      "exp": "Ayuda a la logística."
+     },
+     {
+      "q": "¿Cuántos árboles tiene el bosque?",
+      "ok": "300",
+      "mal": [
+       "3",
+       "30",
+       "3.000"
+      ],
+      "exp": "n_estimators = 300."
+     },
+     {
+      "q": "¿Qué se debe vigilar de un 73 % con píxeles?",
+      "ok": "Que parte puede venir de la luz y no del defecto",
+      "mal": [
+       "Que es poco",
+       "Que es demasiado",
+       "Que no tiene sentido"
+      ],
+      "exp": "Se mide en el paso 9."
+     },
+     {
+      "q": "¿Qué modelo gana de estos tres?",
+      "ok": "El bosque con píxeles",
+      "mal": [
+       "Siempre la misma clase",
+       "La logística",
+       "Ninguno"
+      ],
+      "exp": "Con un 73,1 %."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "Modelos clásicos con características HOG",
+   "fuente": "Cuaderno de Colab · NEU-CLS: defectos en superficies de acero laminado (Universidad del Noreste, Shenyang)",
+   "intro": "Resumimos cada imagen con HOG y entrenamos una regresión logística y un bosque aleatorio. Este es el método clásico que la red tiene que batir.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar una logística y un bosque con las 1.764 características HOG y ver el acierto por clase."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Los mismos modelos del paso 5, pero con H en lugar de P32."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "HOG da forma a la información: dice en qué dirección van los bordes, que es justo lo que distingue una raya de una picadura."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener la mejor referencia clásica antes de entrenar la red."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué es HOG",
+       "x": "Se divide la imagen en cuadrados de 25 × 25 píxeles. En cada uno se cuenta cuántos bordes van en cada una de 9 direcciones. Luego se normalizan los números en bloques de 2 × 2 cuadrados para que dependan menos de la luz. Salen 7 × 7 bloques × 36 números = 1.764."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El bosque gana a la logística",
+       "x": "Una logística traza fronteras rectas en un espacio de 1.764 dimensiones; un bosque combina cortes en muchas características. Con HOG, el bosque llega al 90,2 % frente al 80,4 %."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "log_hog = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)).fit(H[ent], y[ent])\nevalua(\"Logística con HOG\", log_hog.predict(H[pru]))\nrf_hog = RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(H[ent], y[ent])\npred_rf = rf_hog.predict(H[pru])\nevalua(\"Bosque aleatorio con HOG\", pred_rf)\n\nprint(\"\\nAcierto por clase del bosque con HOG (recall):\")\nrec = confusion_matrix(y[pru], pred_rf, normalize=\"true\").diagonal()\nfor c, r in zip(clases, rec): print(f\"   {c:<17}{r:>6.1%}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "make_pipeline(StandardScaler(), LogisticRegression(...)).fit(H[ent], y[ent])",
+         "La logística con HOG, con escalado."
+        ],
+        [
+         "RandomForestClassifier(300, ...).fit(H[ent], y[ent])",
+         "El bosque con HOG."
+        ],
+        [
+         "confusion_matrix(y[pru], pred_rf, normalize=\"true\").diagonal()",
+         "El recall de cada clase: de las reales, cuántas acierta."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6. Los pasos 7, 8 y 9 tardan varios minutos porque entrenan 10 redes con 1.239 imágenes (unos 2 o 3 minutos cada una en la CPU de Colab; con una GPU, menos de uno); en total, unos 35 minutos con CPU. Para ir más rápido: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Logística con HOG                  exactitud 80.4% | F1 macro 0.800\nBosque aleatorio con HOG           exactitud 90.2% | F1 macro 0.901\n\nAcierto por clase del bosque con HOG (recall):\n   crazing           96.6%\n   inclusion         95.0%\n   patches           73.3%\n   pitted_surface    86.2%\n   rolled-in_scale  100.0%\n   scratches         90.2%"
+      },
+      {
+       "t": "leer",
+       "ver": "La exactitud y el acierto por clase",
+       "leer": "Mira las dos exactitudes y qué clases acierta peor el bosque.",
+       "dice": "La logística con HOG acierta el 80,4 % y el bosque el 90,2 %. El bosque falla sobre todo en los parches (73,3 %) y en las superficies picadas (86,2 %); acierta todas las cascarillas y casi todas las grietas.",
+       "ojo": "El 90,2 % es el listón real que tiene que superar la red."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Logística con HOG",
+         "80,4 % (F1 0,800)"
+        ],
+        [
+         "Bosque con HOG",
+         "90,2 % (F1 0,901)"
+        ],
+        [
+         "Recall del bosque: patches / pitted_surface",
+         "73,3 % / 86,2 %"
+        ],
+        [
+         "Recall del bosque: rolled-in_scale",
+         "100 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas características HOG tiene cada imagen?",
+      "ok": "1.764",
+      "mal": [
+       "9",
+       "1.024",
+       "9.216"
+      ],
+      "exp": "Es 7 × 7 × 36."
+     },
+     {
+      "q": "¿Qué mide HOG?",
+      "ok": "La dirección de los bordes de cada trozo de imagen",
+      "mal": [
+       "El brillo medio",
+       "El color",
+       "El número de píxeles"
+      ],
+      "exp": "Cuenta bordes en nueve direcciones."
+     },
+     {
+      "q": "¿Cuánto acierta el bosque con HOG?",
+      "ok": "Un 90,2 %",
+      "mal": [
+       "Un 73,1 %",
+       "Un 40,3 %",
+       "Un 99 %"
+      ],
+      "exp": "Mejor que con píxeles."
+     },
+     {
+      "q": "¿Cuánto acierta la logística con HOG?",
+      "ok": "Un 80,4 %",
+      "mal": [
+       "Un 90,2 %",
+       "Un 16 %",
+       "Un 50 %"
+      ],
+      "exp": "Menos que el bosque."
+     },
+     {
+      "q": "¿Qué clase acierta peor el bosque con HOG?",
+      "ok": "Los parches (patches)",
+      "mal": [
+       "Las cascarillas",
+       "Las grietas",
+       "Los rayados"
+      ],
+      "exp": "Un 73,3 %."
+     },
+     {
+      "q": "¿Qué es el recall de una clase?",
+      "ok": "De las imágenes reales de esa clase, qué porcentaje acierta",
+      "mal": [
+       "La precisión de la clase",
+       "El tamaño",
+       "El brillo"
+      ],
+      "exp": "Se lee en la diagonal."
+     },
+     {
+      "q": "¿Por qué se normaliza en bloques?",
+      "ok": "Para que HOG dependa menos de la luz",
+      "mal": [
+       "Para ahorrar memoria",
+       "Para cambiar la clase",
+       "Para dibujar"
+      ],
+      "exp": "Aunque no la elimina del todo."
+     },
+     {
+      "q": "¿Qué hace de HOG un buen resumen aquí?",
+      "ok": "Los defectos se distinguen por la forma de sus bordes",
+      "mal": [
+       "Es un color",
+       "Es más rápido",
+       "Es gratis"
+      ],
+      "exp": "Rayas frente a picaduras."
+     },
+     {
+      "q": "¿Qué número será el listón de la red?",
+      "ok": "El 90,2 % del bosque con HOG",
+      "mal": [
+       "El 16,2 %",
+       "El 100 %",
+       "El 40,3 %"
+      ],
+      "exp": "Es la mejor referencia clásica."
+     },
+     {
+      "q": "¿Qué diferencia hay entre el paso 5 y el 6?",
+      "ok": "Cambian las características: píxeles frente a HOG",
+      "mal": [
+       "Cambia la clase",
+       "Cambia la prueba",
+       "Cambia la semilla"
+      ],
+      "exp": "Los modelos son los mismos."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Una red convolucional pequeña",
+   "fuente": "Cuaderno de Colab · NEU-CLS: defectos en superficies de acero laminado (Universidad del Noreste, Shenyang)",
+   "intro": "Entrenamos una CNN de tres bloques con aumento de datos y tres semillas, y la comparamos con el bosque con HOG del mismo reparto.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Construir la red, entrenarla tres veces con semillas distintas y medir su exactitud en la prueba."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "keras.Sequential con tres bloques Conv2D + MaxPooling2D, pérdida de entropía cruzada y parada temprana con la validación."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red empieza con pesos al azar: cada semilla da un resultado algo distinto, y hay que medir varias."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber si una red de 25.574 pesos puede superar al método clásico."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Capa",
+        "Pesos",
+        "Para qué"
+       ],
+       "filas": [
+        [
+         "Conv2D 16 filtros",
+         "160",
+         "Busca 16 patrones sencillos (bordes, puntos)."
+        ],
+        [
+         "Conv2D 32 filtros",
+         "4.640",
+         "Combina esos patrones en otros más complejos."
+        ],
+        [
+         "Conv2D 64 filtros",
+         "18.496",
+         "Patrones aún más elaborados."
+        ],
+        [
+         "Dense (32)",
+         "2.080",
+         "Mezcla los 64 resúmenes."
+        ],
+        [
+         "Dense (6, softmax)",
+         "198",
+         "Da una probabilidad por clase."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El ajuste sale por debajo de la validación",
+       "x": "En la salida, la exactitud de ajuste (0,91) es menor que la de validación (0,94). No es un fallo: al medir el ajuste, Keras tiene activos el Dropout y el volteo al azar, que hacen más difícil cada imagen; al validar, se apagan."
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Parada temprana",
+       "x": "Se entrena hasta 100 épocas, pero se para si la validación no mejora en 10 épocas seguidas, y se queda con los pesos de la mejor. Así la red no sigue ajustándose al entrenamiento cuando ya no aprende nada útil."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como estudiar con 1.239 fotos y parar cuando dejas de mejorar en los ejercicios de repaso, antes de memorizarte las fotos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "SEMILLAS = [0, 1, 2]                      # tres semillas: una red cambia con la semilla\n\ndef entrenar(aumento, semilla, idx_ent, idx_val):\n    \"\"\"Entrena una CNN pequeña (3 bloques) y devuelve la red y su historial.\"\"\"\n    keras.utils.set_random_seed(semilla)\n    capas = [keras.layers.Input((96, 96, 1))]\n    if aumento:                            # aumento de datos: voltea la imagen al azar (solo mientras entrena)\n        capas.append(keras.layers.RandomFlip(\"horizontal_and_vertical\"))\n    for filtros in (16, 32, 64):           # cada bloque: busca patrones (Conv2D) y reduce la imagen a la mitad (MaxPooling2D)\n        capas += [keras.layers.Conv2D(filtros, 3, padding=\"same\", activation=\"relu\"), keras.layers.MaxPooling2D()]\n    capas += [keras.layers.GlobalAveragePooling2D(), keras.layers.Dense(32, activation=\"relu\"),\n              keras.layers.Dropout(0.3), keras.layers.Dense(6, activation=\"softmax\")]\n    red = keras.Sequential(capas)\n    red.compile(optimizer=\"adam\", loss=\"sparse_categorical_crossentropy\", metrics=[\"accuracy\"])\n    hist = red.fit(Xr[idx_ent], y[idx_ent], validation_data=(Xr[idx_val], y[idx_val]), epochs=100, batch_size=32, verbose=0,\n                   callbacks=[keras.callbacks.EarlyStopping(patience=10, restore_best_weights=True)])\n    return red, hist\n\ndef informa(etiqueta, aumento):\n    preds, hists, redes = [], [], []\n    for s in SEMILLAS:\n        red, hist = entrenar(aumento, s, ent2, val)\n        p = red.predict(Xr[pru], verbose=0).argmax(1)\n        preds.append(p); hists.append(hist.history); redes.append(red)\n        mejor = int(np.argmax(hist.history[\"val_accuracy\"]))\n        print(f\"{etiqueta} semilla {s}: {len(hist.history['loss']):>3} épocas | ajuste {hist.history['accuracy'][mejor]:.3f} | validación {hist.history['val_accuracy'][mejor]:.3f} | prueba {np.mean(p == y[pru]):.3f}\")\n    return preds, hists, redes\n\npred_aug, hist_aug, redes_aug = informa(\"CNN con aumento\", True)\nredes_aug[0].summary()\naccs = [np.mean(p == y[pru]) for p in pred_aug]\nres[\"CNN con aumento (media de 3 semillas)\"] = (float(np.mean(accs)), float(np.mean([f1_score(y[pru], p, average=\"macro\") for p in pred_aug])))\nprint(f\"\\nCNN con aumento: exactitud de prueba entre semillas de {min(accs):.1%} a {max(accs):.1%} (media {np.mean(accs):.1%})\")\nprint(f\"Bosque aleatorio con HOG, en el mismo reparto: {res['Bosque aleatorio con HOG'][0]:.1%}\")\n\nh = hist_aug[0]\nplt.figure(figsize=(7, 4))\nplt.plot(h[\"accuracy\"], label=\"ajuste\", color=\"#38bdf8\"); plt.plot(h[\"val_accuracy\"], label=\"validación\", color=\"#f87171\")\nplt.xlabel(\"época\"); plt.ylabel(\"exactitud\"); plt.legend(); plt.title(\"Curva de aprendizaje de la CNN (semilla 0)\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "keras.layers.RandomFlip(\"horizontal_and_vertical\")",
+         "Voltea la imagen al azar, solo mientras entrena."
+        ],
+        [
+         "Conv2D(filtros, 3, padding=\"same\", activation=\"relu\")",
+         "Filtros de 3 × 3 que mantienen el tamaño de la imagen."
+        ],
+        [
+         "MaxPooling2D()",
+         "Reduce la imagen a la mitad."
+        ],
+        [
+         "GlobalAveragePooling2D()",
+         "Resume cada mapa en un número."
+        ],
+        [
+         "Dense(6, activation=\"softmax\")",
+         "Seis probabilidades que suman 1."
+        ],
+        [
+         "EarlyStopping(patience=10, restore_best_weights=True)",
+         "Para si no mejora en 10 épocas y restaura los mejores pesos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7. Los pasos 7, 8 y 9 tardan varios minutos porque entrenan 10 redes con 1.239 imágenes (unos 2 o 3 minutos cada una en la CPU de Colab; con una GPU, menos de uno); en total, unos 35 minutos con CPU. Para ir más rápido: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "CNN con aumento semilla 0:  62 épocas | ajuste 0.906 | validación 0.936 | prueba 0.919\nCNN con aumento semilla 1:  55 épocas | ajuste 0.906 | validación 0.941 | prueba 0.927\nCNN con aumento semilla 2:  91 épocas | ajuste 0.939 | validación 0.971 | prueba 0.955\nModel: \"sequential\"\n┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓\n┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃\n┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩\n│ random_flip (RandomFlip)        │ (None, 96, 96, 1)      │             0 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ conv2d (Conv2D)                 │ (None, 96, 96, 16)     │           160 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ max_pooling2d (MaxPooling2D)    │ (None, 48, 48, 16)     │             0 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ conv2d_1 (Conv2D)               │ (None, 48, 48, 32)     │         4,640 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ max_pooling2d_1 (MaxPooling2D)  │ (None, 24, 24, 32)     │             0 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ conv2d_2 (Conv2D)               │ (None, 24, 24, 64)     │        18,496 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ max_pooling2d_2 (MaxPooling2D)  │ (None, 12, 12, 64)     │             0 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ global_average_pooling2d        │ (None, 64)             │             0 │\n│ (GlobalAveragePooling2D)        │                        │               │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense (Dense)                   │ (None, 32)             │         2,080 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dropout (Dropout)               │ (None, 32)             │             0 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_1 (Dense)                 │ (None, 6)              │           198 │\n└─────────────────────────────────┴────────────────────────┴───────────────┘\n Total params: 76,724 (299.71 KB)\n Trainable params: 25,574 (99.90 KB)\n Non-trainable params: 0 (0.00 B)\n Optimizer params: 51,150 (199.81 KB)\n\nCNN con aumento: exactitud de prueba entre semillas de 91.9% a 95.5% (media 93.4%)\nBosque aleatorio con HOG, en el mismo reparto: 90.2%"
+      },
+      {
+       "t": "img",
+       "archivo": "curva-cnn.png",
+       "x": "Salida real de plt.plot(): exactitud de ajuste y de validación de la CNN con aumento (semilla 0) época a época."
+      },
+      {
+       "t": "leer",
+       "ver": "Las líneas por semilla y el resumen",
+       "leer": "Mira cuántas épocas hace cada semilla, la exactitud de prueba y los pesos entrenables.",
+       "dice": "Las tres semillas llegan a 91,9 %, 92,7 % y 95,5 % en la prueba (media 93,4 %), con 55 a 91 épocas. La red tiene 25.574 pesos entrenables. El bosque con HOG da 90,2 % en el mismo reparto.",
+       "ojo": "La diferencia entre semillas (3,6 puntos) es casi tan grande como la ventaja sobre el bosque. En el paso 9 se mide si esa ventaja es real."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Épocas por semilla",
+         "62 / 55 / 91"
+        ],
+        [
+         "Exactitud de prueba por semilla",
+         "91,9 % / 92,7 % / 95,5 %"
+        ],
+        [
+         "Media de las tres semillas",
+         "93,4 %"
+        ],
+        [
+         "Pesos entrenables",
+         "25.574"
+        ],
+        [
+         "Bosque con HOG en el mismo reparto",
+         "90,2 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos pesos entrenables tiene la CNN?",
+      "ok": "25.574",
+      "mal": [
+       "76.724",
+       "1.764",
+       "9.216"
+      ],
+      "exp": "Los demás son del optimizador."
+     },
+     {
+      "q": "¿Por qué se entrena con tres semillas?",
+      "ok": "Porque una red cambia con la semilla",
+      "mal": [
+       "Porque sobran datos",
+       "Porque es obligatorio",
+       "Porque tarda menos"
+      ],
+      "exp": "Así se ve cuánto varía."
+     },
+     {
+      "q": "¿Qué rango de exactitud dan las tres semillas?",
+      "ok": "De 91,9 % a 95,5 %",
+      "mal": [
+       "De 50 % a 60 %",
+       "De 99 % a 100 %",
+       "De 10 % a 20 %"
+      ],
+      "exp": "Media 93,4 %."
+     },
+     {
+      "q": "¿Qué hace la parada temprana?",
+      "ok": "Para el entrenamiento si la validación deja de mejorar",
+      "mal": [
+       "Borra datos",
+       "Acelera la red",
+       "Cambia el brillo"
+      ],
+      "exp": "Y restaura los mejores pesos."
+     },
+     {
+      "q": "¿Por qué el ajuste sale más bajo que la validación?",
+      "ok": "Porque al medir el ajuste están activos el Dropout y el volteo",
+      "mal": [
+       "Porque hay un error",
+       "Porque la validación es más fácil siempre",
+       "Porque faltan datos"
+      ],
+      "exp": "Al validar se apagan."
+     },
+     {
+      "q": "¿Qué hace MaxPooling2D en la red?",
+      "ok": "Reduce la imagen a la mitad",
+      "mal": [
+       "La amplía",
+       "La pone en color",
+       "La borra"
+      ],
+      "exp": "Se queda con el máximo de cada 2 × 2."
+     },
+     {
+      "q": "¿Qué función tiene el Dropout?",
+      "ok": "Apagar neuronas al azar al entrenar para que no memorice",
+      "mal": [
+       "Aumentar la imagen",
+       "Medir el brillo",
+       "Contar clases"
+      ],
+      "exp": "Solo mientras entrena."
+     },
+     {
+      "q": "¿Qué da la última capa softmax?",
+      "ok": "Seis probabilidades que suman 1",
+      "mal": [
+       "Un número",
+       "Una imagen",
+       "El brillo"
+      ],
+      "exp": "Una por clase."
+     },
+     {
+      "q": "¿La red gana al bosque con HOG en todas las semillas?",
+      "ok": "Sí en este reparto, pero por poco en una",
+      "mal": [
+       "No, nunca",
+       "Por mucho siempre",
+       "No se compara"
+      ],
+      "exp": "91,9 % frente a 90,2 % en la peor semilla."
+     },
+     {
+      "q": "¿Qué es una época?",
+      "ok": "Una pasada por todas las imágenes de entrenamiento",
+      "mal": [
+       "Una imagen",
+       "Un filtro",
+       "Un grupo"
+      ],
+      "exp": "Se hacen decenas."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "¿Aporta algo el aumento de datos?",
+   "fuente": "Cuaderno de Colab · NEU-CLS: defectos en superficies de acero laminado (Universidad del Noreste, Shenyang)",
+   "intro": "Repetimos el entrenamiento sin volteos para ver cuánto aportan. Es una comparación limpia: mismas imágenes, mismas semillas y misma red.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar la misma CNN tres veces sin aumento y compararla con la del paso 7."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "La misma función entrenar(), con aumento=False."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Se suele dar por hecho que el aumento ayuda. Aquí se mide."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir si merece la pena mantenerlo."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Cómo se lee el hueco",
+       "x": "El hueco es la exactitud de ajuste menos la de validación en la mejor época. Si es muy positivo, la red memoriza el entrenamiento. Aquí es negativo en los dos casos porque, al medir el ajuste, el Dropout está activo."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La diferencia es pequeña",
+       "x": "Sin aumento la media es 92,8 % y con aumento 93,4 %: 0,6 puntos, mucho menos que lo que cambia una semilla de otra (de 89,9 % a 95,0 % sin aumento). Con tres semillas no se puede decir que el aumento mejore."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "pred_sin, hist_sin, redes_sin = informa(\"CNN sin aumento\", False)\naccs_sin = [np.mean(p == y[pru]) for p in pred_sin]\nres[\"CNN sin aumento (media de 3 semillas)\"] = (float(np.mean(accs_sin)), float(np.mean([f1_score(y[pru], p, average=\"macro\") for p in pred_sin])))\nprint(f\"\\nSin aumento: exactitud de prueba entre semillas de {min(accs_sin):.1%} a {max(accs_sin):.1%} (media {np.mean(accs_sin):.1%})\")\nprint(f\"Con aumento: exactitud de prueba entre semillas de {min(accs):.1%} a {max(accs):.1%} (media {np.mean(accs):.1%})\")\n\ndef hueco(hs):                                             # exactitud de ajuste menos la de validación, en la mejor época\n    return np.mean([h[\"accuracy\"][int(np.argmax(h[\"val_accuracy\"]))] - max(h[\"val_accuracy\"]) for h in hs])\nprint(f\"Hueco entre ajuste y validación (más hueco = más memoriza): sin aumento {hueco(hist_sin):+.3f} | con aumento {hueco(hist_aug):+.3f}\")\n\nplt.figure(figsize=(7, 4))\nfor hs, n, c in ((hist_sin, \"sin aumento\", \"#f87171\"), (hist_aug, \"con aumento\", \"#38bdf8\")):\n    plt.plot(hs[0][\"val_accuracy\"], label=n + \" (validación)\", color=c); plt.plot(hs[0][\"accuracy\"], \"--\", color=c, label=n + \" (ajuste)\")\nplt.xlabel(\"época\"); plt.ylabel(\"exactitud\"); plt.legend(fontsize=8); plt.title(\"Semilla 0: ajuste y validación\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "entrenar(False, s, ent2, val)",
+         "La misma red sin la capa de volteo."
+        ],
+        [
+         "hueco(hist_sin)",
+         "Exactitud de ajuste menos la de validación en la mejor época."
+        ],
+        [
+         "plt.plot(hs[0][\"val_accuracy\"])",
+         "Dibuja las curvas de la semilla 0 con y sin aumento."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8. Los pasos 7, 8 y 9 tardan varios minutos porque entrenan 10 redes con 1.239 imágenes (unos 2 o 3 minutos cada una en la CPU de Colab; con una GPU, menos de uno); en total, unos 35 minutos con CPU. Para ir más rápido: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "CNN sin aumento semilla 0:  41 épocas | ajuste 0.854 | validación 0.931 | prueba 0.899\nCNN sin aumento semilla 1:  89 épocas | ajuste 0.952 | validación 0.956 | prueba 0.950\nCNN sin aumento semilla 2:  58 épocas | ajuste 0.893 | validación 0.946 | prueba 0.936\n\nSin aumento: exactitud de prueba entre semillas de 89.9% a 95.0% (media 92.8%)\nCon aumento: exactitud de prueba entre semillas de 91.9% a 95.5% (media 93.4%)\nHueco entre ajuste y validación (más hueco = más memoriza): sin aumento -0.045 | con aumento -0.032"
+      },
+      {
+       "t": "img",
+       "archivo": "curva-aprendizaje.png",
+       "x": "Salida real de plt.plot(): exactitud de ajuste (línea discontinua) y de validación (continua) de la semilla 0, con y sin aumento."
+      },
+      {
+       "t": "leer",
+       "ver": "Las líneas por semilla y las dos medias",
+       "leer": "Compara las semillas con y sin aumento y las dos medias.",
+       "dice": "Sin aumento la prueba va de 89,9 % a 95,0 % (media 92,8 %) y con aumento de 91,9 % a 95,5 % (media 93,4 %). Los dos rangos se solapan casi del todo.",
+       "ojo": "Con tres semillas, el aumento no demuestra mejorar. Lo que sí hace es acortar el rango por abajo; para afirmar algo más habría que repetir con más semillas."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Sin aumento: prueba por semilla",
+         "89,9 % / 95,0 % / 93,6 %"
+        ],
+        [
+         "Sin aumento: media",
+         "92,8 %"
+        ],
+        [
+         "Con aumento: media",
+         "93,4 %"
+        ],
+        [
+         "Hueco ajuste-validación sin / con aumento",
+         "−0,045 / −0,032"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué es el aumento de datos?",
+      "ok": "Fabricar variantes de las imágenes de entrenamiento",
+      "mal": [
+       "Subir la resolución",
+       "Quitar imágenes",
+       "Cambiar las clases"
+      ],
+      "exp": "Aquí, volteos."
+     },
+     {
+      "q": "¿Cuánto mejora la media el aumento?",
+      "ok": "Unos 0,6 puntos",
+      "mal": [
+       "Unos 20 puntos",
+       "Nada de nada",
+       "Unos 10 puntos"
+      ],
+      "exp": "92,8 % a 93,4 %."
+     },
+     {
+      "q": "¿Es esa mejora grande frente al ruido de la semilla?",
+      "ok": "No: la semilla cambia el resultado mucho más",
+      "mal": [
+       "Sí, enorme",
+       "No hay ruido",
+       "Depende del color"
+      ],
+      "exp": "El rango sin aumento va de 89,9 % a 95,0 %."
+     },
+     {
+      "q": "¿Qué se concluye con tres semillas?",
+      "ok": "Que no se puede afirmar que el aumento mejore",
+      "mal": [
+       "Que siempre mejora",
+       "Que empeora",
+       "Que no sirve para nada"
+      ],
+      "exp": "Habría que repetir con más."
+     },
+     {
+      "q": "¿Qué es el hueco?",
+      "ok": "Exactitud de ajuste menos la de validación en la mejor época",
+      "mal": [
+       "El tamaño de la red",
+       "El número de clases",
+       "El brillo"
+      ],
+      "exp": "Mide lo que memoriza."
+     },
+     {
+      "q": "¿Por qué el hueco sale negativo?",
+      "ok": "Porque al medir el ajuste está activo el Dropout",
+      "mal": [
+       "Porque hay un error",
+       "Porque falta aumento",
+       "Porque la prueba es fácil"
+      ],
+      "exp": "Dificulta cada imagen."
+     },
+     {
+      "q": "¿Qué se mantiene igual al comparar?",
+      "ok": "Las imágenes, las semillas y la red",
+      "mal": [
+       "Nada",
+       "El brillo",
+       "La clase"
+      ],
+      "exp": "Solo cambia el aumento."
+     },
+     {
+      "q": "¿Qué mejor semilla sin aumento da la prueba?",
+      "ok": "95,0 %",
+      "mal": [
+       "99 %",
+       "80 %",
+       "60 %"
+      ],
+      "exp": "La semilla 1."
+     },
+     {
+      "q": "¿Qué haría falta para estar seguro de si el aumento ayuda?",
+      "ok": "Repetir con más semillas y repartos",
+      "mal": [
+       "Quitar la prueba",
+       "Usar más clases",
+       "Reducir las imágenes"
+      ],
+      "exp": "Con tres no hay base."
+     },
+     {
+      "q": "¿Qué volteos usa el aumento?",
+      "ok": "Horizontal y vertical al azar",
+      "mal": [
+       "Giros de 45 grados",
+       "Cambios de brillo",
+       "Recortes"
+      ],
+      "exp": "Solo mientras entrena."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "¿Es real la ventaja? Repartos, errores e iluminación",
+   "fuente": "Cuaderno de Colab · NEU-CLS: defectos en superficies de acero laminado (Universidad del Noreste, Shenyang)",
+   "intro": "La CNN gana al bosque en un reparto. Aquí se comprueba con intervalos y con otros repartos, se mira qué clases confunde y se mide qué pasa si cambia la luz.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir un intervalo de la ventaja, repetir en cinco repartos, dibujar la matriz de confusión y cambiar el brillo de la prueba."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Remuestreo de las imágenes de prueba, cinco repartos de StratifiedGroupKFold, confusion_matrix y np.clip."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una cifra sobre 357 imágenes se mueve; y un modelo puede depender de la luz."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber cuánto fiarse de la ventaja y de qué depende."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Cómo se lee el intervalo",
+       "x": "Cada número es la diferencia de exactitud entre la CNN y el bosque con HOG. Si el intervalo del 95 % queda entero por encima de 0, la ventaja no se explica por la suerte de esas 357 imágenes. Solo cubre ese ruido: no cuenta que otro reparto o otra semilla darían otra cosa."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Dos lecturas que parecen contradictorias",
+       "x": "En un solo reparto la ventaja queda fuera del ruido solo en 1 de 3 semillas; pero en los cinco repartos la CNN gana siempre, con una media de unos 4 puntos. Las dos son ciertas: la diferencia es real pero modesta, y con 357 imágenes cada medida es ruidosa."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La iluminación importa",
+       "x": "Se cambia el brillo de las imágenes de prueba (la red nunca vio ese cambio). Si el modelo reconociera defectos, seguiría acertando. Pero la CNN cae al 61,9 % con solo +0,15 de brillo, mientras el bosque con HOG cae al 84,3 %. No sé por qué el brillo ×1,3 también perjudica al bosque; puede ser que se saturen los píxeles blancos (se recortan en 1), pero no lo he comprobado."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# (a) ¿La CNN gana de verdad al bosque con HOG? Intervalo de la diferencia de exactitud (remuestreo de las 357 imágenes de prueba)\nrng = np.random.default_rng(0)\nacierta_rf = (pred_rf == y[pru]).astype(float)\nprint(\"Diferencia de exactitud en la prueba (CNN menos bosque con HOG), intervalo del 95 %:\")\nfuera = 0\nfor s, p in zip(SEMILLAS, pred_aug):\n    dif = (p == y[pru]).astype(float) - acierta_rf\n    medias = [dif[rng.integers(0, len(dif), len(dif))].mean() for _ in range(2000)]\n    lo, hi = np.percentile(medias, [2.5, 97.5]); fuera += lo > 0\n    print(f\"   CNN semilla {s}: {dif.mean():+.3f} (de {lo:+.3f} a {hi:+.3f})\")\nprint(f\"   -> la ventaja queda fuera del ruido en {fuera} de {len(SEMILLAS)} semillas\")\n\n# (b) ¿Y con otros repartos? Cinco repartos de 80 % / 20 % (la CNN con aumento, semilla 0)\nprint()\nprint(\"Exactitud de prueba con cinco repartos distintos:\")\nprint(f\"{'reparto':>8}{'Bosque con HOG':>16}{'CNN con aumento':>17}\")\ntabla = []\nfor k, (e, t) in enumerate(repartos):\n    rf = RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(H[e], y[e])\n    a_rf = float(np.mean(rf.predict(H[t]) == y[t]))\n    if k == 0:\n        a_cnn = float(np.mean(pred_aug[0] == y[t]))\n    else:\n        e2, v2 = reparto_val(e)\n        red, _ = entrenar(True, 0, e2, v2)\n        a_cnn = float(np.mean(red.predict(Xr[t], verbose=0).argmax(1) == y[t]))\n    tabla.append((a_rf, a_cnn)); print(f\"{k:>8}{a_rf:>16.1%}{a_cnn:>17.1%}\")\nt = np.array(tabla)\nprint(f\"   media{t[:, 0].mean():>16.1%}{t[:, 1].mean():>17.1%} | CNN mejor en {int((t[:, 1] > t[:, 0]).sum())} de 5 repartos\")\n\n# (c) ¿Qué clases confunde? Matriz de confusión de la CNN con aumento, semilla 0\ncm = confusion_matrix(y[pru], pred_aug[0])\nprint()\nprint(\"Matriz de confusión de la CNN (filas = real, columnas = lo que dice la red):\")\nprint(f\"{'':<17}\" + \"\".join(f\"{c[:6]:>8}\" for c in clases))\nfor c, fila in zip(clases, cm): print(f\"{c:<17}\" + \"\".join(f\"{v:>8}\" for v in fila))\nplt.figure(figsize=(5.4, 4.6)); plt.imshow(cm, cmap=\"Blues\"); plt.colorbar()\nplt.xticks(range(6), clases, rotation=45, ha=\"right\", fontsize=8); plt.yticks(range(6), clases, fontsize=8)\nfor i in range(6):\n    for j in range(6): plt.text(j, i, cm[i, j], ha=\"center\", va=\"center\", fontsize=8, color=\"white\" if cm[i, j] > cm.max() / 2 else \"black\")\nplt.xlabel(\"lo que dice la red\"); plt.ylabel(\"real\"); plt.title(\"CNN con aumento, semilla 0\"); plt.tight_layout(); plt.show()\n\n# (d) ¿Depende de la iluminación? Se cambia el brillo de las imágenes de prueba (la red no lo vio al entrenar)\nprint()\nprint(\"Exactitud de prueba si se cambia la iluminación de las imágenes de prueba:\")\nprint(f\"{'cambio':<24}{'Bosque con HOG':>16}{'CNN (semilla 0)':>17}\")\nrob = {}\nfor nombre, g, o in ((\"brillo x0,7\", 0.7, 0.0), (\"sin cambio\", 1.0, 0.0), (\"brillo x1,3\", 1.3, 0.0), (\"+0,15 de brillo\", 1.0, 0.15)):\n    Xt = np.clip(X[pru] * g + o, 0, 1)\n    Ht = np.array([hog(a, orientations=9, pixels_per_cell=(25, 25), cells_per_block=(2, 2)) for a in Xt])\n    Rt = np.array([a_tam(a, 96) for a in Xt])[..., None]\n    rob[nombre] = (float(np.mean(rf_hog.predict(Ht) == y[pru])), float(np.mean(redes_aug[0].predict(Rt, verbose=0).argmax(1) == y[pru])))\n    print(f\"{nombre:<24}{rob[nombre][0]:>16.1%}{rob[nombre][1]:>17.1%}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "dif[rng.integers(0, len(dif), len(dif))].mean()",
+         "Remuestrea las imágenes de prueba con repetición y recalcula la diferencia."
+        ],
+        [
+         "np.percentile(medias, [2.5, 97.5])",
+         "Los extremos del intervalo del 95 %."
+        ],
+        [
+         "for k, (e, t) in enumerate(repartos)",
+         "Repite el bosque y la CNN en los cinco repartos."
+        ],
+        [
+         "confusion_matrix(y[pru], pred_aug[0])",
+         "Cuántas imágenes de cada clase real se clasifican como cada clase."
+        ],
+        [
+         "np.clip(X[pru] * g + o, 0, 1)",
+         "Cambia el brillo y mantiene los valores entre 0 y 1."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9. Los pasos 7, 8 y 9 tardan varios minutos porque entrenan 10 redes con 1.239 imágenes (unos 2 o 3 minutos cada una en la CPU de Colab; con una GPU, menos de uno); en total, unos 35 minutos con CPU. Para ir más rápido: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Diferencia de exactitud en la prueba (CNN menos bosque con HOG), intervalo del 95 %:\n   CNN semilla 0: +0.017 (de -0.020 a +0.056)\n   CNN semilla 1: +0.025 (de -0.008 a +0.062)\n   CNN semilla 2: +0.053 (de +0.017 a +0.087)\n   -> la ventaja queda fuera del ruido en 1 de 3 semillas\n\nExactitud de prueba con cinco repartos distintos:\n reparto  Bosque con HOG  CNN con aumento\n       0           90.2%            91.9%\n       1           89.2%            90.6%\n       2           86.1%            93.9%\n       3           90.3%            95.3%\n       4           88.1%            93.1%\n   media           88.8%            92.9% | CNN mejor en 5 de 5 repartos\n\nMatriz de confusión de la CNN (filas = real, columnas = lo que dice la red):\n                   crazin  inclus  patche  pitted  rolled  scratc\ncrazing                59       0       0       0       0       0\ninclusion               0      52       0       6       0       2\npatches                 0       0      59       1       0       0\npitted_surface          0       4       4      44       1       5\nrolled-in_scale         0       0       0       0      59       0\nscratches               0       3       0       2       1      55\n\nExactitud de prueba si se cambia la iluminación de las imágenes de prueba:\ncambio                    Bosque con HOG  CNN (semilla 0)\nbrillo x0,7                        90.2%            77.6%\nsin cambio                         90.2%            91.9%\nbrillo x1,3                        77.6%            75.4%\n+0,15 de brillo                    84.3%            61.9%"
+      },
+      {
+       "t": "img",
+       "archivo": "matriz-confusion.png",
+       "x": "Salida real de plt.imshow(): matriz de confusión de la CNN con aumento (semilla 0)."
+      },
+      {
+       "t": "img",
+       "archivo": "robustez-brillo.png",
+       "x": "Salida real de plt.bar(): exactitud de prueba del bosque con HOG y de la CNN al cambiar el brillo de las imágenes."
+      },
+      {
+       "t": "leer",
+       "ver": "Los intervalos, los cinco repartos, la matriz y la iluminación",
+       "leer": "Mira el intervalo de cada semilla, la tabla de repartos, la diagonal de la matriz y las cuatro filas de brillo.",
+       "dice": "La ventaja de la CNN va de +1,7 a +5,3 puntos y queda fuera del ruido en 1 de 3 semillas. En los cinco repartos la CNN gana siempre (92,9 % de media frente a 88,8 %). Las superficies picadas son la clase más difícil (44 de 58) y se confunden con inclusiones, parches y rayados. Con +0,15 de brillo, la CNN pasa del 91,9 % al 61,9 % y el bosque del 90,2 % al 84,3 %.",
+       "ojo": "La CNN gana en limpio, pero depende más de la iluminación que el método clásico. En otra fábrica o con otra cámara habría que volver a medir."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ventaja de la CNN sobre el bosque, semillas 0 / 1 / 2",
+         "+1,7 / +2,5 / +5,3 puntos"
+        ],
+        [
+         "Semillas con ventaja fuera del ruido",
+         "1 de 3"
+        ],
+        [
+         "Media de cinco repartos: bosque con HOG / CNN",
+         "88,8 % / 92,9 %"
+        ],
+        [
+         "Repartos en que gana la CNN",
+         "5 de 5"
+        ],
+        [
+         "Recall de las superficies picadas",
+         "44 de 58 (75,9 %)"
+        ],
+        [
+         "Con +0,15 de brillo: bosque / CNN",
+         "84,3 % / 61,9 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuánto vale la ventaja de la CNN sobre el bosque en un reparto?",
+      "ok": "De +1,7 a +5,3 puntos según la semilla",
+      "mal": [
+       "Más de 20 puntos",
+       "Nula",
+       "Negativa siempre"
+      ],
+      "exp": "Y queda fuera del ruido solo en una semilla."
+     },
+     {
+      "q": "¿Cuántas semillas tienen la ventaja fuera del ruido?",
+      "ok": "1 de 3",
+      "mal": [
+       "3 de 3",
+       "0 de 3",
+       "2 de 3"
+      ],
+      "exp": "Solo la semilla 2."
+     },
+     {
+      "q": "¿En cuántos repartos gana la CNN al bosque?",
+      "ok": "En los 5",
+      "mal": [
+       "En ninguno",
+       "En 1",
+       "En 3"
+      ],
+      "exp": "Con una sola semilla por reparto."
+     },
+     {
+      "q": "¿Cuál es la media de los cinco repartos de la CNN?",
+      "ok": "92,9 %",
+      "mal": [
+       "88,8 %",
+       "99 %",
+       "75 %"
+      ],
+      "exp": "Frente a un 88,8 % del bosque."
+     },
+     {
+      "q": "¿Qué clase confunde más la CNN?",
+      "ok": "La superficie picada",
+      "mal": [
+       "Las cascarillas",
+       "Los parches",
+       "Las grietas"
+      ],
+      "exp": "Acierta 44 de 58."
+     },
+     {
+      "q": "¿Qué pasa con la CNN con +0,15 de brillo?",
+      "ok": "Baja al 61,9 %",
+      "mal": [
+       "Sube al 99 %",
+       "No cambia",
+       "Baja al 5 %"
+      ],
+      "exp": "Del 91,9 % original."
+     },
+     {
+      "q": "¿Qué pasa con el bosque con HOG con +0,15 de brillo?",
+      "ok": "Baja al 84,3 %",
+      "mal": [
+       "Sube",
+       "No cambia",
+       "Baja al 20 %"
+      ],
+      "exp": "Menos que la CNN."
+     },
+     {
+      "q": "¿Qué se concluye sobre la luz?",
+      "ok": "Que la CNN depende de ella más que el método clásico",
+      "mal": [
+       "Que no importa",
+       "Que solo importa para el bosque",
+       "Que mejora con luz"
+      ],
+      "exp": "En esta medida."
+     },
+     {
+      "q": "¿Por qué se recorta con np.clip?",
+      "ok": "Para que los valores sigan entre 0 y 1",
+      "mal": [
+       "Para dibujar",
+       "Para aumentar",
+       "Para borrar"
+      ],
+      "exp": "Es el rango de la imagen."
+     },
+     {
+      "q": "¿Qué cubre el intervalo del 95 %?",
+      "ok": "Solo el ruido de las 357 imágenes de prueba",
+      "mal": [
+       "Todos los repartos",
+       "Todas las semillas",
+       "Todas las fábricas"
+      ],
+      "exp": "No dice nada de otro reparto ni de otras cámaras."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Conclusiones: cuándo compensa una red convolucional",
+   "fuente": "Cuaderno de Colab · NEU-CLS: defectos en superficies de acero laminado (Universidad del Noreste, Shenyang)",
+   "intro": "Comparamos todos los modelos con el mismo reparto y escribimos el informe. Lo importante es la tabla completa, no solo el número de la red.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Poner en una tabla los siete modelos y escribir un informe con lo que sí y lo que no puede hacer."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Una tabla con exactitud y F1 macro, un gráfico de barras y un informe con las cifras medidas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una cifra solo se entiende junto a las demás: la nota de la red es buena porque supera un 90,2 % clásico, no solo porque sea alta."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber qué ofrecer, qué no prometer y cómo mejorarlo."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Dónde queda la CNN",
+       "x": "Es el mejor de los modelos medidos (93,4 % de media, de 91,9 % a 95,5 % por semilla, frente al 90,2 % del bosque con HOG), pero tiene dos peros: la ventaja es de unos 3 puntos en un reparto y la red es más sensible a la iluminación."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué no demuestra este proyecto",
+       "x": "No demuestra que funcione en una fábrica real: son imágenes de un laboratorio, con las clases equilibradas y sin superficies sin defecto. Tampoco localiza el defecto: solo da una clase por imagen."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "orden = [\"Decir siempre la clase más común\", \"Logística con píxeles 32x32\", \"Bosque aleatorio con píxeles 32x32\", \"Logística con HOG\",\n         \"Bosque aleatorio con HOG\", \"CNN sin aumento (media de 3 semillas)\", \"CNN con aumento (media de 3 semillas)\"]\nprint(f\"{'Modelo':<42}{'Exactitud':>10}{'F1 macro':>10}\")\nfor n in orden:\n    print(f\"{n:<42}{res[n][0]:>10.1%}{res[n][1]:>10.3f}\")\nprint(f\"\\nLa CNN con aumento, una semilla cada vez: de {min(accs):.1%} a {max(accs):.1%}\")\nprint(f\"Prueba: {len(pru)} imágenes; cada imagen mal clasificada resta {1/len(pru):.2%}\")\n\nplt.figure(figsize=(8, 4))\nnombres = [n.replace(\" (media de 3 semillas)\", \"\") for n in orden]\nplt.barh(nombres, [res[n][0] * 100 for n in orden], color=[\"#9ca3af\"] * 3 + [\"#a78bfa\", \"#a78bfa\", \"#38bdf8\", \"#16a34a\"]); plt.gca().invert_yaxis()\nplt.xlim(0, 100); plt.xlabel(\"exactitud en la prueba (%): más es mejor\"); plt.title(\"Defectos en acero: 6 clases, 357 imágenes de prueba\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "print(f\"{n:<42}{res[n][0]:>10.1%}{res[n][1]:>10.3f}\")",
+         "Una fila por modelo con exactitud y F1 macro."
+        ],
+        [
+         "plt.barh(nombres, [res[n][0] * 100 ...])",
+         "Barras horizontales de la exactitud de cada modelo."
+        ],
+        [
+         "print(f\"... {100 * (cnn - rfh):+.1f} puntos\")",
+         "La ventaja de la red sobre el bosque, calculada, no escrita a mano."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10. Los pasos 7, 8 y 9 tardan varios minutos porque entrenan 10 redes con 1.239 imágenes (unos 2 o 3 minutos cada una en la CPU de Colab; con una GPU, menos de uno); en total, unos 35 minutos con CPU. Para ir más rápido: Entorno de ejecución > Cambiar tipo de entorno de ejecución > GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo                                     Exactitud  F1 macro\nDecir siempre la clase más común               16.2%     0.047\nLogística con píxeles 32x32                    40.3%     0.395\nBosque aleatorio con píxeles 32x32             73.1%     0.731\nLogística con HOG                              80.4%     0.800\nBosque aleatorio con HOG                       90.2%     0.901\nCNN sin aumento (media de 3 semillas)          92.8%     0.927\nCNN con aumento (media de 3 semillas)          93.4%     0.932\n\nLa CNN con aumento, una semilla cada vez: de 91.9% a 95.5%\nPrueba: 357 imágenes; cada imagen mal clasificada resta 0.28%"
+      },
+      {
+       "t": "img",
+       "archivo": "comparacion.png",
+       "x": "Salida real de plt.barh(): exactitud en la prueba de los siete modelos."
+      },
+      {
+       "t": "salida",
+       "x": "==========================================================================\nINFORME: clasificar el defecto de una superficie de acero (NEU-CLS)\n==========================================================================\n1. QUÉ PUEDE HACER\n   - Acertar el tipo de defecto en el 93% de 357 imágenes nuevas de la misma colección (al azar: 17%).\n   - Un bosque aleatorio con HOG acierta el 90%: la red aporta +3.2 puntos en este reparto.\n2. QUÉ NO PUEDE HACER\n   - Decir dónde está el defecto ni cuántos hay: solo da una clase por imagen.\n   - Reconocer defectos que no estén entre las seis clases, ni una superficie sin defecto.\n   - Funcionar con garantías en otra fábrica, otra cámara u otra iluminación sin volver a medir.\n   - Aguantar un cambio de iluminación: con +0,15 de brillo la CNN pasa del 92% al 62% y el bosque con HOG del 90% al 84%.\n3. LÍMITES\n   - 1.800 imágenes de 200x200 en gris, de un único laboratorio, con las seis clases equilibradas.\n   - El brillo y el contraste de la imagen, sin ver ningún defecto, ya permiten acertar el 68%: parte de lo que aprende un modelo puede ser la luz y no el defecto.\n   - Una prueba de 357 imágenes: el resultado se mueve entre repartos (mira la tabla del paso 9).\n   - Tres semillas por red; la red cambia con la semilla y con la versión de Keras.\n4. EJERCICIOS PARA MEJORARLO (elige uno y compara la exactitud de prueba)\n   a) Probar una red más ancha (32, 64 y 128 filtros) y ver si compensa el tiempo. (no medido)\n   b) Añadir giros de 90 grados y pequeños cambios de brillo al aumento de datos. (no medido)\n   c) Reentrenar con imágenes de 64x64 en lugar de 96x96 y ver cuánto se pierde. (no medido)\n   d) Dibujar qué zonas de la imagen miran las clases que más confunde. (no medido)"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla, el gráfico y el informe",
+       "leer": "Ordena los modelos por exactitud y lee en el informe los límites.",
+       "dice": "De peor a mejor: 16,2 %; 40,3 %; 73,1 %; 80,4 %; 90,2 %; CNN sin aumento 92,8 %; CNN con aumento 93,4 %. El informe añade que la CNN cae al 62 % con +0,15 de brillo y que el brillo y el contraste solos acertan el 68 %.",
+       "ojo": "Una red convolucional pequeña mejora unos 3 puntos a un método clásico, a cambio de más tiempo de entrenamiento y más sensibilidad a la luz."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Bosque con HOG",
+         "90,2 % (F1 0,901)"
+        ],
+        [
+         "CNN sin aumento (media)",
+         "92,8 % (F1 0,927)"
+        ],
+        [
+         "CNN con aumento (media)",
+         "93,4 % (F1 0,932)"
+        ],
+        [
+         "Ventaja de la CNN sobre el bosque en este reparto",
+         "+3,2 puntos"
+        ],
+        [
+         "Brillo y contraste solos",
+         "68 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo da la mayor exactitud?",
+      "ok": "La CNN con aumento",
+      "mal": [
+       "La logística con píxeles",
+       "Decir siempre lo mismo",
+       "El bosque con píxeles"
+      ],
+      "exp": "93,4 % de media."
+     },
+     {
+      "q": "¿Cuánto mejora la CNN al bosque con HOG en este reparto?",
+      "ok": "Unos 3 puntos",
+      "mal": [
+       "Unos 30 puntos",
+       "Nada",
+       "Unos 15 puntos"
+      ],
+      "exp": "De 90,2 % a 93,4 %."
+     },
+     {
+      "q": "¿Es esa mejora siempre segura?",
+      "ok": "No: depende del reparto y de la semilla",
+      "mal": [
+       "Sí, siempre",
+       "Solo en la prueba",
+       "Solo con GPU"
+      ],
+      "exp": "Paso 9."
+     },
+     {
+      "q": "¿Qué debilidad tiene la CNN frente al bosque?",
+      "ok": "Depende más de la iluminación",
+      "mal": [
+       "Es más lenta de usar",
+       "No usa imágenes",
+       "Necesita más clases"
+      ],
+      "exp": "Cae al 62 % con +0,15 de brillo."
+     },
+     {
+      "q": "¿Puede localizar dónde está el defecto?",
+      "ok": "No: solo da una clase por imagen",
+      "mal": [
+       "Sí, con cajas",
+       "Sí, con colores",
+       "A veces"
+      ],
+      "exp": "Haría falta detección de objetos."
+     },
+     {
+      "q": "¿Qué pasa con una superficie sin defecto?",
+      "ok": "El modelo no está preparado: siempre elegirá una de las seis clases",
+      "mal": [
+       "Dice «sin defecto»",
+       "Da error",
+       "La borra"
+      ],
+      "exp": "Ninguna clase es «sin defecto»."
+     },
+     {
+      "q": "¿Por qué se compara con el bosque con HOG?",
+      "ok": "Porque es el método clásico que la red tiene que batir",
+      "mal": [
+       "Porque es el peor",
+       "Porque es obligatorio",
+       "Porque no se entrena"
+      ],
+      "exp": "Una red solo se justifica si mejora."
+     },
+     {
+      "q": "¿Cuántas imágenes de prueba hay?",
+      "ok": "357",
+      "mal": [
+       "1.800",
+       "30",
+       "204"
+      ],
+      "exp": "Cada fallo resta un 0,28 %."
+     },
+     {
+      "q": "¿Qué haría falta para usar esto en una fábrica?",
+      "ok": "Imágenes de esa fábrica, con su luz, y medir de nuevo",
+      "mal": [
+       "Nada",
+       "Más épocas",
+       "Quitar el aumento"
+      ],
+      "exp": "Y una clase «sin defecto»."
+     },
+     {
+      "q": "¿Qué ejercicio propone el informe sobre la iluminación?",
+      "ok": "Añadir cambios de brillo al aumento de datos",
+      "mal": [
+       "Quitar la prueba",
+       "Usar solo parches",
+       "Cambiar la licencia"
+      ],
+      "exp": "Es el ejercicio b (no medido)."
+     }
+    ]
+   }
+  }
  }
 }

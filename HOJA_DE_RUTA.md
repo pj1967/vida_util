@@ -190,3 +190,7 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - 17-12-2026: lstm-vida-util terminado (la memoria de la LSTM no se distingue de una red sin memoria; lo que ayuda es la ventana de 30 ciclos). Pendiente: Colab pasos 6-10. Siguiente: autoencoder-hidraulico.
 - 18-12-2026: autoencoder-hidraulico construido (el autoencoder no supera a Mahalanobis ni al PCA; umbral p95 da 21,5 % de falsas alarmas). Pendiente: Colab pasos 2-10. Siguiente: series de Jena (datos de Kaggle que descarga Pedro).
 - 19-12-2026: temperatura-series-jena construido (GRU mejora un 5 % a la regresión lineal; MLP no la mejora). Pendiente: Colab pasos 2-10. Siguiente: CNN de espectrogramas de rodamientos, CNN de acero (NEU-CLS, descarga por Pedro), CNN de plantas o incendios.
+
+### cnn-defectos-acero (19-12-2026)
+- Construido con NEU-CLS; la CNN (25.574 pesos) mejora unos 3-4 puntos al bosque con HOG pero cae mucho más con cambios de brillo. Pendiente: ejecutar en Colab y comparar. Siguiente: cnn-espectrogramas-rodamientos (CWRU, convertir .mat a .npz en Colab) y cnn-plantas-incendios (elegir dataset con licencia clara).
+- build.py: el enlace de descarga muestra la extensión (ZIP) y el LEEME omite la línea DOI si no hay.

@@ -271,9 +271,21 @@
  },
  "cnn-defectos-acero": {
   "fuente": "NEU Surface Defect Database (por verificar)",
-  "licencia": "",
-  "comprobada": false,
-  "fecha": ""
+  "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0), según la ficha de figshare, donde la copia la publica Weilin Cao y no los autores originales. La página de los autores no indica una licencia formal y solo pide citar su trabajo.",
+  "comprobada": true,
+  "fecha": "2026-12-19",
+  "nombre": "NEU-CLS (defectos superficiales de bandas de acero laminado en caliente)",
+  "autores": "Kechen Song y Yunhui Yan (Universidad del Noreste, Shenyang); copia en figshare de Weilin Cao",
+  "anio": 2013,
+  "fuente_origen": "figshare (copia de la NEU surface defect database, Universidad del Noreste)",
+  "url": "https://figshare.com/articles/dataset/NEU-CLS/28903550",
+  "referencia": "Song, K. y Yan, Y. (2013). A noise robust method based on completed local binary patterns for hot-rolled steel strip surface defects. Applied Surface Science, 285, 858-864. Copia: Cao, W. (2025). NEU-CLS [Dataset]. figshare. https://figshare.com/articles/dataset/NEU-CLS/28903550",
+  "doi": "",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "1.800 imágenes en gris de 200 × 200 píxeles de seis defectos superficiales de banda de acero laminado en caliente (agrietamiento, inclusión, parche, superficie picada, cascarilla laminada y rayado), 300 por clase.",
+  "modificaciones_origen": "La copia descargada trae, además de las imágenes, un archivo de etiquetas con cajas por imagen y un reparto en train (1.770 imágenes) y valid (30).",
+  "modificaciones": "El archivo neu-cls.zip se redistribuye tal como se descargó de figshare, sin cambios. En el proyecto se juntan train y valid, se pasan a gris con valores de 0 a 1 y se reducen a 32 × 32 y 96 × 96 píxeles; las imágenes originales no se modifican.",
+  "uso": "Prácticas de visión artificial: clasificar el defecto de una superficie de acero con una red convolucional y compararla con modelos clásicos."
  },
  "cnn-plantas-incendios": {
   "fuente": "Por elegir (PlantVillage u otro; por verificar)",

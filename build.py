@@ -2856,7 +2856,7 @@ class Sitio:
         clara = bool(e.get("licencia_url"))
         t = ["INFORMACIÓN DEL DATASET", f"Nombre: {e['nombre']}", f"Autor: {e['autores']}", f"Año: {e['anio']}", "",
              "FUENTE ORIGINAL", e["fuente_origen"], e["url"], "",
-             "REFERENCIA BIBLIOGRÁFICA", e["referencia"], f"DOI: {e['doi']}", "",
+             "REFERENCIA BIBLIOGRÁFICA", e["referencia"], *([f"DOI: {e['doi']}"] if e["doi"] else []), "",
              "LICENCIA", e["licencia"]]
         if clara:
             t.append(e["licencia_url"])
@@ -3350,7 +3350,8 @@ class Sitio:
                 if f.is_file():
                     (self.salida / "datos").mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(f, self.salida / "datos" / nom)
-                    dataset += f' · <a href="../datos/{esc(nom)}" download>⬇ descargar los datos (CSV)</a>'
+                    tipo_f = "CSV" if nom.lower().endswith(".csv") else nom.rsplit(".", 1)[-1].upper()
+                    dataset += f' · <a href="../datos/{esc(nom)}" download>⬇ descargar los datos ({tipo_f})</a>'
                     leeme = self.escribir_leeme(p["id"], nom)
                     if leeme:
                         dataset += f' · <a href="../datos/{esc(leeme)}" download>ℹ procedencia y licencia (TXT)</a>'

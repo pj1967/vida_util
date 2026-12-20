@@ -6143,44 +6143,227 @@
   },
   {
    "id": "cnn-defectos-acero",
-   "titulo": "Defectos en superficies de acero",
-   "estado": "idea",
+   "titulo": "Defectos en superficies de acero con una red convolucional",
+   "estado": "proximo",
    "nivel": "avanzado",
    "area": "visión artificial",
    "tipo": "Clasificación de imágenes",
-   "tecnica": "CNN con transferencia de aprendizaje",
-   "descripcion": "Clasificar defectos de superficies de acero a partir de imágenes.",
+   "tecnica": "Red convolucional (CNN) con Keras",
+   "descripcion": "Clasificar seis tipos de defecto de bandas de acero laminado en caliente a partir de 1.800 imágenes en gris. Entrenar una CNN pequeña, compararla con un bosque aleatorio sobre características HOG, medir con otros repartos y con cambios de iluminación si la ventaja es real, y ver qué clases confunde.",
    "dataset": {
-    "nombre": "NEU Surface Defect Database (por verificar)",
-    "url": "",
-    "verificado": false
+    "nombre": "NEU-CLS: defectos superficiales de bandas de acero (Universidad del Noreste, Shenyang; copia en figshare)",
+    "url": "https://figshare.com/articles/dataset/NEU-CLS/28903550",
+    "verificado": true
    },
-   "objetivo": "Usar una red ya entrenada y adaptarla a un problema industrial.",
-   "datos": "Imágenes de superficies de acero con varios tipos de defecto.",
+   "objetivo": "Entender cómo una red convolucional clasifica imágenes y medir con honestidad cuánto aporta frente a un método clásico, y de qué depende: del reparto, de la semilla y de la iluminación.",
+   "datos": "1.800 imágenes en gris de 200 × 200 píxeles, 300 por clase: agrietamiento, inclusión, parche, superficie picada, cascarilla laminada y rayado. El zip trae un reparto train (1.770) y valid (30) que se junta para hacer uno propio: 1.239 para entrenar, 204 para validar y 357 para la prueba, sin separar las 11 imágenes casi idénticas. Se usan versiones de 32 × 32 píxeles, 1.764 características HOG y 96 × 96 para la red.",
    "herramientas": [
     "Python",
-    "PyTorch o TensorFlow"
+    "scikit-learn",
+    "scikit-image",
+    "Keras"
    ],
-   "metrica": "Exactitud y matriz de confusión.",
-   "esquema": [
-    "Obtener y revisar las imágenes.",
-    "Cargar una red preentrenada.",
-    "Reentrenar la última capa.",
-    "Evaluar.",
-    "Anotar límites."
-   ],
-   "resultados": "Pendiente.",
-   "limitaciones": "Imágenes de laboratorio, con iluminación controlada.",
-   "codigo": "",
-   "entrega": {},
+   "metrica": "Exactitud y F1 macro en 357 imágenes de prueba, con intervalo del 95 % de la diferencia entre modelos, cinco repartos y la caída al cambiar el brillo.",
+   "esquema": null,
+   "resultados": "Medido en mi entorno, con 357 imágenes de prueba y tres semillas por red: decir siempre la clase más común acierta el 16,2 %, una regresión logística con píxeles el 40,3 %, un bosque con píxeles el 73,1 %, una logística con HOG el 80,4 % y un bosque con HOG el 90,2 %. La CNN da entre 91,9 % y 95,5 % con aumento de datos (media 93,4 %) y entre 89,9 % y 95,0 % sin él (media 92,8 %). La ventaja sobre el bosque va de 1,7 a 5,3 puntos y queda fuera del ruido en 1 de 3 semillas; con cinco repartos la CNN gana en los cinco (92,9 % frente a 88,8 % de media). Pero con +0,15 de brillo en la prueba la CNN cae al 61,9 % y el bosque con HOG al 84,3 %, y solo con el brillo y el contraste un bosque acierta el 68,3 %.",
+   "limitaciones": "1.800 imágenes de un único laboratorio, 200 × 200 en gris, con las clases equilibradas y sin ninguna clase «sin defecto». Una prueba de 357 imágenes, tres semillas por red y una sola semilla en los otros cuatro repartos. No localiza el defecto. La red depende de la iluminación y no se ha medido en otra fábrica. El aumento de datos no demuestra mejorar con tres semillas. Hay 123 imágenes con cajas de otra clase en las etiquetas del zip, cuya causa no se ha comprobado. Las cifras de las redes cambian con la semilla y el entorno y aún no se han comparado con Colab.",
+   "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+   "entrega": {
+    "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb"
+   },
    "noticias_palabras": [
     "defect detection",
     "visión artificial",
     "computer vision"
    ],
    "bloque": "redes",
-   "tiempo": "3 h",
-   "dificultad": 2
+   "tiempo": "4 h",
+   "dificultad": 4,
+   "csv": "neu-cls.zip",
+   "metodo": "CNN de tres bloques (16, 32 y 64 filtros; 25.574 pesos) con volteo como aumento de datos, entrada de 96 × 96 en gris, pérdida de entropía cruzada y parada temprana con la validación, con tres semillas; comparada con la regresión logística y un bosque aleatorio sobre píxeles y sobre HOG, con intervalo por remuestreo, cinco repartos y cambios de brillo en la prueba.",
+   "registros": "1.800 imágenes reales · Universidad del Noreste",
+   "flujo": {
+    "entrada": [
+     "🖼️",
+     "Imagen 96 × 96",
+     "una superficie de acero en gris"
+    ],
+    "modelo": [
+     "🧱",
+     "CNN de tres bloques",
+     "filtros que buscan bordes y texturas"
+    ],
+    "salida": [
+     "🏷️",
+     "Una de seis clases",
+     "con su probabilidad"
+    ]
+   },
+   "graficos_texto": [
+    [
+     "1 · Muestras",
+     "Dos imágenes de cada clase para ver cómo es cada defecto."
+    ],
+    [
+     "2 · Curva de aprendizaje",
+     "Exactitud de ajuste y de validación de la CNN con y sin aumento de datos."
+    ],
+    [
+     "3 · Matriz de confusión",
+     "Qué clases confunde la red: las superficies picadas son las más difíciles."
+    ],
+    [
+     "4 · Robustez al brillo",
+     "Exactitud del bosque con HOG y de la CNN al cambiar la iluminación de las imágenes de prueba."
+    ],
+    [
+     "5 · Comparación",
+     "Exactitud de los siete modelos en la prueba."
+    ]
+   ],
+   "conclusion": "Una CNN pequeña de 25.574 pesos clasifica el 93 % de las imágenes de prueba, unos 3 puntos más que un bosque aleatorio con HOG, y gana en los cinco repartos probados; pero la ventaja es modesta, depende de la semilla y la red es mucho más sensible a la iluminación que el método clásico. La lección es doble: comparar siempre una red con un método clásico, y medir qué pasa cuando cambian las condiciones antes de fiarse del número.",
+   "pasos": [
+    {
+     "titulo": "Ver imágenes con una red convolucional",
+     "que": "Entender qué es una imagen para un ordenador y qué hace una CNN.",
+     "como": "Explicación sin código: filtros, capas, aumento de datos y qué comparar.",
+     "porque": "Para saber qué mide cada número y con qué hay que compararlo.",
+     "para": "Leer el resto del proyecto con criterio."
+    },
+    {
+     "titulo": "Cargar las imágenes y auditarlas",
+     "que": "Abrir las 1.800 imágenes y buscar sus defectos.",
+     "como": "zipfile, Pillow, un resumen md5 y una comparación de miniaturas.",
+     "porque": "Las imágenes repetidas entre entrenamiento y prueba inflan la nota.",
+     "para": "Saber qué vigilar en el reparto."
+    },
+    {
+     "titulo": "Agrupar, repartir y preparar las imágenes",
+     "que": "Agrupar las casi idénticas, repartir y preparar tres versiones de cada imagen.",
+     "como": "StratifiedGroupKFold, un assert de que ningún grupo está en dos conjuntos y HOG.",
+     "porque": "Una prueba solo es honesta si el modelo no ha visto nada parecido.",
+     "para": "Tener 1.239 imágenes para entrenar, 204 para validar y 357 para probar."
+    },
+    {
+     "titulo": "Explorar: las imágenes y la trampa de la luz",
+     "que": "Ver ejemplos y medir si el brillo y el contraste bastan para acertar.",
+     "como": "imshow y un bosque con solo dos columnas.",
+     "porque": "Un modelo puede acertar por la luz y no por el defecto.",
+     "para": "Tener una referencia de atajos."
+    },
+    {
+     "titulo": "El listón: modelos sin ver la forma",
+     "que": "Medir decir siempre la misma clase, una logística y un bosque con píxeles.",
+     "como": "Tres modelos sencillos con exactitud y F1 macro.",
+     "porque": "Una red solo se justifica si mejora a algo barato.",
+     "para": "Fijar el suelo."
+    },
+    {
+     "titulo": "Modelos clásicos con características HOG",
+     "que": "Entrenar una logística y un bosque con HOG.",
+     "como": "Los mismos modelos con 1.764 características de bordes.",
+     "porque": "HOG da forma a la información sin una red.",
+     "para": "Fijar el listón real que la CNN debe superar."
+    },
+    {
+     "titulo": "Una red convolucional pequeña",
+     "que": "Entrenar una CNN con aumento de datos y tres semillas.",
+     "como": "keras.Sequential con tres bloques Conv2D y parada temprana.",
+     "porque": "Una red cambia con la semilla.",
+     "para": "Saber si supera al bosque con HOG."
+    },
+    {
+     "titulo": "¿Aporta algo el aumento de datos?",
+     "que": "Repetir el entrenamiento sin volteos.",
+     "como": "La misma función con aumento=False y tres semillas.",
+     "porque": "Se suele dar por hecho que el aumento ayuda.",
+     "para": "Decidir con datos si mantenerlo."
+    },
+    {
+     "titulo": "¿Es real la ventaja? Repartos, errores e iluminación",
+     "que": "Medir un intervalo, cinco repartos, la matriz de confusión y el efecto del brillo.",
+     "como": "Remuestreo, StratifiedGroupKFold, confusion_matrix y np.clip.",
+     "porque": "Una cifra sobre 357 imágenes se mueve y un modelo puede depender de la luz.",
+     "para": "Saber cuánto fiarse de la ventaja."
+    },
+    {
+     "titulo": "Conclusiones: cuándo compensa una red convolucional",
+     "que": "Comparar los siete modelos y escribir el informe.",
+     "como": "Tabla, gráfico de barras e informe con las cifras medidas.",
+     "porque": "Una cifra solo se entiende junto a las demás.",
+     "para": "Saber qué ofrecer y qué no prometer."
+    }
+   ],
+   "validacion": {
+    "revisado": "2026-12-19",
+    "puntos": [
+     {
+      "k": "problema",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "datos",
+      "e": "parcial",
+      "n": "La licencia CC BY 4.0 la indica la copia de figshare, que publica Weilin Cao y no los autores originales; la página de Kechen Song y Yunhui Yan no indica licencia formal y solo pide citar su trabajo."
+     },
+     {
+      "k": "preparacion",
+      "e": "cumple",
+      "n": "Se juntan train y valid, se agrupan las casi idénticas y se escala a 0-1; las etiquetas con cajas se ignoran."
+     },
+     {
+      "k": "metodo",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "referencia",
+      "e": "cumple",
+      "n": "Mayoría, logística y bosque con píxeles y con HOG, con el mismo reparto."
+     },
+     {
+      "k": "separacion",
+      "e": "cumple",
+      "n": "Reparto estratificado por grupos de casi idénticas; la validación se aparta del entrenamiento y la prueba no se toca."
+     },
+     {
+      "k": "fugas",
+      "e": "cumple",
+      "n": "Un assert comprueba que ningún grupo está en dos conjuntos; ningún ajuste usa la prueba."
+     },
+     {
+      "k": "metricas",
+      "e": "cumple",
+      "n": "Exactitud, F1 macro, matriz de confusión e intervalo del 95 %; la prueba solo informa."
+     },
+     {
+      "k": "comparacion",
+      "e": "cumple",
+      "n": "Siete modelos con el mismo reparto, y cinco repartos para la CNN y el bosque con HOG."
+     },
+     {
+      "k": "interpretacion",
+      "e": "parcial",
+      "n": "No se investiga por qué el brillo separa tanto las clases, por qué ×1,3 perjudica al bosque ni por qué hay 123 imágenes con cajas de otra clase."
+     },
+     {
+      "k": "limitaciones",
+      "e": "cumple",
+      "n": ""
+     },
+     {
+      "k": "reproducibilidad",
+      "e": "parcial",
+      "n": "Se fijan semillas y se miden tres por red, en un entorno con keras 3.16 y scikit-learn 1.6.1; las cifras de las redes cambian con la semilla y el entorno. Aún no se ha comparado con Colab."
+     },
+     {
+      "k": "aplicacion",
+      "e": "parcial",
+      "n": "Un solo laboratorio y una sola cámara; no se ha probado en una línea real ni con superficies sin defecto."
+     }
+    ]
+   }
   },
   {
    "id": "cnn-plantas-incendios",
