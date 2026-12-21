@@ -95779,5 +95779,2599 @@
     ]
    }
   }
+ },
+ "cnn-espectrogramas-rodamientos": {
+  "1": {
+   "titulo": "Del sonido de un rodamiento a su espectrograma",
+   "fuente": "Teoría previa · sin código en este paso",
+   "intro": "Antes de programar, entiende qué es un espectrograma, qué hace una CNN con él y, sobre todo, cómo repartir los datos sin hacerte trampas: con vibraciones, el reparto al azar da notas que no significan nada.",
+   "bloques": [
+    {
+     "t": "sec",
+     "x": "1. El problema"
+    },
+    {
+     "t": "p",
+     "x": "Un rodamiento gira dentro de un motor. Si una pista o una bola se dañan, cada golpe del defecto hace vibrar la máquina de una forma característica. Case Western Reserve University (CWRU, Cleveland) midió esa vibración con acelerómetros en un banco de pruebas con rodamientos sanos y con fallos introducidos a propósito en la pista interior, en la bola y en la pista exterior. Queremos un programa que, con 0,17 segundos de señal, diga en qué estado está el rodamiento."
+    },
+    {
+     "t": "cards",
+     "items": [
+      {
+       "t": "📈 Señal",
+       "x": "Una lista de números: la aceleración medida 12.000 veces por segundo. 2.048 números son una ventana de 0,17 s."
+      },
+      {
+       "t": "🌈 Espectrograma",
+       "x": "Un dibujo de qué frecuencias hay en cada instante: el eje horizontal es el tiempo, el vertical la frecuencia y el color, la energía. Es una imagen, así que puede entrar en una CNN."
+      },
+      {
+       "t": "🧱 CNN",
+       "x": "Red convolucional: filtros pequeños que buscan patrones en una imagen, aquí manchas de energía a ciertas frecuencias."
+      },
+      {
+       "t": "🏷️ Clases",
+       "x": "Cuatro estados: normal, fallo en la pista interior, en la bola o en la pista exterior."
+      }
+     ]
+    },
+    {
+     "t": "sec",
+     "x": "2. Por qué un espectrograma"
+    },
+    {
+     "t": "p",
+     "x": "La señal en bruto sube y baja sin que a simple vista se vea nada. Cuando un defecto golpea, aparece energía repetida a frecuencias concretas. El espectrograma la hace visible: un rodamiento sano da bandas horizontales casi uniformes, y uno dañado da manchas más intensas que aparecen a intervalos. Una CNN aprende sola qué manchas distinguen cada fallo."
+    },
+    {
+     "t": "sec",
+     "x": "3. La trampa: partir las ventanas al azar"
+    },
+    {
+     "t": "p",
+     "x": "De cada archivo salen entre 59 y 119 ventanas, y las ventanas de un mismo archivo se parecen muchísimo entre sí porque salen de la misma grabación. Si repartes las ventanas al azar, casi toda ventana de prueba tiene una gemela en el entrenamiento y cualquier modelo saca un 99 %. Esa nota no dice nada de una máquina nueva. Aquí se reparte por carga del motor: la prueba es una carga entera (0, 1, 2 o 3 hp) que el modelo no ha visto, con archivos que no aparecen en el entrenamiento."
+    },
+    {
+     "t": "etq",
+     "k": "atencion",
+     "titulo": "Pocos archivos y un solo rodamiento",
+     "x": "Son 40 archivos de un banco de pruebas, de un solo rodamiento y de un solo laboratorio. Y solo hay 4 archivos «normal», uno por carga. Los números de este proyecto describen este conjunto de datos, no cualquier máquina."
+    },
+    {
+     "t": "sec",
+     "x": "4. Con qué hay que compararse"
+    },
+    {
+     "t": "p",
+     "x": "Una CNN con espectrogramas no es la única opción. Hay métodos más baratos: un bosque aleatorio con 12 medidas sencillas de cada ventana (nivel de vibración, picos, curtosis, energía por bandas) o con el espectrograma aplanado en una fila. La pregunta honesta no es si la CNN funciona, sino cuánto mejora a esos métodos, en qué casos y a qué precio."
+    },
+    {
+     "t": "etq",
+     "k": "regla",
+     "titulo": "Para qué sirve cada conjunto",
+     "x": "El entrenamiento ajusta los pesos. La validación (otra carga distinta) decide cuándo parar. La prueba (la carga que queda fuera) solo informa."
+    },
+    {
+     "t": "etq",
+     "k": "sencilla",
+     "titulo": "Explicación sencilla",
+     "x": "Es como enseñar a un mecánico a oír fallos con grabaciones hechas con el motor a 1, 2 y 3 hp, y examinarlo con grabaciones a 0 hp. Si el examen usara trozos de las mismas grabaciones de estudio, sacaría un 10 sin saber nada."
+    }
+   ],
+   "evidencias": "Aquí puedes enseñar lo que hagas en este paso: tus notas, un esquema de cómo se reparten los archivos por carga…",
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué muestra un espectrograma?",
+      "ok": "Qué frecuencias hay en cada instante y con cuánta energía",
+      "mal": [
+       "Solo la temperatura",
+       "El tamaño del defecto",
+       "El número de vueltas"
+      ],
+      "exp": "Tiempo en horizontal, frecuencia en vertical, energía en color."
+     },
+     {
+      "q": "¿Cuántas muestras tiene una ventana aquí?",
+      "ok": "2.048, unos 0,17 segundos",
+      "mal": [
+       "20",
+       "2 millones",
+       "12.000 por ventana"
+      ],
+      "exp": "A 12.000 muestras por segundo."
+     },
+     {
+      "q": "¿Cuántas clases hay?",
+      "ok": "Cuatro: normal y tres tipos de fallo",
+      "mal": [
+       "Dos",
+       "Seis",
+       "Cuarenta"
+      ],
+      "exp": "Normal, pista interior, bola y pista exterior."
+     },
+     {
+      "q": "¿Por qué no se reparten las ventanas al azar?",
+      "ok": "Porque las ventanas de un archivo se parecen y la prueba sería demasiado fácil",
+      "mal": [
+       "Porque son pocas",
+       "Porque no se pueden barajar",
+       "Porque pesan mucho"
+      ],
+      "exp": "Una gemela en el entrenamiento da un acierto falso."
+     },
+     {
+      "q": "¿Qué es la prueba en este proyecto?",
+      "ok": "Una carga del motor entera que el modelo no ha visto",
+      "mal": [
+       "Un 20 % al azar",
+       "El primer archivo",
+       "La clase más común"
+      ],
+      "exp": "0, 1, 2 o 3 hp, una cada vez."
+     },
+     {
+      "q": "¿Para qué sirve la validación?",
+      "ok": "Para decidir cuándo parar el entrenamiento",
+      "mal": [
+       "Para informar de la nota final",
+       "Para borrar datos",
+       "Para dibujar"
+      ],
+      "exp": "Aquí es otra carga distinta de la de prueba."
+     },
+     {
+      "q": "¿Qué es el bosque aleatorio con 12 medidas?",
+      "ok": "Un método clásico con medidas sencillas de cada ventana",
+      "mal": [
+       "Una red convolucional",
+       "Un tipo de rodamiento",
+       "Un filtro"
+      ],
+      "exp": "Es una de las referencias."
+     },
+     {
+      "q": "¿Cuántos archivos «normal» hay?",
+      "ok": "Cuatro, uno por carga",
+      "mal": [
+       "Cuarenta",
+       "Diez",
+       "Ninguno"
+      ],
+      "exp": "Es una limitación seria de los datos."
+     },
+     {
+      "q": "¿Qué hace una capa convolucional con un espectrograma?",
+      "ok": "Busca patrones pequeños, como manchas de energía, con filtros",
+      "mal": [
+       "Cuenta archivos",
+       "Cambia las clases",
+       "Guarda la imagen"
+      ],
+      "exp": "Los filtros se aprenden al entrenar."
+     },
+     {
+      "q": "¿Qué quiere decir un 99 % con ventanas al azar?",
+      "ok": "Que el modelo reconoce grabaciones que ya vio, no máquinas nuevas",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que hay pocos fallos",
+       "Que sobran datos"
+      ],
+      "exp": "Es la trampa que mide el paso 5."
+     }
+    ]
+   }
+  },
+  "2": {
+   "titulo": "Descargar las señales y auditarlas",
+   "fuente": "Cuaderno de Colab · CWRU: vibraciones de rodamientos con fallos (Case Western Reserve University)",
+   "intro": "Descargamos los 40 archivos de CWRU, cortamos cada señal en ventanas de 2.048 muestras y comprobamos que no falte nada ni haya valores raros.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Bajar 40 archivos .mat, quedarnos con el sensor del lado del motor, cortar ventanas sin solapar y contar cuántas hay por estado y carga."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "urllib para descargar, scipy.io.loadmat para abrir los .mat, decimate para bajar de 48 a 12 kHz los archivos normales y un bucle que corta ventanas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los datos vienen de una web externa y de un formato de MATLAB. Un archivo que falle o una unidad distinta cambiaría todo sin avisar."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber que tenemos 2.421 ventanas de 40 archivos, y cuántas por clase."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Comprobación",
+        "Qué pasa si no se hace"
+       ],
+       "filas": [
+        [
+         "40 archivos descargados",
+         "Un archivo que falla en silencio dejaría una condición sin datos y no se notaría."
+        ],
+        [
+         "Sin valores perdidos",
+         "Un NaN rompe el entrenamiento o, peor, se propaga sin error."
+        ],
+        [
+         "Misma frecuencia de muestreo",
+         "Los archivos normales vienen a 48.000 muestras por segundo y los de fallos a 12.000: sin igualarlos, la misma ventana no son los mismos segundos."
+        ],
+        [
+         "Ventanas por archivo",
+         "Archivos largos aportan más ventanas y pesarían más en el entrenamiento."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "No se redistribuyen los datos",
+       "x": "El centro de datos de CWRU no indica licencia ni condiciones de uso, así que este proyecto no guarda sus archivos en la web: el cuaderno los descarga directamente de su página. Si la descarga falla, es la web de CWRU, no tu código."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como recibir 40 cintas de grabación: antes de estudiarlas, compruebas que están todas, que ninguna está vacía y que todas están grabadas a la misma velocidad."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "BASE = \"https://engineering.case.edu/sites/default/files/\"   # Case Western Reserve University Bearing Data Center\nVENTANA = 2048                            # 2.048 muestras a 12.000 por segundo = 0,17 s\n\ndef bajar_mat(num):\n    req = urllib.request.Request(BASE + f\"{num}.mat\", headers={\"User-Agent\": \"Mozilla/5.0\"})\n    return urllib.request.urlopen(req, timeout=180).read()\n\ndef leer_senal(datos, clave):\n    m = loadmat(io.BytesIO(datos))\n    k = [n for n in m if n.endswith(clave)]\n    return np.asarray(m[k[0]]).ravel().astype(float) if k else None\n\n# Número del archivo .mat -> (estado, diámetro del defecto en pulgadas, carga del motor en hp)\nARCH = {}\nfor carga_hp, n in enumerate((97, 98, 99, 100)): ARCH[n] = (\"normal\", 0.0, carga_hp)\nTABLA = {0.007: (105, 118, 130), 0.014: (169, 185, 197), 0.021: (209, 222, 234)}   # pista interior, bola, pista exterior (carga 0 hp)\nfor diam, (ir, bola, ore) in TABLA.items():\n    for carga_hp in range(4):\n        ARCH[ir + carga_hp] = (\"pista_interior\", diam, carga_hp)\n        ARCH[bola + carga_hp] = (\"bola\", diam, carga_hp)\n        ARCH[ore + carga_hp] = (\"pista_exterior\", diam, carga_hp)\n\nXv, meta, usados, fallidos = [], [], [], []\nfor num, (estado, diam, carga_hp) in sorted(ARCH.items()):\n    try:\n        datos = bajar_mat(num)\n        de = leer_senal(datos, \"_DE_time\")                    # sensor del lado del motor\n        assert de is not None and len(de) > 20000\n        if len(de) > 300000:                                  # los archivos normales vienen a 48 kHz: se pasan a 12 kHz\n            de = decimate(de, 4)\n        for i in range(len(de) // VENTANA):\n            Xv.append(de[i * VENTANA:(i + 1) * VENTANA].astype(np.float32))\n            meta.append((num, estado, diam, carga_hp, i))\n        usados.append(num)\n    except Exception as e:\n        fallidos.append(num); print(f\"  archivo {num} FALLÓ:\", repr(e))\nX = np.array(Xv)\narch = np.array([m[0] for m in meta]); est = np.array([m[1] for m in meta]); carga = np.array([m[3] for m in meta])\nclases = [\"normal\", \"pista_interior\", \"bola\", \"pista_exterior\"]\ny = np.array([clases.index(e) for e in est])\n\nprint(\"Archivos usados:\", len(usados), \"| fallidos:\", fallidos)\nprint(\"Ventanas:\", X.shape, \"| valores perdidos:\", int(np.isnan(X).sum()), f\"| rango: de {X.min():.2f} a {X.max():.2f}\")\nprint()\nprint(\"Ventanas por estado y carga del motor (0, 1, 2 y 3 hp):\")\nfor e in clases:\n    print(f\"   {e:<15}\" + \"\".join(f\"{int(((est == e) & (carga == c)).sum()):>6}\" for c in range(4)) + f\"   | archivos: {len(set(arch[est == e]))}\")\nprint(\"Ventanas por archivo: de\", min(np.bincount(arch)[np.bincount(arch) > 0]), \"a\", max(np.bincount(arch)))\nassert len(usados) == 40 and X.shape == (2421, 2048), \"Los datos de CWRU no son los esperados\""
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "urllib.request.Request(BASE + f\"{num}.mat\", headers=...)",
+         "Pide el archivo a la web de CWRU, indicando un navegador."
+        ],
+        [
+         "loadmat(io.BytesIO(datos))",
+         "Abre el .mat que está en memoria, sin guardarlo."
+        ],
+        [
+         "decimate(de, 4)",
+         "Pasa de 48.000 a 12.000 muestras por segundo."
+        ],
+        [
+         "de[i * VENTANA:(i + 1) * VENTANA]",
+         "Corta la señal en ventanas de 2.048 muestras, sin solapar."
+        ],
+        [
+         "assert len(usados) == 40 and X.shape == (2421, 2048)",
+         "Se para si los datos no son los esperados."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 2. Los pasos 7 y 8 tardan varios minutos porque cada uno entrena 12 redes pequeñas (3 semillas × 4 cargas): en mi entorno, unos 10 minutos por paso con CPU, y el cuaderno entero unos 25. No hace falta GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Archivos usados: 40 | fallidos: []\nVentanas: (2421, 2048) | valores perdidos: 0 | rango: de -6.65 a 6.65\n\nVentanas por estado y carga del motor (0, 1, 2 y 3 hp):\n   normal            119    59    59    59   | archivos: 4\n   pista_interior    177   177   177   178   | archivos: 12\n   bola              177   177   177   177   | archivos: 12\n   pista_exterior    177   177   177   177   | archivos: 12\nVentanas por archivo: de 59 a 119"
+      },
+      {
+       "t": "leer",
+       "ver": "Los recuentos",
+       "leer": "Mira cuántas ventanas hay por estado y carga, y cuántos archivos.",
+       "dice": "Se usan los 40 archivos, hay 2.421 ventanas de 2.048 muestras y ningún valor perdido. Del estado normal hay 296 ventanas de 4 archivos (119 con 0 hp y 59 con cada una de las otras cargas); de cada fallo hay unas 177 ventanas por carga, de 12 archivos.",
+       "ojo": "El estado normal tiene muy pocas ventanas y un solo archivo por carga. Eso limita lo que se puede decir de él."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Archivos usados",
+         "40, ninguno fallido"
+        ],
+        [
+         "Ventanas",
+         "2.421 × 2.048, sin valores perdidos"
+        ],
+        [
+         "Rango de la señal",
+         "de -6,65 a 6,65"
+        ],
+        [
+         "Ventanas «normal» por carga",
+         "119, 59, 59 y 59"
+        ],
+        [
+         "Ventanas por archivo",
+         "de 59 a 119"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos archivos se descargan?",
+      "ok": "40",
+      "mal": [
+       "4",
+       "400",
+       "12"
+      ],
+      "exp": "Cuatro normales y 36 con fallo."
+     },
+     {
+      "q": "¿Cuántas ventanas salen en total?",
+      "ok": "2.421",
+      "mal": [
+       "240",
+       "24.210",
+       "40"
+      ],
+      "exp": "De 2.048 muestras cada una."
+     },
+     {
+      "q": "¿Por qué se pasan los archivos normales de 48 a 12 kHz?",
+      "ok": "Para que todas las ventanas duren lo mismo",
+      "mal": [
+       "Para ahorrar disco",
+       "Porque lo pide MATLAB",
+       "Para quitar ruido"
+      ],
+      "exp": "Si no, 2.048 muestras serían menos segundos."
+     },
+     {
+      "q": "¿Qué sensor se usa?",
+      "ok": "El del lado del motor",
+      "mal": [
+       "El del ventilador",
+       "El de temperatura",
+       "Ninguno"
+      ],
+      "exp": "Es la señal «DE time» de los .mat."
+     },
+     {
+      "q": "¿Cuántas ventanas «normal» hay con 0 hp?",
+      "ok": "119",
+      "mal": [
+       "59",
+       "177",
+       "12"
+      ],
+      "exp": "Su archivo es más largo que los otros."
+     },
+     {
+      "q": "¿Por qué no se guardan los .mat en la web?",
+      "ok": "Porque CWRU no indica licencia ni condiciones de uso",
+      "mal": [
+       "Porque pesan poco",
+       "Porque son de pago",
+       "Porque están dañados"
+      ],
+      "exp": "El cuaderno los descarga de su página."
+     },
+     {
+      "q": "¿Qué hace el assert del final?",
+      "ok": "Para el programa si los datos no son los esperados",
+      "mal": [
+       "Dibuja",
+       "Entrena",
+       "Borra"
+      ],
+      "exp": "Así un cambio en la web no pasa desapercibido."
+     },
+     {
+      "q": "¿Qué es un valor perdido?",
+      "ok": "Un número que falta (NaN)",
+      "mal": [
+       "Un archivo repetido",
+       "Un fallo del rodamiento",
+       "Una carga"
+      ],
+      "exp": "Aquí hay cero."
+     },
+     {
+      "q": "¿Por qué importa que normal tenga pocas ventanas?",
+      "ok": "Porque se mide con pocos datos y un solo archivo por carga",
+      "mal": [
+       "Porque no hay clases",
+       "Porque sobra",
+       "Porque da error"
+      ],
+      "exp": "Un solo archivo mal clasificado pesa mucho."
+     },
+     {
+      "q": "¿Qué ventanas tienen más datos?",
+      "ok": "Las de cada fallo, con unas 177 por carga",
+      "mal": [
+       "Las normales",
+       "Ninguna",
+       "Todas igual"
+      ],
+      "exp": "Cada fallo tiene 12 archivos."
+     }
+    ]
+   }
+  },
+  "3": {
+   "titulo": "Medidas, espectrogramas y reparto por carga",
+   "fuente": "Cuaderno de Colab · CWRU: vibraciones de rodamientos con fallos (Case Western Reserve University)",
+   "intro": "Calculamos dos descripciones de cada ventana (12 medidas sencillas y un espectrograma) y repartimos por carga del motor, comprobando que ningún archivo esté en dos conjuntos.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Calcular para cada ventana 12 medidas y un espectrograma de 129 × 29, y crear cuatro repartos: en cada uno una carga es la prueba."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "scipy.stats para curtosis y asimetría, np.fft para la energía por bandas, scipy.signal.spectrogram y un assert de que no hay archivos compartidos."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Los modelos clásicos y la CNN necesitan descripciones distintas del mismo dato, y el reparto es lo que decide si la nota significa algo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener todo listo para comparar los tres modelos con exactamente los mismos repartos."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Medida",
+        "Qué mide"
+       ],
+       "filas": [
+        [
+         "RMS",
+         "El nivel medio de vibración."
+        ],
+        [
+         "Pico y pico a pico",
+         "El golpe más fuerte y la amplitud total."
+        ],
+        [
+         "Factor de cresta e impulso",
+         "Cuánto sobresale el pico respecto al nivel medio."
+        ],
+        [
+         "Curtosis y asimetría",
+         "Si hay golpes aislados (colas pesadas) y si la señal está cargada hacia un lado."
+        ],
+        [
+         "Energía por bandas",
+         "Qué parte de la energía cae entre 0 y 1, 1 y 2, 2 y 4 y 4 y 6 kHz."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "El reparto del paso 3",
+       "x": "Con la carga 0 como prueba: validación con la carga 1 y entrenamiento con las cargas 2 y 3. Con la carga 1 como prueba: validación 2, entrenamiento 3 y 0. Y así con las demás. El assert comprueba que ningún archivo está a la vez en entrenamiento, validación y prueba."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Qué no se ajusta con la prueba",
+       "x": "Los espectrogramas se estandarizan con la media y la desviación del entrenamiento solo (esto se hace en el paso 7), nunca con la prueba."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def medidas(x):                                            # 12 medidas sencillas de cada ventana (las del proyecto de anomalías)\n    rms = np.sqrt(np.mean(x ** 2)); pico = np.max(np.abs(x)); media_abs = np.mean(np.abs(x))\n    esp = np.abs(np.fft.rfft(x * np.hanning(len(x)))) ** 2\n    f = np.fft.rfftfreq(len(x), 1 / 12000); total = esp.sum() + 1e-12\n    banda = lambda a, b: esp[(f >= a) & (f < b)].sum() / total\n    return [rms, pico, x.max() - x.min(), pico / rms, kurtosis(x), skew(x), rms / media_abs, pico / media_abs,\n            banda(0, 1000), banda(1000, 2000), banda(2000, 4000), banda(4000, 6000)]\nF = np.array([medidas(x.astype(float)) for x in X])\n\ndef espectrograma(x):                                      # 129 frecuencias (0 a 6 kHz) x 29 instantes, en escala logarítmica\n    return np.log10(spectrogram(x.astype(float), fs=12000, nperseg=256, noverlap=192)[2] + 1e-10)\nSP = np.array([espectrograma(x) for x in X]).astype(np.float32)\nFl = SP.reshape(len(SP), -1)                               # el espectrograma aplanado en una fila, para los modelos clásicos\nprint(\"Medidas:\", F.shape, \"| espectrogramas:\", SP.shape, \"| espectrograma aplanado:\", Fl.shape)\n\ndef reparto(ct):                                           # prueba = una carga entera; validación = la carga siguiente; entrenamiento = las otras dos\n    vc = (ct + 1) % 4\n    return np.where((carga != ct) & (carga != vc))[0], np.where(carga == vc)[0], np.where(carga == ct)[0]\nprint()\nprint(f\"{'prueba':>7}{'validación':>12}{'entrenam.':>11}{'val.':>6}{'prueba':>8}   ventanas de prueba por clase\")\nfor ct in range(4):\n    tr, va, te = reparto(ct)\n    assert not (set(arch[tr]) & set(arch[va])) and not (set(arch[tr]) & set(arch[te])) and not (set(arch[va]) & set(arch[te])), \"Un archivo está en dos conjuntos\"\n    print(f\"{str(ct) + ' hp':>7}{str((ct + 1) % 4) + ' hp':>12}{len(tr):>11}{len(va):>6}{len(te):>8}   {np.bincount(y[te], minlength=4).tolist()}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "kurtosis(x), skew(x)",
+         "Curtosis y asimetría de la ventana."
+        ],
+        [
+         "np.abs(np.fft.rfft(x * np.hanning(len(x)))) ** 2",
+         "Energía a cada frecuencia, suavizando los bordes de la ventana."
+        ],
+        [
+         "spectrogram(x, fs=12000, nperseg=256, noverlap=192)",
+         "Espectrograma: trozos de 256 muestras que se solapan 192."
+        ],
+        [
+         "np.log10(S + 1e-10)",
+         "Escala logarítmica: así se ven las energías pequeñas y las grandes."
+        ],
+        [
+         "assert not (set(arch[tr]) & set(arch[te]))",
+         "Falla si un archivo está en dos conjuntos."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 3. Los pasos 7 y 8 tardan varios minutos porque cada uno entrena 12 redes pequeñas (3 semillas × 4 cargas): en mi entorno, unos 10 minutos por paso con CPU, y el cuaderno entero unos 25. No hace falta GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Medidas: (2421, 12) | espectrogramas: (2421, 129, 29) | espectrograma aplanado: (2421, 3741)\n\n prueba  validación  entrenam.  val.  prueba   ventanas de prueba por clase\n   0 hp        1 hp       1181   590     650   [119, 177, 177, 177]\n   1 hp        2 hp       1241   590     590   [59, 177, 177, 177]\n   2 hp        3 hp       1240   591     590   [59, 177, 177, 177]\n   3 hp        0 hp       1180   650     591   [59, 178, 177, 177]"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de repartos",
+       "leer": "Mira cuántas ventanas tiene cada conjunto y cuántas de cada clase hay en la prueba.",
+       "dice": "Con 0 hp como prueba hay 650 ventanas de prueba (119 normales); con 1, 2 y 3 hp hay unas 590 (59 normales). Las clases de fallo tienen 177 ventanas cada una en todas las pruebas.",
+       "ojo": "Con cada carga como prueba, el estado normal son 59 ventanas de un solo archivo. Un solo archivo mal clasificado cambia esa clase entera."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Medidas por ventana",
+         "12"
+        ],
+        [
+         "Espectrograma por ventana",
+         "129 × 29, aplanado 3.741"
+        ],
+        [
+         "Prueba con 0 hp fuera",
+         "650 ventanas (119 normales)"
+        ],
+        [
+         "Prueba con 1, 2 o 3 hp fuera",
+         "590 o 591 ventanas (59 normales)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántas medidas se calculan por ventana?",
+      "ok": "12",
+      "mal": [
+       "2",
+       "129",
+       "3.741"
+      ],
+      "exp": "Nivel, picos, curtosis, bandas…"
+     },
+     {
+      "q": "¿Qué tamaño tiene el espectrograma?",
+      "ok": "129 frecuencias por 29 instantes",
+      "mal": [
+       "2.048 por 1",
+       "12 por 12",
+       "256 por 256"
+      ],
+      "exp": "Salen de nperseg=256 y noverlap=192."
+     },
+     {
+      "q": "¿Por qué una escala logarítmica?",
+      "ok": "Para ver a la vez energías muy pequeñas y muy grandes",
+      "mal": [
+       "Para ahorrar memoria",
+       "Para cambiar las clases",
+       "Para filtrar ruido"
+      ],
+      "exp": "Si no, solo se vería lo más intenso."
+     },
+     {
+      "q": "¿Qué carga se usa de validación cuando la prueba es 0 hp?",
+      "ok": "1 hp",
+      "mal": [
+       "3 hp",
+       "0 hp",
+       "Ninguna"
+      ],
+      "exp": "Es la carga siguiente."
+     },
+     {
+      "q": "¿Qué comprueba el assert?",
+      "ok": "Que ningún archivo está en dos conjuntos",
+      "mal": [
+       "Que hay 40 archivos",
+       "Que no hay NaN",
+       "Que el modelo acierta"
+      ],
+      "exp": "Evita la fuga de datos."
+     },
+     {
+      "q": "¿Qué mide el RMS?",
+      "ok": "El nivel medio de vibración",
+      "mal": [
+       "El número de golpes",
+       "La frecuencia principal",
+       "El tipo de fallo"
+      ],
+      "exp": "Es la raíz de la media de los cuadrados."
+     },
+     {
+      "q": "¿Qué mide la curtosis?",
+      "ok": "Si hay golpes aislados que sobresalen",
+      "mal": [
+       "La temperatura",
+       "La carga",
+       "La duración"
+      ],
+      "exp": "Un defecto produce golpes repetidos."
+     },
+     {
+      "q": "¿Qué energía recogen las bandas?",
+      "ok": "La fracción de energía entre rangos de frecuencia",
+      "mal": [
+       "El nivel medio",
+       "El número de picos",
+       "La carga"
+      ],
+      "exp": "0-1, 1-2, 2-4 y 4-6 kHz."
+     },
+     {
+      "q": "¿Cuántas ventanas normales tiene la prueba de 0 hp?",
+      "ok": "119",
+      "mal": [
+       "59",
+       "650",
+       "177"
+      ],
+      "exp": "Su archivo es más largo."
+     },
+     {
+      "q": "¿Qué ajusta el entrenamiento y no la prueba?",
+      "ok": "La media y la desviación con que se estandariza",
+      "mal": [
+       "El número de clases",
+       "El tamaño de ventana",
+       "La carga"
+      ],
+      "exp": "Si se usara la prueba, habría fuga."
+     }
+    ]
+   }
+  },
+  "4": {
+   "titulo": "Explorar: espectrogramas y nivel de vibración",
+   "fuente": "Cuaderno de Colab · CWRU: vibraciones de rodamientos con fallos (Case Western Reserve University)",
+   "intro": "Miramos un espectrograma de cada estado y medimos cuánto del acierto podría venir solo del nivel de vibración.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Dibujar un espectrograma de cada estado, tabular el nivel RMS por estado y carga, y medir cuánto acierta un bosque con solo el RMS."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "imshow para dibujar, mean de numpy y un RandomForestClassifier con una sola columna."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un modelo puede acertar mirando solo cuánto vibra. Si es así, no hay que atribuirle que «oye» el fallo."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener una referencia de atajos antes de entrenar la CNN y de interpretar su nota."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "El nivel cambia con el estado, y también con la carga",
+       "x": "Los rodamientos con el defecto en la pista exterior o interior vibran más que los sanos. Pero la carga del motor también cambia el nivel, así que un modelo que mire solo el nivel puede fallar cuando cambia la carga."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "elige = [100, 172, 188, 200]                                 # un archivo de cada estado (carga 3 hp; defectos de 0,014\")\nfig, ax = plt.subplots(1, 4, figsize=(13, 3.4))\nfor a, n in zip(ax, elige):\n    i = np.where(arch == n)[0][3]\n    im = a.imshow(SP[i], origin=\"lower\", aspect=\"auto\", extent=[0, 0.17, 0, 6], cmap=\"magma\", vmin=-9, vmax=-3)\n    a.set_title(est[i].replace(\"_\", \" \")); a.set_xlabel(\"tiempo (s)\")\nax[0].set_ylabel(\"frecuencia (kHz)\"); plt.tight_layout(); plt.show()\n\nprint(\"Nivel de vibración (RMS medio de las ventanas) por estado y carga:\")\nprint(f\"{'':<17}\" + \"\".join(f\"{str(c) + ' hp':>9}\" for c in range(4)))\nfor e in clases:\n    print(f\"{e:<17}\" + \"\".join(f\"{F[(est == e) & (carga == c), 0].mean():>9.3f}\" for c in range(4)))\n\n# ¿Se podría acertar el estado mirando solo el nivel de vibración (RMS)? Una carga de prueba cada vez\nacc_rms = []\nfor ct in range(4):\n    tr, va, te = reparto(ct)\n    tr = np.r_[tr, va]\n    rf = RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(F[tr][:, [0]], y[tr])\n    acc_rms.append(float(np.mean(rf.predict(F[te][:, [0]]) == y[te])))\nprint(\"\\nBosque aleatorio con solo el RMS, exactitud en cada carga de prueba:\", \" | \".join(f\"{c} hp: {a:.1%}\" for c, a in enumerate(acc_rms)), f\"(media {np.mean(acc_rms):.1%}, al azar: 25 %)\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "fig, ax = plt.subplots(1, 4, figsize=(13, 3.4))",
+         "Cuatro dibujos en una fila."
+        ],
+        [
+         "a.imshow(SP[i], origin=\"lower\", aspect=\"auto\", extent=[0, 0.17, 0, 6])",
+         "Dibuja el espectrograma con 0,17 s y 6 kHz en los ejes."
+        ],
+        [
+         "F[(est == e) & (carga == c), 0].mean()",
+         "RMS medio de las ventanas de un estado y una carga."
+        ],
+        [
+         "RandomForestClassifier(300, ...).fit(F[tr][:, [0]], y[tr])",
+         "Un bosque que solo ve la columna del RMS."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 4. Los pasos 7 y 8 tardan varios minutos porque cada uno entrena 12 redes pequeñas (3 semillas × 4 cargas): en mi entorno, unos 10 minutos por paso con CPU, y el cuaderno entero unos 25. No hace falta GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Nivel de vibración (RMS medio de las ventanas) por estado y carga:\n                      0 hp     1 hp     2 hp     3 hp\nnormal               0.074    0.061    0.061    0.057\npista_interior       0.338    0.300    0.317    0.314\nbola                 0.138    0.134    0.132    0.134\npista_exterior       0.450    0.414    0.411    0.410\n\nBosque aleatorio con solo el RMS, exactitud en cada carga de prueba: 0 hp: 65.8% | 1 hp: 85.1% | 2 hp: 78.6% | 3 hp: 84.3% (media 78.5%, al azar: 25 %)"
+      },
+      {
+       "t": "img",
+       "archivo": "muestras-espectrogramas.png",
+       "x": "Salida real de plt.imshow(): un espectrograma de cada estado (carga de 3 hp, defectos de 0,014 pulgadas)."
+      },
+      {
+       "t": "leer",
+       "ver": "Los dibujos y la tabla",
+       "leer": "En los dibujos, busca manchas claras que se repiten. En la tabla, compara las filas.",
+       "dice": "El estado normal da bandas horizontales sin manchas fuertes; la pista interior y la bola muestran manchas intensas a 2-4 kHz que se repiten en el tiempo. El RMS pasa de 0,06-0,07 en normal a 0,30-0,34 en pista interior y 0,41-0,45 en pista exterior, mientras que la bola queda en 0,13-0,14. Un bosque con solo el RMS acierta un 65,8 % con 0 hp fuera y entre el 78,6 % y el 85,1 % con las otras cargas (media 78,5 %; azar 25 %).",
+       "ojo": "El nivel de vibración ya separa mucho. Cuando la CNN acierte, habrá que preguntarse si está viendo la forma o solo el nivel (paso 8)."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "RMS medio de normal",
+         "de 0,057 a 0,074 según la carga"
+        ],
+        [
+         "RMS medio de pista exterior",
+         "de 0,410 a 0,450"
+        ],
+        [
+         "Bosque con solo el RMS",
+         "65,8 % / 85,1 % / 78,6 % / 84,3 %"
+        ],
+        [
+         "Media del bosque con solo el RMS",
+         "78,5 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cómo se ve un rodamiento sano en el espectrograma?",
+      "ok": "Con bandas horizontales sin manchas fuertes que se repitan",
+      "mal": [
+       "Con manchas intensas que se repiten",
+       "En negro",
+       "Con una sola raya"
+      ],
+      "exp": "Es lo que se ve en el dibujo de la izquierda."
+     },
+     {
+      "q": "¿Qué estado vibra más de media?",
+      "ok": "Pista exterior",
+      "mal": [
+       "Normal",
+       "Bola",
+       "Ninguno"
+      ],
+      "exp": "RMS de 0,41-0,45 frente a 0,06-0,07 del normal."
+     },
+     {
+      "q": "¿Y cuál menos?",
+      "ok": "Normal",
+      "mal": [
+       "Pista interior",
+       "Pista exterior",
+       "Bola"
+      ],
+      "exp": "RMS de unos 0,06."
+     },
+     {
+      "q": "¿Cuánto acierta un bosque con solo el RMS de media?",
+      "ok": "78,5 %",
+      "mal": [
+       "25 %",
+       "99 %",
+       "10 %"
+      ],
+      "exp": "Mucho más que el azar de 25 %."
+     },
+     {
+      "q": "¿Qué carga fuera da la peor nota al bosque con solo el RMS?",
+      "ok": "0 hp",
+      "mal": [
+       "1 hp",
+       "2 hp",
+       "3 hp"
+      ],
+      "exp": "Un 65,8 %."
+     },
+     {
+      "q": "¿Qué avisa que el nivel por sí solo acierta mucho?",
+      "ok": "Que un modelo puede acertar sin ver la forma del fallo",
+      "mal": [
+       "Que el modelo es perfecto",
+       "Que los datos son falsos",
+       "Que no hay clases"
+      ],
+      "exp": "Es un atajo posible."
+     },
+     {
+      "q": "¿Qué eje del espectrograma es la frecuencia?",
+      "ok": "El vertical",
+      "mal": [
+       "El horizontal",
+       "Ninguno",
+       "El color"
+      ],
+      "exp": "El horizontal es el tiempo."
+     },
+     {
+      "q": "¿Qué representa el color?",
+      "ok": "La energía",
+      "mal": [
+       "La carga",
+       "El archivo",
+       "La clase"
+      ],
+      "exp": "En escala logarítmica."
+     },
+     {
+      "q": "¿Cambia el RMS con la carga?",
+      "ok": "Sí, algo, dentro de cada estado",
+      "mal": [
+       "No, nunca",
+       "Solo en normal",
+       "Solo en bola"
+      ],
+      "exp": "Por eso el reparto por carga importa."
+     },
+     {
+      "q": "¿Qué haremos en el paso 8 con esto?",
+      "ok": "Quitar el nivel de los espectrogramas y ver qué pasa",
+      "mal": [
+       "Borrar los fallos",
+       "Duplicar los datos",
+       "Cambiar de sensor"
+      ],
+      "exp": "Para ver si los modelos dependen del nivel."
+     }
+    ]
+   }
+  },
+  "5": {
+   "titulo": "La trampa: ventanas al azar frente a una carga fuera",
+   "fuente": "Cuaderno de Colab · CWRU: vibraciones de rodamientos con fallos (Case Western Reserve University)",
+   "intro": "Medimos el mismo bosque con dos repartos distintos para ver cuánto cambia la nota cuando se reparte mal.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar un bosque con ventanas repartidas al azar y otro con la carga de 3 hp entera como prueba, y comparar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "StratifiedKFold para el reparto al azar, y los índices de reparto() del paso 3 para el otro."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Es la diferencia entre medir si el modelo reconoce grabaciones que ya vio o si reconoce máquinas nuevas."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Fijar por qué todo el proyecto usa cargas fuera como prueba."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Fuga de datos",
+       "x": "Hay fuga cuando información de la prueba llega al entrenamiento. Aquí ocurre sin querer si repartes ventanas al azar: ventanas del mismo archivo, casi idénticas, quedan en los dos lados. La nota sube y no dice nada del mundo real."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como examinar a alguien con el mismo test que usó para estudiar, con las preguntas cambiadas de orden."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Reparto 1: ventanas al azar (la trampa). Reparto 2: una carga entera fuera, la de 3 hp\nale_tr, ale_te = next(StratifiedKFold(5, shuffle=True, random_state=0).split(F, y))\ntr3, va3, te3 = reparto(3); tr3 = np.r_[tr3, va3]\nprint(f\"{'':<34}{'ventanas al azar':>18}{'carga 3 hp fuera':>18}\")\nres_trampa = {}\nfor nombre, M in ((\"Bosque con las 12 medidas\", F), (\"Bosque con el espectrograma aplanado\", Fl)):\n    a = RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(M[ale_tr], y[ale_tr])\n    b = RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(M[tr3], y[tr3])\n    res_trampa[nombre] = (float(np.mean(a.predict(M[ale_te]) == y[ale_te])), float(np.mean(b.predict(M[te3]) == y[te3])))\n    print(f\"{nombre:<34}{res_trampa[nombre][0]:>18.1%}{res_trampa[nombre][1]:>18.1%}\")\nprint(f\"\\nVentanas de entrenamiento con archivo repetido en la prueba (reparto al azar): {int(len(set(arch[ale_te]) & set(arch[ale_tr])))} de {len(set(arch[ale_te]))} archivos\")\nprint(f\"Archivos de prueba que también están en el entrenamiento (carga 3 hp fuera): {len(set(arch[te3]) & set(arch[tr3]))} de {len(set(arch[te3]))}\")"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "StratifiedKFold(5, shuffle=True, random_state=0).split(F, y)",
+         "Reparto al azar de las ventanas, manteniendo las proporciones por clase."
+        ],
+        [
+         "res_trampa[nombre] = (acierto_azar, acierto_carga)",
+         "Guarda las dos notas de cada bosque."
+        ],
+        [
+         "len(set(arch[ale_te]) & set(arch[ale_tr]))",
+         "Cuántos archivos están en prueba y en entrenamiento a la vez."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 5. Los pasos 7 y 8 tardan varios minutos porque cada uno entrena 12 redes pequeñas (3 semillas × 4 cargas): en mi entorno, unos 10 minutos por paso con CPU, y el cuaderno entero unos 25. No hace falta GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "                                    ventanas al azar  carga 3 hp fuera\nBosque con las 12 medidas                      99.4%             95.9%\nBosque con el espectrograma aplanado             99.8%            100.0%\n\nVentanas de entrenamiento con archivo repetido en la prueba (reparto al azar): 40 de 40 archivos\nArchivos de prueba que también están en el entrenamiento (carga 3 hp fuera): 0 de 10"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla",
+       "leer": "Compara la columna de ventanas al azar con la de la carga fuera.",
+       "dice": "Con ventanas al azar, el bosque con 12 medidas da un 99,4 % y el del espectrograma un 99,8 %: los 40 archivos están en entrenamiento y en prueba. Con la carga de 3 hp entera fuera baja al 95,9 % el de las medidas, y el del espectrograma sube al 100 %: ningún archivo se comparte.",
+       "ojo": "Que con una carga fuera el bosque del espectrograma dé el 100 % no demuestra que la tarea sea difícil, sino que con 3 hp es fácil. Con 0 hp no lo es (paso 6)."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ventanas al azar, bosque con 12 medidas",
+         "99,4 %"
+        ],
+        [
+         "Ventanas al azar, bosque con el espectrograma",
+         "99,8 %"
+        ],
+        [
+         "Carga de 3 hp fuera, bosque con 12 medidas",
+         "95,9 %"
+        ],
+        [
+         "Carga de 3 hp fuera, bosque con el espectrograma",
+         "100,0 %"
+        ],
+        [
+         "Archivos compartidos con ventanas al azar",
+         "40 de 40"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuánto da el bosque del espectrograma con ventanas al azar?",
+      "ok": "99,8 %",
+      "mal": [
+       "50 %",
+       "25 %",
+       "80 %"
+      ],
+      "exp": "Casi perfecto, pero sin significado."
+     },
+     {
+      "q": "¿Cuántos archivos están en prueba y entrenamiento con el reparto al azar?",
+      "ok": "Los 40",
+      "mal": [
+       "Ninguno",
+       "4",
+       "10"
+      ],
+      "exp": "Por eso la nota es inflada."
+     },
+     {
+      "q": "¿Cuántos con la carga fuera?",
+      "ok": "Ninguno",
+      "mal": [
+       "Los 40",
+       "10",
+       "4"
+      ],
+      "exp": "Los archivos de la prueba no están en el entrenamiento."
+     },
+     {
+      "q": "¿Qué es una fuga de datos?",
+      "ok": "Que información de la prueba llega al entrenamiento",
+      "mal": [
+       "Perder un archivo",
+       "Un error de MATLAB",
+       "Un NaN"
+      ],
+      "exp": "Infla la nota."
+     },
+     {
+      "q": "¿Qué reparto se usará en el resto del proyecto?",
+      "ok": "Una carga entera fuera cada vez",
+      "mal": [
+       "Ventanas al azar",
+       "El primer 20 %",
+       "Un archivo"
+      ],
+      "exp": "Para medir máquinas no vistas."
+     },
+     {
+      "q": "¿Qué da el bosque con 12 medidas con la carga de 3 hp fuera?",
+      "ok": "95,9 %",
+      "mal": [
+       "99,4 %",
+       "50 %",
+       "100 %"
+      ],
+      "exp": "Algo menos que con el reparto al azar."
+     },
+     {
+      "q": "¿Qué significa un 100 % con una carga fuera?",
+      "ok": "Que esa carga es fácil de resolver para ese modelo",
+      "mal": [
+       "Que el modelo sirve para cualquier máquina",
+       "Que hay un error",
+       "Que sobran ventanas"
+      ],
+      "exp": "No se generaliza a otras cargas."
+     },
+     {
+      "q": "¿Por qué se parecen las ventanas de un archivo?",
+      "ok": "Porque salen de la misma grabación",
+      "mal": [
+       "Porque son pocas",
+       "Porque están barajadas",
+       "Porque son de otra clase"
+      ],
+      "exp": "Mismo rodamiento, misma carga, mismo momento."
+     },
+     {
+      "q": "¿Qué reparto da la nota más honesta?",
+      "ok": "El de una carga entera fuera",
+      "mal": [
+       "El de ventanas al azar",
+       "Ninguno",
+       "El de la clase más común"
+      ],
+      "exp": "No comparte archivos."
+     },
+     {
+      "q": "¿Qué hay que desconfiar de un 99 %?",
+      "ok": "De que se haya medido con ventanas gemelas en entrenamiento y prueba",
+      "mal": [
+       "De que haya demasiados datos",
+       "De la carga",
+       "De los fallos"
+      ],
+      "exp": "Si el reparto es malo, la nota no vale."
+     }
+    ]
+   }
+  },
+  "6": {
+   "titulo": "El listón: modelos sin red neuronal",
+   "fuente": "Cuaderno de Colab · CWRU: vibraciones de rodamientos con fallos (Case Western Reserve University)",
+   "intro": "Medimos cuatro modelos sencillos con cada carga fuera. Ponen el listón que la CNN tiene que superar.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir decir siempre la clase más común, una regresión logística con las 12 medidas, un bosque con las 12 medidas y un bosque con el espectrograma aplanado."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "LogisticRegression con escalado, RandomForestClassifier y un bucle sobre las cuatro cargas de prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red solo se justifica si mejora a algo que cuesta mucho menos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener la referencia para cada carga, no solo una media."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Mira la peor carga, no solo la media",
+       "x": "Una media del 95 % puede esconder un 80 % con una carga. Para decidir si te fías de un modelo en una máquina nueva, el número que importa es el peor caso."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La carga de 0 hp es la difícil",
+       "x": "Con 0 hp el archivo «normal» es más largo (119 ventanas) y es el único normal de esa carga. Si el modelo aprendió con 1, 2 y 3 hp, ese normal le resulta distinto y se confunde."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "res = {}                                                   # nombre -> exactitud en cada carga de prueba\nf1m = {}\npred = {}                                                  # predicciones, para la matriz de confusión y los archivos\ndef guarda(nombre, ct, p, te):\n    res.setdefault(nombre, [None] * 4)[ct] = float(np.mean(p == y[te]))\n    f1m.setdefault(nombre, [None] * 4)[ct] = float(f1_score(y[te], p, average=\"macro\"))\n    pred[(nombre, ct)] = p\nfor ct in range(4):\n    tr, va, te = reparto(ct); tr = np.r_[tr, va]\n    guarda(\"Decir siempre la clase más común\", ct, np.full(len(te), np.bincount(y[tr]).argmax()), te)\n    guarda(\"Logística con las 12 medidas\", ct, make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)).fit(F[tr], y[tr]).predict(F[te]), te)\n    guarda(\"Bosque con las 12 medidas\", ct, RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(F[tr], y[tr]).predict(F[te]), te)\n    guarda(\"Bosque con el espectrograma\", ct, RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(Fl[tr], y[tr]).predict(Fl[te]), te)\n\nprint(f\"{'Exactitud con cada carga fuera':<36}\" + \"\".join(f\"{str(c) + ' hp':>8}\" for c in range(4)) + f\"{'media':>8}\")\nfor n, v in res.items():\n    print(f\"{n:<36}\" + \"\".join(f\"{a:>8.1%}\" for a in v) + f\"{np.mean(v):>8.1%}\")\n\nprint(\"\\nCarga de 0 hp fuera: ventanas acertadas por clase\")\nte = reparto(0)[2]\nfor n in (\"Bosque con las 12 medidas\", \"Bosque con el espectrograma\"):\n    rec = confusion_matrix(y[te], pred[(n, 0)], normalize=\"true\").diagonal()\n    print(f\"   {n:<30}\" + \" | \".join(f\"{c.replace('_', ' ')} {r:.0%}\" for c, r in zip(clases, rec)))"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.full(len(te), np.bincount(y[tr]).argmax())",
+         "Predice siempre la clase más común del entrenamiento."
+        ],
+        [
+         "make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))",
+         "Escala las 12 medidas y entrena una regresión logística."
+        ],
+        [
+         "RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(Fl[tr], y[tr])",
+         "Bosque de 300 árboles con el espectrograma aplanado."
+        ],
+        [
+         "confusion_matrix(y[te], pred, normalize=\"true\").diagonal()",
+         "Qué fracción de cada clase se acierta."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 6. Los pasos 7 y 8 tardan varios minutos porque cada uno entrena 12 redes pequeñas (3 semillas × 4 cargas): en mi entorno, unos 10 minutos por paso con CPU, y el cuaderno entero unos 25. No hace falta GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Exactitud con cada carga fuera          0 hp    1 hp    2 hp    3 hp   media\nDecir siempre la clase más común       27.2%   30.0%   30.0%   30.1%   29.3%\nLogística con las 12 medidas           72.9%   99.0%   99.3%   94.6%   91.5%\nBosque con las 12 medidas              75.5%   99.8%   99.7%   95.9%   92.7%\nBosque con el espectrograma            80.2%   99.8%  100.0%  100.0%   95.0%\n\nCarga de 0 hp fuera: ventanas acertadas por clase\n   Bosque con las 12 medidas     normal 21% | pista interior 72% | bola 91% | pista exterior 100%\n   Bosque con el espectrograma   normal 0% | pista interior 100% | bola 94% | pista exterior 100%"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla",
+       "leer": "Compara las columnas: cada una es una carga que el modelo no vio.",
+       "dice": "Con 1, 2 y 3 hp fuera los tres modelos aciertan entre el 94,6 % y el 100 %. Con 0 hp fuera caen: la logística da 72,9 %, el bosque con 12 medidas 75,5 % y el del espectrograma 80,2 %. Decir siempre la clase más común da el 29,3 % de media.",
+       "ojo": "El bosque del espectrograma no acierta ni una ventana normal con 0 hp (0 %) y, en cambio, acierta casi todas las demás. Es un fallo en la clase con un solo archivo."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Decir siempre la clase más común, media",
+         "29,3 %"
+        ],
+        [
+         "Logística con 12 medidas, media (peor carga)",
+         "91,5 % (72,9 %)"
+        ],
+        [
+         "Bosque con 12 medidas, media (peor carga)",
+         "92,7 % (75,5 %)"
+        ],
+        [
+         "Bosque con el espectrograma, media (peor carga)",
+         "95,0 % (80,2 %)"
+        ],
+        [
+         "Bosque con el espectrograma, normal con 0 hp",
+         "0 % de las ventanas"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuánto acierta decir siempre la clase más común?",
+      "ok": "Un 29,3 % de media",
+      "mal": [
+       "Un 80 %",
+       "Un 99 %",
+       "Un 0 %"
+      ],
+      "exp": "Es el suelo."
+     },
+     {
+      "q": "¿Qué carga fuera es la más difícil?",
+      "ok": "0 hp",
+      "mal": [
+       "1 hp",
+       "2 hp",
+       "3 hp"
+      ],
+      "exp": "Con los tres bosques y la logística."
+     },
+     {
+      "q": "¿Cuánto acierta el bosque del espectrograma con 0 hp fuera?",
+      "ok": "80,2 %",
+      "mal": [
+       "100 %",
+       "50 %",
+       "25 %"
+      ],
+      "exp": "Mucho menos que con las demás."
+     },
+     {
+      "q": "¿Qué pasa con las ventanas normales con 0 hp en el bosque del espectrograma?",
+      "ok": "No acierta ninguna",
+      "mal": [
+       "Las acierta todas",
+       "Acierta la mitad",
+       "No hay"
+      ],
+      "exp": "Las confunde con bola."
+     },
+     {
+      "q": "¿Por qué miramos la peor carga?",
+      "ok": "Porque una media alta puede esconder un mal caso",
+      "mal": [
+       "Por costumbre",
+       "Porque es más fácil",
+       "Porque la media no existe"
+      ],
+      "exp": "Una máquina nueva puede ser la peor."
+     },
+     {
+      "q": "¿Cuál tiene mejor media: la logística o el bosque del espectrograma?",
+      "ok": "El bosque del espectrograma, con 95,0 %",
+      "mal": [
+       "La logística, con 99 %",
+       "Empatan",
+       "Ninguno"
+      ],
+      "exp": "Frente a 91,5 % de la logística."
+     },
+     {
+      "q": "¿Qué es el normalize=\"true\" de la matriz?",
+      "ok": "Dividir cada fila por su total para ver fracciones",
+      "mal": [
+       "Normalizar la señal",
+       "Quitar una clase",
+       "Cambiar la carga"
+      ],
+      "exp": "Así se lee el porcentaje acertado de cada clase."
+     },
+     {
+      "q": "¿Por qué se escalan las 12 medidas antes de la logística?",
+      "ok": "Porque tienen magnitudes muy distintas",
+      "mal": [
+       "Porque son pocas",
+       "Para dibujar",
+       "Porque lo exige Keras"
+      ],
+      "exp": "Sin escalar, las grandes dominan."
+     },
+     {
+      "q": "¿Qué mide el F1 macro?",
+      "ok": "La media del F1 de cada clase, sin pesos",
+      "mal": [
+       "La exactitud global",
+       "El tiempo",
+       "El número de errores"
+      ],
+      "exp": "Penaliza descuidar una clase."
+     },
+     {
+      "q": "¿Qué tiene que superar la CNN?",
+      "ok": "A estos modelos, y sobre todo al bosque del espectrograma",
+      "mal": [
+       "Solo al azar",
+       "Solo a la logística",
+       "A nada"
+      ],
+      "exp": "Es el listón de este proyecto."
+     }
+    ]
+   }
+  },
+  "7": {
+   "titulo": "Una red convolucional pequeña",
+   "fuente": "Cuaderno de Colab · CWRU: vibraciones de rodamientos con fallos (Case Western Reserve University)",
+   "intro": "Entrenamos una CNN pequeña sobre los espectrogramas, tres semillas con cada carga fuera, y la comparamos con los modelos del paso 6.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Entrenar 12 redes (4 cargas × 3 semillas), cada una con otra carga de validación, y medir su exactitud en la carga de prueba."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "keras.Sequential con tres bloques Conv2D + MaxPooling2D, una capa Dense y parada temprana con la validación."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una red empieza con pesos al azar: cada semilla da un resultado algo distinto, y hay que medir varias."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber si una red de unos 25.500 pesos mejora a los modelos clásicos y con qué cargas."
+        }
+       ]
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Capa",
+        "Pesos",
+        "Para qué"
+       ],
+       "filas": [
+        [
+         "Conv2D 16 filtros",
+         "160",
+         "Busca patrones sencillos en el espectrograma."
+        ],
+        [
+         "Conv2D 32 filtros",
+         "4.640",
+         "Combina esos patrones en otros más complejos."
+        ],
+        [
+         "Conv2D 64 filtros",
+         "18.496",
+         "Patrones aún más elaborados."
+        ],
+        [
+         "Dense (32)",
+         "2.080",
+         "Mezcla los 64 resúmenes."
+        ],
+        [
+         "Dense (4, softmax)",
+         "132",
+         "Da una probabilidad por clase."
+        ]
+       ],
+       "pie": null,
+       "nota": null
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Parada temprana",
+       "x": "Se entrena hasta 60 épocas, pero se para si la validación no mejora en 8 épocas seguidas y se queda con los pesos de la mejor."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "La validación no es la prueba",
+       "x": "La validación es otra carga distinta de la de prueba. Con 0 hp como prueba y 1 hp como validación, la red llega a 98 % en validación y saca un 87-92 % en la prueba: ese salto es justo lo que mide el proyecto."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "SEMILLAS = [0, 1, 2]                      # tres semillas: una red cambia con la semilla\n\ndef entrenar(Xs, idx_ent, idx_val, semilla):\n    \"\"\"Entrena una CNN pequeña sobre espectrogramas (129 x 29) y devuelve la red y su historial.\"\"\"\n    keras.utils.set_random_seed(semilla)\n    capas = [keras.layers.Input(Xs.shape[1:])]\n    for filtros in (16, 32, 64):           # cada bloque: busca patrones (Conv2D) y reduce a la mitad (MaxPooling2D)\n        capas += [keras.layers.Conv2D(filtros, 3, padding=\"same\", activation=\"relu\"), keras.layers.MaxPooling2D()]\n    capas += [keras.layers.GlobalAveragePooling2D(), keras.layers.Dense(32, activation=\"relu\"),\n              keras.layers.Dropout(0.3), keras.layers.Dense(4, activation=\"softmax\")]\n    red = keras.Sequential(capas)\n    red.compile(optimizer=\"adam\", loss=\"sparse_categorical_crossentropy\", metrics=[\"accuracy\"])\n    hist = red.fit(Xs[idx_ent], y[idx_ent], validation_data=(Xs[idx_val], y[idx_val]), epochs=60, batch_size=32, verbose=0,\n                   callbacks=[keras.callbacks.EarlyStopping(patience=8, restore_best_weights=True)])\n    return red, hist\n\ndef prepara(ct, quita_nivel=False):\n    \"\"\"Espectrogramas de una carga de prueba: se estandarizan con la media y la desviación del ENTRENAMIENTO.\"\"\"\n    tr, va, te = reparto(ct)\n    S = SP - SP.mean((1, 2), keepdims=True) if quita_nivel else SP     # quita_nivel: resta a cada ventana su nivel medio\n    return ((S - S[tr].mean()) / S[tr].std())[..., None], tr, va, te\n\ndef corre_cnn(etiqueta, quita_nivel):\n    accs, hists, redes = {}, {}, {}\n    for ct in range(4):\n        Xs, tr, va, te = prepara(ct, quita_nivel)\n        for s in SEMILLAS:\n            red, hist = entrenar(Xs, tr, va, s)\n            p = red.predict(Xs[te], verbose=0).argmax(1)\n            guarda(f\"{etiqueta} s{s}\", ct, p, te); accs[(ct, s)] = float(np.mean(p == y[te])); hists[(ct, s)] = hist.history; redes[(ct, s)] = red\n            print(f\"{etiqueta} | carga {ct} hp | semilla {s}: {len(hist.history['loss']):>2} épocas | validación {max(hist.history['val_accuracy']):.3f} | prueba {accs[(ct, s)]:.3f}\")\n    return accs, hists, redes\n\naccs_cnn, hist_cnn, redes_cnn = corre_cnn(\"CNN\", False)\nredes_cnn[(0, 0)].summary()\nprint(f\"\\n{'CNN: exactitud por carga fuera':<34}\" + \"\".join(f\"{str(c) + ' hp':>8}\" for c in range(4)) + f\"{'media':>8}\")\nmedias_cnn = [np.mean([accs_cnn[(c, s)] for s in SEMILLAS]) for c in range(4)]\nprint(f\"{'media de 3 semillas':<34}\" + \"\".join(f\"{m:>8.1%}\" for m in medias_cnn) + f\"{np.mean(medias_cnn):>8.1%}\")\nprint(f\"{'peor semilla':<34}\" + \"\".join(f\"{min(accs_cnn[(c, s)] for s in SEMILLAS):>8.1%}\" for c in range(4)))\nprint(f\"{'mejor semilla':<34}\" + \"\".join(f\"{max(accs_cnn[(c, s)] for s in SEMILLAS):>8.1%}\" for c in range(4)))\nres[\"CNN con espectrograma (media de 3 semillas)\"] = medias_cnn\nf1m[\"CNN con espectrograma (media de 3 semillas)\"] = [float(np.mean([f1m[f\"CNN s{s}\"][c] for s in SEMILLAS])) for c in range(4)]\n\nh = hist_cnn[(0, 0)]\nplt.figure(figsize=(7, 4))\nplt.plot(h[\"accuracy\"], label=\"ajuste\", color=\"#0284c7\"); plt.plot(h[\"val_accuracy\"], label=\"validación (carga 1 hp)\", color=\"#f87171\")\nplt.xlabel(\"época\"); plt.ylabel(\"exactitud\"); plt.legend(); plt.title(\"CNN, carga de 0 hp fuera (semilla 0)\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "keras.set_random_seed(semilla)",
+         "Fija la semilla para que se pueda repetir."
+        ],
+        [
+         "Conv2D(filtros, 3, padding=\"same\", activation=\"relu\")",
+         "Filtros de 3 × 3 que mantienen el tamaño."
+        ],
+        [
+         "MaxPooling2D()",
+         "Reduce el espectrograma a la mitad."
+        ],
+        [
+         "GlobalAveragePooling2D()",
+         "Resume cada mapa en un número."
+        ],
+        [
+         "EarlyStopping(patience=8, restore_best_weights=True)",
+         "Para cuando la validación no mejora y recupera la mejor red."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 7. Los pasos 7 y 8 tardan varios minutos porque cada uno entrena 12 redes pequeñas (3 semillas × 4 cargas): en mi entorno, unos 10 minutos por paso con CPU, y el cuaderno entero unos 25. No hace falta GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "CNN | carga 0 hp | semilla 0: 31 épocas | validación 0.983 | prueba 0.923\nCNN | carga 0 hp | semilla 1: 28 épocas | validación 0.983 | prueba 0.920\nCNN | carga 0 hp | semilla 2: 28 épocas | validación 0.981 | prueba 0.872\nCNN | carga 1 hp | semilla 0: 47 épocas | validación 0.998 | prueba 0.966\nCNN | carga 1 hp | semilla 1: 51 épocas | validación 0.998 | prueba 0.978\nCNN | carga 1 hp | semilla 2: 30 épocas | validación 0.975 | prueba 0.934\nCNN | carga 2 hp | semilla 0: 41 épocas | validación 1.000 | prueba 1.000\nCNN | carga 2 hp | semilla 1: 28 épocas | validación 0.983 | prueba 0.998\nCNN | carga 2 hp | semilla 2: 33 épocas | validación 1.000 | prueba 0.986\nCNN | carga 3 hp | semilla 0: 37 épocas | validación 0.980 | prueba 0.998\nCNN | carga 3 hp | semilla 1: 36 épocas | validación 0.980 | prueba 0.998\nCNN | carga 3 hp | semilla 2: 38 épocas | validación 0.952 | prueba 0.983\nModel: \"sequential\"\n┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓\n┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃\n┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩\n│ conv2d (Conv2D)                 │ (None, 129, 29, 16)    │           160 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ max_pooling2d (MaxPooling2D)    │ (None, 64, 14, 16)     │             0 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ conv2d_1 (Conv2D)               │ (None, 64, 14, 32)     │         4,640 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ max_pooling2d_1 (MaxPooling2D)  │ (None, 32, 7, 32)      │             0 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ conv2d_2 (Conv2D)               │ (None, 32, 7, 64)      │        18,496 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ max_pooling2d_2 (MaxPooling2D)  │ (None, 16, 3, 64)      │             0 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ global_average_pooling2d        │ (None, 64)             │             0 │\n│ (GlobalAveragePooling2D)        │                        │               │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense (Dense)                   │ (None, 32)             │         2,080 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dropout (Dropout)               │ (None, 32)             │             0 │\n├─────────────────────────────────┼────────────────────────┼───────────────┤\n│ dense_1 (Dense)                 │ (None, 4)              │           132 │\n└─────────────────────────────────┴────────────────────────┴───────────────┘\n Total params: 76,526 (298.93 KB)\n Trainable params: 25,508 (99.64 KB)\n Non-trainable params: 0 (0.00 B)\n Optimizer params: 51,018 (199.29 KB)\n\nCNN: exactitud por carga fuera        0 hp    1 hp    2 hp    3 hp   media\nmedia de 3 semillas                  90.5%   95.9%   99.5%   99.3%   96.3%\npeor semilla                         87.2%   93.4%   98.6%   98.3%\nmejor semilla                        92.3%   97.8%  100.0%   99.8%"
+      },
+      {
+       "t": "img",
+       "archivo": "curva-cnn.png",
+       "x": "Salida real de plt.plot(): exactitud de ajuste y de validación de la CNN (semilla 0) con 0 hp fuera, época a época."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla de la CNN",
+       "leer": "Mira la media de las tres semillas y la peor y la mejor de cada carga.",
+       "dice": "La media de las tres semillas es 90,5 % con 0 hp fuera, 95,9 % con 1, 99,5 % con 2 y 99,3 % con 3 (96,3 % de media). Con 0 hp las semillas van de 87,2 % a 92,3 %. Todas paran antes del tope de 60 épocas (entre 28 y 51 en mi entorno).",
+       "ojo": "La CNN gana al mejor bosque solo con 0 hp. Con 1 hp pierde: 95,9 % frente a 99,8 %."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Pesos entrenables",
+         "25.508"
+        ],
+        [
+         "Media por carga (0, 1, 2 y 3 hp)",
+         "90,5 / 95,9 / 99,5 / 99,3 %"
+        ],
+        [
+         "Media de las 4 cargas",
+         "96,3 %"
+        ],
+        [
+         "Peor y mejor semilla con 0 hp",
+         "87,2 % y 92,3 %"
+        ],
+        [
+         "Épocas por red (mi entorno)",
+         "de 28 a 51"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Cuántos pesos entrenables tiene la CNN?",
+      "ok": "Unos 25.500",
+      "mal": [
+       "25",
+       "2,5 millones",
+       "250"
+      ],
+      "exp": "25.508 exactamente."
+     },
+     {
+      "q": "¿Cuántas redes se entrenan en el paso?",
+      "ok": "12",
+      "mal": [
+       "1",
+       "3",
+       "40"
+      ],
+      "exp": "Cuatro cargas por tres semillas."
+     },
+     {
+      "q": "¿Para qué sirve la parada temprana?",
+      "ok": "Para parar cuando la validación no mejora",
+      "mal": [
+       "Para ir más rápido siempre",
+       "Para borrar datos",
+       "Para elegir la carga"
+      ],
+      "exp": "Y recuperar la mejor red."
+     },
+     {
+      "q": "¿Cuánto acierta la CNN con 0 hp fuera, de media de las semillas?",
+      "ok": "90,5 %",
+      "mal": [
+       "99 %",
+       "50 %",
+       "100 %"
+      ],
+      "exp": "Entre 87,2 % y 92,3 % según la semilla."
+     },
+     {
+      "q": "¿Con qué carga pierde la CNN más frente al mejor bosque?",
+      "ok": "Con 1 hp",
+      "mal": [
+       "Con 0 hp",
+       "Con ninguna",
+       "Con 3 hp"
+      ],
+      "exp": "95,9 % frente a 99,8 %."
+     },
+     {
+      "q": "¿Por qué se miden tres semillas?",
+      "ok": "Porque una red cambia con los pesos iniciales al azar",
+      "mal": [
+       "Porque Keras lo exige",
+       "Para tardar más",
+       "Porque sobran datos"
+      ],
+      "exp": "Con una sola semilla se puede tener suerte o mala suerte."
+     },
+     {
+      "q": "¿Qué carga se usa de validación cuando la prueba es 0 hp?",
+      "ok": "1 hp",
+      "mal": [
+       "0 hp",
+       "3 hp",
+       "2 hp"
+      ],
+      "exp": "La siguiente."
+     },
+     {
+      "q": "¿Qué es el ajuste en la curva?",
+      "ok": "La exactitud en los datos de entrenamiento",
+      "mal": [
+       "La exactitud en la prueba",
+       "El número de pesos",
+       "El tiempo"
+      ],
+      "exp": "Es la línea azul."
+     },
+     {
+      "q": "¿Puede la validación dar mejor nota que la prueba?",
+      "ok": "Sí, y aquí pasa con 0 hp (98 % frente a 87-92 %)",
+      "mal": [
+       "Nunca",
+       "Solo con más semillas",
+       "Solo con más pesos"
+      ],
+      "exp": "Son cargas distintas."
+     },
+     {
+      "q": "¿Gana la CNN en media a los bosques?",
+      "ok": "Sí, 96,3 % frente a 95,0 %",
+      "mal": [
+       "No, pierde por mucho",
+       "Empata",
+       "No se mide"
+      ],
+      "exp": "Pero la ventaja viene de una sola carga."
+     }
+    ]
+   }
+  },
+  "8": {
+   "titulo": "¿Dependen los modelos del nivel de vibración?",
+   "fuente": "Cuaderno de Colab · CWRU: vibraciones de rodamientos con fallos (Case Western Reserve University)",
+   "intro": "Quitamos a cada espectrograma su nivel medio y repetimos bosque y CNN para ver cuánto cae la nota.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Restar a cada espectrograma su media, de modo que solo quede la forma y no el nivel de vibración, y repetir el bosque y la CNN con tres semillas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "SP - SP.mean((1, 2), keepdims=True) y las mismas funciones del paso 7 con quita_nivel=True."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "En el paso 4 vimos que el nivel solo ya separa mucho. Si al quitarlo la nota cae, el modelo lo estaba usando."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber si lo que aprende un modelo es la forma del fallo o simplemente cuánto vibra."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "No es una prueba de causa",
+       "x": "Si la nota baja al quitar el nivel, el nivel ayudaba. No dice por qué baja tanto con 0 y 3 hp ni si con otra normalización se recuperaría. Eso no se ha medido."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Es como pedir a alguien que distinga un motor sano de uno enfermo sin poder subir el volumen: si solo atendía al volumen, falla."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# ¿Dependen los modelos del nivel de vibración? Se resta a cada espectrograma su nivel medio, así solo queda la forma\nSPn = SP - SP.mean((1, 2), keepdims=True)\nFln = SPn.reshape(len(SPn), -1)\nfor ct in range(4):\n    tr, va, te = reparto(ct); tr = np.r_[tr, va]\n    guarda(\"Bosque con el espectrograma sin nivel\", ct, RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(Fln[tr], y[tr]).predict(Fln[te]), te)\naccs_n, hist_n, redes_n = corre_cnn(\"CNN sin nivel\", True)\nmedias_n = [np.mean([accs_n[(c, s)] for s in SEMILLAS]) for c in range(4)]\nres[\"CNN sin nivel (media de 3 semillas)\"] = medias_n\nf1m[\"CNN sin nivel (media de 3 semillas)\"] = [float(np.mean([f1m[f\"CNN sin nivel s{s}\"][c] for s in SEMILLAS])) for c in range(4)]\n\nprint(f\"\\n{'Exactitud con cada carga fuera':<42}\" + \"\".join(f\"{str(c) + ' hp':>8}\" for c in range(4)) + f\"{'media':>8}\")\nfor n in (\"Bosque con el espectrograma\", \"Bosque con el espectrograma sin nivel\", \"CNN con espectrograma (media de 3 semillas)\", \"CNN sin nivel (media de 3 semillas)\"):\n    print(f\"{n:<42}\" + \"\".join(f\"{a:>8.1%}\" for a in res[n]) + f\"{np.mean(res[n]):>8.1%}\")\n\nplt.figure(figsize=(8, 4)); x = np.arange(4)\nfor k, (n, c) in enumerate(((\"Bosque con el espectrograma\", \"#a78bfa\"), (\"Bosque con el espectrograma sin nivel\", \"#c4b5fd\"), (\"CNN con espectrograma (media de 3 semillas)\", \"#16a34a\"), (\"CNN sin nivel (media de 3 semillas)\", \"#86efac\"))):\n    plt.bar(x + (k - 1.5) * 0.2, [a * 100 for a in res[n]], 0.2, label=n.replace(\" (media de 3 semillas)\", \"\"), color=c)\nplt.xticks(x, [f\"{c} hp fuera\" for c in range(4)]); plt.ylim(0, 105); plt.ylabel(\"exactitud en la prueba (%)\"); plt.legend(fontsize=8, loc=\"upper center\", bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False)\nplt.title(\"Con y sin el nivel de vibración\"); plt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "SPn = SP - SP.mean((1, 2), keepdims=True)",
+         "A cada espectrograma le resta su valor medio."
+        ],
+        [
+         "corre_cnn(\"CNN sin nivel\", True)",
+         "Entrena las 12 redes con la entrada sin nivel."
+        ],
+        [
+         "res[\"CNN sin nivel (media de 3 semillas)\"] = medias_n",
+         "Guarda la media de las semillas por carga."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 8. Los pasos 7 y 8 tardan varios minutos porque cada uno entrena 12 redes pequeñas (3 semillas × 4 cargas): en mi entorno, unos 10 minutos por paso con CPU, y el cuaderno entero unos 25. No hace falta GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "CNN sin nivel | carga 0 hp | semilla 0: 34 épocas | validación 0.995 | prueba 0.814\nCNN sin nivel | carga 0 hp | semilla 1: 29 épocas | validación 0.998 | prueba 0.811\nCNN sin nivel | carga 0 hp | semilla 2: 37 épocas | validación 1.000 | prueba 0.771\nCNN sin nivel | carga 1 hp | semilla 0: 40 épocas | validación 1.000 | prueba 0.995\nCNN sin nivel | carga 1 hp | semilla 1: 29 épocas | validación 0.995 | prueba 0.981\nCNN sin nivel | carga 1 hp | semilla 2: 43 épocas | validación 1.000 | prueba 1.000\nCNN sin nivel | carga 2 hp | semilla 0: 21 épocas | validación 0.954 | prueba 0.998\nCNN sin nivel | carga 2 hp | semilla 1: 33 épocas | validación 0.997 | prueba 1.000\nCNN sin nivel | carga 2 hp | semilla 2: 28 épocas | validación 0.990 | prueba 0.997\nCNN sin nivel | carga 3 hp | semilla 0: 18 épocas | validación 0.817 | prueba 0.883\nCNN sin nivel | carga 3 hp | semilla 1: 13 épocas | validación 0.811 | prueba 0.751\nCNN sin nivel | carga 3 hp | semilla 2: 14 épocas | validación 0.808 | prueba 0.763\n\nExactitud con cada carga fuera                0 hp    1 hp    2 hp    3 hp   media\nBosque con el espectrograma                  80.2%   99.8%  100.0%  100.0%   95.0%\nBosque con el espectrograma sin nivel        86.6%   99.2%   99.2%   91.9%   94.2%\nCNN con espectrograma (media de 3 semillas)   90.5%   95.9%   99.5%   99.3%   96.3%\nCNN sin nivel (media de 3 semillas)          79.8%   99.2%   99.8%   79.9%   89.7%"
+      },
+      {
+       "t": "img",
+       "archivo": "con-y-sin-nivel.png",
+       "x": "Salida real de plt.bar(): exactitud de prueba de bosque y CNN, con y sin el nivel de vibración, para cada carga fuera."
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla y el gráfico",
+       "leer": "Compara cada modelo con su versión sin nivel, carga por carga.",
+       "dice": "Quitar el nivel baja la CNN del 96,3 % al 89,7 % de media: de 90,5 % a 79,8 % con 0 hp y de 99,3 % a 79,9 % con 3 hp. En el bosque del espectrograma el efecto es menor en media (de 95,0 % a 94,2 %): con 0 hp incluso mejora (de 80,2 % a 86,6 %) y con 3 hp baja de 100 % a 91,9 %.",
+       "ojo": "La CNN depende más del nivel que el bosque. Con 3 hp, sin nivel, la parada temprana corta pronto (13-18 épocas) con una validación de unos 0,81: la red no llega a aprender bien sin esa pista."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "CNN con y sin nivel, media",
+         "96,3 % y 89,7 %"
+        ],
+        [
+         "CNN sin nivel, con 0 hp y con 3 hp",
+         "79,8 % y 79,9 %"
+        ],
+        [
+         "Bosque del espectrograma con y sin nivel, media",
+         "95,0 % y 94,2 %"
+        ],
+        [
+         "Bosque sin nivel con 0 hp",
+         "86,6 % (sube)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué se le quita al espectrograma?",
+      "ok": "Su nivel medio",
+      "mal": [
+       "Las frecuencias altas",
+       "Los fallos",
+       "El tiempo"
+      ],
+      "exp": "Solo queda la forma."
+     },
+     {
+      "q": "¿Cuánto baja la CNN en media?",
+      "ok": "De 96,3 % a 89,7 %",
+      "mal": [
+       "De 96 % a 95 %",
+       "Sube",
+       "No cambia"
+      ],
+      "exp": "Unos 6,6 puntos."
+     },
+     {
+      "q": "¿Qué pasa con el bosque del espectrograma con 0 hp sin nivel?",
+      "ok": "Mejora, de 80,2 % a 86,6 %",
+      "mal": [
+       "Empeora a 25 %",
+       "Igual",
+       "Falla"
+      ],
+      "exp": "Es una excepción."
+     },
+     {
+      "q": "¿Qué carga fuera le sienta peor a la CNN sin nivel?",
+      "ok": "3 hp, de 99,3 % a 79,9 %",
+      "mal": [
+       "1 hp",
+       "2 hp",
+       "Ninguna"
+      ],
+      "exp": "Y 0 hp, que baja a 79,8 %."
+     },
+     {
+      "q": "¿Qué significa que la CNN dependa del nivel?",
+      "ok": "Que parte de su acierto venía de cuánto vibra y no de la forma",
+      "mal": [
+       "Que está rota",
+       "Que sobra la CNN",
+       "Que los datos son falsos"
+      ],
+      "exp": "Es lo que mide el paso."
+     },
+     {
+      "q": "¿Prueba este paso la causa de la caída?",
+      "ok": "No: solo mide que baja",
+      "mal": [
+       "Sí, totalmente",
+       "Solo con 0 hp",
+       "Sí, con 3 semillas"
+      ],
+      "exp": "No se ha comprobado por qué."
+     },
+     {
+      "q": "¿Qué pasa con la parada temprana con 3 hp sin nivel?",
+      "ok": "Para pronto, con la validación en torno a 0,81",
+      "mal": [
+       "No para",
+       "Nunca entrena",
+       "Entrena 60 épocas"
+      ],
+      "exp": "13-18 épocas en mi entorno."
+     },
+     {
+      "q": "¿Qué bosque es más robusto al quitar el nivel?",
+      "ok": "El del espectrograma, que baja menos en media",
+      "mal": [
+       "La CNN",
+       "Ninguno",
+       "Los dos igual"
+      ],
+      "exp": "95,0 % a 94,2 % frente a 96,3 % a 89,7 %."
+     },
+     {
+      "q": "¿Cuántas redes se entrenan en este paso?",
+      "ok": "12",
+      "mal": [
+       "1",
+       "3",
+       "40"
+      ],
+      "exp": "Cuatro cargas por tres semillas."
+     },
+     {
+      "q": "¿Qué haremos con esto en el informe?",
+      "ok": "Contar que el modelo depende del nivel de vibración",
+      "mal": [
+       "Esconderlo",
+       "Ignorarlo",
+       "Borrar la CNN"
+      ],
+      "exp": "Es un límite que el lector debe conocer."
+     }
+    ]
+   }
+  },
+  "9": {
+   "titulo": "¿Es real la ventaja? Por carga, por archivo y por clase",
+   "fuente": "Cuaderno de Colab · CWRU: vibraciones de rodamientos con fallos (Case Western Reserve University)",
+   "intro": "Miramos con detalle dónde gana y dónde pierde la CNN, qué archivos fallan y qué confunde.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Comparar la exactitud por carga, contar los archivos bien clasificados y dibujar la matriz de confusión de la carga más difícil."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Comparaciones con max(), un bucle por archivo y confusion_matrix de scikit-learn."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Las ventanas de un archivo no son independientes: la cifra más honesta es cuántos archivos de los 40 se clasifican bien."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir si la ventaja de la CNN es real o una media engañosa."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Cómo se lee la matriz de confusión",
+       "x": "Cada fila es el estado real y cada columna lo que dice el modelo. La diagonal son los aciertos; fuera de ella están las confusiones, que dicen qué se parece a qué."
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Un archivo son muchas ventanas",
+       "x": "Un archivo mal clasificado son 59 a 177 ventanas mal a la vez. Por eso la nota por ventana engaña: parece una prueba de 600 casos y son diez archivos."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# (a) Exactitud por carga: ¿en cuántas gana la CNN y por cuánto?\nprint(f\"{'Exactitud con cada carga fuera':<36}\" + \"\".join(f\"{str(c) + ' hp':>8}\" for c in range(4)))\nfor n in (\"Bosque con las 12 medidas\", \"Bosque con el espectrograma\", \"CNN con espectrograma (media de 3 semillas)\"):\n    print(f\"{n.replace(' (media de 3 semillas)', ''):<36}\" + \"\".join(f\"{a:>8.1%}\" for a in res[n]))\ngana = sum(res[\"CNN con espectrograma (media de 3 semillas)\"][c] > max(res[\"Bosque con las 12 medidas\"][c], res[\"Bosque con el espectrograma\"][c]) for c in range(4))\nprint(f\"-> la CNN supera a los dos bosques en {gana} de 4 cargas\")\n\n# (b) Por archivo: las ventanas de un mismo archivo se parecen, así que el número honesto es cuántos archivos se clasifican bien\nprint()\nprint(\"Archivos de los 40 con al menos el 90 % de sus ventanas bien clasificadas:\")\ndef archivos_bien(nombre):\n    ok, mal = 0, []\n    for ct in range(4):\n        te = reparto(ct)[2]; p = pred[(nombre, ct)]\n        for a in sorted(set(arch[te])):\n            m = arch[te] == a\n            if np.mean(p[m] == y[te][m]) >= 0.9: ok += 1\n            else: mal.append((a, str(est[te][m][0]).replace(\"_\", \" \"), float(np.mean(p[m] == y[te][m]))))\n    return ok, mal\nfor n, clave in ((\"Bosque con las 12 medidas\", \"Bosque con las 12 medidas\"), (\"Bosque con el espectrograma\", \"Bosque con el espectrograma\"), (\"CNN (semilla 0)\", \"CNN s0\")):\n    ok, mal = archivos_bien(clave)\n    print(f\"   {n:<30}{ok:>3} de 40\" + (\"   fallan: \" + \", \".join(f\"{a} ({e}, {f:.0%})\" for a, e, f in mal) if len(mal) <= 6 else f\"   (fallan {len(mal)})\"))\n\n# (c) Qué falla en la carga de 0 hp: matriz de confusión de la CNN (semilla 0)\nte = reparto(0)[2]; cm = confusion_matrix(y[te], pred[(\"CNN s0\", 0)])\nprint()\nprint(\"Carga de 0 hp fuera: matriz de confusión de la CNN (filas = real, columnas = lo que dice la red):\")\nprint(f\"{'':<16}\" + \"\".join(f\"{c[:7]:>9}\" for c in clases))\nfor c, fila in zip(clases, cm): print(f\"{c:<16}\" + \"\".join(f\"{v:>9}\" for v in fila))\nplt.figure(figsize=(5.2, 4.4)); plt.imshow(cm, cmap=\"Blues\"); plt.colorbar()\nplt.xticks(range(4), [c.replace(\"_\", \" \") for c in clases], rotation=30, ha=\"right\", fontsize=8); plt.yticks(range(4), [c.replace(\"_\", \" \") for c in clases], fontsize=8)\nfor i in range(4):\n    for j in range(4): plt.text(j, i, cm[i, j], ha=\"center\", va=\"center\", fontsize=9, color=\"white\" if cm[i, j] > cm.max() / 2 else \"black\")\nplt.xlabel(\"lo que dice la red\"); plt.ylabel(\"real\"); plt.title(\"CNN, carga de 0 hp fuera\"); plt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "sum(res[cnn][c] > max(...) for c in range(4))",
+         "Cuenta en cuántas cargas gana la CNN al mejor bosque."
+        ],
+        [
+         "np.mean(p[m] == y[te][m]) >= 0.9",
+         "Un archivo cuenta como bien clasificado si acierta el 90 % de sus ventanas."
+        ],
+        [
+         "confusion_matrix(y[te], pred[(\"CNN s0\", 0)])",
+         "Matriz de confusión de la CNN (semilla 0) con 0 hp fuera."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 9. Los pasos 7 y 8 tardan varios minutos porque cada uno entrena 12 redes pequeñas (3 semillas × 4 cargas): en mi entorno, unos 10 minutos por paso con CPU, y el cuaderno entero unos 25. No hace falta GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Exactitud con cada carga fuera          0 hp    1 hp    2 hp    3 hp\nBosque con las 12 medidas              75.5%   99.8%   99.7%   95.9%\nBosque con el espectrograma            80.2%   99.8%  100.0%  100.0%\nCNN con espectrograma                  90.5%   95.9%   99.5%   99.3%\n-> la CNN supera a los dos bosques en 1 de 4 cargas\n\nArchivos de los 40 con al menos el 90 % de sus ventanas bien clasificadas:\n   Bosque con las 12 medidas      35 de 40   fallan: 97 (normal, 21%), 169 (pista interior, 17%), 222 (bola, 81%), 172 (pista interior, 78%), 200 (pista exterior, 86%)\n   Bosque con el espectrograma    38 de 40   fallan: 97 (normal, 0%), 222 (bola, 85%)\n   CNN (semilla 0)                35 de 40   fallan: 185 (bola, 83%), 209 (pista interior, 56%), 222 (bola, 78%), 170 (pista interior, 85%), 223 (bola, 81%)\n\nCarga de 0 hp fuera: matriz de confusión de la CNN (filas = real, columnas = lo que dice la red):\n                   normal  pista_i     bola  pista_e\nnormal                119        0        0        0\npista_interior          0      151        0       26\nbola                    2        8      154       13\npista_exterior          0        1        0      176"
+      },
+      {
+       "t": "img",
+       "archivo": "matriz-confusion.png",
+       "x": "Salida real de plt.imshow(): matriz de confusión de la CNN (semilla 0) con la carga de 0 hp fuera."
+      },
+      {
+       "t": "leer",
+       "ver": "Las tres partes",
+       "leer": "Primero la comparación por carga; después los archivos; al final la matriz.",
+       "dice": "La CNN supera a los dos bosques en 1 de 4 cargas (la de 0 hp). Por archivos, el bosque con el espectrograma clasifica bien 38 de los 40, y la CNN (semilla 0) y el bosque con 12 medidas 35. Con 0 hp fuera, la CNN acierta las 119 ventanas normales, pero confunde 26 de pista interior con pista exterior y 13 de bola con pista exterior.",
+       "ojo": "La CNN es mejor con la carga difícil y peor con las demás. Con una sola carga difícil y un solo archivo normal por carga, no se puede asegurar que esa ventaja se repita en otra máquina."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Cargas en que la CNN supera al mejor bosque",
+         "1 de 4 (0 hp)"
+        ],
+        [
+         "Archivos bien clasificados (de 40)",
+         "bosque con el espectrograma 38; CNN 35; bosque con 12 medidas 35"
+        ],
+        [
+         "CNN con 0 hp: ventanas normales acertadas",
+         "119 de 119"
+        ],
+        [
+         "CNN con 0 hp: pista interior confundida con pista exterior",
+         "26 ventanas"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿En cuántas cargas supera la CNN a los dos bosques?",
+      "ok": "En 1 de 4",
+      "mal": [
+       "En las 4",
+       "En ninguna",
+       "En 3"
+      ],
+      "exp": "Solo con 0 hp."
+     },
+     {
+      "q": "¿Qué modelo clasifica bien más archivos?",
+      "ok": "El bosque con el espectrograma, 38 de 40",
+      "mal": [
+       "La CNN",
+       "El de 12 medidas",
+       "Ninguno"
+      ],
+      "exp": "La CNN y el bosque con 12 medidas, 35."
+     },
+     {
+      "q": "¿Cuándo cuenta un archivo como bien clasificado?",
+      "ok": "Cuando al menos el 90 % de sus ventanas está bien",
+      "mal": [
+       "Cuando acierta una ventana",
+       "Cuando acierta todas",
+       "Nunca"
+      ],
+      "exp": "Es el criterio del paso."
+     },
+     {
+      "q": "¿Qué acierta la CNN con las ventanas normales de 0 hp?",
+      "ok": "Todas, 119 de 119",
+      "mal": [
+       "Ninguna",
+       "La mitad",
+       "30"
+      ],
+      "exp": "A diferencia del bosque del espectrograma."
+     },
+     {
+      "q": "¿Qué confunde la CNN con 0 hp?",
+      "ok": "Pista interior con pista exterior, 26 ventanas",
+      "mal": [
+       "Normal con bola",
+       "Todo",
+       "Nada"
+      ],
+      "exp": "Y 13 de bola con pista exterior."
+     },
+     {
+      "q": "¿Por qué la nota por ventana engaña?",
+      "ok": "Porque las ventanas de un archivo no son independientes",
+      "mal": [
+       "Porque son muchas",
+       "Porque no hay clases",
+       "Porque hay NaN"
+      ],
+      "exp": "Son 10 archivos por carga."
+     },
+     {
+      "q": "¿Qué es la diagonal de la matriz?",
+      "ok": "Las ventanas bien clasificadas",
+      "mal": [
+       "Los errores",
+       "El total",
+       "Las clases"
+      ],
+      "exp": "Fuera de ella están las confusiones."
+     },
+     {
+      "q": "¿Qué diferencia de media hay entre la CNN y el mejor bosque?",
+      "ok": "+1,3 puntos",
+      "mal": [
+       "+30",
+       "-5",
+       "0"
+      ],
+      "exp": "96,3 % frente a 95,0 %."
+     },
+     {
+      "q": "¿De dónde viene esa diferencia?",
+      "ok": "De la carga de 0 hp",
+      "mal": [
+       "De las cuatro cargas",
+       "De la carga de 3 hp",
+       "De ninguna"
+      ],
+      "exp": "+10,3 puntos con 0 hp; con las otras pierde."
+     },
+     {
+      "q": "¿Qué se puede asegurar de esa ventaja?",
+      "ok": "Que existe en estos datos; no que se repita en otra máquina",
+      "mal": [
+       "Que siempre se repetirá",
+       "Que es falsa",
+       "Que es la mejor posible"
+      ],
+      "exp": "Solo hay un rodamiento y 40 archivos."
+     }
+    ]
+   }
+  },
+  "10": {
+   "titulo": "Conclusiones: cuándo compensa una CNN con espectrogramas",
+   "fuente": "Cuaderno de Colab · CWRU: vibraciones de rodamientos con fallos (Case Western Reserve University)",
+   "intro": "Comparamos todos los modelos juntos y escribimos el informe con lo que se puede y no se puede decir.",
+   "secciones": [
+    {
+     "icono": "📖",
+     "titulo": "Explicación",
+     "sub": "qué hacemos y por qué",
+     "c": "#38bdf8",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Tabla y gráfico de todos los modelos, con la media y la peor carga, y un informe con lo que puede hacer, lo que no, sus límites y ejercicios."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un resumen con np.mean y np.min, un gráfico de barras y varios print que usan las cifras medidas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Una cifra solo se entiende junto a las demás y junto a sus límites."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Tener un informe que pueda leer alguien que no ha visto el código."
+        }
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "regla",
+       "titulo": "Qué dice el informe y qué no",
+       "x": "Dice qué acierta cada modelo con una carga que no ha visto, que la ventaja de la CNN viene de una carga, y que depende del nivel de vibración. No dice que sirva para otra máquina ni da el tamaño del defecto ni el tiempo hasta que falle."
+      },
+      {
+       "t": "etq",
+       "k": "sencilla",
+       "titulo": "Explicación sencilla",
+       "x": "Si fueras a poner este programa en una máquina real, el informe diría: «ha funcionado con estos 40 ensayos de un banco de pruebas; antes de fiarte, mide con tu rodamiento»."
+      }
+     ]
+    },
+    {
+     "icono": "💻",
+     "titulo": "Código",
+     "sub": "cada línea comentada",
+     "c": "#a78bfa",
+     "bloques": [
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "orden = [\"Decir siempre la clase más común\", \"Logística con las 12 medidas\", \"Bosque con las 12 medidas\", \"Bosque con el espectrograma\",\n         \"CNN con espectrograma (media de 3 semillas)\"]\nprint(f\"{'Modelo (media de las 4 cargas fuera)':<46}{'Exactitud':>10}{'F1 macro':>10}{'peor carga':>12}\")\nfor n in orden:\n    print(f\"{n:<46}{np.mean(res[n]):>10.1%}{np.mean(f1m[n]):>10.3f}{min(res[n]):>12.1%}\")\nprint(f\"\\nPrueba: unas 600 ventanas por carga, de 10 archivos (solo 1 de ellos «normal»); las ventanas de un archivo no son independientes\")\nprint(f\"Con ventanas al azar, el bosque con el espectrograma daría {res_trampa['Bosque con el espectrograma aplanado'][0]:.1%}: una cifra que no dice nada de máquinas nuevas\")\n\nplt.figure(figsize=(8, 3.6))\nnombres = [n.replace(\" (media de 3 semillas)\", \"\") for n in orden]\nmedias = [np.mean(res[n]) * 100 for n in orden]; peores = [min(res[n]) * 100 for n in orden]\nplt.barh(nombres, medias, color=[\"#9ca3af\", \"#a78bfa\", \"#a78bfa\", \"#a78bfa\", \"#16a34a\"], label=\"media de las 4 cargas\")\nplt.scatter(peores, nombres, color=\"#dc2626\", zorder=3, label=\"peor carga\"); plt.gca().invert_yaxis()\nplt.xlim(0, 105); plt.xlabel(\"exactitud en la prueba (%): más es mejor\"); plt.legend(fontsize=8, loc=\"upper right\"); plt.title(\"Rodamientos CWRU: una carga entera fuera de la prueba\")\nplt.tight_layout(); plt.show()"
+      },
+      {
+       "t": "lineas",
+       "filas": [
+        [
+         "np.mean(res[n]), np.mean(f1m[n]), min(res[n])",
+         "Media de exactitud, media de F1 y peor carga de cada modelo."
+        ],
+        [
+         "plt.scatter(peores, nombres, color=\"#dc2626\")",
+         "Marca la peor carga de cada modelo."
+        ],
+        [
+         "print(f\"... {cnn:.1%} ...\")",
+         "El informe se escribe con las cifras calculadas, no a mano."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "▶",
+     "titulo": "Ejecutar",
+     "sub": "en Google Colab",
+     "c": "#fbbf24",
+     "bloques": [
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. Si Colab te lo pide, pulsa «Abrir» y accede con tu cuenta de Google (es gratis).",
+        "Ejecuta las celdas de arriba abajo con ▶ (o Mayús + Intro): primero la de «Preparación» y después las de cada paso hasta el paso 10. Los pasos 7 y 8 tardan varios minutos porque cada uno entrena 12 redes pequeñas (3 semillas × 4 cargas): en mi entorno, unos 10 minutos por paso con CPU, y el cuaderno entero unos 25. No hace falta GPU.",
+        "Compara lo que sale con el resultado de abajo. Una red empieza con pesos al azar, así que las cifras de las redes cambian unas centésimas entre ejecuciones y entre versiones de Keras: en «Comprueba tu resultado» se dan rangos medidos, no valores exactos. Los de los modelos clásicos (pasos 5 y 6) salen casi iguales cada vez."
+       ]
+      }
+     ]
+    },
+    {
+     "icono": "📊",
+     "titulo": "Resultado",
+     "sub": "lo que sale y cómo se lee",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "salida",
+       "x": "Modelo (media de las 4 cargas fuera)           Exactitud  F1 macro  peor carga\nDecir siempre la clase más común                   29.3%     0.113       27.2%\nLogística con las 12 medidas                       91.5%     0.887       72.9%\nBosque con las 12 medidas                          92.7%     0.916       75.5%\nBosque con el espectrograma                        95.0%     0.919       80.2%\nCNN con espectrograma (media de 3 semillas)        96.3%     0.967       90.5%\n\nPrueba: unas 600 ventanas por carga, de 10 archivos (solo 1 de ellos «normal»); las ventanas de un archivo no son independientes\nCon ventanas al azar, el bosque con el espectrograma daría 99.8%: una cifra que no dice nada de máquinas nuevas"
+      },
+      {
+       "t": "img",
+       "archivo": "comparacion.png",
+       "x": "Salida real de plt.barh(): exactitud media de cada modelo con las cuatro cargas fuera de la prueba; el punto rojo es su peor carga."
+      },
+      {
+       "t": "salida",
+       "x": "==========================================================================\nINFORME: diagnosticar el estado de un rodamiento a partir de su vibración (CWRU)\n==========================================================================\n1. QUÉ PUEDE HACER\n   - Acertar el estado (normal o uno de tres fallos) de ventanas de 0,17 s de una carga del motor que no vio al entrenar: 96.3% de media la CNN, 95.0% el bosque con el espectrograma y 92.7% el bosque con 12 medidas (azar: 25 %).\n   - La CNN supera al mejor bosque en 1 de 4 cargas (0 hp); en las demás empata o pierde. La diferencia de medias (+1.3 puntos) viene de la carga de 0 hp.\n2. QUÉ NO PUEDE HACER\n   - Decir el tamaño del defecto ni predecir cuánto tiempo falta para que falle.\n   - Funcionar con garantías en otro rodamiento, otra máquina u otro sensor sin volver a medir.\n   - Acertar siempre: con la carga de 0 hp fuera la CNN baja al 90.5% y los bosques al 75.5% y 80.2%.\n3. LÍMITES\n   - 40 archivos de un banco de pruebas con un solo rodamiento; solo 4 son «normal» (uno por carga).\n   - Con ventanas al azar, un bosque daría 99.8%: esa cifra no demuestra nada.\n   - Con solo el nivel de vibración (RMS) un bosque acierta de media el 78.5%: parte de lo que aprende un modelo puede ser el nivel y no la forma.\n   - Al quitar el nivel de cada espectrograma, la CNN pasa de 96.3% a 89.7% de media: depende del nivel de vibración.\n4. EJERCICIOS PARA MEJORARLO (elige uno y compara la exactitud de prueba)\n   a) Dejar fuera un diámetro de defecto en lugar de una carga y ver si la CNN generaliza. (no medido)\n   b) Cambiar el tamaño de ventana (1.024 o 4.096 muestras) y rehacer los espectrogramas. (no medido)\n   c) Probar el sensor del ventilador en lugar del del motor. (no medido)\n   d) Añadir un desfase aleatorio en el tiempo como aumento de datos. (no medido)"
+      },
+      {
+       "t": "leer",
+       "ver": "La tabla y el informe",
+       "leer": "Mira la media y la peor carga de cada modelo, y lee los límites.",
+       "dice": "La CNN tiene la mejor media (96,3 %) y la mejor peor carga (90,5 %), pero solo supera al mejor bosque en la carga de 0 hp. Un bosque con el espectrograma aplanado da 95,0 % de media con una peor carga de 80,2 %. Con ventanas al azar, el bosque sacaría un 99,8 %.",
+       "ojo": "Por la media y la peor carga la CNN es la mejor opción de las medidas; por el tamaño de la prueba (40 archivos, un rodamiento) y su dependencia del nivel, no se puede decir que lo vaya a ser en otra máquina."
+      }
+     ]
+    },
+    {
+     "icono": "✅",
+     "titulo": "Comprueba tu resultado",
+     "sub": "lo que debería salirte",
+     "c": "#4ade80",
+     "bloques": [
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Media de las 4 cargas",
+         "CNN 96,3 %; bosque del espectrograma 95,0 %; bosque de 12 medidas 92,7 %; logística 91,5 %; clase más común 29,3 %"
+        ],
+        [
+         "Peor carga",
+         "CNN 90,5 %; bosque del espectrograma 80,2 %; bosque de 12 medidas 75,5 %"
+        ],
+        [
+         "F1 macro de la CNN",
+         "0,967"
+        ],
+        [
+         "Ventanas al azar, bosque del espectrograma",
+         "99,8 %"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "aprobado": 70,
+    "cuantas": 10,
+    "preguntas": [
+     {
+      "q": "¿Qué modelo tiene la mejor media?",
+      "ok": "La CNN, con un 96,3 %",
+      "mal": [
+       "El bosque del espectrograma",
+       "La logística",
+       "Decir siempre la misma clase"
+      ],
+      "exp": "Seguida del bosque del espectrograma, 95,0 %."
+     },
+     {
+      "q": "¿Y la mejor peor carga?",
+      "ok": "La CNN, con un 90,5 %",
+      "mal": [
+       "El bosque",
+       "La logística",
+       "Ninguno"
+      ],
+      "exp": "Frente a 80,2 % del bosque del espectrograma."
+     },
+     {
+      "q": "¿En cuántas cargas gana la CNN al mejor bosque?",
+      "ok": "En 1 de 4",
+      "mal": [
+       "En las 4",
+       "En 0",
+       "En 3"
+      ],
+      "exp": "En la de 0 hp."
+     },
+     {
+      "q": "¿Qué da un bosque con ventanas al azar?",
+      "ok": "Un 99,8 %",
+      "mal": [
+       "Un 50 %",
+       "Un 25 %",
+       "Un 80 %"
+      ],
+      "exp": "Es la trampa."
+     },
+     {
+      "q": "¿Qué no puede hacer el modelo?",
+      "ok": "Dar el tamaño del defecto ni el tiempo hasta el fallo",
+      "mal": [
+       "Clasificar estados",
+       "Aprender",
+       "Medir nada"
+      ],
+      "exp": "Solo clasifica cuatro estados."
+     },
+     {
+      "q": "¿Por qué no se puede asegurar que sirva en otra máquina?",
+      "ok": "Porque solo hay un rodamiento, un laboratorio y 40 archivos",
+      "mal": [
+       "Porque la CNN es mala",
+       "Porque sobran datos",
+       "Porque no se entrenó"
+      ],
+      "exp": "Los números describen estos datos."
+     },
+     {
+      "q": "¿De qué depende la CNN según el paso 8?",
+      "ok": "Del nivel de vibración",
+      "mal": [
+       "Del color",
+       "De la temperatura",
+       "De nada"
+      ],
+      "exp": "Cae al 89,7 % de media sin él."
+     },
+     {
+      "q": "¿Qué mide la peor carga?",
+      "ok": "El peor caso con una carga no vista",
+      "mal": [
+       "La media",
+       "El mejor caso",
+       "El tiempo"
+      ],
+      "exp": "Es el número que más importa para fiarse."
+     },
+     {
+      "q": "¿Qué haría falta para fiarse en una máquina real?",
+      "ok": "Medir con esa máquina y repetir la prueba",
+      "mal": [
+       "Nada, ya está",
+       "Más épocas",
+       "Más pesos"
+      ],
+      "exp": "El informe lo dice así."
+     },
+     {
+      "q": "¿Qué ejercicio propone el informe?",
+      "ok": "Dejar fuera un diámetro de defecto en lugar de una carga",
+      "mal": [
+       "Borrar la CNN",
+       "Quitar las clases",
+       "Usar más ventanas al azar"
+      ],
+      "exp": "Para ver si la CNN generaliza a otros defectos."
+     }
+    ]
+   }
+  }
  }
 }
