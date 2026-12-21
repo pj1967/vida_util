@@ -5233,7 +5233,7 @@
    ],
    "metrica": "Exactitud por componente y media de los cuatro, con falsas alarmas y casos no detectados, comparadas con la línea base, una regresión logística y un Random Forest.",
    "esquema": null,
-   "resultados": "Medido con validación cruzada por configuraciones y 5 ejecuciones: la red con los sensores escalados da una exactitud media de los cuatro componentes de entre el 84,7 y el 86,5 %; con parada temprana, entre el 83,1 y el 87,4 %; sin escalar, entre el 62,5 y el 77,5 %. La línea base da el 61,4 %, la regresión logística el 87,2 % y el Random Forest el 86,6 % (con scikit-learn 1.6.1). Enfriador y fuga de la bomba se detectan casi siempre (98-100 % con la red escalada); la válvula (65-74 %) y el acumulador (67-78 %) son los difíciles. Repartir los ciclos al azar en vez de por configuraciones infla la válvula hasta el 81-82 % y el acumulador hasta el 90-92 %.",
+   "resultados": "Medido con validación cruzada por configuraciones y 6 ejecuciones (una en Colab): la red con los sensores escalados da una exactitud media de los cuatro componentes de entre el 84,7 y el 86,5 %; con parada temprana, entre el 83,1 y el 87,4 %; sin escalar, entre el 60,1 y el 77,5 %. La línea base da el 61,4 %, la regresión logística el 87,2 % y el Random Forest el 86,6 % (con scikit-learn 1.6.1). Enfriador y fuga de la bomba se detectan casi siempre (98-100 % con la red escalada); la válvula (62-74 %) y el acumulador (67-80 %) son los difíciles. Repartir los ciclos al azar en vez de por configuraciones infla la válvula hasta el 81-82 % y el acumulador hasta el 90-92 %.",
    "limitaciones": "Banco de pruebas con fallos provocados, no un circuito en servicio. 2.205 ciclos pero solo 144 configuraciones: los ciclos de una misma configuración se parecen mucho. Cada ronda prueba con entre 22 y 38 configuraciones y repartirlas de otra forma cambia los resultados (con la regresión logística y cinco repartos, la válvula varió entre 57,5 y 72,6 %). Las cifras de las redes cambian con la semilla y la versión de Keras. Solo se usan las medias de cada sensor, no la señal completa.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-circuito-hidraulico.ipynb",
    "entrega": {
@@ -5422,7 +5422,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Se fija la semilla y se miden 5 ejecuciones (una con scikit-learn 1.6.1 y numpy 2.4.6, y cuatro con scikit-learn 1.9.1); las cifras de las redes cambian con la semilla, el entorno y la versión de Keras, y las de la logística y el bosque con la versión de scikit-learn (se dan las de 1.6.1). No se ha confirmado todavía en Colab."
+      "n": "Se fija la semilla y se miden 6 ejecuciones (una con scikit-learn 1.6.1 y numpy 2.4.6, cuatro con scikit-learn 1.9.1 y una en Colab, 21-12-2026, pasos 2 a 10); las cifras de las redes cambian con la semilla, el entorno y la versión de Keras, y las de la logística y el bosque con la versión de scikit-learn (se dan las de 1.6.1, que coinciden con Colab). Los pasos 2 a 4 salen idénticos a la guía y el informe final se ha comparado con sus cifras de Colab."
      },
      {
       "k": "aplicacion",

@@ -199,3 +199,5 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 ### cnn-espectrogramas-rodamientos (20-12-2026)
 - Construido y ejecutado en mi entorno (guía de 10 pasos, 100 preguntas, ficha, licencia SINLIC de CWRU, cuaderno de 25 celdas). Sin datos en el repositorio: el cuaderno descarga los .mat de CWRU.
 - Pendiente: Colab pasos 2–10 y actualizar rangos con la unión de entornos; después mlp-circuito-hidraulico pasos 5–10 en Colab y cnn-plantas-incendios (dataset con licencia clara).
+
+- mlp-circuito-hidraulico: Colab pasos 5–10 comparados (21-12-2026); redes distintas dentro de los rangos ampliados a 6 ejecuciones, clásicos idénticos. Pasos 2–10 e informe comparados en Colab; rangos de los ejercicios ampliados a 6 ejecuciones. Siguiente: Colab de cnn-espectrogramas-rodamientos y cnn-plantas-incendios.

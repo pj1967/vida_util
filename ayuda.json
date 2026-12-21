@@ -83494,7 +83494,7 @@
        "ver": "El resumen de la red y la tabla",
        "leer": "Comprueba que la red tiene 1.172 parámetros y mira la exactitud de cada componente sin escalar.",
        "dice": "Sin escalar, la red falla de forma muy irregular: en la bomba cae al 45,8 % en esta ejecución (hasta el 43,0 % en otra), peor que la línea base (55,4 %).",
-       "ojo": "Con otras semillas la red sin escalar da resultados distintos (entre 62,5 y 77,5 % de media en 5 ejecuciones): es inestable."
+       "ojo": "Con otras semillas la red sin escalar da resultados distintos (entre 60,1 y 77,5 % de media en 6 ejecuciones, una de ellas en Colab): es inestable."
       }
      ]
     },
@@ -83513,7 +83513,7 @@
         ],
         [
          "Exactitud media sin escalar",
-         "entre 62,5 y 77,5 % (5 ejecuciones)"
+         "entre 60,1 y 77,5 % (6 ejecuciones)"
         ],
         [
          "Línea base, para comparar",
@@ -83521,7 +83521,7 @@
         ],
         [
          "Bomba (fuga) sin escalar",
-         "entre 43,0 y 80,5 % (5 ejecuciones)"
+         "entre 43,0 y 80,5 % (6 ejecuciones)"
         ]
        ]
       }
@@ -83620,7 +83620,7 @@
        "Porque Keras es lento",
        "Porque hay pocas capas"
       ],
-      "exp": "Entre 62,5 y 77,5 % de media."
+      "exp": "Entre 60,1 y 77,5 % de media."
      },
      {
       "q": "¿Para qué sirve este paso?",
@@ -83677,7 +83677,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Una red escalada no supera a los modelos sencillos",
-       "x": "En la ejecución de la guía, la red escalada da una exactitud media de 85,7 %, por debajo de la logística (87,2 %) y del bosque (86,6 %). En 5 ejecuciones, de 84,7 a 86,5 %: ninguna supera a la logística ni al bosque, aunque la mejor queda a una décima del bosque."
+       "x": "En la ejecución de la guía, la red escalada da una exactitud media de 85,7 %, por debajo de la logística (87,2 %) y del bosque (86,6 %). En 6 ejecuciones (una en Colab, con 85,0 %), de 84,7 a 86,5 %: ninguna supera a la logística ni al bosque, aunque la mejor queda a una décima del bosque."
       },
       {
        "t": "etq",
@@ -83752,7 +83752,7 @@
        "t": "leer",
        "ver": "La tabla de la red escalada y las cinco medias",
        "leer": "Compara la media de la red sin escalar con la de la escalada, y con la logística y el bosque.",
-       "dice": "Escalar sube la media de 62,5 a 85,7 % en la ejecución de la guía (y de 77,5 a 85,9 % en otra). Aun así, la red queda por debajo de la logística y del bosque.",
+       "dice": "Escalar sube la media de 62,5 a 85,7 % en la ejecución de la guía (de 77,5 a 85,9 % en otra y de 60,1 a 85,0 % en Colab). Aun así, la red queda por debajo de la logística y del bosque.",
        "ojo": "Escalar es imprescindible en este proyecto y no lo era en los dígitos: depende de los datos."
       }
      ]
@@ -83776,11 +83776,11 @@
         ],
         [
          "Red sin escalar",
-         "entre 62,5 y 77,5 % (5 ejecuciones)"
+         "entre 60,1 y 77,5 % (6 ejecuciones)"
         ],
         [
          "Red escalada",
-         "entre 84,7 y 86,5 % (5 ejecuciones)"
+         "entre 84,7 y 86,5 % (6 ejecuciones)"
         ]
        ]
       }
@@ -83930,7 +83930,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Aquí la parada temprana casi no actúa",
-       "x": "En la ejecución de la guía se entrenaron las 300 épocas y la mejor fue la 300; en 5 ejecuciones, entre 277 y 300 épocas y la mejor entre la 262 y la 300. El error de validación sigue bajando muy despacio, pero hay una gran separación entre ajuste (0,06) y validación (0,16): la red memoriza mucho."
+       "x": "En la ejecución de la guía se entrenaron las 300 épocas y la mejor fue la 300; en 6 ejecuciones, entre 277 y 300 épocas y la mejor entre la 262 y la 300. El error de validación sigue bajando muy despacio, pero hay una gran separación entre ajuste (0,06) y validación (0,16 en esta ejecución y 0,18 en Colab): la red memoriza mucho."
       },
       {
        "t": "etq",
@@ -83942,7 +83942,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "La parada temprana no mejora de forma fiable el resultado",
-       "x": "En la ejecución de la guía la red con parada temprana da una media de 86,1 % y, en 5 ejecuciones, entre 83,1 y 87,4 %, con la bomba entre 90,7 y 99,6 % y el acumulador entre 67,3 y 78,2 %. Es más variable que la red sin parada."
+       "x": "En la ejecución de la guía la red con parada temprana da una media de 86,1 % y, en 6 ejecuciones, entre 83,1 y 87,4 %, con la bomba entre 90,7 y 99,6 % y el acumulador entre 67,3 y 78,2 %. Es más variable que la red sin parada."
       },
       {
        "t": "etq",
@@ -84046,14 +84046,14 @@
        "items": [
         [
          "Épocas entrenadas",
-         "entre 277 y 300 (5 ejecuciones)"
+         "entre 277 y 300 (6 ejecuciones)"
         ],
         [
          "Mejor época",
          "entre 262 y 300"
         ],
         [
-         "Error de ajuste / validación (ejecución de la guía)",
+         "Error de ajuste / validación (ejecución de la guía; en Colab, 0,06 / 0,18)",
          "0,06 / 0,16"
         ],
         [
@@ -84208,7 +84208,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "La trampa del reparto al azar",
-       "x": "Con ciclos repartidos al azar, la válvula pasa del 67,9 al 81,0 % y el acumulador del 76,8 al 90,4 % (ejecución de la guía). En 5 ejecuciones: válvula 65-70 % por configuraciones frente a 81-82 % al azar, acumulador 72-77 % frente a 90-92 %. La red ve ciclos casi idénticos a los de la prueba y los «reconoce»."
+       "x": "Con ciclos repartidos al azar, la válvula pasa del 67,9 al 81,0 % y el acumulador del 76,8 al 90,4 % (ejecución de la guía). En 6 ejecuciones: válvula 62-70 % por configuraciones frente a 81-82 % al azar, acumulador 72-80 % frente a 90-92 %. La red ve ciclos casi idénticos a los de la prueba y los «reconoce»."
       },
       {
        "t": "etq",
@@ -84310,7 +84310,7 @@
        "items": [
         [
          "Red de 8 neuronas",
-         "entre 82,6 y 84,0 % de media (5 ejecuciones)"
+         "entre 82,4 y 84,0 % de media (6 ejecuciones)"
         ],
         [
          "Red de 32 y 16",
@@ -84322,7 +84322,7 @@
         ],
         [
          "Válvula, por configuraciones / al azar",
-         "65-70 % / 81-82 %"
+         "62-70 % / 81-82 %"
         ]
        ]
       }
@@ -84365,23 +84365,23 @@
      },
      {
       "q": "¿Cuánto sube la válvula al repartir al azar?",
-      "ok": "De 65-70 % a 81-82 %",
+      "ok": "De 62-70 % a 81-82 %",
       "mal": [
        "Nada",
        "De 10 a 20 %",
        "Baja"
       ],
-      "exp": "Entre 11 y 16 puntos."
+      "exp": "Entre 11 y 19 puntos."
      },
      {
       "q": "¿Y el acumulador?",
-      "ok": "De 72-77 % a 90-92 %",
+      "ok": "De 72-80 % a 90-92 %",
       "mal": [
        "Nada",
        "De 10 a 20 %",
        "Baja"
       ],
-      "exp": "Entre 15 y 20 puntos."
+      "exp": "Entre 11 y 20 puntos."
      },
      {
       "q": "¿Cuál es la cifra honesta?",
@@ -84411,7 +84411,7 @@
        "Siempre peor",
        "Solo con softmax"
       ],
-      "exp": "Medido con 5 ejecuciones."
+      "exp": "Medido con 6 ejecuciones."
      },
      {
       "q": "¿Qué hace KFold(shuffle=True)?",
@@ -84472,7 +84472,7 @@
        "t": "etq",
        "k": "regla",
        "titulo": "Dónde queda la red",
-       "x": "Con estos 17 sensores y 2.205 ciclos, la red bien hecha (escalada) queda entre el 84,7 y el 86,5 % de media; la regresión logística, en el 87,2 %, y el Random Forest, en el 86,6 %. La red escalada no supera a ninguno de los dos en las cinco ejecuciones; la red con parada temprana supera a los dos en una (87,4 %) y queda por debajo en otras: diferencias de décimas o de pocos puntos, con una variabilidad entre ejecuciones mucho mayor que la de los modelos sencillos."
+       "x": "Con estos 17 sensores y 2.205 ciclos, la red bien hecha (escalada) queda entre el 84,7 y el 86,5 % de media; la regresión logística, en el 87,2 %, y el Random Forest, en el 86,6 %. La red escalada no supera a ninguno de los dos en las seis ejecuciones; la red con parada temprana supera a los dos en una (87,4 %), solo al bosque por décimas en Colab (86,8 %) y queda por debajo en las demás: diferencias de décimas o de pocos puntos, con una variabilidad entre ejecuciones mucho mayor que la de los modelos sencillos."
       },
       {
        "t": "etq",
@@ -84573,18 +84573,18 @@
       {
        "t": "code",
        "titulo": "Código Python (celda «Informe final»)",
-       "x": "n = len(df)\nred = max((\"Red escalada\", \"Red con parada temprana\"), key=lambda k: media(resultados[k]))   # la mejor de las redes escaladas\nr, lg, rf, base = resultados[red], resultados[\"Regresión logística\"], resultados[\"Random Forest\"], resultados[\"Línea base\"]\nsin = resultados[\"Red sin escalar\"]\n\nprint(\"1. QUÉ PUEDE HACER\")\nprint(f\"   - Detectar la degradación del enfriador ({r['enfriador'] * 100:.1f} %) y la fuga de la bomba ({r['bomba_fuga'] * 100:.1f} %) en configuraciones que no ha visto al aprender.\")\nprint(f\"   - Mejorar la línea base de decir siempre lo más frecuente: de {media(base) * 100:.1f} % a {media(r) * 100:.1f} % de exactitud media ({red}).\")\nprint(\"   - Dar con una sola red una probabilidad para cada uno de los cuatro componentes.\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(f\"   - Detectar bien la válvula ({r['valvula'] * 100:.1f} %) ni el acumulador ({r['acumulador'] * 100:.1f} %): la línea base ya acierta el {base['valvula'] * 100:.1f} % y el {base['acumulador'] * 100:.1f} %.\")\nprint(f\"   - Superar con claridad a la regresión logística ({media(lg) * 100:.1f} % de media) ni al Random Forest ({media(rf) * 100:.1f} %): la red dio {media(r) * 100:.1f} %.\")\nprint(f\"   - Funcionar sin escalar los sensores: sin escalar, la exactitud media fue {media(sin) * 100:.1f} % y la fuga de la bomba bajó a {sin['bomba_fuga'] * 100:.1f} %.\")\nprint(\"   - Valer para otro circuito, otros sensores o un banco en servicio: no se ha comprobado.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Los {n} ciclos son de solo {df['config'].nunique()} configuraciones de componentes: los ciclos de una misma configuración se parecen mucho, así que la información real es mucho menor que {n} filas.\")\nprint(\"   - Cada ronda prueba con entre 22 y 38 configuraciones. Con la regresión logística y cinco repartos distintos de las configuraciones, la válvula varió entre el 57,5 y el 72,6 % y el acumulador entre el 74,8 y el 84,4 %: el resultado depende del reparto.\")\nprint(\"   - Cada entrenamiento empieza con pesos al azar: con otra semilla cambian la exactitud y, sobre todo, lo que hace la red sin escalar.\")\nprint(\"   - Es un banco de pruebas con fallos provocados, no un circuito en servicio.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre en la validación cruzada por configuraciones; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Fácil] Repetir con tres semillas distintas → cuánto varía la exactitud media de la red escalada (con 5 ejecuciones de este proyecto, de 84,7 a 86,5 %)\")\nprint(\"   b) [Fácil] Cambiar el reparto al azar y por configuraciones → la válvula sube al 81-82 % al azar frente al 65-70 % por configuraciones, y el acumulador al 90-92 % frente al 72-77 %, medido en la red escalada con 5 ejecuciones\")\nprint(\"   c) [Medio] Probar una red más pequeña o más grande → con 5 ejecuciones, la red de 8 neuronas dio entre 82,6 y 84,0 % y la de (64, 32) entre 86,3 y 88,0 % de media\")\nprint(\"   d) [Medio] Predecir solo la válvula con una red propia → si una red dedicada mejora el 65-74 % (no medido)\")\nprint(\"   e) [Difícil] Usar los valores de cada sensor en el tiempo, no solo su media → si aparece información que la media borra (no medido)\")\nprint(\"   f) [Difícil] Repartir las configuraciones de otra forma con GroupKFold barajado → cuánto cambia el resultado según el reparto (no medido con redes)\")\n"
+       "x": "n = len(df)\nred = max((\"Red escalada\", \"Red con parada temprana\"), key=lambda k: media(resultados[k]))   # la mejor de las redes escaladas\nr, lg, rf, base = resultados[red], resultados[\"Regresión logística\"], resultados[\"Random Forest\"], resultados[\"Línea base\"]\nsin = resultados[\"Red sin escalar\"]\n\nprint(\"1. QUÉ PUEDE HACER\")\nprint(f\"   - Detectar la degradación del enfriador ({r['enfriador'] * 100:.1f} %) y la fuga de la bomba ({r['bomba_fuga'] * 100:.1f} %) en configuraciones que no ha visto al aprender.\")\nprint(f\"   - Mejorar la línea base de decir siempre lo más frecuente: de {media(base) * 100:.1f} % a {media(r) * 100:.1f} % de exactitud media ({red}).\")\nprint(\"   - Dar con una sola red una probabilidad para cada uno de los cuatro componentes.\")\nprint()\nprint(\"2. QUÉ NO PUEDE HACER\")\nprint(f\"   - Detectar bien la válvula ({r['valvula'] * 100:.1f} %) ni el acumulador ({r['acumulador'] * 100:.1f} %): la línea base ya acierta el {base['valvula'] * 100:.1f} % y el {base['acumulador'] * 100:.1f} %.\")\nprint(f\"   - Superar con claridad a la regresión logística ({media(lg) * 100:.1f} % de media) ni al Random Forest ({media(rf) * 100:.1f} %): la red dio {media(r) * 100:.1f} %.\")\nprint(f\"   - Funcionar sin escalar los sensores: sin escalar, la exactitud media fue {media(sin) * 100:.1f} % y la fuga de la bomba bajó a {sin['bomba_fuga'] * 100:.1f} %.\")\nprint(\"   - Valer para otro circuito, otros sensores o un banco en servicio: no se ha comprobado.\")\nprint()\nprint(\"3. LÍMITES Y CUÁNDO NO FIARSE\")\nprint(f\"   - Los {n} ciclos son de solo {df['config'].nunique()} configuraciones de componentes: los ciclos de una misma configuración se parecen mucho, así que la información real es mucho menor que {n} filas.\")\nprint(\"   - Cada ronda prueba con entre 22 y 38 configuraciones. Con la regresión logística y cinco repartos distintos de las configuraciones, la válvula varió entre el 57,5 y el 72,6 % y el acumulador entre el 74,8 y el 84,4 %: el resultado depende del reparto.\")\nprint(\"   - Cada entrenamiento empieza con pesos al azar: con otra semilla cambian la exactitud y, sobre todo, lo que hace la red sin escalar.\")\nprint(\"   - Es un banco de pruebas con fallos provocados, no un circuito en servicio.\")\nprint()\nprint(\"4. EJERCICIOS PARA MEJORARLO (mide siempre en la validación cruzada por configuraciones; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\")\nprint(\"   a) [Fácil] Repetir con tres semillas distintas → cuánto varía la exactitud media de la red escalada (con 6 ejecuciones de este proyecto, de 84,7 a 86,5 %)\")\nprint(\"   b) [Fácil] Cambiar el reparto al azar y por configuraciones → la válvula sube al 81-82 % al azar frente al 62-70 % por configuraciones, y el acumulador al 90-92 % frente al 72-80 %, medido en la red escalada con 6 ejecuciones\")\nprint(\"   c) [Medio] Probar una red más pequeña o más grande → con 6 ejecuciones, la red de 8 neuronas dio entre 82,4 y 84,0 % y la de (64, 32) entre 86,3 y 88,0 % de media\")\nprint(\"   d) [Medio] Predecir solo la válvula con una red propia → si una red dedicada mejora el 62-74 % (no medido)\")\nprint(\"   e) [Difícil] Usar los valores de cada sensor en el tiempo, no solo su media → si aparece información que la media borra (no medido)\")\nprint(\"   f) [Difícil] Repartir las configuraciones de otra forma con GroupKFold barajado → cuánto cambia el resultado según el reparto (no medido con redes)\")\n"
       },
       {
        "t": "salida",
-       "x": "1. QUÉ PUEDE HACER\n   - Detectar la degradación del enfriador (99.9 %) y la fuga de la bomba (99.6 %) en configuraciones que no ha visto al aprender.\n   - Mejorar la línea base de decir siempre lo más frecuente: de 61.4 % a 86.1 % de exactitud media (Red con parada temprana).\n   - Dar con una sola red una probabilidad para cada uno de los cuatro componentes.\n\n2. QUÉ NO PUEDE HACER\n   - Detectar bien la válvula (71.8 %) ni el acumulador (73.1 %): la línea base ya acierta el 51.0 % y el 72.8 %.\n   - Superar con claridad a la regresión logística (87.2 % de media) ni al Random Forest (86.6 %): la red dio 86.1 %.\n   - Funcionar sin escalar los sensores: sin escalar, la exactitud media fue 62.5 % y la fuga de la bomba bajó a 45.8 %.\n   - Valer para otro circuito, otros sensores o un banco en servicio: no se ha comprobado.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Los 2205 ciclos son de solo 144 configuraciones de componentes: los ciclos de una misma configuración se parecen mucho, así que la información real es mucho menor que 2205 filas.\n   - Cada ronda prueba con entre 22 y 38 configuraciones. Con la regresión logística y cinco repartos distintos de las configuraciones, la válvula varió entre el 57,5 y el 72,6 % y el acumulador entre el 74,8 y el 84,4 %: el resultado depende del reparto.\n   - Cada entrenamiento empieza con pesos al azar: con otra semilla cambian la exactitud y, sobre todo, lo que hace la red sin escalar.\n   - Es un banco de pruebas con fallos provocados, no un circuito en servicio.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre en la validación cruzada por configuraciones; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Fácil] Repetir con tres semillas distintas → cuánto varía la exactitud media de la red escalada (con 5 ejecuciones de este proyecto, de 84,7 a 86,5 %)\n   b) [Fácil] Cambiar el reparto al azar y por configuraciones → la válvula sube al 81-82 % al azar frente al 65-70 % por configuraciones, y el acumulador al 90-92 % frente al 72-77 %, medido en la red escalada con 5 ejecuciones\n   c) [Medio] Probar una red más pequeña o más grande → con 5 ejecuciones, la red de 8 neuronas dio entre 82,6 y 84,0 % y la de (64, 32) entre 86,3 y 88,0 % de media\n   d) [Medio] Predecir solo la válvula con una red propia → si una red dedicada mejora el 65-74 % (no medido)\n   e) [Difícil] Usar los valores de cada sensor en el tiempo, no solo su media → si aparece información que la media borra (no medido)\n   f) [Difícil] Repartir las configuraciones de otra forma con GroupKFold barajado → cuánto cambia el resultado según el reparto (no medido con redes)"
+       "x": "1. QUÉ PUEDE HACER\n   - Detectar la degradación del enfriador (99.9 %) y la fuga de la bomba (99.6 %) en configuraciones que no ha visto al aprender.\n   - Mejorar la línea base de decir siempre lo más frecuente: de 61.4 % a 86.1 % de exactitud media (Red con parada temprana).\n   - Dar con una sola red una probabilidad para cada uno de los cuatro componentes.\n\n2. QUÉ NO PUEDE HACER\n   - Detectar bien la válvula (71.8 %) ni el acumulador (73.1 %): la línea base ya acierta el 51.0 % y el 72.8 %.\n   - Superar con claridad a la regresión logística (87.2 % de media) ni al Random Forest (86.6 %): la red dio 86.1 %.\n   - Funcionar sin escalar los sensores: sin escalar, la exactitud media fue 62.5 % y la fuga de la bomba bajó a 45.8 %.\n   - Valer para otro circuito, otros sensores o un banco en servicio: no se ha comprobado.\n\n3. LÍMITES Y CUÁNDO NO FIARSE\n   - Los 2205 ciclos son de solo 144 configuraciones de componentes: los ciclos de una misma configuración se parecen mucho, así que la información real es mucho menor que 2205 filas.\n   - Cada ronda prueba con entre 22 y 38 configuraciones. Con la regresión logística y cinco repartos distintos de las configuraciones, la válvula varió entre el 57,5 y el 72,6 % y el acumulador entre el 74,8 y el 84,4 %: el resultado depende del reparto.\n   - Cada entrenamiento empieza con pesos al azar: con otra semilla cambian la exactitud y, sobre todo, lo que hace la red sin escalar.\n   - Es un banco de pruebas con fallos provocados, no un circuito en servicio.\n\n4. EJERCICIOS PARA MEJORARLO (mide siempre en la validación cruzada por configuraciones; tras la flecha va lo que cabe esperar y solo las cifras están medidas)\n   a) [Fácil] Repetir con tres semillas distintas → cuánto varía la exactitud media de la red escalada (con 6 ejecuciones de este proyecto, de 84,7 a 86,5 %)\n   b) [Fácil] Cambiar el reparto al azar y por configuraciones → la válvula sube al 81-82 % al azar frente al 62-70 % por configuraciones, y el acumulador al 90-92 % frente al 72-80 %, medido en la red escalada con 6 ejecuciones\n   c) [Medio] Probar una red más pequeña o más grande → con 6 ejecuciones, la red de 8 neuronas dio entre 82,4 y 84,0 % y la de (64, 32) entre 86,3 y 88,0 % de media\n   d) [Medio] Predecir solo la válvula con una red propia → si una red dedicada mejora el 62-74 % (no medido)\n   e) [Difícil] Usar los valores de cada sensor en el tiempo, no solo su media → si aparece información que la media borra (no medido)\n   f) [Difícil] Repartir las configuraciones de otra forma con GroupKFold barajado → cuánto cambia el resultado según el reparto (no medido con redes)"
       },
       {
        "t": "leer",
        "ver": "Los cuatro apartados",
        "leer": "Lee primero «Qué puede hacer» y «Qué no puede hacer», y después los límites.",
        "dice": "Todas las cifras salen de tu validación cruzada.",
-       "ojo": "Los ejercicios con cifras están medidos con 5 ejecuciones; los marcados «no medido» solo son una hipótesis."
+       "ojo": "Los ejercicios con cifras están medidos con 6 ejecuciones; los marcados «no medido» solo son una hipótesis."
       }
      ]
     },
@@ -84607,7 +84607,7 @@
         ],
         [
          "Red escalada",
-         "entre 84,7 y 86,5 % (5 ejecuciones)"
+         "entre 84,7 y 86,5 % (6 ejecuciones)"
         ],
         [
          "Red con parada temprana",
@@ -84615,7 +84615,7 @@
         ],
         [
          "Red sin escalar",
-         "entre 62,5 y 77,5 %"
+         "entre 60,1 y 77,5 %"
         ]
        ]
       }
@@ -84644,7 +84644,7 @@
        "Solo con softmax",
        "Solo con 10 épocas"
       ],
-      "exp": "Una de cinco ejecuciones con parada temprana los supera por décimas."
+      "exp": "Una de seis ejecuciones con parada temprana los supera a los dos por décimas; en Colab solo supera al bosque."
      },
      {
       "q": "¿Qué componentes detecta bien?",
