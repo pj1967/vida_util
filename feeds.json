@@ -6122,8 +6122,8 @@
    ],
    "metrica": "Exactitud y F1 macro con cada carga fuera, media y peor carga, archivos bien clasificados de 40 y matriz de confusión.",
    "esquema": null,
-   "resultados": "Medido en mi entorno (Colab pendiente de comparar), con una carga del motor entera fuera de la prueba cada vez: decir siempre la clase más común acierta un 29,3 % de media, una regresión logística con 12 medidas un 91,5 %, un bosque con 12 medidas un 92,7 %, un bosque con el espectrograma aplanado un 95,0 % y la CNN, media de tres semillas, un 96,3 %. La peor carga es siempre la de 0 hp: 72,9 %, 75,5 %, 80,2 % y 90,5 %. La CNN supera al mejor bosque solo con 0 hp (+10,3 puntos) y pierde con las otras tres (de -0,5 a -3,9). Con ventanas repartidas al azar, un bosque daría un 99,8 %: una nota sin significado. Al quitar a cada espectrograma su nivel de vibración, la CNN baja del 96,3 % al 89,7 % de media y el bosque del 95,0 % al 94,2 %.",
-   "limitaciones": "40 archivos de un banco de pruebas con un solo rodamiento y un solo laboratorio, y solo 4 archivos normales (uno por carga). Las ventanas de un archivo no son independientes: la prueba son diez archivos por carga, no 600 casos. Tres semillas por red. La CNN depende del nivel de vibración y no se ha investigado por qué. La licencia de los datos no está indicada por CWRU.",
+   "resultados": "Medido en mi entorno y comparado en Colab (los modelos clásicos salen idénticos y las redes cambian de un entorno a otro), con una carga del motor entera fuera de la prueba cada vez: decir siempre la clase más común acierta un 29,3 % de media, una regresión logística con 12 medidas un 91,5 %, un bosque con 12 medidas un 92,7 %, un bosque con el espectrograma aplanado un 95,0 % y la CNN, media de tres semillas, entre un 96,3 % (mi entorno) y un 96,8 % (Colab). La peor carga es siempre la de 0 hp: 72,9 %, 75,5 %, 80,2 % y entre 90,5 y 93,0 %. La CNN supera al mejor bosque solo con 0 hp (de +10,3 a +12,8 puntos) y pierde con las otras tres (de -0,3 a -3,9). Con ventanas repartidas al azar, un bosque daría un 99,8 %: una nota sin significado. Al quitar a cada espectrograma su nivel de vibración, la CNN baja de 96,3-96,8 % a 89,7-94,0 % de media y el bosque del 95,0 % al 94,2 %. Con 0 hp la CNN cae a cerca del 80 % en los dos entornos; con 3 hp solo en el mío (79,9 % frente a 96,4 % en Colab).",
+   "limitaciones": "40 archivos de un banco de pruebas con un solo rodamiento y un solo laboratorio, y solo 4 archivos normales (uno por carga). Las ventanas de un archivo no son independientes: la prueba son diez archivos por carga, no 600 casos. Tres semillas por red. Parte del acierto de la CNN depende del nivel de vibración (con 0 hp); con 3 hp el resultado sin nivel cambia mucho entre entornos y no se ha investigado por qué. La licencia de los datos no está indicada por CWRU.",
    "codigo": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
    "entrega": {
     "notebook": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb"
@@ -6179,7 +6179,7 @@
      "Exactitud media y peor carga de los cinco modelos."
     ]
    ],
-   "conclusion": "Una CNN pequeña de 25.508 pesos acierta de media un 96,3 % con una carga del motor que no ha visto, 1,3 puntos más que un bosque con el espectrograma, y su mejor peor carga es 90,5 % frente a 80,2 %. Pero la ventaja viene entera de la carga de 0 hp, depende del nivel de vibración y se mide con 10 archivos por carga: no permite decir que será mejor en otra máquina. Lo que sí enseña es que el reparto decide la nota: con ventanas al azar, cualquier modelo saca un 99 %.",
+   "conclusion": "Una CNN pequeña de 25.508 pesos acierta de media entre un 96,3 y un 96,8 % con una carga del motor que no ha visto, de 1,3 a 1,8 puntos más que un bosque con el espectrograma, y su mejor peor carga es 90,5-93,0 % frente a 80,2 %. Pero la ventaja viene entera de la carga de 0 hp, en parte depende del nivel de vibración y se mide con 10 archivos por carga: no permite decir que será mejor en otra máquina. Lo que sí enseña es que el reparto decide la nota: con ventanas al azar, cualquier modelo saca un 99 %.",
    "pasos": [
     {
      "titulo": "Del sonido de un rodamiento a su espectrograma",
@@ -6253,7 +6253,7 @@
     }
    ],
    "validacion": {
-    "revisado": "2026-12-20",
+    "revisado": "2026-12-22",
     "puntos": [
      {
       "k": "problema",
@@ -6313,7 +6313,7 @@
      {
       "k": "reproducibilidad",
       "e": "parcial",
-      "n": "Se fijan semillas y se miden tres por red; dos ejecuciones completas en mi entorno dan cifras idénticas. Falta compararlo con Colab."
+      "n": "Se fijan semillas y se miden tres por red; ejecuciones completas repetidas en mi entorno dan cifras idénticas. Colab (22-12-2026): los modelos clásicos salen idénticos; las redes difieren (la CNN media 96,8 % frente a 96,3 %) y con 3 hp sin nivel el resultado cambia mucho (96,4 % frente a 79,9 %), por lo que se dan rangos de los dos entornos."
      },
      {
       "k": "aplicacion",

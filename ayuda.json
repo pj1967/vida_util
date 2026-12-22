@@ -97383,7 +97383,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "La validación no es la prueba",
-       "x": "La validación es otra carga distinta de la de prueba. Con 0 hp como prueba y 1 hp como validación, la red llega a 98 % en validación y saca un 87-92 % en la prueba: ese salto es justo lo que mide el proyecto."
+       "x": "La validación es otra carga distinta de la de prueba. Con 0 hp como prueba y 1 hp como validación, la red llega a 98 % en validación y saca entre un 87 y un 96 % en la prueba según la semilla y el entorno: ese salto es justo lo que mide el proyecto."
       }
      ]
     },
@@ -97461,8 +97461,8 @@
        "t": "leer",
        "ver": "La tabla de la CNN",
        "leer": "Mira la media de las tres semillas y la peor y la mejor de cada carga.",
-       "dice": "La media de las tres semillas es 90,5 % con 0 hp fuera, 95,9 % con 1, 99,5 % con 2 y 99,3 % con 3 (96,3 % de media). Con 0 hp las semillas van de 87,2 % a 92,3 %. Todas paran antes del tope de 60 épocas (entre 28 y 51 en mi entorno).",
-       "ojo": "La CNN gana al mejor bosque solo con 0 hp. Con 1 hp pierde: 95,9 % frente a 99,8 %."
+       "dice": "La media de las tres semillas es, en mi entorno, 90,5 % con 0 hp fuera, 95,9 % con 1, 99,5 % con 2 y 99,3 % con 3 (96,3 % de media); en Colab, 93,0 %, 97,2 %, 99,7 % y 97,4 % (96,8 %). Con 0 hp las semillas van de 87,2 % a 96,5 % entre los dos entornos. Todas paran antes del tope de 60 épocas (entre 19 y 59).",
+       "ojo": "La CNN gana al mejor bosque solo con 0 hp. Con 1 hp pierde: 95,9-97,2 % frente a 99,8 %."
       }
      ]
     },
@@ -97481,19 +97481,19 @@
         ],
         [
          "Media por carga (0, 1, 2 y 3 hp)",
-         "90,5 / 95,9 / 99,5 / 99,3 %"
+         "de 90,5 a 93,0 / de 95,9 a 97,2 / de 99,5 a 99,7 / de 97,4 a 99,3 %"
         ],
         [
          "Media de las 4 cargas",
-         "96,3 %"
+         "entre 96,3 y 96,8 %"
         ],
         [
          "Peor y mejor semilla con 0 hp",
-         "87,2 % y 92,3 %"
+         "87,2 % y 96,5 % (dos entornos)"
         ],
         [
-         "Épocas por red (mi entorno)",
-         "de 28 a 51"
+         "Épocas por red",
+         "de 19 a 59"
         ]
        ]
       }
@@ -97536,23 +97536,23 @@
      },
      {
       "q": "¿Cuánto acierta la CNN con 0 hp fuera, de media de las semillas?",
-      "ok": "90,5 %",
+      "ok": "Entre 90,5 y 93,0 %",
       "mal": [
-       "99 %",
-       "50 %",
-       "100 %"
+       "Cerca del 99 %",
+       "Cerca del 50 %",
+       "El 100 %"
       ],
-      "exp": "Entre 87,2 % y 92,3 % según la semilla."
+      "exp": "Con una semilla suelta, de 87,2 % a 96,5 %."
      },
      {
-      "q": "¿Con qué carga pierde la CNN más frente al mejor bosque?",
-      "ok": "Con 1 hp",
+      "q": "¿Con cuántas cargas pierde la CNN frente al mejor bosque?",
+      "ok": "Con tres de cuatro: 1, 2 y 3 hp",
       "mal": [
-       "Con 0 hp",
        "Con ninguna",
-       "Con 3 hp"
+       "Con las cuatro",
+       "Solo con 0 hp"
       ],
-      "exp": "95,9 % frente a 99,8 %."
+      "exp": "Solo gana con 0 hp."
      },
      {
       "q": "¿Por qué se miden tres semillas?",
@@ -97586,7 +97586,7 @@
      },
      {
       "q": "¿Puede la validación dar mejor nota que la prueba?",
-      "ok": "Sí, y aquí pasa con 0 hp (98 % frente a 87-92 %)",
+      "ok": "Sí, y aquí pasa con 0 hp (98 % frente a 87-96 %)",
       "mal": [
        "Nunca",
        "Solo con más semillas",
@@ -97596,7 +97596,7 @@
      },
      {
       "q": "¿Gana la CNN en media a los bosques?",
-      "ok": "Sí, 96,3 % frente a 95,0 %",
+      "ok": "Sí, 96,3-96,8 % frente a 95,0 %",
       "mal": [
        "No, pierde por mucho",
        "Empata",
@@ -97643,7 +97643,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "No es una prueba de causa",
-       "x": "Si la nota baja al quitar el nivel, el nivel ayudaba. No dice por qué baja tanto con 0 y 3 hp ni si con otra normalización se recuperaría. Eso no se ha medido."
+       "x": "Si la nota baja al quitar el nivel, el nivel ayudaba. No dice por qué baja tanto con 0 hp, ni por qué con 3 hp baja en un entorno y en otro no, ni si con otra normalización se recuperaría. Eso no se ha medido."
       },
       {
        "t": "etq",
@@ -97719,8 +97719,8 @@
        "t": "leer",
        "ver": "La tabla y el gráfico",
        "leer": "Compara cada modelo con su versión sin nivel, carga por carga.",
-       "dice": "Quitar el nivel baja la CNN del 96,3 % al 89,7 % de media: de 90,5 % a 79,8 % con 0 hp y de 99,3 % a 79,9 % con 3 hp. En el bosque del espectrograma el efecto es menor en media (de 95,0 % a 94,2 %): con 0 hp incluso mejora (de 80,2 % a 86,6 %) y con 3 hp baja de 100 % a 91,9 %.",
-       "ojo": "La CNN depende más del nivel que el bosque. Con 3 hp, sin nivel, la parada temprana corta pronto (13-18 épocas) con una validación de unos 0,81: la red no llega a aprender bien sin esa pista."
+       "dice": "Quitar el nivel baja la CNN de 96,3-96,8 % a 89,7-94,0 % de media. Con 0 hp la caída se repite en los dos entornos (de 90,5 % a 79,8 % en el mío y de 93,0 % a 80,3 % en Colab); con 3 hp no: en mi entorno cae de 99,3 % a 79,9 % y en Colab de 97,4 % a 96,4 %. En el bosque del espectrograma el efecto es menor en media (de 95,0 % a 94,2 %): con 0 hp incluso mejora (de 80,2 % a 86,6 %) y con 3 hp baja de 100 % a 91,9 %.",
+       "ojo": "Con 0 hp la CNN depende claramente del nivel; con 3 hp, el resultado sin nivel no es estable entre entornos (79,9 % frente a 96,4 %). En los dos entornos la parada temprana corta pronto con 3 hp sin nivel (de 13 a 18 épocas) con una validación de unos 0,81, y no sé por qué la prueba sale tan distinta."
       }
      ]
     },
@@ -97735,11 +97735,15 @@
        "items": [
         [
          "CNN con y sin nivel, media",
-         "96,3 % y 89,7 %"
+         "96,3-96,8 % y 89,7-94,0 %"
         ],
         [
-         "CNN sin nivel, con 0 hp y con 3 hp",
-         "79,8 % y 79,9 %"
+         "CNN sin nivel, con 0 hp",
+         "79,8-80,3 %"
+        ],
+        [
+         "CNN sin nivel, con 3 hp",
+         "de 79,9 a 96,4 % (dos entornos)"
         ],
         [
          "Bosque del espectrograma con y sin nivel, media",
@@ -97769,14 +97773,14 @@
       "exp": "Solo queda la forma."
      },
      {
-      "q": "¿Cuánto baja la CNN en media?",
-      "ok": "De 96,3 % a 89,7 %",
+      "q": "¿Cuánto baja la CNN en media al quitar el nivel?",
+      "ok": "Entre 2,8 y 6,6 puntos según el entorno",
       "mal": [
-       "De 96 % a 95 %",
-       "Sube",
-       "No cambia"
+       "Nada",
+       "Más de 20 puntos",
+       "Sube"
       ],
-      "exp": "Unos 6,6 puntos."
+      "exp": "De 96,3-96,8 % a 89,7-94,0 %."
      },
      {
       "q": "¿Qué pasa con el bosque del espectrograma con 0 hp sin nivel?",
@@ -97789,14 +97793,14 @@
       "exp": "Es una excepción."
      },
      {
-      "q": "¿Qué carga fuera le sienta peor a la CNN sin nivel?",
-      "ok": "3 hp, de 99,3 % a 79,9 %",
+      "q": "¿Con qué carga fuera cae la CNN al quitar el nivel en los dos entornos?",
+      "ok": "Con 0 hp, a cerca del 80 %",
       "mal": [
-       "1 hp",
-       "2 hp",
-       "Ninguna"
+       "Con 1 hp",
+       "Con 2 hp",
+       "Con ninguna"
       ],
-      "exp": "Y 0 hp, que baja a 79,8 %."
+      "exp": "Con 3 hp cae en mi entorno (79,9 %) pero no en Colab (96,4 %)."
      },
      {
       "q": "¿Qué significa que la CNN dependa del nivel?",
@@ -97826,17 +97830,17 @@
        "Nunca entrena",
        "Entrena 60 épocas"
       ],
-      "exp": "13-18 épocas en mi entorno."
+      "exp": "De 13 a 18 épocas en los dos entornos."
      },
      {
-      "q": "¿Qué bosque es más robusto al quitar el nivel?",
-      "ok": "El del espectrograma, que baja menos en media",
+      "q": "¿Qué modelo baja menos en media al quitar el nivel?",
+      "ok": "El bosque del espectrograma",
       "mal": [
        "La CNN",
        "Ninguno",
        "Los dos igual"
       ],
-      "exp": "95,0 % a 94,2 % frente a 96,3 % a 89,7 %."
+      "exp": "De 95,0 % a 94,2 %, frente a la CNN, que baja entre 2,8 y 6,6 puntos."
      },
      {
       "q": "¿Cuántas redes se entrenan en este paso?",
@@ -97973,7 +97977,7 @@
        "t": "leer",
        "ver": "Las tres partes",
        "leer": "Primero la comparación por carga; después los archivos; al final la matriz.",
-       "dice": "La CNN supera a los dos bosques en 1 de 4 cargas (la de 0 hp). Por archivos, el bosque con el espectrograma clasifica bien 38 de los 40, y la CNN (semilla 0) y el bosque con 12 medidas 35. Con 0 hp fuera, la CNN acierta las 119 ventanas normales, pero confunde 26 de pista interior con pista exterior y 13 de bola con pista exterior.",
+       "dice": "La CNN supera a los dos bosques en 1 de 4 cargas (la de 0 hp). Por archivos, el bosque con el espectrograma clasifica bien 38 de los 40, el bosque con 12 medidas 35 y la CNN (semilla 0) 35 en mi entorno y 37 en Colab. Con 0 hp fuera, la CNN acierta las 119 ventanas normales en los dos entornos; sus errores son entre fallos (en mi entorno, 26 de pista interior con pista exterior y 13 de bola con pista exterior; en Colab, 15 de bola con pista interior y 6 de pista interior con pista exterior), así que cuáles son depende de la semilla y del entorno.",
        "ojo": "La CNN es mejor con la carga difícil y peor con las demás. Con una sola carga difícil y un solo archivo normal por carga, no se puede asegurar que esa ventaja se repita en otra máquina."
       }
      ]
@@ -97993,7 +97997,7 @@
         ],
         [
          "Archivos bien clasificados (de 40)",
-         "bosque con el espectrograma 38; CNN 35; bosque con 12 medidas 35"
+         "bosque con el espectrograma 38; CNN de 35 a 37; bosque con 12 medidas 35"
         ],
         [
          "CNN con 0 hp: ventanas normales acertadas",
@@ -98001,7 +98005,7 @@
         ],
         [
          "CNN con 0 hp: pista interior confundida con pista exterior",
-         "26 ventanas"
+         "26 en mi entorno y 6 en Colab"
         ]
        ]
       }
@@ -98030,7 +98034,7 @@
        "El de 12 medidas",
        "Ninguno"
       ],
-      "exp": "La CNN y el bosque con 12 medidas, 35."
+      "exp": "La CNN, entre 35 y 37, y el bosque con 12 medidas, 35."
      },
      {
       "q": "¿Cuándo cuenta un archivo como bien clasificado?",
@@ -98054,13 +98058,13 @@
      },
      {
       "q": "¿Qué confunde la CNN con 0 hp?",
-      "ok": "Pista interior con pista exterior, 26 ventanas",
+      "ok": "Fallos entre sí; cuáles depende de la semilla y del entorno",
       "mal": [
        "Normal con bola",
        "Todo",
        "Nada"
       ],
-      "exp": "Y 13 de bola con pista exterior."
+      "exp": "Las 119 ventanas normales las acierta en los dos entornos."
      },
      {
       "q": "¿Por qué la nota por ventana engaña?",
@@ -98084,13 +98088,13 @@
      },
      {
       "q": "¿Qué diferencia de media hay entre la CNN y el mejor bosque?",
-      "ok": "+1,3 puntos",
+      "ok": "Entre +1,3 y +1,8 puntos",
       "mal": [
        "+30",
        "-5",
        "0"
       ],
-      "exp": "96,3 % frente a 95,0 %."
+      "exp": "96,3-96,8 % frente a 95,0 %."
      },
      {
       "q": "¿De dónde viene esa diferencia?",
@@ -98100,7 +98104,7 @@
        "De la carga de 3 hp",
        "De ninguna"
       ],
-      "exp": "+10,3 puntos con 0 hp; con las otras pierde."
+      "exp": "Entre +10,3 y +12,8 puntos con 0 hp; con las otras pierde."
      },
      {
       "q": "¿Qué se puede asegurar de esa ventaja?",
@@ -98225,14 +98229,14 @@
       },
       {
        "t": "salida",
-       "x": "==========================================================================\nINFORME: diagnosticar el estado de un rodamiento a partir de su vibración (CWRU)\n==========================================================================\n1. QUÉ PUEDE HACER\n   - Acertar el estado (normal o uno de tres fallos) de ventanas de 0,17 s de una carga del motor que no vio al entrenar: 96.3% de media la CNN, 95.0% el bosque con el espectrograma y 92.7% el bosque con 12 medidas (azar: 25 %).\n   - La CNN supera al mejor bosque en 1 de 4 cargas (0 hp); en las demás empata o pierde. La diferencia de medias (+1.3 puntos) viene de la carga de 0 hp.\n2. QUÉ NO PUEDE HACER\n   - Decir el tamaño del defecto ni predecir cuánto tiempo falta para que falle.\n   - Funcionar con garantías en otro rodamiento, otra máquina u otro sensor sin volver a medir.\n   - Acertar siempre: con la carga de 0 hp fuera la CNN baja al 90.5% y los bosques al 75.5% y 80.2%.\n3. LÍMITES\n   - 40 archivos de un banco de pruebas con un solo rodamiento; solo 4 son «normal» (uno por carga).\n   - Con ventanas al azar, un bosque daría 99.8%: esa cifra no demuestra nada.\n   - Con solo el nivel de vibración (RMS) un bosque acierta de media el 78.5%: parte de lo que aprende un modelo puede ser el nivel y no la forma.\n   - Al quitar el nivel de cada espectrograma, la CNN pasa de 96.3% a 89.7% de media: depende del nivel de vibración.\n4. EJERCICIOS PARA MEJORARLO (elige uno y compara la exactitud de prueba)\n   a) Dejar fuera un diámetro de defecto en lugar de una carga y ver si la CNN generaliza. (no medido)\n   b) Cambiar el tamaño de ventana (1.024 o 4.096 muestras) y rehacer los espectrogramas. (no medido)\n   c) Probar el sensor del ventilador en lugar del del motor. (no medido)\n   d) Añadir un desfase aleatorio en el tiempo como aumento de datos. (no medido)"
+       "x": "==========================================================================\nINFORME: diagnosticar el estado de un rodamiento a partir de su vibración (CWRU)\n==========================================================================\n1. QUÉ PUEDE HACER\n   - Acertar el estado (normal o uno de tres fallos) de ventanas de 0,17 s de una carga del motor que no vio al entrenar: 96.3% de media la CNN, 95.0% el bosque con el espectrograma y 92.7% el bosque con 12 medidas (azar: 25 %).\n   - La CNN supera al mejor bosque en 1 de 4 cargas (0 hp); en las demás empata o pierde. La diferencia de medias (+1.3 puntos) viene de la carga de 0 hp.\n2. QUÉ NO PUEDE HACER\n   - Decir el tamaño del defecto ni predecir cuánto tiempo falta para que falle.\n   - Funcionar con garantías en otro rodamiento, otra máquina u otro sensor sin volver a medir.\n   - Acertar siempre: con la carga de 0 hp fuera la CNN baja al 90.5% y los bosques al 75.5% y 80.2%.\n3. LÍMITES\n   - 40 archivos de un banco de pruebas con un solo rodamiento; solo 4 son «normal» (uno por carga).\n   - Con ventanas al azar, un bosque daría 99.8%: esa cifra no demuestra nada.\n   - Con solo el nivel de vibración (RMS) un bosque acierta de media el 78.5%: parte de lo que aprende un modelo puede ser el nivel y no la forma.\n   - Al quitar el nivel de cada espectrograma, la CNN pasa de 96.3% a 89.7% de media y, con 0 hp fuera, de 90.5% a 79.8%: parte de su acierto depende del nivel de vibración.\n4. EJERCICIOS PARA MEJORARLO (elige uno y compara la exactitud de prueba)\n   a) Dejar fuera un diámetro de defecto en lugar de una carga y ver si la CNN generaliza. (no medido)\n   b) Cambiar el tamaño de ventana (1.024 o 4.096 muestras) y rehacer los espectrogramas. (no medido)\n   c) Probar el sensor del ventilador en lugar del del motor. (no medido)\n   d) Añadir un desfase aleatorio en el tiempo como aumento de datos. (no medido)"
       },
       {
        "t": "leer",
        "ver": "La tabla y el informe",
        "leer": "Mira la media y la peor carga de cada modelo, y lee los límites.",
-       "dice": "La CNN tiene la mejor media (96,3 %) y la mejor peor carga (90,5 %), pero solo supera al mejor bosque en la carga de 0 hp. Un bosque con el espectrograma aplanado da 95,0 % de media con una peor carga de 80,2 %. Con ventanas al azar, el bosque sacaría un 99,8 %.",
-       "ojo": "Por la media y la peor carga la CNN es la mejor opción de las medidas; por el tamaño de la prueba (40 archivos, un rodamiento) y su dependencia del nivel, no se puede decir que lo vaya a ser en otra máquina."
+       "dice": "La CNN tiene la mejor media (96,3-96,8 %) y la mejor peor carga (90,5-93,0 %), pero solo supera al mejor bosque en la carga de 0 hp. Un bosque con el espectrograma aplanado da 95,0 % de media con una peor carga de 80,2 %. Con ventanas al azar, el bosque sacaría un 99,8 %.",
+       "ojo": "Por la media y la peor carga la CNN es la mejor opción de las medidas; por el tamaño de la prueba (40 archivos, un rodamiento) y la dependencia del nivel con 0 hp, no se puede decir que lo vaya a ser en otra máquina."
       }
      ]
     },
@@ -98247,15 +98251,15 @@
        "items": [
         [
          "Media de las 4 cargas",
-         "CNN 96,3 %; bosque del espectrograma 95,0 %; bosque de 12 medidas 92,7 %; logística 91,5 %; clase más común 29,3 %"
+         "CNN 96,3-96,8 %; bosque del espectrograma 95,0 %; bosque de 12 medidas 92,7 %; logística 91,5 %; clase más común 29,3 %"
         ],
         [
          "Peor carga",
-         "CNN 90,5 %; bosque del espectrograma 80,2 %; bosque de 12 medidas 75,5 %"
+         "CNN 90,5-93,0 %; bosque del espectrograma 80,2 %; bosque de 12 medidas 75,5 %"
         ],
         [
          "F1 macro de la CNN",
-         "0,967"
+         "0,967-0,972"
         ],
         [
          "Ventanas al azar, bosque del espectrograma",
@@ -98272,7 +98276,7 @@
     "preguntas": [
      {
       "q": "¿Qué modelo tiene la mejor media?",
-      "ok": "La CNN, con un 96,3 %",
+      "ok": "La CNN, entre 96,3 y 96,8 %",
       "mal": [
        "El bosque del espectrograma",
        "La logística",
@@ -98282,7 +98286,7 @@
      },
      {
       "q": "¿Y la mejor peor carga?",
-      "ok": "La CNN, con un 90,5 %",
+      "ok": "La CNN, entre 90,5 y 93,0 %",
       "mal": [
        "El bosque",
        "La logística",
@@ -98338,7 +98342,7 @@
        "De la temperatura",
        "De nada"
       ],
-      "exp": "Cae al 89,7 % de media sin él."
+      "exp": "Con 0 hp cae a cerca del 80 % sin él, en los dos entornos."
      },
      {
       "q": "¿Qué mide la peor carga?",
