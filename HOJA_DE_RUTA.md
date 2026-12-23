@@ -205,3 +205,7 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - 22-12-2026: cnn-espectrogramas-rodamientos verificado en Colab y ajustado (rangos de unión; dependencia del nivel solo afirmada con 0 hp). Siguiente: cnn-plantas-incendios (dataset con licencia clara), luego limpieza de datos en todos los proyectos.
 
 - 23-12-2026: estado-circuito-hidraulico verificado en Colab (pasos 2–10 e informe). Redes neuronales: solo falta cnn-plantas-incendios.
+
+- 23-12-2026: cnn-plantas-incendios aparcado en «idea». Wildfire Dataset (Zenodo 14218779) auditado y descartado: clase = origen de la foto (737 humo = cámaras fijas de torre; 268 normales = fondos de pantalla/bancos de imágenes de internet), 58 de 100 imágenes de prueba con una casi idéntica fuera de la prueba (dHash ≤ 8 de 256 bits; 171 imágenes con vecino en otro reparto con ≤ 4), derechos de las imágenes de internet no verificables. Pedro borra los 3 volúmenes .rar de la raíz del repositorio. Candidatas: HPWREN FIgLib (+500 secuencias de cámaras fijas, +100 GB, términos de uso HPWREN con atribución; licencia sin leer completa) y PlantDoc (imágenes de internet). Si se retoma: primero cuaderno de exploración que Pedro ejecuta en Colab, y repartir por incendio. Siguiente: limpieza de datos en todos los proyectos.
+
+- 23-12-2026: piloto de limpieza de datos (básico/medio/avanzado) construido: `p3/limpieza_pilot.py` (celdas y ejecución local), `p3/limpieza_guia.py` (guía, con verificación de cifras). Falta Colab y aprobar el formato antes de extender a los otros proyectos.

@@ -185,3 +185,12 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - Informe final igual que la guía: 80,3 % frente a 37,1 %, recall 85 %, 1,4 % en el estado 90 de la válvula, 54 de 106 errores, entrenamiento 100,0 % frente a 80,3 %, 0,19 % por caso. Son modelos clásicos, sin diferencia entre entornos.
 - Sin comparar: gráficos; ejercicios del informe (los marcados «A comprobar» no tienen cifra propia salvo árbol 49 %, logística 76,1 % y línea base 77,4 %).
 - Con esto el proyecto queda verificado en salidas de los pasos 2 a 10 e informe.
+
+## Limpieza de datos: piloto en tres proyectos (23-12-2026) — pendiente de Colab
+- Proyectos: potencia-central-regresion-simple (básico), potencia-central-regresion-multiple (medio), fallos-semiconductores (avanzado). Sección «Extra · Limpieza» en el cuaderno (antes del diagnóstico) y en la guía (último apartado del paso 10). No cambia ningún paso 1–10 ni sus cifras.
+- Medido en mi entorno con los CSV del repositorio (modelos clásicos: salidas idénticas en cualquier entorno). Cada cifra de la guía se verifica por código contra la salida (`p3/limpieza_guia.py`).
+- Básico: 51 repetidas (0,53 %); R² de la prueba 0,8994 con ellas y 0,8983 sin ellas (200 repartos, ±0,0042); 18 de 1.914 filas de prueba con copia en el entrenamiento.
+- Medio: 41 repetidas; atípicos 88 (presión) y 12 (humedad); R² 0,9289 / 0,9285 / 0,9289 (con todo / sin repetidas / sin atípicos del entrenamiento), MAE 3,624 / 3,624 / 3,625; escalar no cambia el R² (0,930105).
+- Avanzado (471 lotes de prueba, 26 fallos): A 0,596; no escalar 0,463 (−0,133, IC −0,228 a −0,042); rellenar con 0, constantes y preparar con el futuro sin etiquetas no se distinguen del ruido; 20 mejores sensores 0,620 frente a 0,701 si se eligen mirando el futuro (+0,082, IC +0,034 a +0,131).
+- Corrección durante el piloto: mi hipótesis inicial («preparar con el futuro infla el resultado») NO se cumplió para medianas y escala sin etiquetas (−0,040, dentro del ruido); la fuga que sí infla es la de elegir sensores con las etiquetas del futuro. El texto está escrito con lo medido.
+- Pendiente: ejecutar las celdas nuevas en Colab y comparar; decidir si el formato sirve antes de extenderlo a los otros 23 proyectos. Los gráficos no se han añadido.

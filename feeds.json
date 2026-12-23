@@ -6560,7 +6560,7 @@
    "tecnica": "CNN con transferencia de aprendizaje",
    "descripcion": "Clasificar imágenes de hojas enfermas o de humo en el monte.",
    "dataset": {
-    "nombre": "Por elegir (PlantVillage u otro; por verificar)",
+    "nombre": "Descartado el 23-12-2026: Wildfire Dataset (Zenodo 14218779). Por elegir de nuevo (candidata: HPWREN FIgLib, licencia por leer; PlantDoc con reservas de procedencia)",
     "url": "",
     "verificado": false
    },
@@ -6579,7 +6579,7 @@
     "Anotar límites."
    ],
    "resultados": "Pendiente.",
-   "limitaciones": "Las imágenes de laboratorio suelen funcionar peor en el campo.",
+   "limitaciones": "Pendiente de dataset. El Wildfire Dataset de Zenodo se descartó tras auditarlo: las 737 imágenes de humo son fotogramas de cámaras fijas de torre y las 268 «normales» son descargas de internet (fondos de pantalla, bancos de imágenes), de modo que la clase coincide con el origen de la foto; 58 de 100 imágenes de prueba tienen una casi idéntica en entrenamiento o validación; y los derechos de las imágenes de internet no están claros. Las imágenes de laboratorio suelen funcionar peor en el campo.",
    "codigo": "",
    "entrega": {},
    "noticias_palabras": [

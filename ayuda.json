@@ -4147,6 +4147,146 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la calidad de la tabla y medir si quitar las filas repetidas cambia el modelo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Una tabla con los hallazgos y, después, 200 repartos distintos entre entrenamiento y prueba, con y sin las filas repetidas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer el modelo sin avisar, pero limpiar también cuesta: menos filas y decisiones que pueden equivocarse. Conviene medir antes de decidir."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Adquirir el reflejo de «comprobar antes de asustarse»: no todo lo que parece un problema lo es."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 imposibles"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "0 en las dos columnas"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "51 de 9.568 (0,53 %)"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Limpiar no es borrar. Borrar filas es una decisión: tiene un motivo, se mide y se anota. Si no cambia el resultado, lo más sencillo es no tocar nada."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\n# Lo físicamente posible para cada columna (en sus unidades): lo que salga de aquí es un error, no un dato raro\nrangos = {\"Temperatura\": (0, 45), \"Potencia\": (400, 520)}\n\nfilas = []\nfor col in df.columns:\n    q1, q3 = df[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    atipicos = int(((df[col] < q1 - 1.5 * iqr) | (df[col] > q3 + 1.5 * iqr)).sum())     # fuera de 1,5 veces el IQR\n    filas.append({\"columna\": col,\n                  \"vacíos\": int(df[col].isna().sum()),\n                  \"imposibles\": int((~df[col].between(*rangos[col])).sum()),\n                  \"atípicos (IQR)\": atipicos,\n                  \"constante\": bool(df[col].nunique() <= 1)})\nprint(pd.DataFrame(filas).to_string(index=False))\nrepetidas = int(df.duplicated().sum())\nprint(f\"\\nFilas repetidas por completo: {repetidas} de {len(df)} ({repetidas / len(df):.2%})\")"
+      },
+      {
+       "t": "salida",
+       "x": "    columna  vacíos  imposibles  atípicos (IQR)  constante\nTemperatura       0           0               0      False\n   Potencia       0           0               0      False\n\nFilas repetidas por completo: 51 de 9568 (0.53%)"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\nsin_repetidas = df.drop_duplicates()       # la misma tabla sin las filas idénticas\n\ndef r2_de_un_reparto(tabla, semilla):\n    X_e, X_p, y_e, y_p = train_test_split(tabla[[\"Temperatura\"]], tabla[\"Potencia\"], test_size=0.20, random_state=semilla)\n    return r2_score(y_p, LinearRegression().fit(X_e, y_e).predict(X_p))\n\ncon = np.array([r2_de_un_reparto(df, s) for s in range(200)])              # 200 repartos distintos\nsin = np.array([r2_de_un_reparto(sin_repetidas, s) for s in range(200)])\nprint(f\"R² de la prueba, media de 200 repartos\")\nprint(f\"   con las filas repetidas ({len(df)} filas):       {con.mean():.4f}   (varía ±{con.std():.4f} de un reparto a otro)\")\nprint(f\"   sin las filas repetidas ({len(sin_repetidas)} filas):  {sin.mean():.4f}   (varía ±{sin.std():.4f})\")\ndif = sin.mean() - con.mean()\nprint(f\"   diferencia: {dif:+.4f}\")\n\n# ¿Cuántas filas de la prueba tienen una copia exacta en el entrenamiento? (reparto de siempre: semilla 42)\nX_e, X_p, y_e, y_p = train_test_split(df[[\"Temperatura\"]], df[\"Potencia\"], test_size=0.20, random_state=42)\nclaves_ent = set(zip(X_e[\"Temperatura\"], y_e))\ncopias = sum((t, p) in claves_ent for t, p in zip(X_p[\"Temperatura\"], y_p))\nprint(f\"   filas de la prueba con una copia exacta en el entrenamiento: {copias} de {len(X_p)} ({copias / len(X_p):.2%})\")\nprint()\nif abs(dif) < con.std():\n    print(\"Lectura: la diferencia es menor que lo que ya varía el R² entre repartos. Quitar las repetidas no cambia lo que concluimos.\")\nelse:\n    print(\"Lectura: la diferencia es mayor que el ruido entre repartos. Aquí sí conviene decidir con cuidado si quitar las repetidas.\")"
+      },
+      {
+       "t": "salida",
+       "x": "R² de la prueba, media de 200 repartos\n   con las filas repetidas (9568 filas):       0.8994   (varía ±0.0042 de un reparto a otro)\n   sin las filas repetidas (9517 filas):  0.8983   (varía ±0.0043)\n   diferencia: -0.0011\n   filas de la prueba con una copia exacta en el entrenamiento: 18 de 1914 (0.94%)\n\nLectura: la diferencia es menor que lo que ya varía el R² entre repartos. Quitar las repetidas no cambia lo que concluimos."
+      },
+      {
+       "t": "leer",
+       "ver": "Primero la tabla de hallazgos; después, el R² medio de 200 repartos con y sin las filas repetidas y cuántas filas de la prueba tienen copia en el entrenamiento.",
+       "leer": "Cada número de la tabla cuenta casos problemáticos: 0 significa que no hay. En los dos R², lo que importa es comparar la diferencia con el «±»: ese «±» es lo que ya varía el R² de un reparto a otro sin tocar nada.",
+       "dice": "No hay vacíos, imposibles ni atípicos. Hay 51 filas repetidas (0,53 %). El R² medio de la prueba es 0,8994 con ellas y 0,8983 sin ellas: una diferencia de −0,0011, menor que el ±0,0042 con que ya varía entre repartos. Solo 18 de las 1.914 filas de la prueba (0,94 %) tienen una copia exacta en el entrenamiento.",
+       "ojo": "Aquí quitar las repetidas no cambia lo que concluimos, y por eso el proyecto las deja. No se puede generalizar: en datos con ventanas solapadas o muchas copias casi iguales, la fuga entre entrenamiento y prueba sí puede inflar la nota."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-simple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón y ejecuta primero las celdas de los pasos anteriores (el código de aquí usa la tabla df y, en el último proyecto, el reparto por fechas).",
+        "Baja hasta el apartado «Extra · Limpieza» (está antes del diagnóstico completo) y ejecuta sus celdas.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas repetidas",
+         "51 de 9.568"
+        ],
+        [
+         "R² de la prueba con repetidas",
+         "0,8994"
+        ],
+        [
+         "R² de la prueba sin repetidas",
+         "0,8983"
+        ],
+        [
+         "Filas de la prueba con copia en el entrenamiento",
+         "18 de 1.914"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
@@ -17818,6 +17958,162 @@
         [
          "Resultado",
          "R² = 0,93 y RMSE = 4,5 MW"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la calidad de la tabla y, para cada hallazgo, decidir entre quitar, rellenar, transformar o dejar, con un motivo; después medir si la decisión cambia el resultado."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Tabla de calidad y tres experimentos con 200 repartos: quitar las repetidas, quitar los atípicos solo del entrenamiento y escalar las variables."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "«Limpiar» no es sinónimo de «borrar»: un atípico puede ser un error o un dato real importante, y una fila repetida puede ser una copia o dos mediciones que coinciden."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Que cada decisión de limpieza quede justificada con números. Regla de oro: todo lo que aprende de los datos (límites, medias, escalas) se calcula solo con el entrenamiento y la prueba no se toca."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 imposibles"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "88 en presión y 12 en humedad"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "41 de 9.568 (0,43 %)"
+        ],
+        [
+         "Escala distinta",
+         "Variables en unidades muy distintas (presión ≈ 1.000, humedad ≈ 70).",
+         "Los modelos que miden distancias o penalizan coeficientes (redes, SVM, regresión logística regularizada) se dejan dominar por la variable de números grandes.",
+         "StandardScaler ajustado solo con el entrenamiento. En una regresión lineal normal no cambia las predicciones: solo hace comparables los coeficientes.",
+         "R² idéntico al escalar"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Los límites de los atípicos se calculan con el entrenamiento y se aplican a la prueba, igual que una media o una escala. Calcularlos con toda la tabla ya sería una pequeña fuga."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\nrangos = {\"Temperatura\": (0, 45), \"Vacio\": (20, 90), \"Presion\": (980, 1040), \"Humedad\": (20, 101), \"Potencia\": (400, 520)}\nfilas = []\nfor col in df.columns:\n    q1, q3 = df[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    atipicos = int(((df[col] < q1 - 1.5 * iqr) | (df[col] > q3 + 1.5 * iqr)).sum())\n    filas.append({\"columna\": col, \"vacíos\": int(df[col].isna().sum()),\n                  \"imposibles\": int((~df[col].between(*rangos[col])).sum()),\n                  \"atípicos (IQR)\": atipicos, \"constante\": bool(df[col].nunique() <= 1)})\nprint(pd.DataFrame(filas).to_string(index=False))\nrepetidas = int(df.duplicated().sum())\nprint(f\"\\nFilas repetidas por completo: {repetidas} de {len(df)} ({repetidas / len(df):.2%})\")\ncorr_obj = df.drop(columns=\"Potencia\").corrwith(df[\"Potencia\"]).abs()\nprint(f\"Variable más correlacionada con la potencia: {corr_obj.idxmax()} ({corr_obj.max():.2f}); \"\n      f\"si fuera casi 1 habría que sospechar que «delata» la respuesta.\")"
+      },
+      {
+       "t": "salida",
+       "x": "    columna  vacíos  imposibles  atípicos (IQR)  constante\nTemperatura       0           0               0      False\n      Vacio       0           0               0      False\n    Presion       0           0              88      False\n    Humedad       0           0              12      False\n   Potencia       0           0               0      False\n\nFilas repetidas por completo: 41 de 9568 (0.43%)\nVariable más correlacionada con la potencia: Temperatura (0.95); si fuera casi 1 habría que sospechar que «delata» la respuesta."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import r2_score, mean_absolute_error\n\nVARS = [\"Temperatura\", \"Vacio\", \"Presion\", \"Humedad\"]\n\ndef reparto(tabla, semilla):\n    return train_test_split(tabla[VARS], tabla[\"Potencia\"], test_size=0.20, random_state=semilla)\n\ndef evaluar(X_e, y_e, X_p, y_p):\n    pred = LinearRegression().fit(X_e, y_e).predict(X_p)\n    return r2_score(y_p, pred), mean_absolute_error(y_p, pred)\n\ndef fuera_de_limites(X_ref, X_objetivo):\n    \"\"\"Marca las filas de X_objetivo con algún valor fuera de 1,5 IQR, con límites calculados SOLO en X_ref.\"\"\"\n    q1, q3 = X_ref.quantile(0.25), X_ref.quantile(0.75); iqr = q3 - q1\n    return ((X_objetivo < q1 - 1.5 * iqr) | (X_objetivo > q3 + 1.5 * iqr)).any(axis=1)\n\nres = {\"con todo\": [], \"sin repetidas\": [], \"sin atípicos del entrenamiento\": []}\nquitadas = []\nsin_rep = df.drop_duplicates()\nfor s in range(200):\n    X_e, X_p, y_e, y_p = reparto(df, s)\n    res[\"con todo\"].append(evaluar(X_e, y_e, X_p, y_p))\n    X_e2, X_p2, y_e2, y_p2 = reparto(sin_rep, s)\n    res[\"sin repetidas\"].append(evaluar(X_e2, y_e2, X_p2, y_p2))\n    malos = fuera_de_limites(X_e, X_e)            # atípicos del ENTRENAMIENTO, con límites del entrenamiento\n    quitadas.append(int(malos.sum()))\n    res[\"sin atípicos del entrenamiento\"].append(evaluar(X_e[~malos], y_e[~malos], X_p, y_p))   # la prueba queda intacta\n\nprint(\"Prueba (media de 200 repartos; entre paréntesis, lo que varía de un reparto a otro)\")\nprint(f\"{'':34s}{'R²':>16s}{'MAE (MW)':>18s}\")\nfor nombre, v in res.items():\n    v = np.array(v)\n    print(f\"{nombre:34s}{v[:, 0].mean():>9.4f} (±{v[:, 0].std():.4f}){v[:, 1].mean():>9.3f} (±{v[:, 1].std():.3f})\")\nprint(f\"Filas que se quitan del entrenamiento por atípicas: {np.mean(quitadas):.0f} de media\")\n\n# Escalar: ¿cambia algo en una regresión lineal?\nX_e, X_p, y_e, y_p = reparto(df, 42)\nesc = StandardScaler().fit(X_e)                       # la escala se aprende SOLO con el entrenamiento\nr2_sin = evaluar(X_e, y_e, X_p, y_p)[0]\nr2_con = evaluar(esc.transform(X_e), y_e, esc.transform(X_p), y_p)[0]\nprint()\nprint(f\"Escalar las variables: R² sin escalar {r2_sin:.6f} · escalado {r2_con:.6f} (la recta es la misma)\")\nc_sin = LinearRegression().fit(X_e, y_e).coef_\nc_con = LinearRegression().fit(esc.transform(X_e), y_e).coef_\nprint(f\"{'':14s}{'sin escalar':>14s}{'escalado':>12s}\")\nfor n, a, b in zip(VARS, c_sin, c_con):\n    print(f\"{n:14s}{a:>14.3f}{b:>12.3f}\")\nprint(\"Escalado, los coeficientes (MW por desviación típica) se pueden comparar entre variables; el R² no cambia.\")"
+      },
+      {
+       "t": "salida",
+       "x": "Prueba (media de 200 repartos; entre paréntesis, lo que varía de un reparto a otro)\n                                                R²          MAE (MW)\ncon todo                             0.9289 (±0.0034)    3.624 (±0.056)\nsin repetidas                        0.9285 (±0.0037)    3.624 (±0.058)\nsin atípicos del entrenamiento       0.9289 (±0.0034)    3.625 (±0.056)\nFilas que se quitan del entrenamiento por atípicas: 80 de media\n\nEscalar las variables: R² sin escalar 0.930105 · escalado 0.930105 (la recta es la misma)\n                 sin escalar    escalado\nTemperatura           -1.986     -14.764\nVacio                 -0.232      -2.950\nPresion                0.062       0.370\nHumedad               -0.158      -2.312\nEscalado, los coeficientes (MW por desviación típica) se pueden comparar entre variables; el R² no cambia."
+      },
+      {
+       "t": "leer",
+       "ver": "Una tabla con R² y MAE (error medio absoluto) de la prueba en tres versiones, la comparación de coeficientes con y sin escalar y la decisión por hallazgo.",
+       "leer": "Cada fila es una forma de preparar los datos; las columnas dicen cuánto acierta en la prueba y, entre paréntesis, cuánto varía de un reparto a otro. Una diferencia menor que ese «±» no se distingue del ruido.",
+       "dice": "Con todo el R² es 0,9289 y el MAE 3,624 MW; sin repetidas, 0,9285 y 3,624; sin atípicos del entrenamiento (80 filas de media), 0,9289 y 3,625. Las diferencias son menores que el ±0,0034 de ruido. Al escalar, el R² es idéntico (0,930105) y la temperatura pasa de −1,986 a −14,764 MW por desviación típica: ahora se ve que pesa mucho más que las otras variables.",
+       "ojo": "No limpiar también fue una decisión: la tabla de arriba la respalda. En otro proyecto, con otros datos, la misma comparación podría decir lo contrario."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Qué hacemos con cada hallazgo, según lo que acabamos de medir\nr2 = {k: np.array(v)[:, 0] for k, v in res.items()}\nruido = r2[\"con todo\"].std()\nd_rep = r2[\"sin repetidas\"].mean() - r2[\"con todo\"].mean()\nd_atip = r2[\"sin atípicos del entrenamiento\"].mean() - r2[\"con todo\"].mean()\ncon_atipicos = [c for c in VARS if int(filas[VARS.index(c)][\"atípicos (IQR)\"]) > 0]\nprint(\"DECISIÓN POR HALLAZGO\")\nprint(f\"   Vacíos: {int(df.isna().sum().sum())} → nada que rellenar.\")\nprint(f\"   Valores imposibles: {sum(int((~df[c].between(*rangos[c])).sum()) for c in df.columns)} → nada que quitar.\")\nprint(f\"   Filas repetidas: {repetidas} → \" + (\"se dejan: \" if abs(d_rep) < ruido else \"revisar: \") + f\"el R² cambia {d_rep:+.4f} y entre repartos ya varía ±{ruido:.4f}.\")\nprint(f\"   Atípicos (en {', '.join(con_atipicos)}): \" + (\"se dejan: \" if abs(d_atip) < ruido else \"revisar: \") + f\"están dentro de lo físicamente posible, así que no son errores, y quitarlos del entrenamiento cambia el R² {d_atip:+.4f}.\")\nprint(\"   Escalado: no hace falta para predecir con regresión lineal; se usa solo para comparar coeficientes.\")"
+      },
+      {
+       "t": "salida",
+       "x": "DECISIÓN POR HALLAZGO\n   Vacíos: 0 → nada que rellenar.\n   Valores imposibles: 0 → nada que quitar.\n   Filas repetidas: 41 → se dejan: el R² cambia -0.0004 y entre repartos ya varía ±0.0034.\n   Atípicos (en Presion, Humedad): se dejan: están dentro de lo físicamente posible, así que no son errores, y quitarlos del entrenamiento cambia el R² -0.0000.\n   Escalado: no hace falta para predecir con regresión lineal; se usa solo para comparar coeficientes."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/potencia-central-regresion-multiple.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón y ejecuta primero las celdas de los pasos anteriores (el código de aquí usa la tabla df y, en el último proyecto, el reparto por fechas).",
+        "Baja hasta el apartado «Extra · Limpieza» (está antes del diagnóstico completo) y ejecuta sus celdas.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "R² con todo / sin repetidas / sin atípicos",
+         "0,9289 / 0,9285 / 0,9289"
+        ],
+        [
+         "MAE con todo",
+         "3,624 MW"
+        ],
+        [
+         "Atípicos del entrenamiento quitados",
+         "80 de media"
+        ],
+        [
+         "R² sin escalar y escalado",
+         "0,930105 y 0,930105"
         ]
        ]
       }
@@ -53753,6 +54049,162 @@
         [
          "Fallos en el 20 % más sospechoso",
          "12 de 26"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir, con los lotes de prueba (el futuro), qué pasa si cambiamos cada decisión de limpieza: rellenar con la mediana o con ceros, quitar o no los sensores constantes, escalar o no, y dos trampas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "El mismo modelo (regresión logística con pesos) y el mismo corte por fecha de siempre; solo cambia una decisión cada vez. Se mide el AUC y la precisión media (AP) en la prueba, con un intervalo del 95 % obtenido remuestreando los lotes de prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Con 590 sensores, un 4,5 % de valores vacíos y solo 104 fallos, las decisiones de preparación pesan tanto como el modelo. Y hay una trampa fácil de cometer: usar el futuro para preparar o elegir."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber qué decisiones importan y cuáles no, y reconocer la fuga de datos cuando aparece."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "4,5 % del total; 538 sensores con alguno; 28 con más de la mitad vacíos"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "116 de 590"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0"
+        ],
+        [
+         "Escala distinta",
+         "Variables en unidades muy distintas (presión ≈ 1.000, humedad ≈ 70).",
+         "Los modelos que miden distancias o penalizan coeficientes (redes, SVM, regresión logística regularizada) se dejan dominar por la variable de números grandes.",
+         "StandardScaler ajustado solo con el entrenamiento. En una regresión lineal normal no cambia las predicciones: solo hace comparables los coeficientes.",
+         "No escalar baja el AUC de 0,596 a 0,463"
+        ],
+        [
+         "Fuga al preparar",
+         "Usar la prueba (o el futuro) para calcular medianas, escalas o para elegir variables.",
+         "La nota sale mejor de lo real y no se repite al usar el modelo de verdad: el futuro se coló en la preparación.",
+         "Regla de oro: todo lo que aprende de los datos se ajusta solo con el entrenamiento (Pipeline).",
+         "Elegir sensores con el futuro: AUC 0,701 frente a 0,620"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "La prueba tiene solo 26 fallos. Por eso cada diferencia lleva su intervalo: si incluye el 0, no se distingue del ruido, y con tan pocos fallos casi nada se distingue."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import warnings\nfrom sklearn.exceptions import ConvergenceWarning\nwarnings.filterwarnings(\"ignore\", category=ConvergenceWarning)\n\nvacios_col = X.isna().mean()\nprint(\"CALIDAD DE LA TABLA\")\nprint(f\"   Lotes: {len(df)}   sensores: {X.shape[1]}\")\nprint(f\"   Valores vacíos: {X.isna().mean().mean():.1%} del total; {int((vacios_col > 0).sum())} sensores tienen alguno\")\nprint(f\"   Sensores con más de la mitad vacío: {int((vacios_col > 0.5).sum())}\")\nprint(f\"   Sensores constantes (no cambian nunca): {int((X.nunique() <= 1).sum())}\")\nprint(f\"   Filas repetidas: {int(df.duplicated().sum())}\")\nprint(f\"   Fallos: {int(y.sum())} de {len(y)} ({y.mean():.1%}) → con tan pocos fallos, cada decisión pesa mucho\")"
+      },
+      {
+       "t": "salida",
+       "x": "CALIDAD DE LA TABLA\n   Lotes: 1567   sensores: 590\n   Valores vacíos: 4.5% del total; 538 sensores tienen alguno\n   Sensores con más de la mitad vacío: 28\n   Sensores constantes (no cambian nunca): 116\n   Filas repetidas: 0\n   Fallos: 104 de 1567 (6.6%) → con tan pocos fallos, cada decisión pesa mucho"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "from sklearn.pipeline import make_pipeline\n\ndef puntuar(imputador, constantes, escalador, k=None, C=0.01, ajustar_con_todo=False):\n    \"\"\"Entrena con el pasado y puntúa el futuro. ajustar_con_todo=True hace trampa: prepara y elige mirando pasado y futuro.\"\"\"\n    pasos = [imputador] + ([VarianceThreshold(0)] if constantes else []) + ([escalador] if escalador else [])\n    if k:\n        pasos.append(SelectKBest(f_classif, k=k))                  # elegir los k mejores sensores usa las etiquetas\n    prep = make_pipeline(*pasos)\n    if ajustar_con_todo:\n        prep.fit(X, y)                                               # pasado + futuro, con sus etiquetas\n    else:\n        prep.fit(X_ent, y_ent)                                       # solo el pasado\n    modelo = LogisticRegression(max_iter=2000, class_weight=\"balanced\", C=C).fit(prep.transform(X_ent), y_ent)\n    return modelo.predict_proba(prep.transform(X_test))[:, 1]\n\nmediana = lambda: SimpleImputer(strategy=\"median\")\n# Bloque 1: con los 590 sensores (el modelo del paso 6, C = 0,01)\nbloque1 = {\n    \"A  Lo que hace el proyecto (mediana, quitar constantes, escalar)\":        puntuar(mediana(), True, StandardScaler()),\n    \"B  Rellenar con 0 en vez de con la mediana\":                              puntuar(SimpleImputer(strategy=\"constant\", fill_value=0), True, StandardScaler()),\n    \"C  No quitar los sensores constantes\":                                    puntuar(mediana(), False, StandardScaler()),\n    \"D  No escalar\":                                                           puntuar(mediana(), True, None),\n    \"E  Trampa leve: medianas y escala con pasado y futuro (sin etiquetas)\":   puntuar(mediana(), True, StandardScaler(), ajustar_con_todo=True),\n}\n# Bloque 2: con los 20 mejores sensores (el modelo del paso 7, C = 0,1)\nbloque2 = {\n    \"F  Elegir los 20 mejores sensores solo con el pasado (lo correcto)\":      puntuar(mediana(), True, StandardScaler(), k=20, C=0.1),\n    \"G  Trampa grave: elegirlos mirando también el futuro\":                    puntuar(mediana(), True, StandardScaler(), k=20, C=0.1, ajustar_con_todo=True),\n}\n\nrng = np.random.RandomState(0)\ny_arr = np.asarray(y_test)\nremuestreos = [rng.randint(0, len(y_arr), len(y_arr)) for _ in range(500)]     # 500 remuestreos de los lotes de prueba\ndef auc_ap(p, idx=None):\n    yy, pp = (y_arr, p) if idx is None else (y_arr[idx], p[idx])\n    return roc_auc_score(yy, pp), average_precision_score(yy, pp)\n\nintervalos = {}\ndef tabla(bloque):\n    base = list(bloque.values())[0]\n    for nombre, p in bloque.items():\n        auc, ap = auc_ap(p)\n        if p is base:\n            print(f\"{nombre:73s}{auc:>6.3f}{ap:>7.3f}   (referencia)\")\n            continue\n        difs = [auc_ap(p, idx)[0] - auc_ap(base, idx)[0] for idx in remuestreos if y_arr[idx].sum() not in (0, len(idx))]\n        lo, hi = np.percentile(difs, [2.5, 97.5])\n        intervalos[nombre[0]] = (auc - auc_ap(base)[0], lo, hi)\n        print(f\"{nombre:73s}{auc:>6.3f}{ap:>7.3f}   {auc - auc_ap(base)[0]:+.3f}  ({lo:+.3f} a {hi:+.3f})\")\n\nprint(f\"Prueba (el futuro): {len(y_arr)} lotes, {int(y_arr.sum())} fallos. AUC al azar = 0.500; AP al azar = {y_arr.mean():.3f}\")\nprint(f\"{'':73s}{'AUC':>6s}{'AP':>7s}   diferencia de AUC con la referencia (IC 95 %)\")\nprint(\"Con los 590 sensores:\")\ntabla(bloque1)\nprint(\"Con los 20 mejores sensores:\")\ntabla(bloque2)"
+      },
+      {
+       "t": "salida",
+       "x": "Prueba (el futuro): 471 lotes, 26 fallos. AUC al azar = 0.500; AP al azar = 0.055\n                                                                            AUC     AP   diferencia de AUC con la referencia (IC 95 %)\nCon los 590 sensores:\nA  Lo que hace el proyecto (mediana, quitar constantes, escalar)          0.596  0.069   (referencia)\nB  Rellenar con 0 en vez de con la mediana                                0.565  0.063   -0.031  (-0.089 a +0.043)\nC  No quitar los sensores constantes                                      0.596  0.069   +0.000  (+0.000 a +0.000)\nD  No escalar                                                             0.463  0.052   -0.133  (-0.228 a -0.042)\nE  Trampa leve: medianas y escala con pasado y futuro (sin etiquetas)     0.555  0.065   -0.040  (-0.083 a +0.004)\nCon los 20 mejores sensores:\nF  Elegir los 20 mejores sensores solo con el pasado (lo correcto)        0.620  0.117   (referencia)\nG  Trampa grave: elegirlos mirando también el futuro                      0.701  0.258   +0.082  (+0.034 a +0.131)"
+      },
+      {
+       "t": "leer",
+       "ver": "Dos tablas de AUC y AP en la prueba: con los 590 sensores (A a E) y con los 20 mejores (F y G), con la diferencia frente a la referencia y su intervalo del 95 %.",
+       "leer": "AUC mide si el modelo pone los lotes con fallo por encima de los buenos (0,5 es azar). La última columna es la diferencia con la referencia y entre paréntesis su intervalo: si incluye el 0, la diferencia no se distingue del ruido.",
+       "dice": "Rellenar con 0 (B, −0,031) y preparar con el futuro sin etiquetas (E, −0,040) no se distinguen del ruido. No quitar los constantes (C) da exactamente lo mismo (+0,000). No escalar (D) empeora de verdad: de 0,596 a 0,463 (−0,133; intervalo −0,228 a −0,042). Elegir los 20 sensores mirando también el futuro (G) da 0,701 frente a 0,620 haciéndolo bien (F): +0,082, una mejora aparente que no existe al usar el modelo de verdad.",
+       "ojo": "La trampa grave es la que usa las etiquetas del futuro. Preparar sin etiquetas con el futuro (E) no produjo aquí ninguna mejora aparente, pero la regla es la misma: aprender solo del pasado. Con solo 26 fallos en la prueba, conclusiones como «rellenar con 0 empeora» no se pueden afirmar."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "# Lectura de la tabla anterior, calculada con sus propios números\nprint(\"CÓMO SE LEE (el intervalo del 95 % decide si la diferencia se distingue del ruido)\")\nfor letra, (d, lo, hi) in intervalos.items():\n    trampa = letra in (\"E\", \"G\")\n    if lo <= 0 <= hi: veredicto = \"no se distingue del ruido\"\n    elif hi < 0: veredicto = \"EMPEORA de verdad\"\n    else: veredicto = \"mejora APARENTE: es trampa, no vale\" if trampa else \"MEJORA de verdad\"\n    print(f\"   {letra}: AUC {d:+.3f} frente a su referencia → {veredicto}\")\nprint()\naF, aG = [auc_ap(p)[0] for p in bloque2.values()]\nprint(f\"Elegir los sensores mirando también el futuro (G) da AUC {aG:.3f}; hacerlo bien (F) da {aF:.3f}.\")\nprint(\"Esa diferencia no existe al usar el modelo de verdad: es el futuro colado en la preparación.\")\nprint(\"Preparar sin etiquetas con el futuro (E) no produjo aquí ninguna mejora aparente, a diferencia de elegir con las etiquetas del futuro (G); aun así la regla es la misma: aprender solo del pasado.\")"
+      },
+      {
+       "t": "salida",
+       "x": "CÓMO SE LEE (el intervalo del 95 % decide si la diferencia se distingue del ruido)\n   B: AUC -0.031 frente a su referencia → no se distingue del ruido\n   C: AUC +0.000 frente a su referencia → no se distingue del ruido\n   D: AUC -0.133 frente a su referencia → EMPEORA de verdad\n   E: AUC -0.040 frente a su referencia → no se distingue del ruido\n   G: AUC +0.082 frente a su referencia → mejora APARENTE: es trampa, no vale\n\nElegir los sensores mirando también el futuro (G) da AUC 0.701; hacerlo bien (F) da 0.620.\nEsa diferencia no existe al usar el modelo de verdad: es el futuro colado en la preparación.\nPreparar sin etiquetas con el futuro (E) no produjo aquí ninguna mejora aparente, a diferencia de elegir con las etiquetas del futuro (G); aun así la regla es la misma: aprender solo del pasado."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallos-semiconductores.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón y ejecuta primero las celdas de los pasos anteriores (el código de aquí usa la tabla df y, en el último proyecto, el reparto por fechas).",
+        "Baja hasta el apartado «Extra · Limpieza» (está antes del diagnóstico completo) y ejecuta sus celdas.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "AUC de A (referencia) / AP",
+         "0,596 / 0,069"
+        ],
+        [
+         "AUC sin escalar (D)",
+         "0,463"
+        ],
+        [
+         "AUC de F / G",
+         "0,620 / 0,701"
+        ],
+        [
+         "Sensores constantes",
+         "116 de 590"
         ]
        ]
       }
