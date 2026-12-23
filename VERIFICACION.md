@@ -17,7 +17,7 @@ Qué significa cada columna:
 | actividad-movil | Revisadas; la curva 76 %→90,5 % no se recalculó | No | CSV del repositorio | 2 |
 | fallos-semiconductores | Revisadas; 1 frase suavizada | No | CSV del repositorio | 2 |
 | linea-base-anomalias | Revisadas | No | CSV del repositorio | 2 (Isolation Forest) |
-| estado-circuito-hidraulico | Revisadas; 1 frase suavizada | **Casi** (21-12: pasos 5 a 10 coinciden con la guía, cifra a cifra; faltan los pasos 2 a 4 y el informe final) | CSV del repositorio | pasos 2 a 4 e informe |
+| estado-circuito-hidraulico | Revisadas; 1 frase suavizada | **Sí, en las salidas** (21-12: pasos 5 a 10; 23-12: pasos 2 a 4 e informe final; todo coincide con la guía cifra a cifra; los gráficos no se han comparado) | CSV del repositorio | pasos 2 a 4 e informe |
 | enfriador-hidraulico-binario | Revisadas | No | CSV del repositorio | 3 |
 | iris-clasificacion | Revisadas | No | CSV del repositorio | 3 |
 | bateria-nasa, demanda-electrica, ruido-perfil-aerodinamico, emisiones-turbina-gas, motor-nasa | Revisadas | No | CSV del repositorio | 3 (modelos deterministas) |
@@ -179,3 +179,9 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - Las confusiones de la carga 0 hp dependen de la semilla y del entorno; la guía lo dice. La CNN gana al mejor bosque en 1 de 4 cargas en ambos; la ventaja media (+1,3 a +1,8) viene de 0 hp.
 - Rangos de la guía = unión de ambos entornos. Línea del informe sobre el nivel reescrita con valores calculados. Auditoría de cifras: solo alertas por cifras del Colab y «unos 25.500» (exacto: 25.508).
 - Pendiente: nada de este proyecto. Los datos CWRU no se redistribuyen (sin licencia declarada).
+
+## estado-circuito-hidraulico: Colab pasos 2 a 4 e informe final (23-12-2026)
+- Idénticos a la guía, cifra a cifra: forma de la tabla (2.205 × 22, 17 sensores), 0 vacíos y 0 repetidas, recuento de estados de los cuatro componentes, porcentajes de degradados (66,4 / 49,0 / 44,6 / 72,8 %), 144 configuraciones, 756 ciclos estables y 1.449 inestables; tres sensores más correlacionados por componente (CE 0,96; SE 0,24; SE 0,48; EPS1 0,32) y PS1 según estado de la válvula (161,41 / 161,21 / 161,24 / 159,72); reparto 1.666 ciclos de 115 configuraciones frente a 539 de 29, sin repetir; líneas base 84,8 / 37,1 / 71,2 / 77,4 %.
+- Informe final igual que la guía: 80,3 % frente a 37,1 %, recall 85 %, 1,4 % en el estado 90 de la válvula, 54 de 106 errores, entrenamiento 100,0 % frente a 80,3 %, 0,19 % por caso. Son modelos clásicos, sin diferencia entre entornos.
+- Sin comparar: gráficos; ejercicios del informe (los marcados «A comprobar» no tienen cifra propia salvo árbol 49 %, logística 76,1 % y línea base 77,4 %).
+- Con esto el proyecto queda verificado en salidas de los pasos 2 a 10 e informe.

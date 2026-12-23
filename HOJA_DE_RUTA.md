@@ -203,3 +203,5 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - mlp-circuito-hidraulico: Colab pasos 5–10 comparados (21-12-2026); redes distintas dentro de los rangos ampliados a 6 ejecuciones, clásicos idénticos. Pasos 2–10 e informe comparados en Colab; rangos de los ejercicios ampliados a 6 ejecuciones. Siguiente: Colab de cnn-espectrogramas-rodamientos y cnn-plantas-incendios.
 
 - 22-12-2026: cnn-espectrogramas-rodamientos verificado en Colab y ajustado (rangos de unión; dependencia del nivel solo afirmada con 0 hp). Siguiente: cnn-plantas-incendios (dataset con licencia clara), luego limpieza de datos en todos los proyectos.
+
+- 23-12-2026: estado-circuito-hidraulico verificado en Colab (pasos 2–10 e informe). Redes neuronales: solo falta cnn-plantas-incendios.
