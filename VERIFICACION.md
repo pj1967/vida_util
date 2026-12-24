@@ -193,4 +193,8 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - Medio: 41 repetidas; atípicos 88 (presión) y 12 (humedad); R² 0,9289 / 0,9285 / 0,9289 (con todo / sin repetidas / sin atípicos del entrenamiento), MAE 3,624 / 3,624 / 3,625; escalar no cambia el R² (0,930105).
 - Avanzado (471 lotes de prueba, 26 fallos): A 0,596; no escalar 0,463 (−0,133, IC −0,228 a −0,042); rellenar con 0, constantes y preparar con el futuro sin etiquetas no se distinguen del ruido; 20 mejores sensores 0,620 frente a 0,701 si se eligen mirando el futuro (+0,082, IC +0,034 a +0,131).
 - Corrección durante el piloto: mi hipótesis inicial («preparar con el futuro infla el resultado») NO se cumplió para medianas y escala sin etiquetas (−0,040, dentro del ruido); la fuga que sí infla es la de elegir sensores con las etiquetas del futuro. El texto está escrito con lo medido.
-- Pendiente: ejecutar las celdas nuevas en Colab y comparar; decidir si el formato sirve antes de extenderlo a los otros 23 proyectos. Los gráficos no se han añadido.
+- Colab (23-12-2026): Pedro ejecutó los tres cuadernos y confirma que las salidas de la sección coinciden con la guía (confirmación de palabra, sin pegar las salidas). Pendiente: opinión de Pedro sobre el formato. Los gráficos no se han añadido.
+
+## Limpieza de datos: calidad-vino (24-12-2026) — pendiente de Colab
+- Sección «Extra · Limpieza» añadida (cuaderno y guía, paso 10). Medido en mi entorno, 40 repartos estratificados, F1 de la clase «bueno»: Random Forest 0,68 con repetidas y 0,47 sin ellas (+0,21, ruido ±0,03); regresión logística 0,37 y 0,38. Repetidas: 1.177 de 6.497 (18,1 %), quedan 5.320; 396 de 1.300 vinos de la prueba (30,5 %) tienen copia exacta en el entrenamiento (reparto 42, con repetidas).
+- Coincide con la medición del 12-12 (bosque 0,47 → 0,68). El proyecto ya quitaba las repetidas en el paso 2; la sección enseña por qué.

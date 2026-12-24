@@ -45871,6 +45871,159 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Mirar la tabla original antes de quitar nada y medir qué pasaría si no hubiéramos quitado las filas repetidas."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Tabla de calidad de la tabla original y 40 repartos distintos con y sin las repetidas, con dos modelos: regresión logística y Random Forest."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El 18 % de las filas son copias exactas de otras. Si una copia cae en el entrenamiento y otra en la prueba, el modelo «ve el examen» antes de hacerlo y la nota sale inflada."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver con datos que esta limpieza sí importa, y que importa más en los modelos que memorizan."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 imposibles"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "de 3 (alcohol) a 509 (ácido cítrico) por columna; son mediciones posibles y se dejan"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "1.177 de 6.497 (18,1 %): se quitan en el paso 2"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Este es el caso en que quitar las repetidas es imprescindible: el proyecto lo hace en el paso 2, antes de repartir, y aquí se enseña por qué."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                       # la tabla tal como llegó, sin quitar nada\nnumericas = crudo.select_dtypes(\"number\").drop(columns=\"quality\")\nrangos = {\"pH\": (2.5, 4.2), \"alcohol\": (7, 16), \"density\": (0.98, 1.04)}      # lo físicamente posible; el resto, no negativo\nfilas = []\nfor col in numericas.columns:\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    lo, hi = rangos.get(col, (0, np.inf))\n    filas.append({\"columna\": col, \"vacíos\": int(numericas[col].isna().sum()),\n                  \"imposibles\": int((~numericas[col].between(lo, hi)).sum()),\n                  \"atípicos (IQR)\": int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum()),\n                  \"constante\": bool(numericas[col].nunique() <= 1)})\nprint(pd.DataFrame(filas).to_string(index=False))\nrep = int(crudo.duplicated().sum())\nprint(f\"\\nFilas repetidas por completo: {rep} de {len(crudo)} ({rep / len(crudo):.1%})\")\nprint(f\"Tras quitarlas quedan {len(crudo) - rep} vinos\")"
+      },
+      {
+       "t": "salida",
+       "x": "             columna  vacíos  imposibles  atípicos (IQR)  constante\n       fixed_acidity       0           0             357      False\n    volatile_acidity       0           0             377      False\n         citric_acid       0           0             509      False\n      residual_sugar       0           0             118      False\n           chlorides       0           0             286      False\n free_sulfur_dioxide       0           0              62      False\ntotal_sulfur_dioxide       0           0              10      False\n             density       0           0               3      False\n                  pH       0           0              73      False\n           sulphates       0           0             191      False\n             alcohol       0           0               3      False\n\nFilas repetidas por completo: 1177 de 6497 (18.1%)\nTras quitarlas quedan 5320 vinos"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def tabla_X_y(t):\n    Xt = pd.get_dummies(t.drop(columns=[\"quality\", \"bueno\"]), columns=[\"color\"], drop_first=True).astype(float)\n    return Xt, t[\"bueno\"]\n\ncrudo[\"bueno\"] = (crudo[\"quality\"] >= 7).astype(int)\nX_con, y_con = tabla_X_y(crudo)                          # con las repetidas\nX_sin, y_sin = tabla_X_y(crudo.drop_duplicates())        # sin las repetidas (lo que hace el proyecto)\n\ndef f1_en_repartos(Xt, yt, modelo, n=40):\n    rng = np.random.RandomState(0); r = []\n    for _ in range(n):\n        a_, b_, c_, d_ = train_test_split(Xt, yt, test_size=0.20, stratify=yt, random_state=rng.randint(10**6))\n        r.append(f1_score(d_, modelo().fit(a_, c_).predict(b_)))\n    return np.array(r)\n\nlogi_ = lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nrf_ = lambda: RandomForestClassifier(n_estimators=100, random_state=0, n_jobs=-1)\nprint(\"F1 de la clase «bueno» en la prueba, media de 40 repartos (entre paréntesis, lo que varía entre repartos)\")\nfor nombre, modelo in ((\"Regresión logística\", logi_), (\"Random Forest\", rf_)):\n    c = f1_en_repartos(X_con, y_con, modelo); s_ = f1_en_repartos(X_sin, y_sin, modelo)\n    print(f\"   {nombre:<20} con repetidas {c.mean():.2f} (±{c.std():.2f})   sin repetidas {s_.mean():.2f} (±{s_.std():.2f})   diferencia {c.mean() - s_.mean():+.2f}\")\n\n# ¿Cuántos vinos de la prueba tienen una copia exacta en el entrenamiento? (reparto de siempre, semilla 42, con repetidas)\na_, b_, c_, d_ = train_test_split(X_con, y_con, test_size=0.20, stratify=y_con, random_state=42)\nclaves = set(map(tuple, a_.values.round(6)))\ncopias = sum(tuple(f) in claves for f in b_.values.round(6))\nprint(f\"\\nVinos de la prueba con una copia exacta en el entrenamiento: {copias} de {len(b_)} ({copias / len(b_):.1%})\")"
+      },
+      {
+       "t": "salida",
+       "x": "F1 de la clase «bueno» en la prueba, media de 40 repartos (entre paréntesis, lo que varía entre repartos)\n   Regresión logística  con repetidas 0.37 (±0.03)   sin repetidas 0.38 (±0.03)   diferencia -0.02\n   Random Forest        con repetidas 0.68 (±0.02)   sin repetidas 0.47 (±0.03)   diferencia +0.21\n\nVinos de la prueba con una copia exacta en el entrenamiento: 396 de 1300 (30.5%)"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(\"LECTURA\")\nprint(\"Una copia exacta en el entrenamiento le da la respuesta al modelo: acierta ese vino de memoria.\")\nprint(\"Por eso los modelos que memorizan (Random Forest) mejoran mucho más con las repetidas que los que no (regresión logística).\")\nprint(\"Esa mejora no es real: con un vino nuevo no habrá copia. Por eso el proyecto las quita antes de repartir.\")"
+      },
+      {
+       "t": "salida",
+       "x": "LECTURA\nUna copia exacta en el entrenamiento le da la respuesta al modelo: acierta ese vino de memoria.\nPor eso los modelos que memorizan (Random Forest) mejoran mucho más con las repetidas que los que no (regresión logística).\nEsa mejora no es real: con un vino nuevo no habrá copia. Por eso el proyecto las quita antes de repartir."
+      },
+      {
+       "t": "leer",
+       "ver": "La puntuación F1 de los vinos «buenos» en la prueba, con y sin las filas repetidas, para dos modelos, y cuántos vinos de la prueba tienen una copia exacta en el entrenamiento.",
+       "leer": "El F1 resume en un número cuántos vinos buenos encuentra el modelo y cuántas veces acierta cuando dice «bueno» (0 es inútil, 1 perfecto). Compara las dos columnas de cada modelo: si con repetidas sale mucho mejor, esa mejora es trampa.",
+       "dice": "Con la regresión logística casi no cambia: 0,37 con repetidas y 0,38 sin ellas. Con el Random Forest sí: 0,68 con repetidas frente a 0,47 sin ellas, una diferencia de +0,21 muy superior al ±0,03 de ruido. En el reparto de siempre, 396 de los 1.300 vinos de la prueba (30,5 %) tienen una copia exacta en el entrenamiento.",
+       "ojo": "El Random Forest guarda ejemplos concretos y por eso se beneficia de las copias; la regresión logística aprende una fórmula y apenas se entera. Esa mejora del bosque no es real: con un vino nuevo no hay copia."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/calidad-vino.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón y ejecuta primero las celdas de los pasos anteriores (el código de aquí usa la tabla df y, en el último proyecto, el reparto por fechas).",
+        "Baja hasta el apartado «Extra · Limpieza» (está antes del diagnóstico completo) y ejecuta sus celdas.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas repetidas",
+         "1.177 de 6.497 (18,1 %)"
+        ],
+        [
+         "Vinos tras quitarlas",
+         "5.320"
+        ],
+        [
+         "F1 del Random Forest con / sin repetidas",
+         "0,68 / 0,47"
+        ],
+        [
+         "F1 de la regresión logística con / sin repetidas",
+         "0,37 / 0,38"
+        ],
+        [
+         "Vinos de la prueba con copia exacta",
+         "396 de 1.300 (30,5 %)"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
