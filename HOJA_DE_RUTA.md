@@ -210,3 +210,4 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 
 - 23-12-2026: piloto de limpieza de datos (básico/medio/avanzado) construido: `p3/limpieza_pilot.py` (celdas y ejecución local), `p3/limpieza_guia.py` (guía, con verificación de cifras). Falta Colab y aprobar el formato antes de extender a los otros proyectos.
 - 24-12-2026: limpieza de datos en calidad-vino (piloto ampliado). Siguiente: hormigon-cemento y consumo-coche-peso (básicos con hallazgos), después los medios y avanzados con hallazgos.
+- 24-12-2026: limpieza de datos añadida a hormigon-cemento y consumo-coche-peso (pendiente de Colab). Quedan los medios y avanzados con hallazgos: emisiones-turbina-gas, motor-nasa, iris, calidad con otros; y versión corta en los que salen limpios.

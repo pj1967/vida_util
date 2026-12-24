@@ -198,3 +198,9 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 ## Limpieza de datos: calidad-vino (24-12-2026) — pendiente de Colab
 - Sección «Extra · Limpieza» añadida (cuaderno y guía, paso 10). Medido en mi entorno, 40 repartos estratificados, F1 de la clase «bueno»: Random Forest 0,68 con repetidas y 0,47 sin ellas (+0,21, ruido ±0,03); regresión logística 0,37 y 0,38. Repetidas: 1.177 de 6.497 (18,1 %), quedan 5.320; 396 de 1.300 vinos de la prueba (30,5 %) tienen copia exacta en el entrenamiento (reparto 42, con repetidas).
 - Coincide con la medición del 12-12 (bosque 0,47 → 0,68). El proyecto ya quitaba las repetidas en el paso 2; la sección enseña por qué.
+
+## Limpieza de datos: hormigon-cemento y consumo-coche-peso (24-12-2026) — pendiente de Colab
+- Sección «Extra · Limpieza» en cuaderno y guía (paso 10). Medido en mi entorno con 200 repartos.
+- Hormigón: 25 filas copiadas de 1.030 (2,43 %, mirando las 9 columnas); R² 0,2450 (±0,0449) con ellas y 0,2356 (±0,0473) sin ellas (−0,0093, dentro del ruido); 6 de 206 ensayos de la prueba con copia completa en el entrenamiento. En 2 columnas (cemento y resistencia) habría más coincidencias; por eso se miran las 9.
+- Coche: 0 copias en la tabla completa (6 coincidencias en las dos columnas del modelo); 6 vacíos en la potencia (columna no usada); R² 0,7737 (±0,0414) con todos y 0,7737 (±0,0406) sin atípicos del entrenamiento; MAE 1,371 / 1,365 L/100 km.
+- Estas dos celdas usan las variables `entradas` y `salida` de los pasos anteriores del propio cuaderno; en Colab hay que ejecutar todo de arriba abajo.

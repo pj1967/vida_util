@@ -9101,6 +9101,142 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original completa, distinguir copias de coincidencias y medir si quitar los atípicos del entrenamiento cambia la recta."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Tabla de calidad de las 8 columnas, repetidas en las dos columnas que usamos frente a la tabla completa, y 200 repartos con y sin atípicos en el entrenamiento (límites calculados solo con el entrenamiento)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "La tabla trae 6 vacíos, pero en una columna que este modelo no usa; conviene saber qué afecta a este modelo y qué no."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Que cada decisión de limpieza dependa del modelo: un vacío en una columna que no se usa no estropea nada."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "6 vacíos, todos en la potencia (columna que este modelo no usa)"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 imposibles"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "0 en el peso y 1 en las millas por galón"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 en la tabla completa; 6 coincidencias de peso y consumo entre coches distintos"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Mirar solo las dos columnas del modelo puede hacer creer que hay 6 copias. Mirando la tabla completa se ve que son coches distintos con el mismo peso y consumo."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncompleta = pd.concat([entradas, salida], axis=1)       # la tabla original, con TODAS las columnas (no solo las dos que usamos)\nfilas = []\nfor col in completa.columns:\n    q1, q3 = completa[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    filas.append({\"columna\": col, \"vacíos\": int(completa[col].isna().sum()),\n                  \"imposibles\": int((completa[col] < 0).sum()),                               # ninguna de estas magnitudes puede ser negativa\n                  \"atípicos (IQR)\": int(((completa[col] < q1 - 1.5 * iqr) | (completa[col] > q3 + 1.5 * iqr)).sum()),\n                  \"constante\": bool(completa[col].nunique() <= 1)})\nprint(pd.DataFrame(filas).to_string(index=False))\nrepetidas = int(completa.duplicated().sum())\nprint(f\"\\nFilas repetidas por completo (con todas las columnas): {repetidas} de {len(completa)} ({repetidas / len(completa):.2%})\")"
+      },
+      {
+       "t": "salida",
+       "x": "     columna  vacíos  imposibles  atípicos (IQR)  constante\ndisplacement       0           0               0      False\n   cylinders       0           0               0      False\n  horsepower       6           0              10      False\n      weight       0           0               0      False\nacceleration       0           0               7      False\n  model_year       0           0               0      False\n      origin       0           0               0      False\n         mpg       0           0               1      False\n\nFilas repetidas por completo (con todas las columnas): 0 de 398 (0.00%)"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score, mean_absolute_error\n\nprint(f\"Filas repetidas en las dos columnas que usamos (Peso y Consumo): {int(df.duplicated().sum())}\")\nprint(f\"Filas repetidas en la tabla completa:                            {int(completa.duplicated().sum())}\")\nprint(\"   → coincidencias de peso y consumo entre coches distintos, no copias: no se quitan.\")\nprint()\n\ndef reparto_y_ajuste(semilla, quitar_atipicos):\n    X_e, X_p, y_e, y_p = train_test_split(df[[\"Peso\"]], df[\"Consumo\"], test_size=0.20, random_state=semilla)\n    if quitar_atipicos:\n        q1, q3 = pd.concat([X_e[\"Peso\"], y_e], axis=1).quantile(0.25), pd.concat([X_e[\"Peso\"], y_e], axis=1).quantile(0.75)\n        iqr = q3 - q1\n        malo = ((X_e[\"Peso\"] < q1[\"Peso\"] - 1.5 * iqr[\"Peso\"]) | (X_e[\"Peso\"] > q3[\"Peso\"] + 1.5 * iqr[\"Peso\"]) |\n                (y_e < q1[\"Consumo\"] - 1.5 * iqr[\"Consumo\"]) | (y_e > q3[\"Consumo\"] + 1.5 * iqr[\"Consumo\"]))\n        X_e, y_e = X_e[~malo], y_e[~malo]\n    p = LinearRegression().fit(X_e, y_e).predict(X_p)\n    return r2_score(y_p, p), mean_absolute_error(y_p, p)\n\ncon = np.array([reparto_y_ajuste(s, False) for s in range(200)])\nsin = np.array([reparto_y_ajuste(s, True) for s in range(200)])\nprint(\"Prueba, media de 200 repartos (entre paréntesis, lo que varía de un reparto a otro)\")\nprint(f\"   con todos los coches:                        R² {con[:, 0].mean():.4f} (±{con[:, 0].std():.4f})   MAE {con[:, 1].mean():.3f} L/100 km\")\nprint(f\"   sin atípicos del entrenamiento:              R² {sin[:, 0].mean():.4f} (±{sin[:, 0].std():.4f})   MAE {sin[:, 1].mean():.3f} L/100 km\")\nprint()\nif abs(sin[:, 0].mean() - con[:, 0].mean()) < con[:, 0].std():\n    print(\"Lectura: quitar los atípicos no cambia lo que concluimos, así que se dejan.\")\nelse:\n    print(\"Lectura: quitar los atípicos cambia el resultado más que el ruido entre repartos: hay que decidirlo con cuidado.\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas repetidas en las dos columnas que usamos (Peso y Consumo): 6\nFilas repetidas en la tabla completa:                            0\n   → coincidencias de peso y consumo entre coches distintos, no copias: no se quitan.\n\nPrueba, media de 200 repartos (entre paréntesis, lo que varía de un reparto a otro)\n   con todos los coches:                        R² 0.7737 (±0.0414)   MAE 1.371 L/100 km\n   sin atípicos del entrenamiento:              R² 0.7737 (±0.0406)   MAE 1.365 L/100 km\n\nLectura: quitar los atípicos no cambia lo que concluimos, así que se dejan."
+      },
+      {
+       "t": "leer",
+       "ver": "Cuántas filas se repiten en las dos columnas del modelo frente a la tabla completa, y el R² y el MAE de la prueba con y sin atípicos en el entrenamiento.",
+       "leer": "El «±» es lo que ya varía el R² entre repartos sin tocar nada. Si la diferencia entre las dos líneas es menor, no hay efecto que distinguir del ruido.",
+       "dice": "Hay 6 filas repetidas en las dos columnas del modelo y 0 en la tabla completa: son coincidencias, no copias. Con todos los coches el R² medio de la prueba es 0,7737 (±0,0414) y el MAE 1,371 L/100 km; sin atípicos del entrenamiento, 0,7737 (±0,0406) y 1,365. No cambia.",
+       "ojo": "Un vacío en una columna que no usamos no estropea este modelo. Si en un ejercicio añades la potencia, tendrás que decidir qué hacer con esos 6 vacíos: rellenar con la mediana del entrenamiento o quitar esas filas."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/consumo-coche-peso.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón y ejecuta primero las celdas de los pasos anteriores (el código de aquí usa la tabla df y, en el último proyecto, el reparto por fechas).",
+        "Baja hasta el apartado «Extra · Limpieza» (está antes del diagnóstico completo) y ejecuta sus celdas.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Repetidas: dos columnas / tabla completa",
+         "6 / 0"
+        ],
+        [
+         "R² con todos / sin atípicos del entrenamiento",
+         "0,7737 / 0,7737"
+        ],
+        [
+         "MAE con todos / sin atípicos",
+         "1,371 / 1,365 L/100 km"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
@@ -13874,6 +14010,142 @@
         [
          "Conclusión",
          "37 MPa con 300 kg/m³, rango de 8 a 66 MPa"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original completa y medir si quitar las filas copiadas cambia el R² de la recta."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Tabla de calidad de las 9 columnas y 200 repartos con y sin las filas copiadas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El modelo solo usa dos columnas, pero una copia se reconoce mirando todas: dos ensayos pueden coincidir en cemento y resistencia por casualidad sin ser copias."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Aprender a distinguir una copia de una coincidencia y a medir antes de quitar."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 imposibles"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "0 en el cemento y 4 en la resistencia; hasta 59 en la edad, que este modelo no usa"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "25 de 1.030 (2,43 %), mirando las 9 columnas"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Quitar filas es una decisión, no un reflejo: aquí la diferencia queda dentro del ruido, así que el proyecto deja la tabla como está."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncompleta = pd.concat([entradas, salida], axis=1)       # la tabla original, con TODAS las columnas (no solo las dos que usamos)\nfilas = []\nfor col in completa.columns:\n    q1, q3 = completa[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    filas.append({\"columna\": col, \"vacíos\": int(completa[col].isna().sum()),\n                  \"imposibles\": int((completa[col] < 0).sum()),                               # ninguna de estas magnitudes puede ser negativa\n                  \"atípicos (IQR)\": int(((completa[col] < q1 - 1.5 * iqr) | (completa[col] > q3 + 1.5 * iqr)).sum()),\n                  \"constante\": bool(completa[col].nunique() <= 1)})\nprint(pd.DataFrame(filas).to_string(index=False))\nrepetidas = int(completa.duplicated().sum())\nprint(f\"\\nFilas repetidas por completo (con todas las columnas): {repetidas} de {len(completa)} ({repetidas / len(completa):.2%})\")"
+      },
+      {
+       "t": "salida",
+       "x": "                      columna  vacíos  imposibles  atípicos (IQR)  constante\n                       Cement       0           0               0      False\n           Blast Furnace Slag       0           0               2      False\n                      Fly Ash       0           0               0      False\n                        Water       0           0               9      False\n             Superplasticizer       0           0              10      False\n             Coarse Aggregate       0           0               0      False\n               Fine Aggregate       0           0               5      False\n                          Age       0           0              59      False\nConcrete compressive strength       0           0               4      False\n\nFilas repetidas por completo (con todas las columnas): 25 de 1030 (2.43%)"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ncopiada = completa.duplicated().reindex(df.index)         # True en las filas que son copia exacta de otra anterior\nsin_copias = df[~copiada]\n\ndef r2_de_un_reparto(tabla, semilla):\n    X_e, X_p, y_e, y_p = train_test_split(tabla[[\"Cemento\"]], tabla[\"Resistencia\"], test_size=0.20, random_state=semilla)\n    return r2_score(y_p, LinearRegression().fit(X_e, y_e).predict(X_p))\n\ncon = np.array([r2_de_un_reparto(df, s) for s in range(200)])\nsin = np.array([r2_de_un_reparto(sin_copias, s) for s in range(200)])\nprint(\"R² de la prueba, media de 200 repartos\")\nprint(f\"   con las filas copiadas ({len(df)} ensayos):       {con.mean():.4f}   (varía ±{con.std():.4f} de un reparto a otro)\")\nprint(f\"   sin las filas copiadas ({len(sin_copias)} ensayos):  {sin.mean():.4f}   (varía ±{sin.std():.4f})\")\ndif = sin.mean() - con.mean()\nprint(f\"   diferencia: {dif:+.4f}\")\n\n# ¿Cuántos ensayos de la prueba tienen una copia completa en el entrenamiento? (reparto de siempre, semilla 42)\nclave = completa.astype(str).agg(\"|\".join, axis=1)\nX_e, X_p, y_e, y_p = train_test_split(df[[\"Cemento\"]], df[\"Resistencia\"], test_size=0.20, random_state=42)\nvistas = set(clave.loc[X_e.index])\ncopias = sum(clave.loc[i] in vistas for i in X_p.index)\nprint(f\"   ensayos de la prueba con una copia completa en el entrenamiento: {copias} de {len(X_p)} ({copias / len(X_p):.1%})\")\nprint()\nif abs(dif) < con.std():\n    print(\"Lectura: la diferencia es menor que lo que ya varía el R² entre repartos. Las copias no cambian lo que concluimos.\")\nelse:\n    print(\"Lectura: la diferencia es mayor que el ruido entre repartos. Conviene decidir con cuidado si quitar las copias.\")"
+      },
+      {
+       "t": "salida",
+       "x": "R² de la prueba, media de 200 repartos\n   con las filas copiadas (1030 ensayos):       0.2450   (varía ±0.0449 de un reparto a otro)\n   sin las filas copiadas (1005 ensayos):  0.2356   (varía ±0.0473)\n   diferencia: -0.0093\n   ensayos de la prueba con una copia completa en el entrenamiento: 6 de 206 (2.9%)\n\nLectura: la diferencia es menor que lo que ya varía el R² entre repartos. Las copias no cambian lo que concluimos."
+      },
+      {
+       "t": "leer",
+       "ver": "El R² medio de la prueba con y sin las filas copiadas, lo que varía entre repartos y cuántos ensayos de la prueba tienen una copia completa en el entrenamiento.",
+       "leer": "Compara la diferencia entre las dos medias con el «±» de cada línea. Si es menor, las copias no cambian lo que concluimos.",
+       "dice": "Con las 25 filas copiadas el R² medio es 0,2450 (±0,0449); sin ellas, 0,2356 (±0,0473): una diferencia de −0,0093, menor que el ruido entre repartos. En el reparto de siempre, 6 de los 206 ensayos de la prueba (2,9 %) tienen una copia completa en el entrenamiento.",
+       "ojo": "La limpieza no arregla un R² bajo: eso depende de las variables que damos al modelo, no de las copias."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/hormigon-cemento.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón y ejecuta primero las celdas de los pasos anteriores (el código de aquí usa la tabla df y, en el último proyecto, el reparto por fechas).",
+        "Baja hasta el apartado «Extra · Limpieza» (está antes del diagnóstico completo) y ejecuta sus celdas.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas repetidas (9 columnas)",
+         "25 de 1.030 (2,43 %)"
+        ],
+        [
+         "R² con / sin las copias",
+         "0,2450 / 0,2356"
+        ],
+        [
+         "Ensayos de la prueba con copia completa",
+         "6 de 206 (2,9 %)"
         ]
        ]
       }
