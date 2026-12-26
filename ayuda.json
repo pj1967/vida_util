@@ -90011,7 +90011,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Atención",
-       "x": "La diferencia en la prueba (14,21 frente a 15,00) NO se distingue del ruido: solo con la semilla la LSTM varía de 13,3 a 15,3. Lo medido con claridad es la validación: con el reparto al azar parece 2,6 ciclos mejor de lo que es y el hueco con la prueba pasa de 1,5 a 4,9 ciclos. Que la parada temprana no se active (58 épocas frente a 20) es lo medido; que sea porque la validación contiene vecinas del ajuste es una explicación razonable, no comprobada. Atípicos y escala no se han medido aquí; ver motor-nasa."
+       "x": "En mi entorno la diferencia en la prueba (14,21 frente a 15,00) NO se distingue del ruido: solo con la semilla la LSTM varía de 13,3 a 15,3. En Colab (26-12-2026) fue mayor: 14,47 frente a 16,57, por encima de todo ese rango; el sentido coincide, el tamaño cambia de sesión a sesión y con tres semillas no se puede cuantificar. Lo medido con claridad en los dos entornos es la validación: con el reparto al azar parece mejor de lo que es (mi entorno 10,12 frente a 12,74; Colab 9,28 frente a 12,85) y el hueco con la prueba crece de 1,5 a 4,9 ciclos (Colab: de 1,6 a 7,3). Que la parada temprana no se active (58 épocas frente a 20) es lo medido; que sea porque la validación contiene vecinas del ajuste es una explicación razonable, no comprobada. Atípicos y escala no se han medido aquí; ver motor-nasa."
       },
       {
        "t": "h",
@@ -90075,7 +90075,11 @@
         ],
         [
          "RMSE de prueba, media de 3 semillas",
-         "14,21 por motores y 15,00 al azar en mis pruebas (la LSTM varía de 13,3 a 15,3 solo con la semilla)"
+         "por motores: 14,21 (mío) y 14,47 (Colab); al azar: 15,00 (mío) y 16,57 (Colab)"
+        ],
+        [
+         "Épocas con la validación al azar",
+         "58 (mío) y 60 (Colab): la parada temprana no se activa"
         ]
        ]
       }
