@@ -89926,6 +89926,160 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original y medir qué pasa si la validación se reparte por ventanas al azar en lugar de por motores enteros."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Se entrena la misma LSTM con las dos formas de repartir y se mide el error en la validación y en los 100 motores de prueba, con tres semillas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Cada ventana de 30 ciclos comparte 29 ciclos con la siguiente del mismo motor. Si unas van al ajuste y otras a la validación, la red ve en el ajuste casi lo mismo que luego se le pide en la validación."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Entender por qué el paso 5 separa motores enteros y reconocer una validación demasiado optimista."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 20.631 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 sensores con códigos de «sin dato»"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 filas repetidas; 100 de 100 motores con los ciclos seguidos y sin huecos"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "6 sensores (s1, s5, s10, s16, s18, s19); ya se quitan en el paso 4"
+        ],
+        [
+         "Ventanas que se solapan",
+         "Dos ventanas consecutivas del mismo motor comparten 29 de sus 30 ciclos.",
+         "Con la validación repartida al azar, la validación sale mucho mejor de lo que luego rinde el modelo con motores nuevos, y la parada temprana tarda en activarse.",
+         "Repartir siempre por motores enteros (GroupShuffleSplit con el motor como grupo), como hace el paso 5.",
+         "Validación por motores: RMSE 12,74 en validación y 14,21 en prueba. Al azar: 10,12 en validación y 15,00 en prueba. Los motores a la vez en ajuste y validación: 0 frente a 100"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "La diferencia en la prueba (14,21 frente a 15,00) NO se distingue del ruido: solo con la semilla la LSTM varía de 13,3 a 15,3. Lo medido con claridad es la validación: con el reparto al azar parece 2,6 ciclos mejor de lo que es y el hueco con la prueba pasa de 1,5 a 4,9 ciclos. Que la parada temprana no se active (58 épocas frente a 20) es lo medido; que sea porque la validación contiene vecinas del ajuste es una explicación razonable, no comprobada. Atípicos y escala no se han medido aquí; ver motor-nasa."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(BASE + \"train_FD001.txt\", sep=r\"\\s+\", header=None, names=columnas)   # la tabla tal como llegó\nsens_ = [f\"s{i}\" for i in range(1, 22)]\ndesv_ = crudo[sens_].std()\nconst_ = desv_[desv_ < 1e-6].index.tolist()\nsin_huecos = sum(g[\"ciclo\"].tolist() == list(range(1, len(g) + 1)) for _, g in crudo.groupby(\"motor\"))\n\nprint(f\"Filas: {len(crudo)}   motores: {crudo['motor'].nunique()}   columnas: {crudo.shape[1]}\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {int(crudo.duplicated().sum())}\")\nprint(f\"Motores con los ciclos 1, 2, 3… seguidos y sin huecos: {sin_huecos} de {crudo['motor'].nunique()}\")\nprint(f\"Sensores constantes ({len(const_)}): {const_}\")\nprint(f\"Sensores con códigos de «sin dato» (−999 o menos): {int((crudo[sens_] <= -999).any().sum())}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 20631   motores: 100   columnas: 26\nValores vacíos: 0\nFilas repetidas: 0\nMotores con los ciclos 1, 2, 3… seguidos y sin huecos: 100 de 100\nSensores constantes (6): ['s1', 's5', 's10', 's16', 's18', 's19']\nSensores con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas de la tabla de entrenamiento original.",
+       "leer": "Todo en 0 y «100 de 100» motores sin huecos significa que no hay nada que reparar en la tabla.",
+       "dice": "20.631 filas, 100 motores, 0 vacíos, 0 repetidas, 100 de 100 motores sin huecos, 6 sensores constantes y 0 códigos de «sin dato».",
+       "ojo": "La tabla limpia no evita la fuga: la fuga está en cómo se reparten las ventanas, no en los datos."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "SEMILLAS = 3\nazar = np.random.default_rng(0).permutation(len(X_train))\ni_val_az, i_aj_az = azar[:len(i_val)], azar[len(i_val):]                 # el mismo tamaño de validación, pero repartido al azar\nprint(\"Motores que aparecen a la vez en el ajuste y en la validación:\")\nprint(\"   reparto por motores:\", len(set(m_train[i_aj]) & set(m_train[i_val])), \"   reparto al azar:\", len(set(m_train[i_aj_az]) & set(m_train[i_val_az])))\nprint()\n\ndef entrena_con(i_a, i_v, semilla):\n    keras.utils.set_random_seed(semilla)\n    red = construir_lstm()\n    h = red.fit(X_train[i_a], y_train[i_a], epochs=60, batch_size=128, verbose=0, validation_data=(X_train[i_v], y_train[i_v]),\n                callbacks=[keras.callbacks.EarlyStopping(patience=8, restore_best_weights=True)])\n    prueba = np.sqrt(np.mean((red.predict(X_test, verbose=0).ravel().clip(0, TOPE) - real) ** 2))\n    return float(np.sqrt(min(h.history[\"val_loss\"]))), float(prueba), len(h.history[\"loss\"])\n\nfilas_ = {}\nfor nombre, (a, v) in {\"Validación por motores enteros (paso 5)\": (i_aj, i_val), \"Validación por ventanas al azar (fuga)\": (i_aj_az, i_val_az)}.items():\n    filas_[nombre] = [entrena_con(a, v, s) for s in range(SEMILLAS)]\n\nprint(f\"{'Reparto de la validación':<42}{'RMSE validación':>17}{'RMSE prueba':>14}{'Épocas':>9}\")\nfor nombre, r in filas_.items():\n    val, pru, ep = zip(*r)\n    print(f\"{nombre:<42}{np.mean(val):>9.2f} ({min(val):.2f}–{max(val):.2f}){np.mean(pru):>8.2f}{np.mean(ep):>9.0f}\")\nprint()\nprint(f\"RMSE en ciclos, media de {SEMILLAS} semillas. La prueba son los 100 motores del fichero de prueba; la validación, la parte reservada del entrenamiento.\")"
+      },
+      {
+       "t": "salida",
+       "x": "Motores que aparecen a la vez en el ajuste y en la validación:\n   reparto por motores: 0    reparto al azar: 100\n\nReparto de la validación                    RMSE validación   RMSE prueba   Épocas\nValidación por motores enteros (paso 5)       12.74 (12.18–13.22)   14.21       20\nValidación por ventanas al azar (fuga)        10.12 (9.14–11.74)   15.00       58\n\nRMSE en ciclos, media de 3 semillas. La prueba son los 100 motores del fichero de prueba; la validación, la parte reservada del entrenamiento."
+      },
+      {
+       "t": "leer",
+       "ver": "Cuántos motores aparecen a la vez en el ajuste y en la validación con cada reparto, y el RMSE en validación y en prueba con tres semillas.",
+       "leer": "Compara cada fila: la validación debe parecerse a la prueba. Cuanto mayor sea el hueco entre las dos columnas, más optimista es la validación.",
+       "dice": "Por motores enteros no hay ningún motor repetido y la validación (12,74) se acerca a la prueba (14,21). Al azar, los 100 motores están en las dos partes: la validación baja a 10,12 mientras la prueba es 15,00, y la red entrena 58 épocas en lugar de 20.",
+       "ojo": "Son tres semillas y 100 motores de prueba: una diferencia de un ciclo en la prueba no se puede afirmar. Aun con el reparto por motores, la validación (20 motores) es algo optimista frente a la prueba."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/lstm-vida-util.ipynb",
+       "pasos": [
+        "Abre el cuaderno y ejecuta todas las celdas hasta el paso 10 (usa construir_lstm, X_train, i_aj, i_val y real).",
+        "Baja hasta «Extra · Limpieza de datos» (al final) y ejecuta sus dos celdas. La segunda entrena 6 redes: tarda unos 6-10 minutos.",
+        "Compara con la tabla de «Resultado»: las redes cambian entre sesiones; mira que la validación al azar salga claramente por debajo de la validación por motores y del RMSE de prueba."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Motores en ajuste y validación a la vez",
+         "0 por motores; 100 al azar"
+        ],
+        [
+         "RMSE de validación por motores",
+         "12,18–13,22 en mis 3 semillas (media 12,74); en Colab puede variar"
+        ],
+        [
+         "RMSE de validación al azar",
+         "9,14–11,74 en mis 3 semillas (media 10,12); en Colab puede variar"
+        ],
+        [
+         "RMSE de prueba, media de 3 semillas",
+         "14,21 por motores y 15,00 al azar en mis pruebas (la LSTM varía de 13,3 a 15,3 solo con la semilla)"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {

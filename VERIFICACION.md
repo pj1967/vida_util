@@ -232,3 +232,9 @@ Proyectos con tabla limpia: bateria-nasa, demanda-electrica, enfriador-hidraulic
 - La causa de la caída con la escala por motor es una hipótesis razonada, NO medida; así consta en la guía. Los atípicos no se han medido.
 - Cada cifra de la guía se comprueba por código contra la salida local.
 - Pendiente: que Pedro ejecute la celda en Colab (tarda 6-8 min) y compare.
+
+## lstm-vida-util: limpieza, fuga entre ventanas (26-12-2026)
+- Medido en mi entorno (scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3, keras 3.16.0), 3 semillas. Tabla original: 0 vacíos, 0 repetidas, 100 de 100 motores sin huecos, 6 constantes.
+- Validación por motores enteros: RMSE de validación 12,74 (12,18–13,22), de prueba 14,21, 20 épocas, 0 motores en ajuste y validación a la vez. Validación por ventanas al azar: 10,12 (9,14–11,74) en validación, 15,00 en prueba, 58 épocas, 100 motores en las dos partes.
+- Lo medido con claridad: la validación al azar es optimista (2,6 ciclos mejor) y el hueco con la prueba pasa de 1,5 a 4,9 ciclos. La diferencia en la prueba (14,21 frente a 15,00) no se distingue del ruido de semilla. La causa de que la parada temprana no se active es una explicación razonada, no comprobada.
+- Pendiente: que Pedro ejecute las celdas en Colab (6-10 min) y compare; las redes cambian entre sesiones, se compara el patrón (la validación al azar sale por debajo), no el decimal.
