@@ -136,9 +136,10 @@ def ventanas_de(tabla, util, n=10):
     media.columns = [c + &quot;_media&quot; for c in util]; cambio.columns = [c + &quot;_cambio&quot; for c in util]
     return pd.concat([tabla[util], media, cambio], axis=1)
 
+prueba_cruda = pd.read_csv(BASE + &quot;test_FD001.txt&quot;, sep=r&quot;\s+&quot;, header=None, names=columnas)   # se descarga UNA vez; el entrenamiento ya está en «crudo»
+
 def preparar(variante):
-    tr = pd.read_csv(BASE + &quot;train_FD001.txt&quot;, sep=r&quot;\s+&quot;, header=None, names=columnas)
-    te = pd.read_csv(BASE + &quot;test_FD001.txt&quot;, sep=r&quot;\s+&quot;, header=None, names=columnas)
+    tr, te = crudo.copy(), prueba_cruda.copy()
     tr[&quot;rul&quot;] = (tr.groupby(&quot;motor&quot;)[&quot;ciclo&quot;].transform(&quot;max&quot;) - tr[&quot;ciclo&quot;]).clip(upper=TOPE)
     util = sens_ if variante == &quot;sin quitar los constantes&quot; else [s for s in sens_ if s not in const_]
     if variante == &quot;sin escalar&quot;:
