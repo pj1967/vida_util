@@ -37762,6 +37762,169 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Medir, con dos años de examen (2014 como validación y 2015 como prueba), qué pasa si cambiamos cada decisión de preparación: escalar o no, quitar las 7 filas repetidas, recortar la humedad que pasa de 100 % y calcular la escala con todos los años."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Mismas filas de entrenamiento de siempre (todos los años anteriores al evaluado); solo cambia una decisión cada vez; el error es el RMSE en mg/m³ (menor es mejor)."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "En datos que cambian con el tiempo, cada decisión de preparación debe valer para el año que viene, no solo para el pasado. Y con solo dos años de examen hay que fijarse en si el efecto va en el mismo sentido en los dos."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber qué decisiones importan y cuáles no, y recordar que el valor de un parámetro como alfa depende de cómo se preparó la entrada."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "478 humedades pasan de 100 % (máximo 100,2): error de medida de décimas"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "7, todas de 2014"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0"
+        ],
+        [
+         "Escala distinta",
+         "Variables en unidades muy distintas (presión ≈ 1.000, humedad ≈ 70).",
+         "Los modelos que miden distancias o penalizan coeficientes (redes, SVM, regresión logística regularizada) se dejan dominar por la variable de números grandes.",
+         "StandardScaler ajustado solo con el entrenamiento. En una regresión lineal normal no cambia las predicciones: solo hace comparables los coeficientes.",
+         "Ridge con alfa = 100: 10,50 escalado y 8,30 sin escalar en 2014"
+        ],
+        [
+         "Fuga al preparar",
+         "Usar la prueba (o el futuro) para calcular medianas, escalas o para elegir variables.",
+         "La nota sale mejor de lo real y no se repite al usar el modelo de verdad: el futuro se coló en la preparación.",
+         "Regla de oro: todo lo que aprende de los datos se ajusta solo con el entrenamiento (Pipeline).",
+         "Escala con todos los años: +0,03 en 2014 y +0,01 en 2015"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Solo hay dos años de examen y las horas seguidas se parecen mucho entre sí, así que no se puede calcular un intervalo fiable. Por eso se mira si el efecto va en el mismo sentido en los dos años."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "rangos = {\"AT\": (-10, 45), \"AP\": (950, 1060), \"AH\": (0, 100), \"TIT\": (900, 1150), \"NOX\": (0, 200), \"CO\": (0, 100)}     # lo físicamente posible\nprint(\"CALIDAD DE LA TABLA\")\nprint(f\"   Filas: {len(df)}   columnas: {df.shape[1]}   vacíos: {int(df.isna().sum().sum())}\")\nprint(f\"   Filas repetidas: {int(df.duplicated().sum())} (año: {sorted(set(df.loc[df.duplicated(), 'year']))})\")\nfor col, (lo, hi) in rangos.items():\n    fuera = int((~df[col].between(lo, hi)).sum())\n    print(f\"   {col}: {fuera} valores fuera de [{lo}, {hi}]\" + (f\"   (máximo observado {df[col].max()})\" if fuera else \"\"))\nconst = [c for c in X.columns if df[c].nunique() <= 1]\nprint(f\"   Variables constantes: {len(const)}\")"
+      },
+      {
+       "t": "salida",
+       "x": "CALIDAD DE LA TABLA\n   Filas: 36733   columnas: 12   vacíos: 0\n   Filas repetidas: 7 (año: [2014])\n   AT: 0 valores fuera de [-10, 45]\n   AP: 0 valores fuera de [950, 1060]\n   AH: 478 valores fuera de [0, 100]   (máximo observado 100.2)\n   TIT: 0 valores fuera de [900, 1150]\n   NOX: 0 valores fuera de [0, 200]\n   CO: 0 valores fuera de [0, 100]\n   Variables constantes: 0"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "from sklearn.linear_model import Ridge\ncopia = df.duplicated().to_numpy()                                 # las 7 filas repetidas\nperiodos = {\"validación 2014\": (df[\"year\"] <= 2013, df[\"year\"] == 2014),\n            \"prueba 2015\":     (df[\"year\"] <= 2014, df[\"year\"] == 2015)}\n\ndef rmse_de(fabrica, entrena, evalua, tabla=None, quitar_copias=False):\n    T = X if tabla is None else tabla\n    m = entrena & ~copia if quitar_copias else entrena\n    return rmse(y[evalua], fabrica().fit(T[m], y[m]).predict(T[evalua]))\n\nridge_esc = lambda: make_pipeline(StandardScaler(), Ridge(alpha=100))\nridge_sin = lambda: Ridge(alpha=100)\ngb = lambda: GradientBoostingRegressor(n_estimators=NARB, learning_rate=0.05, max_depth=PROF, subsample=SUB, min_samples_leaf=20, random_state=42)\nX_escala_todo = pd.DataFrame(StandardScaler().fit_transform(X), index=X.index, columns=X.columns)     # escala con TODOS los años (fuga leve)\nX_humedad = X.assign(AH=X[\"AH\"].clip(upper=100))                                                       # humedad recortada a 100 %\nvariantes = {\n    \"A  Ridge (alfa = 100) con variables escaladas (lo del proyecto)\": lambda e, v: rmse_de(ridge_esc, e, v),\n    \"B  El mismo Ridge SIN escalar\":                                   lambda e, v: rmse_de(ridge_sin, e, v),\n    \"C  Escala calculada con todos los años (fuga leve)\":              lambda e, v: rmse_de(lambda: Ridge(alpha=100), e, v, tabla=X_escala_todo),\n    \"D  Sin las 7 filas repetidas\":                                    lambda e, v: rmse_de(ridge_esc, e, v, quitar_copias=True),\n    \"E  Humedad recortada a 100 %\":                                    lambda e, v: rmse_de(ridge_esc, e, v, tabla=X_humedad),\n    \"F  Gradient Boosting (lo del proyecto)\":                          lambda e, v: rmse_de(gb, e, v),\n    \"G  Gradient Boosting sin las 7 filas repetidas\":                  lambda e, v: rmse_de(gb, e, v, quitar_copias=True),\n}\ntabla_rmse = {n: [f(e, v) for e, v in periodos.values()] for n, f in variantes.items()}\nprint(f\"{'RMSE (mg/m³; menor es mejor)':<66}{'validación 2014':>16}{'prueba 2015':>13}\")\nfor n, v in tabla_rmse.items():\n    print(f\"{n:<66}{v[0]:>16.2f}{v[1]:>13.2f}\")"
+      },
+      {
+       "t": "salida",
+       "x": "RMSE (mg/m³; menor es mejor)                                       validación 2014  prueba 2015\nA  Ridge (alfa = 100) con variables escaladas (lo del proyecto)              10.50        10.08\nB  El mismo Ridge SIN escalar                                                 8.30         9.56\nC  Escala calculada con todos los años (fuga leve)                           10.53        10.09\nD  Sin las 7 filas repetidas                                                 10.50        10.08\nE  Humedad recortada a 100 %                                                 10.50        10.08\nF  Gradient Boosting (lo del proyecto)                                       10.31        11.08\nG  Gradient Boosting sin las 7 filas repetidas                               10.31        11.07"
+      },
+      {
+       "t": "leer",
+       "ver": "El RMSE de siete variantes de preparación en 2014 y en 2015, y debajo cómo cambia cada una frente a su referencia.",
+       "leer": "Cada fila es una decisión distinta con el mismo modelo. Compara cada fila con la A (para Ridge) o con la F (para Gradient Boosting). Una diferencia menor que 0,05 mg/m³ en los dos años no se considera un efecto.",
+       "dice": "Quitar las 7 filas repetidas (D y G), recortar la humedad (E) y calcular la escala con todos los años (C) no cambian el RMSE de forma apreciable. Escalar sí cambia el resultado: el mismo Ridge con alfa = 100 da 10,50 escalado y 8,30 sin escalar en 2014, y 10,08 frente a 9,56 en 2015, mejor sin escalar en los dos años. Sin escalar, el Ridge queda casi igual que la regresión lineal sin penalizar del paso 7 (9,56 frente a 9,58 en 2015).",
+       "ojo": "No significa que escalar sea malo: significa que el mismo alfa penaliza distinto con y sin escalar. Por eso alfa se elige después de decidir la escala, y no al revés. Con dos años no hay intervalo de confianza."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(\"CÓMO SE LEE (con solo dos años, un efecto es más fiable si va en el mismo sentido en los dos)\")\nref = {\"Ridge\": tabla_rmse[\"A  Ridge (alfa = 100) con variables escaladas (lo del proyecto)\"], \"GB\": tabla_rmse[\"F  Gradient Boosting (lo del proyecto)\"]}\nfor n, v in tabla_rmse.items():\n    r = ref[\"GB\"] if n.startswith(\"G\") else ref[\"Ridge\"]\n    if n[0] in \"AF\": continue\n    d14, d15 = v[0] - r[0], v[1] - r[1]\n    if abs(d14) < 0.05 and abs(d15) < 0.05: sentido = \"sin efecto apreciable (menos de 0,05 en los dos años)\"\n    else: sentido = \"mismo sentido en los dos años\" if d14 * d15 > 0 else \"sentido distinto en cada año\"\n    print(f\"   {n[0]}: {d14:+.2f} en 2014 y {d15:+.2f} en 2015 → {sentido}\")\nprint()\nprint(\"Las 7 filas repetidas son de 2014: solo pueden influir en el entrenamiento de 2015, no en el de 2014.\")\nprint(\"Escalar cambia lo que significa alfa: el mismo alfa = 100 penaliza distinto con y sin escalar; por eso alfa se elige después de decidir la escala.\")"
+      },
+      {
+       "t": "salida",
+       "x": "CÓMO SE LEE (con solo dos años, un efecto es más fiable si va en el mismo sentido en los dos)\n   B: -2.20 en 2014 y -0.51 en 2015 → mismo sentido en los dos años\n   C: +0.03 en 2014 y +0.01 en 2015 → sin efecto apreciable (menos de 0,05 en los dos años)\n   D: +0.00 en 2014 y +0.00 en 2015 → sin efecto apreciable (menos de 0,05 en los dos años)\n   E: -0.00 en 2014 y +0.00 en 2015 → sin efecto apreciable (menos de 0,05 en los dos años)\n   G: +0.00 en 2014 y -0.01 en 2015 → sin efecto apreciable (menos de 0,05 en los dos años)\n\nLas 7 filas repetidas son de 2014: solo pueden influir en el entrenamiento de 2015, no en el de 2014.\nEscalar cambia lo que significa alfa: el mismo alfa = 100 penaliza distinto con y sin escalar; por eso alfa se elige después de decidir la escala."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/emisiones-turbina-gas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón y ejecuta primero las celdas de los pasos anteriores (el código de aquí usa la tabla df y, en el último proyecto, el reparto por fechas).",
+        "Baja hasta el apartado «Extra · Limpieza» (está antes del diagnóstico completo) y ejecuta sus celdas.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas repetidas",
+         "7, todas de 2014"
+        ],
+        [
+         "RMSE de A en 2014 / 2015",
+         "10,50 / 10,08"
+        ],
+        [
+         "RMSE de B (sin escalar) en 2014 / 2015",
+         "8,30 / 9,56"
+        ],
+        [
+         "RMSE de F (Gradient Boosting) en 2015",
+         "11,08"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
@@ -41800,6 +41963,142 @@
         [
          "Acierto con 200 repartos",
          "94 % de media"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la calidad de la tabla y medir si la única fila repetida cambia el acierto del modelo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Tabla de calidad y 200 repartos con y sin esa fila, con el mismo modelo del proyecto: k vecinos con las medidas escaladas."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Con solo 150 flores, una fila de más pesa un 0,7 %; hay que comprobar si importa o si es ruido."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Ver una tabla casi limpia y cómo medir que limpiar no aporta nada."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 imposibles"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "4 en el ancho del sépalo; son medidas posibles y se dejan"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "1 de 150 (0,67 %): las flores 101 y 142"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Con tan pocos datos es fácil dar importancia a un detalle que no la tiene. Medir cuánto cambia el resultado, y compararlo con lo que ya varía entre repartos, evita decidir por intuición."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\nrangos = {\"sepalo_largo_cm\": (4, 8.5), \"sepalo_ancho_cm\": (1.5, 5), \"petalo_largo_cm\": (0.5, 7.5), \"petalo_ancho_cm\": (0, 3)}   # lo posible, en cm\nfilas = []\nfor col in medidas:\n    q1, q3 = df[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    filas.append({\"columna\": col, \"vacíos\": int(df[col].isna().sum()),\n                  \"imposibles\": int((~df[col].between(*rangos[col])).sum()),\n                  \"atípicos (IQR)\": int(((df[col] < q1 - 1.5 * iqr) | (df[col] > q3 + 1.5 * iqr)).sum()),\n                  \"constante\": bool(df[col].nunique() <= 1)})\nprint(pd.DataFrame(filas).to_string(index=False))\nrepetidas = int(df.duplicated().sum())\nprint(f\"\\nFilas repetidas por completo: {repetidas} de {len(df)} ({repetidas / len(df):.2%})\")\nprint(\"Las filas repetidas:\", list(df.index[df.duplicated(keep=False)]))"
+      },
+      {
+       "t": "salida",
+       "x": "        columna  vacíos  imposibles  atípicos (IQR)  constante\nsepalo_largo_cm       0           0               0      False\nsepalo_ancho_cm       0           0               4      False\npetalo_largo_cm       0           0               0      False\npetalo_ancho_cm       0           0               0      False\n\nFilas repetidas por completo: 1 de 150 (0.67%)\nLas filas repetidas: [101, 142]"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "sin_copia = df.drop_duplicates()\nmedidas_sin, especie_sin = sin_copia[medidas], sin_copia[\"especie\"]\n\ndef acierto_de_un_reparto(Xt, yt, semilla):\n    a_, b_, c_, d_ = train_test_split(Xt, yt, test_size=0.20, stratify=yt, random_state=semilla)\n    m = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=K)).fit(a_, c_)\n    return accuracy_score(d_, m.predict(b_))\n\ncon = np.array([acierto_de_un_reparto(df[medidas], df[\"especie\"], s) for s in range(200)])\nsin = np.array([acierto_de_un_reparto(medidas_sin, especie_sin, s) for s in range(200)])\nprint(f\"Acierto en la prueba, media de 200 repartos (k = {K})\")\nprint(f\"   con la fila repetida ({len(df)} flores):  {con.mean():.1%}   (varía ±{con.std():.1%} de un reparto a otro)\")\nprint(f\"   sin la fila repetida ({len(sin_copia)} flores): {sin.mean():.1%}   (varía ±{sin.std():.1%})\")\nprint(f\"   diferencia: {(sin.mean() - con.mean()) * 100:+.2f} puntos\")\nprint()\ncopias = list(df.index[df.duplicated(keep=False)])\ndonde = [\"entrenamiento\" if i in X_ent.index else \"prueba\" for i in copias]\nprint(f\"En el reparto de siempre (semilla 42), las dos copias están en: {donde[0]} y {donde[1]}\")\nif abs(sin.mean() - con.mean()) < con.std():\n    print(\"Lectura: la diferencia es menor que lo que ya varía el acierto entre repartos. La fila repetida no cambia lo que concluimos.\")\nelse:\n    print(\"Lectura: la diferencia es mayor que el ruido entre repartos. Conviene decidir con cuidado.\")"
+      },
+      {
+       "t": "salida",
+       "x": "Acierto en la prueba, media de 200 repartos (k = 3)\n   con la fila repetida (150 flores):  95.0%   (varía ±3.7% de un reparto a otro)\n   sin la fila repetida (149 flores): 95.0%   (varía ±3.5%)\n   diferencia: -0.05 puntos\n\nEn el reparto de siempre (semilla 42), las dos copias están en: entrenamiento y entrenamiento\nLectura: la diferencia es menor que lo que ya varía el acierto entre repartos. La fila repetida no cambia lo que concluimos."
+      },
+      {
+       "t": "leer",
+       "ver": "El acierto medio de 200 repartos con y sin la fila repetida y dónde caen las dos copias en el reparto de siempre.",
+       "leer": "Compara la diferencia entre las dos medias con el «±» de cada línea: ese «±» es lo que ya varía el acierto de un reparto a otro sin tocar nada.",
+       "dice": "Con la fila repetida el acierto medio es 95,0 % (±3,7 %) y sin ella 95,0 % (±3,5 %): una diferencia de −0,05 puntos. En el reparto de siempre, las dos copias están en el entrenamiento, así que ninguna se coló en la prueba.",
+       "ojo": "Que aquí no cambie no significa que una copia no pueda colarse en otro reparto: cuando una copia cae en la prueba y la otra en el entrenamiento, el modelo ve ese caso antes del examen."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/iris-clasificacion.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón y ejecuta primero las celdas de los pasos anteriores (el código de aquí usa la tabla df y, en el último proyecto, el reparto por fechas).",
+        "Baja hasta el apartado «Extra · Limpieza» (está antes del diagnóstico completo) y ejecuta sus celdas.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas repetidas",
+         "1 de 150 (0,67 %)"
+        ],
+        [
+         "Acierto con / sin la fila repetida",
+         "95,0 % / 95,0 %"
+        ],
+        [
+         "Dónde están las dos copias (semilla 42)",
+         "entrenamiento y entrenamiento"
         ]
        ]
       }
