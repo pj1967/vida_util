@@ -214,3 +214,4 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - 26-12-2026: limpieza de datos añadida a iris-clasificacion y emisiones-turbina-gas (pendiente de Colab). Falta motor-nasa (necesita recargar los datos sin limpiar) y la versión corta en los proyectos sin hallazgos.
 
 - 26-12-2026: limpieza, versión corta, aplicada a 9 proyectos de tabla limpia. Siguiente: motor-nasa (limpieza completa) y después redes/imagen/series.
+- 26-12-2026: limpieza completa de motor-nasa (medida). Siguiente: redes, imagen y series.

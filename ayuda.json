@@ -30196,6 +30196,170 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original y medir, en los 100 motores de prueba, cuáles de las decisiones de limpieza del paso 5 cambian el resultado y cuáles no."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "La preparación del cuaderno repetida con cada variante, con tres semillas del Random Forest. La diferencia lleva un intervalo del 95 % remuestreando los 100 motores de prueba."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "En el paso 5 quitamos sensores constantes y escalamos porque es lo habitual. Conviene saber si importa, y comprobar que una normalización que parece razonable no es un error."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Dejar solo las decisiones que importan y reconocer una normalización que arruina el modelo."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 20.631 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 sensores con códigos de «sin dato»; el paso 2 comprueba además que hay 100 motores y un RUL por motor"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 filas repetidas; 100 de 100 motores con los ciclos seguidos y sin huecos"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "6 sensores (s1, s5, s10, s16, s18, s19). Quitarlos no cambia nada: RF +0,00 (IC −0,03 a +0,03) y el lineal da lo mismo (20,37)"
+        ],
+        [
+         "Escala distinta",
+         "Variables en unidades muy distintas (presión ≈ 1.000, humedad ≈ 70).",
+         "Los modelos que miden distancias o penalizan coeficientes (redes, SVM, regresión logística regularizada) se dejan dominar por la variable de números grandes.",
+         "StandardScaler ajustado solo con el entrenamiento. En una regresión lineal normal no cambia las predicciones: solo hace comparables los coeficientes.",
+         "Sin escalar el resultado es el mismo (RF −0,00, IC −0,01 a +0,01; lineal 20,37). Aquí escalar no mejora la predicción; solo hace comparables los sensores"
+        ],
+        [
+         "Fuga al preparar",
+         "Usar la prueba (o el futuro) para calcular medianas, escalas o para elegir variables.",
+         "La nota sale mejor de lo real y no se repite al usar el modelo de verdad: el futuro se coló en la preparación.",
+         "Regla de oro: todo lo que aprende de los datos se ajusta solo con el entrenamiento (Pipeline).",
+         "Aprender la escala con entrenamiento y prueba juntos: RF −0,01 (IC −0,02 a +0,00), sin efecto apreciable"
+        ],
+        [
+         "Normalizar cada motor por separado",
+         "Restar a cada motor su propia media y dividir por su propia desviación.",
+         "Parece razonable y arruina el modelo: se borra el nivel absoluto del sensor y los motores de prueba, que llegan cortados antes del fallo, se normalizan con un historial distinto al del entrenamiento.",
+         "No hacerlo. La escala se aprende con el entrenamiento y se aplica igual a todos los motores.",
+         "RMSE de la prueba: RF de 19,64 a 47,56 (+27,92; IC +21,99 a +33,59) y lineal de 20,37 a 39,48"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "No se ha medido el efecto de los atípicos: en series de sensores que se degradan, los valores «extremos» del final de la vida son justo la señal. Tampoco se ha medido por qué falla la normalización por motor; la explicación de la tabla es una hipótesis razonada, no una medida."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(BASE + \"train_FD001.txt\", sep=r\"\\s+\", header=None, names=columnas)   # la tabla tal como llegó\nsens_ = [f\"s{i}\" for i in range(1, 22)]\ndesv_ = crudo[sens_].std()\nconst_ = desv_[desv_ < 1e-6].index.tolist()\nsin_huecos = sum(g[\"ciclo\"].tolist() == list(range(1, len(g) + 1)) for _, g in crudo.groupby(\"motor\"))\n\nprint(f\"Filas: {len(crudo)}   motores: {crudo['motor'].nunique()}   columnas: {crudo.shape[1]}\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {int(crudo.duplicated().sum())}\")\nprint(f\"Motores con los ciclos 1, 2, 3… seguidos y sin huecos: {sin_huecos} de {crudo['motor'].nunique()}\")\nprint(f\"Sensores constantes ({len(const_)}): {const_}\")\nprint(f\"Sensores con códigos de «sin dato» (−999 o menos): {int((crudo[sens_] <= -999).any().sum())}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 20631   motores: 100   columnas: 26\nValores vacíos: 0\nFilas repetidas: 0\nMotores con los ciclos 1, 2, 3… seguidos y sin huecos: 100 de 100\nSensores constantes (6): ['s1', 's5', 's10', 's16', 's18', 's19']\nSensores con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas de la tabla de entrenamiento original y cuántos sensores no cambian nunca.",
+       "leer": "Un 0 en vacíos y repetidas y «100 de 100» en motores sin huecos significa que no hay nada que reparar. Los 6 sensores constantes ya se quitaban en el paso 5.",
+       "dice": "20.631 filas, 100 motores, 0 vacíos, 0 repetidas, 100 de 100 motores sin huecos, 6 sensores constantes y 0 códigos de «sin dato».",
+       "ojo": "Que la tabla esté limpia no significa que los sensores sean fiables; solo que no hay huecos ni copias."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "from sklearn.ensemble import RandomForestRegressor\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import StandardScaler\n\nSEMILLAS = 3\nreal_ = rul_test.clip(upper=TOPE).to_numpy()\nrmse_ = lambda p: float(np.sqrt(np.mean((np.asarray(p) - real_) ** 2)))\n\ndef ventanas_de(tabla, util, n=10):\n    g = tabla.groupby(\"motor\")[util]\n    media = g.rolling(n, min_periods=1).mean().reset_index(level=0, drop=True)\n    cambio = (tabla[util] - g.shift(n - 1).fillna(tabla[util])) / n\n    media.columns = [c + \"_media\" for c in util]; cambio.columns = [c + \"_cambio\" for c in util]\n    return pd.concat([tabla[util], media, cambio], axis=1)\n\ndef preparar(variante):\n    tr = pd.read_csv(BASE + \"train_FD001.txt\", sep=r\"\\s+\", header=None, names=columnas)\n    te = pd.read_csv(BASE + \"test_FD001.txt\", sep=r\"\\s+\", header=None, names=columnas)\n    tr[\"rul\"] = (tr.groupby(\"motor\")[\"ciclo\"].transform(\"max\") - tr[\"ciclo\"]).clip(upper=TOPE)\n    util = sens_ if variante == \"sin quitar los constantes\" else [s for s in sens_ if s not in const_]\n    if variante == \"sin escalar\":\n        pass\n    elif variante == \"escala con entrenamiento y prueba\":          # fuga leve: la escala ve la prueba\n        esc = StandardScaler().fit(pd.concat([tr[util], te[util]]))\n        tr[util] = esc.transform(tr[util]); te[util] = esc.transform(te[util])\n    elif variante == \"escala propia de cada motor\":                 # cada motor, con su propia media y desviación\n        for t in (tr, te):\n            g = t.groupby(\"motor\")[util]\n            t[util] = (t[util] - g.transform(\"mean\")) / g.transform(\"std\").replace(0, 1)\n    else:                                                           # referencia: escala aprendida solo con el entrenamiento\n        esc = StandardScaler().fit(tr[util])\n        tr[util] = esc.transform(tr[util]); te[util] = esc.transform(te[util])\n    Ft, Fe = ventanas_de(tr, util), ventanas_de(te, util)\n    return tr[\"rul\"], Ft, Fe.loc[te.groupby(\"motor\").tail(1).index]\n\nVARIANTES = [\"referencia (la del paso 5)\", \"sin quitar los constantes\", \"sin escalar\",\n             \"escala con entrenamiento y prueba\", \"escala propia de cada motor\"]\nrng_ = np.random.default_rng(0)\nremuestras = [rng_.integers(0, 100, 100) for _ in range(500)]\nresultados_ = {}\nfor v in VARIANTES:\n    y_, Ft_, Fe_ = preparar(v.split(\" (\")[0])\n    lin_ = LinearRegression().fit(Ft_, y_).predict(Fe_).clip(0, TOPE)\n    rfs_ = [RandomForestRegressor(n_estimators=100, min_samples_leaf=5, random_state=s, n_jobs=-1).fit(Ft_, y_).predict(Fe_).clip(0, TOPE) for s in range(SEMILLAS)]\n    resultados_[v] = (lin_, rfs_)\n\nref_lin, ref_rfs = resultados_[VARIANTES[0]]\nref_rf = np.mean(ref_rfs, axis=0)\nprint(f\"{'Variante':<36}{'Lineal':>8}{'RF medio':>10}{'RF (mín–máx)':>16}{'Dif. RF frente a la referencia':>34}\")\nfor v in VARIANTES:\n    lin_, rfs_ = resultados_[v]\n    r = [rmse_(p) for p in rfs_]\n    d = [np.sqrt(np.mean((np.mean(rfs_, axis=0)[i] - real_[i]) ** 2)) - np.sqrt(np.mean((ref_rf[i] - real_[i]) ** 2)) for i in remuestras]\n    lo, hi = np.percentile(d, [2.5, 97.5])\n    dif = f\"{np.mean(r) - np.mean([rmse_(p) for p in ref_rfs]):+.2f}  (IC {lo:+.2f} a {hi:+.2f})\"\n    print(f\"{v:<36}{rmse_(lin_):>8.2f}{np.mean(r):>10.2f}{min(r):>9.2f}–{max(r):<6.2f}{dif:>34}\")\nprint()\nprint(\"RMSE de la prueba en ciclos (100 motores). Dif.: RF de la variante menos RF de la referencia; el intervalo remuestrea los motores.\")"
+      },
+      {
+       "t": "salida",
+       "x": "Variante                              Lineal  RF medio    RF (mín–máx)    Dif. RF frente a la referencia\nreferencia (la del paso 5)             20.37     19.64    19.49–19.75          +0.00  (IC +0.00 a +0.00)\nsin quitar los constantes              20.37     19.64    19.51–19.71          +0.00  (IC -0.03 a +0.03)\nsin escalar                            20.37     19.64    19.49–19.74          -0.00  (IC -0.01 a +0.01)\nescala con entrenamiento y prueba      20.37     19.63    19.46–19.74          -0.01  (IC -0.02 a +0.00)\nescala propia de cada motor            39.48     47.56    47.45–47.72       +27.92  (IC +21.99 a +33.59)\n\nRMSE de la prueba en ciclos (100 motores). Dif.: RF de la variante menos RF de la referencia; el intervalo remuestrea los motores."
+      },
+      {
+       "t": "leer",
+       "ver": "El RMSE en los 100 motores de prueba con cada variante de limpieza: la regresión lineal, la media de tres Random Forest y su rango; y la diferencia con la referencia con su intervalo del 95 %.",
+       "leer": "El intervalo remuestrea los motores de prueba: si incluye el 0, la diferencia no se distingue del ruido. Las variantes se comparan con la referencia, la del paso 5.",
+       "dice": "Quitar los sensores constantes, no escalar y escalar con la prueba dan prácticamente el mismo resultado: RF de 19,64 y lineal de 20,37 (con la prueba, RF 19,63). La escala propia de cada motor sube el RMSE a 47,56 (RF) y 39,48 (lineal): empeora de forma clara.",
+       "ojo": "Con solo 100 motores de prueba, diferencias de una décima no se pueden afirmar; solo la última variante sale con claridad. Y esto vale para el Random Forest de 100 árboles con ventana de 10 ciclos, no para cualquier modelo: una red sí puede ser sensible a la escala."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/motor-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno y ejecuta las celdas hasta el paso 4 (hacen falta BASE, columnas, TOPE y rul_test).",
+        "Baja hasta «Extra · Limpieza de datos» y ejecuta sus dos celdas. La segunda entrena 15 Random Forest: tarda unos 6-8 minutos.",
+        "Compara con la tabla de «Resultado»: los RMSE deben coincidir; los Random Forest pueden variar unas décimas si tu versión de scikit-learn es otra."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Sensores constantes",
+         "6 (s1, s5, s10, s16, s18, s19)"
+        ],
+        [
+         "RMSE lineal: referencia / escala por motor",
+         "20,37 / 39,48"
+        ],
+        [
+         "RMSE RF medio: referencia / sin escalar / escala por motor",
+         "19,64 / 19,64 / 47,56"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {

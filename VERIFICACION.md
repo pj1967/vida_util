@@ -215,4 +215,11 @@ Proyectos con tabla limpia: bateria-nasa, demanda-electrica, enfriador-hidraulic
 - Medido en mi entorno: 0 vacíos, 0 repetidas, 0 constantes y 0 códigos −999 en los nueve. Los atípicos por IQR sí aparecen (de 1 a 61 columnas según el proyecto) y NO se quitan: no se ha medido su efecto.
 - Cada cifra de la guía se comprueba por código contra la salida de la ejecución local.
 - Colab 26-12-2026: fallos-planchas-acero coincide línea a línea (1941/28/27, 0/0/0/0, 15 de 25 columnas con atípicos, suma_luminosidad 399 filas 20,6 %). Versiones: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3, iguales a las de la guía.
-- Pendiente de confirmar en Colab: los otros ocho (bateria-nasa, demanda-electrica, enfriador-hidraulico-binario, estado-circuito-hidraulico, fallo-maquina-clases-desequilibradas, ruido-perfil-aerodinamico, actividad-movil, linea-base-anomalias).
+- Colab 26-12-2026: bateria-nasa coincide línea a línea (841/4/4, 0/0/0/0, 3 de 4 columnas con atípicos, duracion_s 23 filas 2,7 %).
+- Pendiente de confirmar en Colab (riesgo bajo): los otros siete (demanda-electrica, enfriador-hidraulico-binario, estado-circuito-hidraulico, fallo-maquina-clases-desequilibradas, ruido-perfil-aerodinamico, actividad-movil, linea-base-anomalias).
+
+## motor-nasa: limpieza completa (26-12-2026)
+- Medido en mi entorno (scikit-learn 1.6.1), 100 motores de prueba, RF con 3 semillas, intervalo del 95 % remuestreando motores: quitar constantes, no escalar y escalar con la prueba no cambian nada (RF 19,64; lineal 20,37). Escala propia de cada motor: RF 47,56 (+27,92; IC +21,99 a +33,59), lineal 39,48.
+- La causa de la caída con la escala por motor es una hipótesis razonada, NO medida; así consta en la guía. Los atípicos no se han medido.
+- Cada cifra de la guía se comprueba por código contra la salida local.
+- Pendiente: que Pedro ejecute la celda en Colab (tarda 6-8 min) y compare.
