@@ -89232,7 +89232,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Sin parar, la prueba empeora en las cinco semillas",
-       "x": "Con la parada temprana, el RMSE de prueba va de 13,33 a 15,31. Sin ella (60 épocas), de 15,54 a 17,95. En las cinco semillas, parar mejora el resultado. El error de validación mínimo está entre 148 y 179 y al final de las 60 épocas, entre 246 y 268."
+       "x": "Con la parada temprana, el RMSE de prueba va de 13,33 a 15,31. Sin ella (60 épocas), de 15,54 a 17,95. En las cinco semillas, parar mejora el resultado. El error de validación mínimo está entre 148 y 182 y al final de las 60 épocas, entre 245 y 268."
       },
       {
        "t": "etq",
