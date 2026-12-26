@@ -214,4 +214,5 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 Proyectos con tabla limpia: bateria-nasa, demanda-electrica, enfriador-hidraulico-binario, estado-circuito-hidraulico, fallo-maquina-clases-desequilibradas, fallos-planchas-acero, ruido-perfil-aerodinamico, actividad-movil, linea-base-anomalias.
 - Medido en mi entorno: 0 vacíos, 0 repetidas, 0 constantes y 0 códigos −999 en los nueve. Los atípicos por IQR sí aparecen (de 1 a 61 columnas según el proyecto) y NO se quitan: no se ha medido su efecto.
 - Cada cifra de la guía se comprueba por código contra la salida de la ejecución local.
-- Pendiente: que Pedro ejecute la celda en Colab y confirme que coincide.
+- Colab 26-12-2026: fallos-planchas-acero coincide línea a línea (1941/28/27, 0/0/0/0, 15 de 25 columnas con atípicos, suma_luminosidad 399 filas 20,6 %). Versiones: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3, iguales a las de la guía.
+- Pendiente de confirmar en Colab: los otros ocho (bateria-nasa, demanda-electrica, enfriador-hidraulico-binario, estado-circuito-hidraulico, fallo-maquina-clases-desequilibradas, ruido-perfil-aerodinamico, actividad-movil, linea-base-anomalias).
