@@ -95773,7 +95773,7 @@
          "Usar la prueba (o el futuro) para calcular medianas, escalas o para elegir variables.",
          "La nota sale mejor de lo real y no se repite al usar el modelo de verdad: el futuro se coló en la preparación.",
          "Regla de oro: todo lo que aprende de los datos se ajusta solo con el entrenamiento (Pipeline).",
-         "Escalar con todos los años en lugar de solo con 2009-2014 da el mismo resultado (2,504 y 2,228)"
+         "Escalar con todos los años en lugar de solo con 2009-2014 da el mismo resultado (2,504 y 2,228; en Colab 2,503 en la validación)"
         ]
        ]
       },
@@ -95847,7 +95847,7 @@
        "ver": "El MAE de validación (2015) y de prueba (2016) de la regresión lineal con una limpieza quitada cada vez.",
        "leer": "Compara cada fila con la referencia. Si la cifra no cambia, ese paso no afecta al resultado de este modelo.",
        "dice": "Solo cambia una cosa: sin sustituir el -9999 el MAE de validación sube de 2,504 a 3,622. Quitar repetidas, ordenar, rellenar o escalar con todos los años da lo mismo; rellenar también los huecos largos baja el de prueba de 2,228 a 2,213.",
-       "ojo": "Que quitar repetidas no cambie nada aquí no significa que sobren: con los datos de 10 minutos sin pasar a una fila por hora sí importarían."
+       "ojo": "Que quitar repetidas no cambie nada aquí no significa que sobren: con los datos de 10 minutos sin pasar a una fila por hora sí importarían. Es normal que salga un aviso rojo de «matriz mal condicionada» (LinAlgWarning): las 480 columnas se parecen mucho entre sí; en lo observado solo movió la cuarta cifra decimal (2,504 frente a 2,503)."
       },
       {
        "t": "code",
