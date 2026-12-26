@@ -88957,7 +88957,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Una cifra de una semilla no es el resultado",
-       "x": "Con la semilla 0 la LSTM da 13,47 de RMSE; con la semilla 0 en Colab, 13,69; con las otras semillas, entre 13,57 y 15,31. Se cuentan las cinco al comparar."
+       "x": "Con la semilla 0 la LSTM da 13,47 de RMSE; con la semilla 0 en Colab, 13,69 o 13,72 según la sesión; con las otras semillas, entre 13,33 y 15,31. Se cuentan las cinco al comparar."
       },
       {
        "t": "etq",
@@ -89045,7 +89045,7 @@
        "ver": "El resumen de la red y la tabla",
        "leer": "Comprueba que la red tiene 6.689 parámetros, cuántas épocas entrenó y mira el RMSE en prueba.",
        "dice": "La LSTM da un RMSE de 13,5 a 15,3 ciclos según la semilla, menos que los dos bosques (19,97 y 16,54) en las cinco semillas; el margen del paso 10 dirá si esa diferencia es mayor que el ruido.",
-       "ojo": "Predice tarde en el 57-67 % de los motores: no evita el error caro."
+       "ojo": "Predice tarde en el 56-67 % de los motores: no evita el error caro."
       }
      ]
     },
@@ -89068,15 +89068,15 @@
         ],
         [
          "RMSE de prueba",
-         "entre 13,47 y 15,31 (5 semillas)"
+         "entre 13,33 y 15,31 (5 semillas)"
         ],
         [
          "MAE de prueba",
-         "entre 10,58 y 11,48"
+         "entre 10,16 y 11,48"
         ],
         [
          "Motores en que predice tarde",
-         "entre 57 y 67 %"
+         "entre 56 y 67 %"
         ]
        ]
       }
@@ -89139,7 +89139,7 @@
      },
      {
       "q": "¿Entre qué valores queda el RMSE de la LSTM con cinco semillas?",
-      "ok": "Entre 13,47 y 15,31 ciclos",
+      "ok": "Entre 13,33 y 15,31 ciclos",
       "mal": [
        "Entre 1 y 2",
        "Entre 40 y 42",
@@ -89232,7 +89232,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Sin parar, la prueba empeora en las cinco semillas",
-       "x": "Con la parada temprana, el RMSE de prueba va de 13,47 a 15,31. Sin ella (60 épocas), de 15,54 a 17,95. En las cinco semillas, parar mejora el resultado. El error de validación mínimo está entre 148 y 179 y al final de las 60 épocas, entre 246 y 268."
+       "x": "Con la parada temprana, el RMSE de prueba va de 13,33 a 15,31. Sin ella (60 épocas), de 15,54 a 17,95. En las cinco semillas, parar mejora el resultado. El error de validación mínimo está entre 148 y 179 y al final de las 60 épocas, entre 246 y 268."
       },
       {
        "t": "etq",
@@ -89344,7 +89344,7 @@
         ],
         [
          "RMSE de prueba con parada",
-         "entre 13,47 y 15,31"
+         "entre 13,33 y 15,31"
         ]
        ]
       }
@@ -89500,13 +89500,13 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Resultado: la memoria no se distingue",
-       "x": "Con cinco semillas, la LSTM da de 13,47 a 15,31 ciclos de RMSE y la red sin memoria, de 13,11 a 14,87. Los rangos se solapan casi por completo; en Colab la LSTM gana a la red sin memoria en 3 de las 5 semillas y la media de las cinco es 14,23 frente a 13,99. En este problema, mirar 30 ciclos ayuda; que la red sea recurrente no se demuestra."
+       "x": "Con cinco semillas, la LSTM da de 13,33 a 15,31 ciclos de RMSE y la red sin memoria, de 13,11 a 14,87. Los rangos se solapan casi por completo; en Colab la LSTM gana a la red sin memoria en 3 de las 5 semillas y la media de las cinco es 14,23 frente a 13,99. En este problema, mirar 30 ciclos ayuda; que la red sea recurrente no se demuestra."
       },
       {
        "t": "etq",
        "k": "atencion",
        "titulo": "La ventana importa mucho",
-       "x": "Con ventana de 20 ciclos la LSTM da de 15,56 a 17,67 y con 10 ciclos, de 17,46 a 18,26. El bosque pasa de 19,97 a 16,54 al pasar de 10 a 30. Mirar más ciclos ayuda a los dos tipos de modelo."
+       "x": "Con ventana de 20 ciclos la LSTM da de 15,51 a 17,67 y con 10 ciclos, de 17,46 a 18,26. El bosque pasa de 19,97 a 16,54 al pasar de 10 a 30. Mirar más ciclos ayuda a los dos tipos de modelo."
       },
       {
        "t": "etq",
@@ -89606,7 +89606,7 @@
        "items": [
         [
          "LSTM, ventana 30",
-         "entre 13,47 y 15,31 (5 semillas)"
+         "entre 13,33 y 15,31 (5 semillas)"
         ],
         [
          "Red sin memoria, ventana 30",
@@ -89614,7 +89614,7 @@
         ],
         [
          "LSTM, ventana 20",
-         "entre 15,56 y 17,67 (3 semillas)"
+         "entre 15,51 y 17,67 (3 semillas)"
         ],
         [
          "LSTM, ventana 10",
@@ -89657,7 +89657,7 @@
        "La red sin memoria siempre",
        "Ninguna entrena"
       ],
-      "exp": "13,47-15,31 frente a 13,11-14,87."
+      "exp": "13,33-15,31 frente a 13,11-14,87."
      },
      {
       "q": "¿Qué se concluye de ese resultado?",
@@ -89774,13 +89774,13 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Qué demuestra y qué no",
-       "x": "Frente al bosque con ventana de 10 ciclos, la LSTM de la semilla 0 gana por 6,3 a 6,5 ciclos (intervalos de 2,2 a 10,2 en Colab y de 3,3 a 9,9 en mis pruebas): fuera del ruido. Pero la comparación justa es con el bosque que mira los mismos 30 ciclos: ahí la LSTM gana por 1,2 a 3,1 ciclos y la ventaja queda fuera del ruido solo en 1 o 2 de las 5 semillas (1 en mis pruebas, 2 en Colab). La red sin memoria, en 3 de 5 en ambos. Las redes parecen algo mejores, pero con 100 motores no se puede asegurar."
+       "x": "Frente al bosque con ventana de 10 ciclos, la LSTM de la semilla 0 gana por 6,3 a 6,5 ciclos (intervalos de 2,2 a 10,2 en Colab y de 3,3 a 9,9 en mis pruebas): fuera del ruido. Pero la comparación justa es con el bosque que mira los mismos 30 ciclos: ahí la LSTM gana por 1,2 a 3,2 ciclos y la ventaja queda fuera del ruido solo en 1 o 2 de las 5 semillas (1 en mis pruebas, 2 en Colab). La red sin memoria, en 3 de 5 en ambos. Las redes parecen algo mejores, pero con 100 motores no se puede asegurar."
       },
       {
        "t": "etq",
        "k": "atencion",
        "titulo": "El error caro sigue ahí",
-       "x": "La LSTM predice más vida de la que queda en el 57-67 % de los motores de prueba. Para mantenimiento, ese es el error peligroso, y ninguna medida de este proyecto lo corrige."
+       "x": "La LSTM predice más vida de la que queda en el 56-67 % de los motores de prueba. Para mantenimiento, ese es el error peligroso, y ninguna medida de este proyecto lo corrige."
       },
       {
        "t": "etq",
@@ -89905,7 +89905,7 @@
        "items": [
         [
          "LSTM, ventana 30",
-         "RMSE entre 13,47 y 15,31 (5 semillas)"
+         "RMSE entre 13,33 y 15,31 (5 semillas)"
         ],
         [
          "Red sin memoria, ventana 30",
@@ -89970,7 +89970,7 @@
        "En ninguna",
        "En 4 de 5"
       ],
-      "exp": "1,2 a 3,1 ciclos de ventaja; depende del entorno."
+      "exp": "1,2 a 3,2 ciclos de ventaja; depende del entorno."
      },
      {
       "q": "¿Y la red sin memoria?",
