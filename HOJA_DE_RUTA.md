@@ -212,3 +212,5 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - 24-12-2026: limpieza de datos en calidad-vino (piloto ampliado). Siguiente: hormigon-cemento y consumo-coche-peso (básicos con hallazgos), después los medios y avanzados con hallazgos.
 - 24-12-2026: limpieza de datos añadida a hormigon-cemento y consumo-coche-peso (pendiente de Colab). Quedan los medios y avanzados con hallazgos: emisiones-turbina-gas, motor-nasa, iris, calidad con otros; y versión corta en los que salen limpios.
 - 26-12-2026: limpieza de datos añadida a iris-clasificacion y emisiones-turbina-gas (pendiente de Colab). Falta motor-nasa (necesita recargar los datos sin limpiar) y la versión corta en los proyectos sin hallazgos.
+
+- 26-12-2026: limpieza, versión corta, aplicada a 9 proyectos de tabla limpia. Siguiente: motor-nasa (limpieza completa) y después redes/imagen/series.

@@ -22206,6 +22206,140 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "la tabla, ¿viene limpia?",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original antes de modelar y comprobar si hay algo que limpiar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un recuento de cada problema posible sobre la tabla tal como llega: vacíos, filas repetidas, columnas constantes, atípicos y códigos de «sin dato»."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer un modelo sin avisar. Y cuando la tabla viene limpia, saberlo también es un resultado: no hay que corregir nada ni inventar una limpieza."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué se deja, y anotar la decisión."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 841 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 filas con códigos de «sin dato» (−999 o menos); los rangos físicos se comprueban en el paso 2"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "3 de 4 columnas tienen valores fuera de 1,5 IQR; la que más, duracion_s (23 filas, 2.7 %). Se dejan: son valores medidos y no se ha medido el efecto de quitarlos"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 de 841 (0.00 %)"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "«Atípico» según la regla del IQR no es «error». Aquí no se ha medido si quitarlos mejora o empeora el modelo, así que no se quitan. Medirlo es un ejercicio posible, no una conclusión."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                                   # la tabla tal como llegó, sin tocar nada\nnumericas = crudo.select_dtypes(\"number\")\nrepetidas = int(crudo.duplicated().sum())\nconstantes = [c for c in numericas.columns if numericas[c].nunique() <= 1]\ncon_atipicos = {}\nfor col in numericas.columns:\n    if numericas[col].nunique() <= 2: continue             # las columnas de 0 y 1 no tienen atípicos que mirar\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    n = int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum())\n    if n: con_atipicos[col] = n\nrevisadas = sum(numericas[c].nunique() > 2 for c in numericas.columns)\nsin_dato = int((numericas <= -999).any(axis=1).sum())\n\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]} (numéricas: {numericas.shape[1]})\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas} de {len(crudo)} ({repetidas / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {len(constantes)}\")\nif con_atipicos:\n    peor = max(con_atipicos, key=con_atipicos.get)\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): {len(con_atipicos)} de {revisadas}; la que más: {peor} ({con_atipicos[peor]} filas, {con_atipicos[peor] / len(crudo):.1%})\")\nelse:\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): 0 de {revisadas}\")\nprint(f\"Filas con códigos de «sin dato» (−999 o menos): {sin_dato}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 841   columnas: 4 (numéricas: 4)\nValores vacíos: 0\nFilas repetidas: 0 de 841 (0.00%)\nColumnas constantes: 0\nColumnas con atípicos (fuera de 1,5 IQR): 3 de 4; la que más: duracion_s (23 filas, 2.7%)\nFilas con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas en la tabla original: vacíos, repetidas, constantes, atípicos y códigos de «sin dato».",
+       "leer": "Un 0 en vacíos, repetidas, constantes y códigos significa que no hay nada que corregir. Los atípicos del IQR casi siempre salen: indican valores lejanos, no errores.",
+       "dice": "La tabla tiene 841 filas y 4 columnas. Valores vacíos: 0. Filas repetidas: 0. Columnas constantes: 0. Códigos de «sin dato»: 0. Atípicos: 3 de 4 columnas tienen valores fuera de 1,5 IQR; la que más, duracion_s (23 filas, 2.7 %).",
+       "ojo": "Esta revisión mira la tabla, no el significado. Que no haya vacíos no prueba que los valores sean correctos: por eso el paso 2 comprueba además rangos físicos."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/bateria-nasa.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. La celda de limpieza vuelve a cargar la tabla desde la dirección URL, así que solo necesita que hayas ejecutado antes la primera celda que define URL.",
+        "Baja hasta el apartado «Extra · Limpieza de datos» (está antes del diagnóstico completo) y ejecuta su celda.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas / columnas",
+         "841 / 4"
+        ],
+        [
+         "Vacíos / repetidas / constantes",
+         "0 / 0 / 0"
+        ],
+        [
+         "Columnas con atípicos",
+         "3 de 4"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
@@ -26050,6 +26184,140 @@
         [
          "Resultado",
          "Random Forest: 1,81 dB y R² = 0,935"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "la tabla, ¿viene limpia?",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original antes de modelar y comprobar si hay algo que limpiar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un recuento de cada problema posible sobre la tabla tal como llega: vacíos, filas repetidas, columnas constantes, atípicos y códigos de «sin dato»."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer un modelo sin avisar. Y cuando la tabla viene limpia, saberlo también es un resultado: no hay que corregir nada ni inventar una limpieza."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué se deja, y anotar la decisión."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 1503 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 filas con códigos de «sin dato» (−999 o menos); los rangos físicos se comprueban en el paso 2"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "4 de 6 columnas tienen valores fuera de 1,5 IQR; la que más, suction-side-displacement-thickness (124 filas, 8.3 %). Se dejan: son valores medidos y no se ha medido el efecto de quitarlos"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 de 1503 (0.00 %)"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "«Atípico» según la regla del IQR no es «error». Aquí no se ha medido si quitarlos mejora o empeora el modelo, así que no se quitan. Medirlo es un ejercicio posible, no una conclusión."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                                   # la tabla tal como llegó, sin tocar nada\nnumericas = crudo.select_dtypes(\"number\")\nrepetidas = int(crudo.duplicated().sum())\nconstantes = [c for c in numericas.columns if numericas[c].nunique() <= 1]\ncon_atipicos = {}\nfor col in numericas.columns:\n    if numericas[col].nunique() <= 2: continue             # las columnas de 0 y 1 no tienen atípicos que mirar\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    n = int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum())\n    if n: con_atipicos[col] = n\nrevisadas = sum(numericas[c].nunique() > 2 for c in numericas.columns)\nsin_dato = int((numericas <= -999).any(axis=1).sum())\n\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]} (numéricas: {numericas.shape[1]})\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas} de {len(crudo)} ({repetidas / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {len(constantes)}\")\nif con_atipicos:\n    peor = max(con_atipicos, key=con_atipicos.get)\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): {len(con_atipicos)} de {revisadas}; la que más: {peor} ({con_atipicos[peor]} filas, {con_atipicos[peor] / len(crudo):.1%})\")\nelse:\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): 0 de {revisadas}\")\nprint(f\"Filas con códigos de «sin dato» (−999 o menos): {sin_dato}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 1503   columnas: 6 (numéricas: 6)\nValores vacíos: 0\nFilas repetidas: 0 de 1503 (0.00%)\nColumnas constantes: 0\nColumnas con atípicos (fuera de 1,5 IQR): 4 de 6; la que más: suction-side-displacement-thickness (124 filas, 8.3%)\nFilas con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas en la tabla original: vacíos, repetidas, constantes, atípicos y códigos de «sin dato».",
+       "leer": "Un 0 en vacíos, repetidas, constantes y códigos significa que no hay nada que corregir. Los atípicos del IQR casi siempre salen: indican valores lejanos, no errores.",
+       "dice": "La tabla tiene 1503 filas y 6 columnas. Valores vacíos: 0. Filas repetidas: 0. Columnas constantes: 0. Códigos de «sin dato»: 0. Atípicos: 4 de 6 columnas tienen valores fuera de 1,5 IQR; la que más, suction-side-displacement-thickness (124 filas, 8.3 %).",
+       "ojo": "Esta revisión mira la tabla, no el significado. Que no haya vacíos no prueba que los valores sean correctos: por eso el paso 2 comprueba además rangos físicos."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/ruido-perfil-aerodinamico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. La celda de limpieza vuelve a cargar la tabla desde la dirección URL, así que solo necesita que hayas ejecutado antes la primera celda que define URL.",
+        "Baja hasta el apartado «Extra · Limpieza de datos» (está antes del diagnóstico completo) y ejecuta su celda.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas / columnas",
+         "1503 / 6"
+        ],
+        [
+         "Vacíos / repetidas / constantes",
+         "0 / 0 / 0"
+        ],
+        [
+         "Columnas con atípicos",
+         "4 de 6"
         ]
        ]
       }
@@ -33810,6 +34078,140 @@
         [
          "Resultado",
          "28,8 GWh de error y R² = 0,81"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "la tabla, ¿viene limpia?",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original antes de modelar y comprobar si hay algo que limpiar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un recuento de cada problema posible sobre la tabla tal como llega: vacíos, filas repetidas, columnas constantes, atípicos y códigos de «sin dato»."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer un modelo sin avisar. Y cuando la tabla viene limpia, saberlo también es un resultado: no hay que corregir nada ni inventar una limpieza."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué se deja, y anotar la decisión."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 3653 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 filas con códigos de «sin dato» (−999 o menos); los rangos físicos se comprueban en el paso 2"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "1 de 2 columnas tienen valores fuera de 1,5 IQR; la que más, demanda_GWh (3 filas, 0.1 %). Se dejan: son valores medidos y no se ha medido el efecto de quitarlos"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 de 3653 (0.00 %)"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "«Atípico» según la regla del IQR no es «error». Aquí no se ha medido si quitarlos mejora o empeora el modelo, así que no se quitan. Medirlo es un ejercicio posible, no una conclusión."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                                   # la tabla tal como llegó, sin tocar nada\nnumericas = crudo.select_dtypes(\"number\")\nrepetidas = int(crudo.duplicated().sum())\nconstantes = [c for c in numericas.columns if numericas[c].nunique() <= 1]\ncon_atipicos = {}\nfor col in numericas.columns:\n    if numericas[col].nunique() <= 2: continue             # las columnas de 0 y 1 no tienen atípicos que mirar\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    n = int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum())\n    if n: con_atipicos[col] = n\nrevisadas = sum(numericas[c].nunique() > 2 for c in numericas.columns)\nsin_dato = int((numericas <= -999).any(axis=1).sum())\n\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]} (numéricas: {numericas.shape[1]})\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas} de {len(crudo)} ({repetidas / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {len(constantes)}\")\nif con_atipicos:\n    peor = max(con_atipicos, key=con_atipicos.get)\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): {len(con_atipicos)} de {revisadas}; la que más: {peor} ({con_atipicos[peor]} filas, {con_atipicos[peor] / len(crudo):.1%})\")\nelse:\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): 0 de {revisadas}\")\nprint(f\"Filas con códigos de «sin dato» (−999 o menos): {sin_dato}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 3653   columnas: 3 (numéricas: 2)\nValores vacíos: 0\nFilas repetidas: 0 de 3653 (0.00%)\nColumnas constantes: 0\nColumnas con atípicos (fuera de 1,5 IQR): 1 de 2; la que más: demanda_GWh (3 filas, 0.1%)\nFilas con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas en la tabla original: vacíos, repetidas, constantes, atípicos y códigos de «sin dato».",
+       "leer": "Un 0 en vacíos, repetidas, constantes y códigos significa que no hay nada que corregir. Los atípicos del IQR casi siempre salen: indican valores lejanos, no errores.",
+       "dice": "La tabla tiene 3653 filas y 3 columnas. Valores vacíos: 0. Filas repetidas: 0. Columnas constantes: 0. Códigos de «sin dato»: 0. Atípicos: 1 de 2 columnas tienen valores fuera de 1,5 IQR; la que más, demanda_GWh (3 filas, 0.1 %).",
+       "ojo": "Esta revisión mira la tabla, no el significado. Que no haya vacíos no prueba que los valores sean correctos: por eso el paso 2 comprueba además rangos físicos."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/demanda-electrica.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. La celda de limpieza vuelve a cargar la tabla desde la dirección URL, así que solo necesita que hayas ejecutado antes la primera celda que define URL.",
+        "Baja hasta el apartado «Extra · Limpieza de datos» (está antes del diagnóstico completo) y ejecuta su celda.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas / columnas",
+         "3653 / 3"
+        ],
+        [
+         "Vacíos / repetidas / constantes",
+         "0 / 0 / 0"
+        ],
+        [
+         "Columnas con atípicos",
+         "1 de 2"
         ]
        ]
       }
@@ -50680,6 +51082,140 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "la tabla, ¿viene limpia?",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original antes de modelar y comprobar si hay algo que limpiar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un recuento de cada problema posible sobre la tabla tal como llega: vacíos, filas repetidas, columnas constantes, atípicos y códigos de «sin dato»."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer un modelo sin avisar. Y cuando la tabla viene limpia, saberlo también es un resultado: no hay que corregir nada ni inventar una limpieza."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué se deja, y anotar la decisión."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 2205 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 filas con códigos de «sin dato» (−999 o menos); los rangos físicos se comprueban en el paso 2"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "8 de 21 columnas tienen valores fuera de 1,5 IQR; la que más, PS4_media (532 filas, 24.1 %). Se dejan: son valores medidos y no se ha medido el efecto de quitarlos"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 de 2205 (0.00 %)"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "«Atípico» según la regla del IQR no es «error». Aquí no se ha medido si quitarlos mejora o empeora el modelo, así que no se quitan. Medirlo es un ejercicio posible, no una conclusión."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                                   # la tabla tal como llegó, sin tocar nada\nnumericas = crudo.select_dtypes(\"number\")\nrepetidas = int(crudo.duplicated().sum())\nconstantes = [c for c in numericas.columns if numericas[c].nunique() <= 1]\ncon_atipicos = {}\nfor col in numericas.columns:\n    if numericas[col].nunique() <= 2: continue             # las columnas de 0 y 1 no tienen atípicos que mirar\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    n = int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum())\n    if n: con_atipicos[col] = n\nrevisadas = sum(numericas[c].nunique() > 2 for c in numericas.columns)\nsin_dato = int((numericas <= -999).any(axis=1).sum())\n\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]} (numéricas: {numericas.shape[1]})\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas} de {len(crudo)} ({repetidas / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {len(constantes)}\")\nif con_atipicos:\n    peor = max(con_atipicos, key=con_atipicos.get)\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): {len(con_atipicos)} de {revisadas}; la que más: {peor} ({con_atipicos[peor]} filas, {con_atipicos[peor] / len(crudo):.1%})\")\nelse:\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): 0 de {revisadas}\")\nprint(f\"Filas con códigos de «sin dato» (−999 o menos): {sin_dato}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 2205   columnas: 22 (numéricas: 22)\nValores vacíos: 0\nFilas repetidas: 0 de 2205 (0.00%)\nColumnas constantes: 0\nColumnas con atípicos (fuera de 1,5 IQR): 8 de 21; la que más: PS4_media (532 filas, 24.1%)\nFilas con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas en la tabla original: vacíos, repetidas, constantes, atípicos y códigos de «sin dato».",
+       "leer": "Un 0 en vacíos, repetidas, constantes y códigos significa que no hay nada que corregir. Los atípicos del IQR casi siempre salen: indican valores lejanos, no errores.",
+       "dice": "La tabla tiene 2205 filas y 22 columnas. Valores vacíos: 0. Filas repetidas: 0. Columnas constantes: 0. Códigos de «sin dato»: 0. Atípicos: 8 de 21 columnas tienen valores fuera de 1,5 IQR; la que más, PS4_media (532 filas, 24.1 %).",
+       "ojo": "Esta revisión mira la tabla, no el significado. Que no haya vacíos no prueba que los valores sean correctos: por eso el paso 2 comprueba además rangos físicos."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/enfriador-hidraulico-binario.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. La celda de limpieza vuelve a cargar la tabla desde la dirección URL, así que solo necesita que hayas ejecutado antes la primera celda que define URL.",
+        "Baja hasta el apartado «Extra · Limpieza de datos» (está antes del diagnóstico completo) y ejecuta su celda.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas / columnas",
+         "2205 / 22"
+        ],
+        [
+         "Vacíos / repetidas / constantes",
+         "0 / 0 / 0"
+        ],
+        [
+         "Columnas con atípicos",
+         "8 de 21"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
@@ -59228,6 +59764,140 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "la tabla, ¿viene limpia?",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original antes de modelar y comprobar si hay algo que limpiar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un recuento de cada problema posible sobre la tabla tal como llega: vacíos, filas repetidas, columnas constantes, atípicos y códigos de «sin dato»."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer un modelo sin avisar. Y cuando la tabla viene limpia, saberlo también es un resultado: no hay que corregir nada ni inventar una limpieza."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué se deja, y anotar la decisión."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 2205 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 filas con códigos de «sin dato» (−999 o menos); los rangos físicos se comprueban en el paso 2"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "8 de 21 columnas tienen valores fuera de 1,5 IQR; la que más, PS4_media (532 filas, 24.1 %). Se dejan: son valores medidos y no se ha medido el efecto de quitarlos"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 de 2205 (0.00 %)"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "«Atípico» según la regla del IQR no es «error». Aquí no se ha medido si quitarlos mejora o empeora el modelo, así que no se quitan. Medirlo es un ejercicio posible, no una conclusión."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                                   # la tabla tal como llegó, sin tocar nada\nnumericas = crudo.select_dtypes(\"number\")\nrepetidas = int(crudo.duplicated().sum())\nconstantes = [c for c in numericas.columns if numericas[c].nunique() <= 1]\ncon_atipicos = {}\nfor col in numericas.columns:\n    if numericas[col].nunique() <= 2: continue             # las columnas de 0 y 1 no tienen atípicos que mirar\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    n = int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum())\n    if n: con_atipicos[col] = n\nrevisadas = sum(numericas[c].nunique() > 2 for c in numericas.columns)\nsin_dato = int((numericas <= -999).any(axis=1).sum())\n\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]} (numéricas: {numericas.shape[1]})\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas} de {len(crudo)} ({repetidas / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {len(constantes)}\")\nif con_atipicos:\n    peor = max(con_atipicos, key=con_atipicos.get)\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): {len(con_atipicos)} de {revisadas}; la que más: {peor} ({con_atipicos[peor]} filas, {con_atipicos[peor] / len(crudo):.1%})\")\nelse:\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): 0 de {revisadas}\")\nprint(f\"Filas con códigos de «sin dato» (−999 o menos): {sin_dato}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 2205   columnas: 22 (numéricas: 22)\nValores vacíos: 0\nFilas repetidas: 0 de 2205 (0.00%)\nColumnas constantes: 0\nColumnas con atípicos (fuera de 1,5 IQR): 8 de 21; la que más: PS4_media (532 filas, 24.1%)\nFilas con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas en la tabla original: vacíos, repetidas, constantes, atípicos y códigos de «sin dato».",
+       "leer": "Un 0 en vacíos, repetidas, constantes y códigos significa que no hay nada que corregir. Los atípicos del IQR casi siempre salen: indican valores lejanos, no errores.",
+       "dice": "La tabla tiene 2205 filas y 22 columnas. Valores vacíos: 0. Filas repetidas: 0. Columnas constantes: 0. Códigos de «sin dato»: 0. Atípicos: 8 de 21 columnas tienen valores fuera de 1,5 IQR; la que más, PS4_media (532 filas, 24.1 %).",
+       "ojo": "Esta revisión mira la tabla, no el significado. Que no haya vacíos no prueba que los valores sean correctos: por eso el paso 2 comprueba además rangos físicos."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/estado-circuito-hidraulico.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. La celda de limpieza vuelve a cargar la tabla desde la dirección URL, así que solo necesita que hayas ejecutado antes la primera celda que define URL.",
+        "Baja hasta el apartado «Extra · Limpieza de datos» (está antes del diagnóstico completo) y ejecuta su celda.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas / columnas",
+         "2205 / 22"
+        ],
+        [
+         "Vacíos / repetidas / constantes",
+         "0 / 0 / 0"
+        ],
+        [
+         "Columnas con atípicos",
+         "8 de 21"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
@@ -63673,6 +64343,140 @@
         [
          "Media de fallos",
          "3,4 %"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "la tabla, ¿viene limpia?",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original antes de modelar y comprobar si hay algo que limpiar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un recuento de cada problema posible sobre la tabla tal como llega: vacíos, filas repetidas, columnas constantes, atípicos y códigos de «sin dato»."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer un modelo sin avisar. Y cuando la tabla viene limpia, saberlo también es un resultado: no hay que corregir nada ni inventar una limpieza."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué se deja, y anotar la decisión."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 10000 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 filas con códigos de «sin dato» (−999 o menos); los rangos físicos se comprueban en el paso 2"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "2 de 6 columnas tienen valores fuera de 1,5 IQR; la que más, velocidad_rpm (418 filas, 4.2 %). Se dejan: son valores medidos y no se ha medido el efecto de quitarlos"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 de 10000 (0.00 %)"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "«Atípico» según la regla del IQR no es «error». Aquí no se ha medido si quitarlos mejora o empeora el modelo, así que no se quitan. Medirlo es un ejercicio posible, no una conclusión."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                                   # la tabla tal como llegó, sin tocar nada\nnumericas = crudo.select_dtypes(\"number\")\nrepetidas = int(crudo.duplicated().sum())\nconstantes = [c for c in numericas.columns if numericas[c].nunique() <= 1]\ncon_atipicos = {}\nfor col in numericas.columns:\n    if numericas[col].nunique() <= 2: continue             # las columnas de 0 y 1 no tienen atípicos que mirar\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    n = int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum())\n    if n: con_atipicos[col] = n\nrevisadas = sum(numericas[c].nunique() > 2 for c in numericas.columns)\nsin_dato = int((numericas <= -999).any(axis=1).sum())\n\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]} (numéricas: {numericas.shape[1]})\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas} de {len(crudo)} ({repetidas / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {len(constantes)}\")\nif con_atipicos:\n    peor = max(con_atipicos, key=con_atipicos.get)\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): {len(con_atipicos)} de {revisadas}; la que más: {peor} ({con_atipicos[peor]} filas, {con_atipicos[peor] / len(crudo):.1%})\")\nelse:\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): 0 de {revisadas}\")\nprint(f\"Filas con códigos de «sin dato» (−999 o menos): {sin_dato}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 10000   columnas: 14 (numéricas: 12)\nValores vacíos: 0\nFilas repetidas: 0 de 10000 (0.00%)\nColumnas constantes: 0\nColumnas con atípicos (fuera de 1,5 IQR): 2 de 6; la que más: velocidad_rpm (418 filas, 4.2%)\nFilas con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas en la tabla original: vacíos, repetidas, constantes, atípicos y códigos de «sin dato».",
+       "leer": "Un 0 en vacíos, repetidas, constantes y códigos significa que no hay nada que corregir. Los atípicos del IQR casi siempre salen: indican valores lejanos, no errores.",
+       "dice": "La tabla tiene 10000 filas y 14 columnas. Valores vacíos: 0. Filas repetidas: 0. Columnas constantes: 0. Códigos de «sin dato»: 0. Atípicos: 2 de 6 columnas tienen valores fuera de 1,5 IQR; la que más, velocidad_rpm (418 filas, 4.2 %).",
+       "ojo": "Esta revisión mira la tabla, no el significado. Que no haya vacíos no prueba que los valores sean correctos: por eso el paso 2 comprueba además rangos físicos."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallo-maquina-clases-desequilibradas.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. La celda de limpieza vuelve a cargar la tabla desde la dirección URL, así que solo necesita que hayas ejecutado antes la primera celda que define URL.",
+        "Baja hasta el apartado «Extra · Limpieza de datos» (está antes del diagnóstico completo) y ejecuta su celda.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas / columnas",
+         "10000 / 14"
+        ],
+        [
+         "Vacíos / repetidas / constantes",
+         "0 / 0 / 0"
+        ],
+        [
+         "Columnas con atípicos",
+         "2 de 6"
         ]
        ]
       }
@@ -68263,6 +69067,140 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "la tabla, ¿viene limpia?",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original antes de modelar y comprobar si hay algo que limpiar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un recuento de cada problema posible sobre la tabla tal como llega: vacíos, filas repetidas, columnas constantes, atípicos y códigos de «sin dato»."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer un modelo sin avisar. Y cuando la tabla viene limpia, saberlo también es un resultado: no hay que corregir nada ni inventar una limpieza."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué se deja, y anotar la decisión."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 1941 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 filas con códigos de «sin dato» (−999 o menos); los rangos físicos se comprueban en el paso 2"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "15 de 25 columnas tienen valores fuera de 1,5 IQR; la que más, suma_luminosidad (399 filas, 20.6 %). Se dejan: son valores medidos y no se ha medido el efecto de quitarlos"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 de 1941 (0.00 %)"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "«Atípico» según la regla del IQR no es «error». Aquí no se ha medido si quitarlos mejora o empeora el modelo, así que no se quitan. Medirlo es un ejercicio posible, no una conclusión."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                                   # la tabla tal como llegó, sin tocar nada\nnumericas = crudo.select_dtypes(\"number\")\nrepetidas = int(crudo.duplicated().sum())\nconstantes = [c for c in numericas.columns if numericas[c].nunique() <= 1]\ncon_atipicos = {}\nfor col in numericas.columns:\n    if numericas[col].nunique() <= 2: continue             # las columnas de 0 y 1 no tienen atípicos que mirar\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    n = int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum())\n    if n: con_atipicos[col] = n\nrevisadas = sum(numericas[c].nunique() > 2 for c in numericas.columns)\nsin_dato = int((numericas <= -999).any(axis=1).sum())\n\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]} (numéricas: {numericas.shape[1]})\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas} de {len(crudo)} ({repetidas / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {len(constantes)}\")\nif con_atipicos:\n    peor = max(con_atipicos, key=con_atipicos.get)\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): {len(con_atipicos)} de {revisadas}; la que más: {peor} ({con_atipicos[peor]} filas, {con_atipicos[peor] / len(crudo):.1%})\")\nelse:\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): 0 de {revisadas}\")\nprint(f\"Filas con códigos de «sin dato» (−999 o menos): {sin_dato}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 1941   columnas: 28 (numéricas: 27)\nValores vacíos: 0\nFilas repetidas: 0 de 1941 (0.00%)\nColumnas constantes: 0\nColumnas con atípicos (fuera de 1,5 IQR): 15 de 25; la que más: suma_luminosidad (399 filas, 20.6%)\nFilas con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas en la tabla original: vacíos, repetidas, constantes, atípicos y códigos de «sin dato».",
+       "leer": "Un 0 en vacíos, repetidas, constantes y códigos significa que no hay nada que corregir. Los atípicos del IQR casi siempre salen: indican valores lejanos, no errores.",
+       "dice": "La tabla tiene 1941 filas y 28 columnas. Valores vacíos: 0. Filas repetidas: 0. Columnas constantes: 0. Códigos de «sin dato»: 0. Atípicos: 15 de 25 columnas tienen valores fuera de 1,5 IQR; la que más, suma_luminosidad (399 filas, 20.6 %).",
+       "ojo": "Esta revisión mira la tabla, no el significado. Que no haya vacíos no prueba que los valores sean correctos: por eso el paso 2 comprueba además rangos físicos."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/fallos-planchas-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. La celda de limpieza vuelve a cargar la tabla desde la dirección URL, así que solo necesita que hayas ejecutado antes la primera celda que define URL.",
+        "Baja hasta el apartado «Extra · Limpieza de datos» (está antes del diagnóstico completo) y ejecuta su celda.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas / columnas",
+         "1941 / 28"
+        ],
+        [
+         "Vacíos / repetidas / constantes",
+         "0 / 0 / 0"
+        ],
+        [
+         "Columnas con atípicos",
+         "15 de 25"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
@@ -72562,6 +73500,140 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "la tabla, ¿viene limpia?",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original antes de modelar y comprobar si hay algo que limpiar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un recuento de cada problema posible sobre la tabla tal como llega: vacíos, filas repetidas, columnas constantes, atípicos y códigos de «sin dato»."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer un modelo sin avisar. Y cuando la tabla viene limpia, saberlo también es un resultado: no hay que corregir nada ni inventar una limpieza."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué se deja, y anotar la decisión."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 10299 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 filas con códigos de «sin dato» (−999 o menos); los rangos físicos se comprueban en el paso 2"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "61 de 67 columnas tienen valores fuera de 1,5 IQR; la que más, tBodyAccJerk_mean_X (3871 filas, 37.6 %). Se dejan: son valores medidos y no se ha medido el efecto de quitarlos"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 de 10299 (0.00 %)"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "«Atípico» según la regla del IQR no es «error». Aquí no se ha medido si quitarlos mejora o empeora el modelo, así que no se quitan. Medirlo es un ejercicio posible, no una conclusión."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                                   # la tabla tal como llegó, sin tocar nada\nnumericas = crudo.select_dtypes(\"number\")\nrepetidas = int(crudo.duplicated().sum())\nconstantes = [c for c in numericas.columns if numericas[c].nunique() <= 1]\ncon_atipicos = {}\nfor col in numericas.columns:\n    if numericas[col].nunique() <= 2: continue             # las columnas de 0 y 1 no tienen atípicos que mirar\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    n = int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum())\n    if n: con_atipicos[col] = n\nrevisadas = sum(numericas[c].nunique() > 2 for c in numericas.columns)\nsin_dato = int((numericas <= -999).any(axis=1).sum())\n\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]} (numéricas: {numericas.shape[1]})\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas} de {len(crudo)} ({repetidas / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {len(constantes)}\")\nif con_atipicos:\n    peor = max(con_atipicos, key=con_atipicos.get)\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): {len(con_atipicos)} de {revisadas}; la que más: {peor} ({con_atipicos[peor]} filas, {con_atipicos[peor] / len(crudo):.1%})\")\nelse:\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): 0 de {revisadas}\")\nprint(f\"Filas con códigos de «sin dato» (−999 o menos): {sin_dato}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 10299   columnas: 69 (numéricas: 67)\nValores vacíos: 0\nFilas repetidas: 0 de 10299 (0.00%)\nColumnas constantes: 0\nColumnas con atípicos (fuera de 1,5 IQR): 61 de 67; la que más: tBodyAccJerk_mean_X (3871 filas, 37.6%)\nFilas con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas en la tabla original: vacíos, repetidas, constantes, atípicos y códigos de «sin dato».",
+       "leer": "Un 0 en vacíos, repetidas, constantes y códigos significa que no hay nada que corregir. Los atípicos del IQR casi siempre salen: indican valores lejanos, no errores.",
+       "dice": "La tabla tiene 10299 filas y 69 columnas. Valores vacíos: 0. Filas repetidas: 0. Columnas constantes: 0. Códigos de «sin dato»: 0. Atípicos: 61 de 67 columnas tienen valores fuera de 1,5 IQR; la que más, tBodyAccJerk_mean_X (3871 filas, 37.6 %).",
+       "ojo": "Esta revisión mira la tabla, no el significado. Que no haya vacíos no prueba que los valores sean correctos: por eso el paso 2 comprueba además rangos físicos."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/actividad-movil.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. La celda de limpieza vuelve a cargar la tabla desde la dirección URL, así que solo necesita que hayas ejecutado antes la primera celda que define URL.",
+        "Baja hasta el apartado «Extra · Limpieza de datos» (está antes del diagnóstico completo) y ejecuta su celda.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas / columnas",
+         "10299 / 69"
+        ],
+        [
+         "Vacíos / repetidas / constantes",
+         "0 / 0 / 0"
+        ],
+        [
+         "Columnas con atípicos",
+         "61 de 67"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
@@ -76639,6 +77711,140 @@
         [
          "Ventana con fallo",
          "0,646 → alarma"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "la tabla, ¿viene limpia?",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original antes de modelar y comprobar si hay algo que limpiar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Un recuento de cada problema posible sobre la tabla tal como llega: vacíos, filas repetidas, columnas constantes, atípicos y códigos de «sin dato»."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Un dato malo puede torcer un modelo sin avisar. Y cuando la tabla viene limpia, saberlo también es un resultado: no hay que corregir nada ni inventar una limpieza."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué se deja, y anotar la decisión."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 2421 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "0 filas con códigos de «sin dato» (−999 o menos); los rangos físicos se comprueban en el paso 2"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "12 de 17 columnas tienen valores fuera de 1,5 IQR; la que más, curtosis (434 filas, 17.9 %). Se dejan: son valores medidos y no se ha medido el efecto de quitarlos"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "0 de 2421 (0.00 %)"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "«Atípico» según la regla del IQR no es «error». Aquí no se ha medido si quitarlos mejora o empeora el modelo, así que no se quitan. Medirlo es un ejercicio posible, no una conclusión."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "import numpy as np\nimport pandas as pd\n\ncrudo = pd.read_csv(URL)                                   # la tabla tal como llegó, sin tocar nada\nnumericas = crudo.select_dtypes(\"number\")\nrepetidas = int(crudo.duplicated().sum())\nconstantes = [c for c in numericas.columns if numericas[c].nunique() <= 1]\ncon_atipicos = {}\nfor col in numericas.columns:\n    if numericas[col].nunique() <= 2: continue             # las columnas de 0 y 1 no tienen atípicos que mirar\n    q1, q3 = numericas[col].quantile([0.25, 0.75]); iqr = q3 - q1\n    n = int(((numericas[col] < q1 - 1.5 * iqr) | (numericas[col] > q3 + 1.5 * iqr)).sum())\n    if n: con_atipicos[col] = n\nrevisadas = sum(numericas[c].nunique() > 2 for c in numericas.columns)\nsin_dato = int((numericas <= -999).any(axis=1).sum())\n\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]} (numéricas: {numericas.shape[1]})\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas} de {len(crudo)} ({repetidas / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {len(constantes)}\")\nif con_atipicos:\n    peor = max(con_atipicos, key=con_atipicos.get)\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): {len(con_atipicos)} de {revisadas}; la que más: {peor} ({con_atipicos[peor]} filas, {con_atipicos[peor] / len(crudo):.1%})\")\nelse:\n    print(f\"Columnas con atípicos (fuera de 1,5 IQR): 0 de {revisadas}\")\nprint(f\"Filas con códigos de «sin dato» (−999 o menos): {sin_dato}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 2421   columnas: 18 (numéricas: 17)\nValores vacíos: 0\nFilas repetidas: 0 de 2421 (0.00%)\nColumnas constantes: 0\nColumnas con atípicos (fuera de 1,5 IQR): 12 de 17; la que más: curtosis (434 filas, 17.9%)\nFilas con códigos de «sin dato» (−999 o menos): 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas en la tabla original: vacíos, repetidas, constantes, atípicos y códigos de «sin dato».",
+       "leer": "Un 0 en vacíos, repetidas, constantes y códigos significa que no hay nada que corregir. Los atípicos del IQR casi siempre salen: indican valores lejanos, no errores.",
+       "dice": "La tabla tiene 2421 filas y 18 columnas. Valores vacíos: 0. Filas repetidas: 0. Columnas constantes: 0. Códigos de «sin dato»: 0. Atípicos: 12 de 17 columnas tienen valores fuera de 1,5 IQR; la que más, curtosis (434 filas, 17.9 %).",
+       "ojo": "Esta revisión mira la tabla, no el significado. Que no haya vacíos no prueba que los valores sean correctos: por eso el paso 2 comprueba además rangos físicos."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/linea-base-anomalias.ipynb",
+       "pasos": [
+        "Abre el cuaderno con el botón. La celda de limpieza vuelve a cargar la tabla desde la dirección URL, así que solo necesita que hayas ejecutado antes la primera celda que define URL.",
+        "Baja hasta el apartado «Extra · Limpieza de datos» (está antes del diagnóstico completo) y ejecuta su celda.",
+        "Compara lo que sale con la tabla de «Resultado»: los números deben coincidir."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Filas / columnas",
+         "2421 / 18"
+        ],
+        [
+         "Vacíos / repetidas / constantes",
+         "0 / 0 / 0"
+        ],
+        [
+         "Columnas con atípicos",
+         "12 de 17"
         ]
        ]
       }

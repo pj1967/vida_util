@@ -209,3 +209,9 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - Iris (básico): 1 fila repetida de 150 (flores 101 y 142), 4 atípicos en el ancho del sépalo; acierto de k vecinos (k = 3) 95,0 % (±3,7 %) con la fila y 95,0 % (±3,5 %) sin ella (200 repartos); en el reparto de siempre las dos copias están en el entrenamiento.
 - Emisiones (avanzado): 7 filas repetidas (todas de 2014), 478 humedades entre 100 y 100,2 %. RMSE en 2014 / 2015: Ridge (alfa = 100) escalado 10,50 / 10,08; sin escalar 8,30 / 9,56; escala con todos los años 10,53 / 10,09; sin repetidas 10,50 / 10,08; humedad recortada 10,50 / 10,08; Gradient Boosting 10,31 / 11,08 y sin repetidas 10,31 / 11,07. El Ridge sin escalar queda casi igual que la regresión lineal del paso 7 (9,56 frente a 9,58). Solo dos años de examen: sin intervalo.
 - Las celdas de emisiones usan PROF, SUB y NARB del paso 6 del propio cuaderno (en Colab: ejecutar todo de arriba abajo); tarda varios minutos por los Gradient Boosting.
+
+## Limpieza de datos, versión corta (26-12-2026)
+Proyectos con tabla limpia: bateria-nasa, demanda-electrica, enfriador-hidraulico-binario, estado-circuito-hidraulico, fallo-maquina-clases-desequilibradas, fallos-planchas-acero, ruido-perfil-aerodinamico, actividad-movil, linea-base-anomalias.
+- Medido en mi entorno: 0 vacíos, 0 repetidas, 0 constantes y 0 códigos −999 en los nueve. Los atípicos por IQR sí aparecen (de 1 a 61 columnas según el proyecto) y NO se quitan: no se ha medido su efecto.
+- Cada cifra de la guía se comprueba por código contra la salida de la ejecución local.
+- Pendiente: que Pedro ejecute la celda en Colab y confirme que coincide.
