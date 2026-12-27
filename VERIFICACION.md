@@ -263,3 +263,4 @@ Proyectos con tabla limpia: bateria-nasa, demanda-electrica, enfriador-hidraulic
 - Red del paso 7 con 5 semillas: 97,1 % (96,7–98,1) con los 64 píxeles y 97,3 % (96,9–97,8) sin los 3 constantes (+0,17 puntos, menos de una imagen de prueba). No se distingue.
 - Límite declarado en la guía: los datos no traen el escritor de cada dígito; no se puede comprobar si la misma persona aparece en entrenamiento y prueba. No medido.
 - Pendiente: Colab (menos de 2 min); el recuento debe coincidir exacto, la exactitud puede variar unas décimas.
+- Colab 27-12-2026 (Pedro), mlp-digitos: recuento idéntico (1.797 imágenes, 0 vacíos, 0 repetidas, 3 píxeles en 0, 0 de 360 con copia, distancias 8,6 / 16,5 / 28,1). Exactitud con 64 píxeles 97,6 % (97,2–98,1) y sin los 3 constantes 97,2 % (96,7–97,5), diferencia −0,39 (en mi entorno +0,17): el signo cambia, rangos solapados, no se distingue. Guía actualizada con las dos sesiones. mlp-digitos verificado en Colab.

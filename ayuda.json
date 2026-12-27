@@ -84638,7 +84638,7 @@
          "Columnas que nunca cambian.",
          "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
          "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
-         "3 píxeles valen siempre 0 (posiciones 0, 32 y 39). Quitarlos: exactitud 97,3 % frente a 97,1 %, dentro de lo que varían las semillas (96,7 a 98,1 %). Se dejan"
+         "3 píxeles valen siempre 0 (posiciones 0, 32 y 39). Quitarlos: 97,3 % frente a 97,1 % en mi entorno y 97,2 % frente a 97,6 % en Colab; el signo cambia de una sesión a otra y los rangos de semillas se solapan (96,7 a 98,1 %). Se dejan"
         ]
        ]
       },
@@ -84681,7 +84681,7 @@
        "t": "leer",
        "ver": "La exactitud de la red del paso 7 con los 64 píxeles y sin los 3 que valen siempre 0, con cinco semillas.",
        "leer": "Compara la media de cada fila con el rango de semillas de la otra. Si los rangos se solapan, no se distingue.",
-       "dice": "97,1 % con los 64 píxeles y 97,3 % sin los 3 constantes: +0,17 puntos, menos de una imagen de prueba (cada imagen resta 0,28 puntos) y dentro del rango de semillas.",
+       "dice": "En mi entorno 97,1 % con los 64 píxeles y 97,3 % sin los 3 constantes (+0,17 puntos); en Colab 97,6 % y 97,2 % (−0,39). Entre una imagen y dos de prueba (cada una resta 0,28 puntos), con el signo cambiado y los rangos solapados: no se distingue.",
        "ojo": "Cinco semillas y 360 imágenes de prueba: una diferencia de una imagen no se puede afirmar."
       },
       {
@@ -84709,8 +84709,8 @@
          "mínima 8,6 · mediana 16,5 · máxima 28,1"
         ],
         [
-         "Exactitud con 64 / con 61 píxeles (mi entorno)",
-         "97,1 % / 97,3 %, rangos solapados"
+         "Exactitud con 64 / con 61 píxeles",
+         "97,1 % / 97,3 % (mi entorno) y 97,6 % / 97,2 % (Colab); rangos solapados"
         ]
        ]
       }
