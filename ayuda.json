@@ -81506,14 +81506,14 @@
          "La misma fila copiada una o más veces.",
          "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
          "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
-         "41 de 9.568 (0,43 %); 14 filas de prueba tienen una copia exacta en el entrenamiento. Sin repetidas ni copias: RMSE 3,875 frente a 3,832 de la referencia (+0,043), dentro de lo que varían las semillas (3,800–3,881)"
+         "41 de 9.568 (0,43 %); 14 filas de prueba tienen una copia exacta en el entrenamiento. Sin repetidas ni copias: RMSE 3,875 frente a 3,832 de la referencia (+0,043) en mi entorno y 3,830 frente a 3,839 (−0,009) en Colab; en los dos, dentro de lo que varían las semillas"
         ],
         [
          "Atípicos",
          "Valores posibles pero muy alejados del resto.",
          "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
          "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
-         "100 filas (1,05 %): 88 en la presión y 12 en la humedad. Entrenar sin ellas: RMSE 3,822 (−0,010), tampoco se distingue. Se dejan"
+         "100 filas (1,05 %): 88 en la presión y 12 en la humedad. Entrenar sin ellas: RMSE 3,822 (−0,010) en mi entorno y 3,933 (+0,094) en Colab: el signo cambia de una sesión a otra y los rangos de semillas se solapan, lo esperable si es ruido. Se dejan"
         ],
         [
          "Sensores constantes",
@@ -81527,7 +81527,7 @@
          "Usar la prueba (o el futuro) para calcular medianas, escalas o para elegir variables.",
          "La nota sale mejor de lo real y no se repite al usar el modelo de verdad: el futuro se coló en la preparación.",
          "Regla de oro: todo lo que aprende de los datos se ajusta solo con el entrenamiento (Pipeline).",
-         "Escalar con todos los datos en lugar de solo con el entrenamiento: RMSE 3,867 (+0,035), dentro del ruido de semilla"
+         "Escalar con todos los datos en lugar de solo con el entrenamiento: RMSE 3,867 (+0,035) en mi entorno y 3,838 (−0,001) en Colab, dentro del ruido de semilla"
         ]
        ]
       },
@@ -81535,7 +81535,7 @@
        "t": "etq",
        "k": "atencion",
        "titulo": "Atención",
-       "x": "Ninguna de las tres decisiones cambia el resultado de forma que se pueda afirmar: las cuatro filas caen dentro de 3,79 a 3,90 MW y la referencia sola varía 0,08 MW entre semillas. Eso vale para esta red, esta tabla y un solo reparto de entrenamiento y prueba; con tres semillas no se detectan diferencias menores. Que las repetidas no importen aquí no significa que no importen en otras tablas: aquí son el 0,43 %. El efecto máximo de las 14 copias de la prueba se estima en unos 0,014 MW si se predijeran perfectamente; es un cálculo aproximado, no una medida."
+       "x": "Ninguna de las tres decisiones cambia el resultado de forma que se pueda afirmar: las medias de las cuatro variantes caen entre 3,82 y 3,93 MW (mi entorno y Colab) y cada semilla suelta entre 3,79 y 4,03; la referencia sola varía hasta 0,13 MW entre semillas. Eso vale para esta red, esta tabla y un solo reparto de entrenamiento y prueba; con tres semillas no se detectan diferencias menores. Que las repetidas no importen aquí no significa que no importen en otras tablas: aquí son el 0,43 %. El efecto máximo de las 14 copias de la prueba se estima en unos 0,014 MW si se predijeran perfectamente; es un cálculo aproximado, no una medida."
       },
       {
        "t": "h",
@@ -81570,7 +81570,7 @@
        "t": "leer",
        "ver": "El error de la red final entrenada con cuatro versiones del entrenamiento y la misma prueba.",
        "leer": "Compara el RMSE medio de cada fila con el rango de semillas de la referencia: si cae dentro, la variante no se distingue.",
-       "dice": "Todas las variantes dan un RMSE medio entre 3,822 y 3,875 MW y la referencia 3,832: no se distingue ninguna.",
+       "dice": "Todas las variantes dan un RMSE medio entre 3,822 y 3,933 MW (la referencia, 3,832 y 3,839): no se distingue ninguna.",
        "ojo": "Solo tres semillas, un reparto y una red: una diferencia de 0,03 MW no se puede afirmar ni descartar."
       },
       {
@@ -81595,7 +81595,7 @@
         ],
         [
          "RMSE medio de las cuatro variantes (mi entorno)",
-         "3,822 a 3,875 MW; en Colab puede variar unas centésimas"
+         "3,822 a 3,933 MW entre mi entorno y Colab; la referencia, 3,83 a 3,84"
         ]
        ]
       }
