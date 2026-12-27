@@ -217,3 +217,4 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - 26-12-2026: limpieza completa de motor-nasa (medida). Siguiente: redes, imagen y series.
 - 26-12-2026: limpieza de lstm-vida-util (fuga entre ventanas, medida). Siguiente: temperatura-series-jena, mlp-*, cnn-* y autoencoder.
 - 26-12-2026: limpieza de temperatura-series-jena (medida con lineal y árboles, no con la GRU). Siguiente: mlp-*, cnn-* y autoencoder.
+- 27-12-2026: limpieza de mlp-potencia-central (red, prueba fija, ninguna variante se distingue). Siguiente: mlp-digitos, mlp-circuito-hidraulico, autoencoder-hidraulico, cnn-defectos-acero, cnn-espectrogramas-rodamientos.

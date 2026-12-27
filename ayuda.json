@@ -81443,6 +81443,163 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la tabla original y medir si quitar las filas repetidas, quitar los atípicos o escalar con todos los datos cambia el resultado de la red final."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "La red del paso 8 (64 y 32 neuronas, con parada temprana) entrenada con tres semillas en cada variante. La prueba es siempre la misma 1.914 filas; solo cambia el entrenamiento."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Las tablas casi siempre traen algo raro. Antes de quitarlo hay que medir si importa; si no importa, se deja y se explica por qué."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Decidir con datos qué se limpia y qué no."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 9.568 filas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "Ningún valor fuera de rango: el paso 2 lo comprueba y se detendría si lo hubiera"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "41 de 9.568 (0,43 %); 14 filas de prueba tienen una copia exacta en el entrenamiento. Sin repetidas ni copias: RMSE 3,875 frente a 3,832 de la referencia (+0,043), dentro de lo que varían las semillas (3,800–3,881)"
+        ],
+        [
+         "Atípicos",
+         "Valores posibles pero muy alejados del resto.",
+         "Pueden arrastrar al modelo. Pero quitarlos sin motivo borra información real: los casos extremos suelen ser los que más interesan.",
+         "Regla del IQR: más de 1,5 veces el rango intercuartílico. Se decide caso a caso; si son posibles, normalmente se dejan.",
+         "100 filas (1,05 %): 88 en la presión y 12 en la humedad. Entrenar sin ellas: RMSE 3,822 (−0,010), tampoco se distingue. Se dejan"
+        ],
+        [
+         "Sensores constantes",
+         "Columnas que nunca cambian.",
+         "No aportan nada y pueden dar divisiones por cero o ruido al escalar o al elegir variables.",
+         "VarianceThreshold(0) los quita. Se ajusta con el entrenamiento.",
+         "0 columnas constantes"
+        ],
+        [
+         "Fuga al preparar",
+         "Usar la prueba (o el futuro) para calcular medianas, escalas o para elegir variables.",
+         "La nota sale mejor de lo real y no se repite al usar el modelo de verdad: el futuro se coló en la preparación.",
+         "Regla de oro: todo lo que aprende de los datos se ajusta solo con el entrenamiento (Pipeline).",
+         "Escalar con todos los datos en lugar de solo con el entrenamiento: RMSE 3,867 (+0,035), dentro del ruido de semilla"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Ninguna de las tres decisiones cambia el resultado de forma que se pueda afirmar: las cuatro filas caen dentro de 3,79 a 3,90 MW y la referencia sola varía 0,08 MW entre semillas. Eso vale para esta red, esta tabla y un solo reparto de entrenamiento y prueba; con tres semillas no se detectan diferencias menores. Que las repetidas no importen aquí no significa que no importen en otras tablas: aquí son el 0,43 %. El efecto máximo de las 14 copias de la prueba se estima en unos 0,014 MW si se predijeran perfectamente; es un cálculo aproximado, no una medida."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "crudo = df.copy()                                           # la tabla tal como la dejó el paso 2\ncols_ = [\"Temperatura\", \"Vacio\", \"Presion\", \"Humedad\"]\nrepetidas_ = int(crudo.duplicated().sum())\nprint(f\"Filas: {len(crudo)}   columnas: {crudo.shape[1]}\")\nprint(f\"Valores vacíos: {int(crudo.isna().sum().sum())}\")\nprint(f\"Filas repetidas: {repetidas_} de {len(crudo)} ({repetidas_ / len(crudo):.2%})\")\nprint(f\"Columnas constantes: {sum(crudo[c].nunique() <= 1 for c in crudo.columns)}\")\nfuera_ = pd.Series(False, index=crudo.index)\nfor c in cols_:\n    q1, q3 = crudo[c].quantile([0.25, 0.75]); iqr = q3 - q1\n    malos = (crudo[c] < q1 - 1.5 * iqr) | (crudo[c] > q3 + 1.5 * iqr)\n    fuera_ |= malos\n    print(f\"   {c:<12} atípicos (fuera de 1,5 IQR): {int(malos.sum())}\")\nprint(f\"Filas con algún atípico: {int(fuera_.sum())} ({fuera_.mean():.2%})\")\nprint(\"Rangos físicos: comprobados en el paso 2 (si alguno fallara, el programa se habría detenido)\")"
+      },
+      {
+       "t": "salida",
+       "x": "Filas: 9568   columnas: 5\nValores vacíos: 0\nFilas repetidas: 41 de 9568 (0.43%)\nColumnas constantes: 0\n   Temperatura  atípicos (fuera de 1,5 IQR): 0\n   Vacio        atípicos (fuera de 1,5 IQR): 0\n   Presion      atípicos (fuera de 1,5 IQR): 88\n   Humedad      atípicos (fuera de 1,5 IQR): 12\nFilas con algún atípico: 100 (1.05%)\nRangos físicos: comprobados en el paso 2 (si alguno fallara, el programa se habría detenido)"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas de la tabla del paso 2: vacíos, repetidas, constantes y atípicos por columna.",
+       "leer": "Compara los recuentos con el tamaño de la tabla: 41 repetidas son el 0,43 %, 100 filas con atípicos el 1,05 %.",
+       "dice": "9.568 filas, 0 vacíos, 41 repetidas, 0 constantes, 88 atípicos en la presión y 12 en la humedad, 100 filas con algún atípico.",
+       "ojo": "«Atípico» según el IQR no es «error»: aquí son valores de presión y humedad poco frecuentes pero posibles."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "SEMILLAS = 3\ncompleta_ = [\"Temperatura\", \"Vacio\", \"Presion\", \"Humedad\", \"Potencia\"]\nXe0, Xp0, ye0, yp0 = train_test_split(df[cols_], df[\"Potencia\"], test_size=0.20, random_state=42)   # el mismo reparto del paso 4: la PRUEBA no cambia nunca\nent0, pru0 = pd.concat([Xe0, ye0], axis=1), pd.concat([Xp0, yp0], axis=1)\n\ndef con_copia(ent):\n    \"\"\"Filas de la prueba cuyas cinco columnas están también en el entrenamiento.\"\"\"\n    return int(pru0.merge(ent.drop_duplicates(), on=completa_, how=\"inner\").shape[0])\n\nsin_rep = ent0.drop_duplicates()                                                    # repetidas dentro del entrenamiento\nm_ = sin_rep.merge(pru0.drop_duplicates(), on=completa_, how=\"left\", indicator=True)\nsin_rep = sin_rep[(m_[\"_merge\"] == \"left_only\").values]                              # y copias de filas de la prueba\ndentro = pd.Series(True, index=ent0.index)\nfor c in cols_:                                                                     # límites de 1,5 IQR aprendidos SOLO con el entrenamiento\n    q1, q3 = ent0[c].quantile([0.25, 0.75]); dentro &= ent0[c].between(q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1))\nsin_atip = ent0[dentro]\n\ndef probar(ent, escala_con_todo=False):\n    ref = pd.concat([ent, pru0]) if escala_con_todo else ent\n    esc = StandardScaler().fit(ref[cols_]); Xe_e, Xp_e = esc.transform(ent[cols_]), esc.transform(pru0[cols_])\n    mu, sd = ref[\"Potencia\"].mean(), ref[\"Potencia\"].std()\n    r2s, rmses, maes = [], [], []\n    for s in range(SEMILLAS):\n        keras.utils.set_random_seed(s)\n        red = construir((64, 32))\n        red.fit(Xe_e, ((ent[\"Potencia\"] - mu) / sd).values, epochs=500, batch_size=64, validation_split=0.15,\n                callbacks=[keras.callbacks.EarlyStopping(patience=15, restore_best_weights=True)], verbose=0)\n        p = red.predict(Xp_e, verbose=0).ravel() * sd + mu\n        r2s.append(r2_score(pru0[\"Potencia\"], p)); rmses.append(mean_squared_error(pru0[\"Potencia\"], p) ** 0.5); maes.append(mean_absolute_error(pru0[\"Potencia\"], p))\n    return r2s, rmses, maes\n\nVARIANTES = [(\"referencia (la del paso 8)\", ent0, False), (\"sin repetidas ni copias de la prueba\", sin_rep, False),\n             (\"sin atípicos (límites del entrenamiento)\", sin_atip, False), (\"escala con todos los datos\", ent0, True)]\nprint(f\"La prueba es siempre la misma: {len(pru0)} filas.\")\nprint(f\"{'Variante (entrenamiento)':<42}{'Filas':>7}{'Prueba con copia':>18}{'R² medio':>10}{'RMSE medio (mín–máx)':>26}{'MAE medio':>11}\")\nfor nombre, ent, todo in VARIANTES:\n    r2s, rmses, maes = probar(ent, todo)\n    print(f\"{nombre:<42}{len(ent):>7}{con_copia(ent):>18}{np.mean(r2s):>10.4f}{np.mean(rmses):>10.3f} ({min(rmses):.3f}–{max(rmses):.3f}){np.mean(maes):>11.3f}\")\nprint()\nprint(\"RMSE y MAE en MW; media de 3 semillas. Solo cambia el entrenamiento: la prueba es idéntica en las cuatro filas.\")"
+      },
+      {
+       "t": "salida",
+       "x": "La prueba es siempre la misma: 1914 filas.\nVariante (entrenamiento)                    Filas  Prueba con copia  R² medio      RMSE medio (mín–máx)  MAE medio\nreferencia (la del paso 8)                   7654                14    0.9494     3.832 (3.800–3.881)      2.940\nsin repetidas ni copias de la prueba         7614                 0    0.9482     3.875 (3.858–3.893)      2.960\nsin atípicos (límites del entrenamiento)     7572                14    0.9496     3.822 (3.793–3.857)      2.902\nescala con todos los datos                   7654                14    0.9484     3.867 (3.808–3.901)      2.971\n\nRMSE y MAE en MW; media de 3 semillas. Solo cambia el entrenamiento: la prueba es idéntica en las cuatro filas."
+      },
+      {
+       "t": "leer",
+       "ver": "El error de la red final entrenada con cuatro versiones del entrenamiento y la misma prueba.",
+       "leer": "Compara el RMSE medio de cada fila con el rango de semillas de la referencia: si cae dentro, la variante no se distingue.",
+       "dice": "Todas las variantes dan un RMSE medio entre 3,822 y 3,875 MW y la referencia 3,832: no se distingue ninguna.",
+       "ojo": "Solo tres semillas, un reparto y una red: una diferencia de 0,03 MW no se puede afirmar ni descartar."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/mlp-potencia-central.ipynb",
+       "pasos": [
+        "Abre el cuaderno y ejecuta las celdas hasta el paso 8 (hacen falta df, construir y las importaciones).",
+        "Baja hasta «Extra · Limpieza de datos» (después del diagnóstico completo) y ejecuta sus dos celdas. La segunda entrena 12 redes: tarda unos 15-20 minutos en mi entorno.",
+        "Compara con la tabla de «Resultado»: las redes cambian entre sesiones, así que compara el patrón (ninguna variante se distingue), no el decimal."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Repetidas / atípicos",
+         "41 de 9.568 / 100 filas (88 presión, 12 humedad)"
+        ],
+        [
+         "Prueba con copia en el entrenamiento",
+         "14 (referencia) y 0 (sin repetidas ni copias)"
+        ],
+        [
+         "RMSE medio de las cuatro variantes (mi entorno)",
+         "3,822 a 3,875 MW; en Colab puede variar unas centésimas"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {
