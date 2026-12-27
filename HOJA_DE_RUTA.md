@@ -219,3 +219,5 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - 26-12-2026: limpieza de temperatura-series-jena (medida con lineal y árboles, no con la GRU). Siguiente: mlp-*, cnn-* y autoencoder.
 - 27-12-2026: limpieza de mlp-potencia-central (red, prueba fija, ninguna variante se distingue). Siguiente: mlp-digitos, mlp-circuito-hidraulico, autoencoder-hidraulico, cnn-defectos-acero, cnn-espectrogramas-rodamientos.
 - 27-12-2026: limpieza de mlp-digitos (tabla limpia; sin copias; quitar píxeles constantes no cambia nada). Siguiente: mlp-circuito-hidraulico, autoencoder-hidraulico, cnn-defectos-acero, cnn-espectrogramas-rodamientos.
+
+- 27-12 · Limpieza (versión corta) añadida a mlp-circuito-hidraulico y autoencoder-hidraulico. Siguiente: cnn-defectos-acero (duplicados entre entrenamiento y prueba) y cnn-espectrogramas-rodamientos.

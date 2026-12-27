@@ -264,3 +264,8 @@ Proyectos con tabla limpia: bateria-nasa, demanda-electrica, enfriador-hidraulic
 - Límite declarado en la guía: los datos no traen el escritor de cada dígito; no se puede comprobar si la misma persona aparece en entrenamiento y prueba. No medido.
 - Pendiente: Colab (menos de 2 min); el recuento debe coincidir exacto, la exactitud puede variar unas décimas.
 - Colab 27-12-2026 (Pedro), mlp-digitos: recuento idéntico (1.797 imágenes, 0 vacíos, 0 repetidas, 3 píxeles en 0, 0 de 360 con copia, distancias 8,6 / 16,5 / 28,1). Exactitud con 64 píxeles 97,6 % (97,2–98,1) y sin los 3 constantes 97,2 % (96,7–97,5), diferencia −0,39 (en mi entorno +0,17): el signo cambia, rangos solapados, no se distingue. Guía actualizada con las dos sesiones. mlp-digitos verificado en Colab.
+
+## Limpieza de datos · mlp-circuito-hidraulico y autoencoder-hidraulico (versión corta) · 27-12
+- Misma tabla (enfriador-hidraulico.csv): 2205 filas, 22 columnas; 0 vacíos, 0 repetidas, 0 constantes; 8 de 21 columnas con atípicos (la que más PS4_media, 532 filas, 24,1 %); 0 códigos «sin dato».
+- Nota en la guía: lo que importa aquí es el reparto (por configuración del banco frente a azar), no la tabla.
+- Medido en mi entorno; pendiente de confirmar en Colab (una celda de recuento, solo requiere `URL`).
