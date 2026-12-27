@@ -257,3 +257,9 @@ Proyectos con tabla limpia: bateria-nasa, demanda-electrica, enfriador-hidraulic
 - El tope de 0,014 MW para el efecto de las 14 copias es un cálculo aproximado, no una medida.
 - Pendiente: Colab (unos 15-20 min); las redes cambian entre sesiones, se compara el patrón.
 - Colab 27-12-2026 (Pedro), mlp-potencia-central: tabla de calidad idéntica (9.568, 0 vacíos, 41 repetidas, 88 y 12 atípicos, 100 filas). Variantes: referencia 3,839 (3,786–3,912); sin repetidas ni copias 3,830 (3,817–3,845); sin atípicos 3,933 (3,862–4,025); escala con todos 3,838 (3,803–3,880). Misma conclusión (ninguna variante se distingue), pero el signo del efecto de quitar atípicos cambió respecto a mi entorno (−0,010 frente a +0,094): señal de ruido. Texto y rangos de la guía ampliados. Pasos 2–8 del cuaderno coinciden con la guía (RMSE de la red final 3,79, dentro de su rango 3,79–3,89; épocas 356, el número de épocas ya se explica como variable).
+
+## mlp-digitos: limpieza (27-12-2026)
+- Medido en mi entorno (keras 3.x, scikit-learn 1.6.1): 1.797 imágenes, 0 vacíos, 0 repetidas, 3 píxeles siempre 0 (posiciones 0, 32 y 39), 0 de 360 imágenes de prueba con copia exacta en el entrenamiento; distancia a la vecina más parecida: mínima 8,6, mediana 16,5, máxima 28,1.
+- Red del paso 7 con 5 semillas: 97,1 % (96,7–98,1) con los 64 píxeles y 97,3 % (96,9–97,8) sin los 3 constantes (+0,17 puntos, menos de una imagen de prueba). No se distingue.
+- Límite declarado en la guía: los datos no traen el escritor de cada dígito; no se puede comprobar si la misma persona aparece en entrenamiento y prueba. No medido.
+- Pendiente: Colab (menos de 2 min); el recuento debe coincidir exacto, la exactitud puede variar unas décimas.
