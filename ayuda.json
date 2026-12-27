@@ -99146,6 +99146,153 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Contar cuántas imágenes tienen una casi copia según el umbral de parecido y medir si repartir por grupos (como hace el paso 3) cambia la exactitud frente a repartir al azar."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "La distancia de cada imagen a su vecina más parecida (miniaturas de 20x20 del paso 2) y el bosque aleatorio con HOG con cinco repartos por grupos y cinco al azar, con tres semillas. La red convolucional no se repite."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "Si una imagen de prueba tiene una casi copia en el entrenamiento, el modelo la «reconoce» en vez de resolverla y la nota sale inflada. El paso 3 lo evita; aquí se mide cuánto pesaba esa decisión."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber si la limpieza cambia lo que concluimos. Aquí casi no: la decisión es correcta y barata, pero no mueve el resultado."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 1.800 imágenes de 200x200"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "Píxeles entre 0 y 1 una vez divididos entre 255; el paso 2 comprueba que todas miden 200x200"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "1 pareja de archivos idéntica (patches_101 y patches_105) y 11 imágenes con una casi copia (0,6 %) con el umbral del paso 3. Con umbrales más amplios suben a 77 (4,3 %) y 223 (12,4 %)"
+        ],
+        [
+         "Casi copias entre entrenamiento y prueba",
+         "Imágenes casi iguales (la misma pieza fotografiada dos veces, o recortes solapados) repartidas a un lado y a otro.",
+         "El modelo acierta porque ya vio una imagen casi igual, no porque haya aprendido el defecto.",
+         "Se agrupan las casi copias y se reparten grupos enteros (StratifiedGroupKFold).",
+         "Al azar, 7 a 11 de las 1.800 imágenes caerían en prueba con una casi copia en el entrenamiento; por grupos, 0. Exactitud media 89,5 % al azar frente a 89,3 % por grupos"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Que esta limpieza no cambie el resultado no la hace innecesaria: es lo que permite afirmarlo. Dos límites: el umbral de 0,02 es una elección (no se midió agrupar con 0,05 o 0,1) y la red convolucional no se repitió con el reparto al azar, solo el bosque con HOG. Aparte, el paso 2 detecta 123 imágenes con alguna caja de otra clase en las etiquetas; la clase se toma del nombre del archivo y no se corrigió."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "from sklearn.model_selection import StratifiedKFold\n\nprint(f\"Imágenes: {len(X)}   clases: {len(clases)}   tamaño: {X.shape[1]}x{X.shape[2]}\")\nprint(f\"Valores vacíos: {int(np.isnan(X).sum())}   rango de los píxeles: de {X.min():.2f} a {X.max():.2f}\")\nprint()\nprint(\"Imágenes que tienen otra casi idéntica, según el umbral de distancia (0 = misma imagen):\")\nfor u in (0.005, 0.01, 0.02, 0.05, 0.1):\n    print(f\"   distancia < {u:<5}  {int((dist.min(1) < u).sum()):>4} imágenes   ({(dist.min(1) < u).mean():.1%})\" + (\"   <- el del paso 3\" if u == 0.02 else \"\"))\ntam = np.bincount(grupo)\nmezcla = sum(1 for g in set(grupo) if len(set(y[grupo == g])) > 1)\nprint(f\"Grupos: {len(set(grupo))}; el más grande tiene {tam.max()} imágenes; grupos con clases mezcladas: {mezcla}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Imágenes: 1800   clases: 6   tamaño: 200x200\nValores vacíos: 0   rango de los píxeles: de 0.00 a 1.00\n\nImágenes que tienen otra casi idéntica, según el umbral de distancia (0 = misma imagen):\n   distancia < 0.005     2 imágenes   (0.1%)\n   distancia < 0.01      2 imágenes   (0.1%)\n   distancia < 0.02     11 imágenes   (0.6%)   <- el del paso 3\n   distancia < 0.05     77 imágenes   (4.3%)\n   distancia < 0.1     223 imágenes   (12.4%)\nGrupos: 1793; el más grande tiene 4 imágenes; grupos con clases mezcladas: 0"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de problemas de las imágenes y cuántas tienen otra casi idéntica según el umbral de distancia.",
+       "leer": "Cada fila es un umbral: cuanto más grande, más imágenes se consideran casi copias. La marcada es la que usa el paso 3.",
+       "dice": "1.800 imágenes de 200x200, 0 vacíos. Con el umbral del paso 3 (0,02), 11 imágenes (0,6 %) tienen una casi copia; con 0,05 son 77 y con 0,1 son 223. Los 1.793 grupos son todos de una sola clase.",
+       "ojo": "El umbral no sale de los datos: es una elección. Con uno amplio muchas imágenes «parecidas» no son copias, solo defectos del mismo tipo."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def exactitudes(tipo, semilla):\n    if tipo == \"por grupos\":\n        partes = StratifiedGroupKFold(5, shuffle=True, random_state=semilla).split(X, y, grupo)\n    else:\n        partes = StratifiedKFold(5, shuffle=True, random_state=semilla).split(X, y)\n    acc, fuga = [], 0\n    for e, t in partes:\n        rf = RandomForestClassifier(300, random_state=0, n_jobs=-1).fit(H[e], y[e])\n        acc.append(float(np.mean(rf.predict(H[t]) == y[t])))\n        fuga += int((dist[np.ix_(t, e)].min(1) < 0.02).sum())        # imágenes de prueba con casi copia en el entrenamiento\n    return np.mean(acc) * 100, fuga\n\nprint(f\"{'Reparto':<12}{'Semilla':>8}{'Exactitud media':>17}{'Prueba con casi copia en el entrenamiento':>46}\")\nmedias = {}\nfor tipo in (\"por grupos\", \"al azar\"):\n    medias[tipo] = []\n    for s in (0, 1, 2):\n        a, f = exactitudes(tipo, s); medias[tipo].append(a)\n        print(f\"{tipo:<12}{s:>8}{a:>16.1f} %{f:>38} de {len(X)}\")\nfor tipo in medias:\n    m_ = np.array(medias[tipo]); print(f\"{tipo}: media {m_.mean():.1f} % (de {m_.min():.1f} a {m_.max():.1f})\")\nprint()\nprint(\"Bosque aleatorio con HOG, cinco repartos de 80 % / 20 % por semilla. Una imagen de prueba mal clasificada resta 0,28 puntos en un reparto.\")"
+      },
+      {
+       "t": "salida",
+       "x": "Reparto      Semilla  Exactitud media     Prueba con casi copia en el entrenamiento\npor grupos         0            88.8 %                                     0 de 1800\npor grupos         1            89.2 %                                     0 de 1800\npor grupos         2            89.9 %                                     0 de 1800\nal azar            0            89.4 %                                     7 de 1800\nal azar            1            89.8 %                                     9 de 1800\nal azar            2            89.2 %                                    11 de 1800\npor grupos: media 89.3 % (de 88.8 a 89.9)\nal azar: media 89.5 % (de 89.2 a 89.8)\n\nBosque aleatorio con HOG, cinco repartos de 80 % / 20 % por semilla. Una imagen de prueba mal clasificada resta 0,28 puntos en un reparto."
+      },
+      {
+       "t": "leer",
+       "ver": "La exactitud del bosque con HOG con repartos por grupos y al azar, y cuántas imágenes de prueba tienen una casi copia en el entrenamiento.",
+       "leer": "Compara los rangos de las dos medias: si se solapan, el reparto no cambia lo que concluimos. La última columna suma los cinco repartos de cada semilla.",
+       "dice": "Por grupos 88,8 a 89,9 % (media 89,3 %) y al azar 89,2 a 89,8 % (media 89,5 %): se solapan. Al azar entran entre 7 y 11 imágenes de 1.800 con una casi copia en el entrenamiento; aunque las acertara todas, eso suma como mucho 0,6 puntos.",
+       "ojo": "Solo el bosque con HOG, un tamaño de prueba de unas 360 imágenes por reparto (una imagen mal clasificada resta 0,28 puntos) y tres semillas."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-defectos-acero.ipynb",
+       "pasos": [
+        "Abre el cuaderno y ejecuta las celdas hasta el paso 3 (hacen falta X, y, H, dist, grupo, clases y las importaciones).",
+        "Baja hasta «Extra · Limpieza de datos» (al final) y ejecuta sus dos celdas. Tardan unos 3 minutos.",
+        "Compara con la tabla de «Resultado»: los recuentos deben coincidir exactamente; las exactitudes pueden variar unas décimas según la versión de las librerías."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Casi copias con el umbral 0,02 / 0,05 / 0,1",
+         "11 / 77 / 223 imágenes"
+        ],
+        [
+         "Grupos y tamaño máximo",
+         "1.793 grupos, el mayor con 4 imágenes"
+        ],
+        [
+         "Prueba con casi copia: azar / grupos",
+         "7 a 11 de 1.800 / 0"
+        ],
+        [
+         "Exactitud media: grupos / azar",
+         "89,3 % (88,8 a 89,9) / 89,5 % (89,2 a 89,8)"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {

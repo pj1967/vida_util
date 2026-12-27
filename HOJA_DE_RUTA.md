@@ -221,3 +221,5 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - 27-12-2026: limpieza de mlp-digitos (tabla limpia; sin copias; quitar píxeles constantes no cambia nada). Siguiente: mlp-circuito-hidraulico, autoencoder-hidraulico, cnn-defectos-acero, cnn-espectrogramas-rodamientos.
 
 - 27-12 · Limpieza (versión corta) añadida a mlp-circuito-hidraulico y autoencoder-hidraulico. Siguiente: cnn-defectos-acero (duplicados entre entrenamiento y prueba) y cnn-espectrogramas-rodamientos.
+
+- 27-12 · Limpieza (versión media) añadida a cnn-defectos-acero: agrupar las casi copias no cambia la exactitud (89,3 % por grupos frente a 89,5 % al azar). Siguiente: cnn-espectrogramas-rodamientos.
