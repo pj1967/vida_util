@@ -101891,6 +101891,176 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "Extra · Limpieza de datos",
+     "icono": "🧹",
+     "sub": "qué limpiar, por qué y cuándo",
+     "c": "#f472b6",
+     "bloques": [
+      {
+       "t": "cards",
+       "items": [
+        {
+         "t": "🎯 Qué hacemos",
+         "x": "Revisar la calidad de las 2.421 ventanas (entre ellas, si hay ventanas idénticas en archivos distintos), quitar del entrenamiento las copias exactas de las ventanas de prueba y medir si dar más peso a la clase rara o escalar las medidas cambia algo."
+        },
+        {
+         "t": "🔧 Cómo",
+         "x": "Una huella exacta de los valores de cada ventana; después, regresión logística y bosque aleatorio con las 12 medidas y cada carga fuera una vez. La red convolucional no se repite."
+        },
+        {
+         "t": "💡 Por qué",
+         "x": "El reparto por carga del paso 3 separa archivos, pero no comprueba si dos archivos distintos contienen la misma señal. Si la contienen, la carga que dejamos fuera tiene copias en el entrenamiento y la prueba no es del todo independiente."
+        },
+        {
+         "t": "✅ Para qué",
+         "x": "Saber si «una carga que el modelo no vio» lo es de verdad, y en qué clase se nota. Aquí las copias no cambian el resultado, pero aparece un problema mayor: la clase normal."
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Cada caso de limpieza: qué es y qué pasa si no se hace"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Caso",
+        "Qué es",
+        "Qué pasa si no se hace",
+        "Cuándo y cómo",
+        "En este proyecto"
+       ],
+       "pie": null,
+       "nota": null,
+       "filas": [
+        [
+         "Valores vacíos",
+         "Casillas sin dato: el sensor falló o nadie lo anotó.",
+         "Muchos modelos se paran con un error. Si se rellenan mal (con 0, por ejemplo), el modelo aprende un patrón que no existe.",
+         "Siempre, antes de entrenar. Se cuentan con isna(); se rellenan con la mediana calculada con el entrenamiento, o se quita la columna o la fila si falta demasiado.",
+         "0 vacíos en 2.421 ventanas de 2.048 muestras y 0 ventanas planas"
+        ],
+        [
+         "Valores imposibles",
+         "Datos que la física no permite (humedad del 150 %) o códigos de «sin dato» como −9999.",
+         "El modelo intenta ajustarse a un error: la recta se tuerce hacia él y las medias engañan.",
+         "Se define el rango posible de cada columna y se cuenta lo que se sale. Se corrige o se quita, con un motivo.",
+         "Valores entre -6,65 y 6,65; no hay códigos de «sin dato»"
+        ],
+        [
+         "Filas repetidas",
+         "La misma fila copiada una o más veces.",
+         "Si una copia cae en el entrenamiento y otra en la prueba, el modelo «reconoce» lo que ya vio y la nota sale inflada.",
+         "Con duplicated(). Antes de quitarlas, se mide si cambian el resultado: a veces no cambian nada.",
+         "118 ventanas en 59 grupos: las 59 ventanas del archivo 98 (normal, 1 hp) son idénticas a las 59 del 99 (normal, 2 hp). En las cargas de prueba de 1 y 2 hp, las 59 ventanas normales tienen su copia exacta en el entrenamiento"
+        ],
+        [
+         "Clase poco frecuente",
+         "Una clase con muchas menos ventanas que las demás.",
+         "El modelo se acostumbra a no verla y la exactitud global lo esconde.",
+         "Se mide el acierto por clase, no solo el global; se prueba dar más peso a la rara (class_weight).",
+         "Normal: 296 ventanas (12,2 %) de solo 4 archivos, uno por carga. En la carga de 0 hp solo se reconoce el 22 % de las normales"
+        ],
+        [
+         "Escala distinta",
+         "Variables en unidades muy distintas (presión ≈ 1.000, humedad ≈ 70).",
+         "Los modelos que miden distancias o penalizan coeficientes (redes, SVM, regresión logística regularizada) se dejan dominar por la variable de números grandes.",
+         "StandardScaler ajustado solo con el entrenamiento. En una regresión lineal normal no cambia las predicciones: solo hace comparables los coeficientes.",
+         "La logística sin escalar reconoce el 100 % de las normales en las 4 cargas y escalando entre el 0 % y el 100 %; con la exactitud casi igual (91,8 % y 91,5 %)"
+        ]
+       ]
+      },
+      {
+       "t": "etq",
+       "k": "atencion",
+       "titulo": "Atención",
+       "x": "Lo importante no son las copias, que no cambian nada con el bosque, sino que la exactitud media esconde la clase normal: de 22 % a 100 % según la carga. Tres límites: «normal» en cada carga es una sola grabación, así que 22 % o 100 % describe un archivo y no una población; no se probó si la red convolucional cambia sin las copias (además usa la carga siguiente como validación, y en 1 hp esa carga es la de 2 hp, con las copias); y no se ha comprobado si la repetición viene de los archivos de origen o de cómo se leyeron."
+      },
+      {
+       "t": "h",
+       "x": "El código y lo que sale"
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "print(f\"Ventanas: {X.shape[0]}   muestras por ventana: {X.shape[1]}   archivos: {len(set(arch))}\")\nprint(f\"Valores vacíos: {int(np.isnan(X).sum())}   rango: de {X.min():.2f} a {X.max():.2f}\")\nprint(f\"Ventanas planas (desviación 0): {int((X.std(axis=1) == 0).sum())}\")\nprint()\nprint(f\"{'estado':<16}{'ventanas':>9}{'% total':>9}{'archivos':>10}\")\nfor i, c in enumerate(clases):\n    print(f\"{c:<16}{int((y == i).sum()):>9}{(y == i).mean():>9.1%}{len(set(arch[y == i])):>10}\")\n\n_, inv, cuenta = np.unique(X, axis=0, return_inverse=True, return_counts=True)\ninv = inv.ravel()\nrep = np.where(cuenta[inv] > 1)[0]\nprint()\nprint(f\"Ventanas repetidas por completo: {len(rep)} ventanas en {int((cuenta > 1).sum())} grupos (tamaño máximo {cuenta.max()})\")\nprint(f\"   archivos implicados: {sorted(int(a) for a in set(arch[rep]))}   estados: {sorted(set(est[rep]))}   cargas: {sorted(int(c) for c in set(carga[rep]))} hp\")\nprint(f\"   grupos con ventanas de archivos distintos: {sum(len(set(arch[inv == g])) > 1 for g in np.where(cuenta > 1)[0])}\")"
+      },
+      {
+       "t": "salida",
+       "x": "Ventanas: 2421   muestras por ventana: 2048   archivos: 40\nValores vacíos: 0   rango: de -6.65 a 6.65\nVentanas planas (desviación 0): 0\n\nestado           ventanas  % total  archivos\nnormal                296    12.2%         4\npista_interior        709    29.3%        12\nbola                  708    29.2%        12\npista_exterior        708    29.2%        12\n\nVentanas repetidas por completo: 118 ventanas en 59 grupos (tamaño máximo 2)\n   archivos implicados: [98, 99]   estados: [np.str_('normal')]   cargas: [1, 2] hp\n   grupos con ventanas de archivos distintos: 59"
+      },
+      {
+       "t": "leer",
+       "ver": "Un recuento de calidad de las ventanas, cómo se reparten por clase y archivo y cuántas son idénticas a otra.",
+       "leer": "Fíjate en las dos últimas líneas: si hay ventanas repetidas, en qué archivos están y si son de cargas distintas.",
+       "dice": "2.421 ventanas, 0 vacíos, 0 planas. La clase normal tiene 296 ventanas (12,2 %) y solo 4 archivos. 118 ventanas están repetidas en 59 grupos de 2, todas normales y en los archivos 98 y 99 (cargas de 1 y 2 hp).",
+       "ojo": "Una copia exacta es seguro un dato repetido, pero no dice por qué: puede venir del archivo original o de la lectura."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def sin_copias(tr, te):\n    \"\"\"Quita del entrenamiento las ventanas que son idénticas a alguna de la prueba.\"\"\"\n    huellas = {X[i].tobytes() for i in te}\n    return np.array([i for i in tr if X[i].tobytes() not in huellas])\n\ndef recall_normal(te, p):\n    return float(np.mean(p[y[te] == 0] == 0)) if (y[te] == 0).any() else float(\"nan\")\n\nprint(f\"{'Carga fuera':<12}{'Prueba con copia':>18}{'Normal acertado':>17}{'Normal acertado':>17}{'Exactitud':>11}{'Exactitud':>11}\")\nprint(f\"{'':<12}{'en el entrenam.':>18}{'(paso 6)':>17}{'sin las copias':>17}{'(paso 6)':>11}{'sin copias':>11}\")\nfor ct in range(4):\n    tr, va, te = reparto(ct); tr = np.r_[tr, va]; tr2 = sin_copias(tr, te)\n    huellas_tr = {X[i].tobytes() for i in tr}\n    con_copia = sum(X[i].tobytes() in huellas_tr for i in te)\n    a, b, c, d = [], [], [], []\n    for s in (0, 1, 2):\n        p1 = RandomForestClassifier(300, random_state=s, n_jobs=-1).fit(F[tr], y[tr]).predict(F[te])\n        p2 = RandomForestClassifier(300, random_state=s, n_jobs=-1).fit(F[tr2], y[tr2]).predict(F[te])\n        a.append(recall_normal(te, p1)); b.append(recall_normal(te, p2)); c.append(np.mean(p1 == y[te])); d.append(np.mean(p2 == y[te]))\n    print(f\"{str(ct) + ' hp':<12}{con_copia:>12} de {len(te):<3}{np.mean(a):>16.0%}{np.mean(b):>17.0%}{np.mean(c):>11.1%}{np.mean(d):>11.1%}\")\nprint()\nprint(\"Bosque con las 12 medidas, media de 3 semillas. «Normal acertado»: de las ventanas normales de la prueba, qué parte se reconoce.\")"
+      },
+      {
+       "t": "salida",
+       "x": "Carga fuera   Prueba con copia  Normal acertado  Normal acertado  Exactitud  Exactitud\n               en el entrenam.         (paso 6)   sin las copias   (paso 6) sin copias\n0 hp                   0 de 650             22%              22%      75.7%      75.7%\n1 hp                  59 de 590            100%             100%      99.8%      99.8%\n2 hp                  59 de 590            100%             100%      99.5%      99.5%\n3 hp                   0 de 591            100%             100%      96.3%      96.3%\n\nBosque con las 12 medidas, media de 3 semillas. «Normal acertado»: de las ventanas normales de la prueba, qué parte se reconoce."
+      },
+      {
+       "t": "leer",
+       "ver": "Para cada carga de prueba, cuántas ventanas de prueba tienen copia exacta en el entrenamiento y qué pasa con la exactitud y con las normales al quitarlas.",
+       "leer": "Compara las dos columnas de cada medida: si son iguales, quitar las copias no cambia nada.",
+       "dice": "En 1 y 2 hp, 59 de 590 ventanas de prueba (todas las normales) tienen copia. Sin ellas el resultado es el mismo: normal 100 % y exactitud 99,8 % y 99,5 %. La carga de 0 hp acierta solo el 22 % de las normales, con o sin copias.",
+       "ojo": "Con el bosque y las 12 medidas las normales de 1 y 2 hp se reconocen igual por las otras cargas. Con otro modelo, o con la red, podría no ser así: no se midió."
+      },
+      {
+       "t": "code",
+       "titulo": "Código Python",
+       "x": "def mide(nombre, hacer, semillas=(0, 1, 2)):\n    por_semilla = {sem: [] for sem in semillas}; f1, rn = [], []\n    for ct in range(4):\n        tr, va, te = reparto(ct); tr = sin_copias(np.r_[tr, va], te)\n        f_, r_ = [], []\n        for sem in semillas:\n            p = hacer(tr, te, sem)\n            por_semilla[sem].append(np.mean(p == y[te])); f_.append(f1_score(y[te], p, average=\"macro\")); r_.append(recall_normal(te, p))\n        f1.append(np.mean(f_)); rn.append(np.mean(r_))\n    acc = [np.mean(v) for v in por_semilla.values()]\n    rango = f\"{min(acc):.1%} a {max(acc):.1%}\" if len(semillas) > 1 else \"una pasada\"\n    print(f\"{nombre:<40}{np.mean(acc):>8.1%}{np.mean(f1):>8.3f}{np.mean(rn):>9.0%}   {min(rn):.0%} a {max(rn):.0%}{rango:>22}\")\n\nprint(f\"{'Con el entrenamiento sin copias':<40}{'Exact.':>8}{'F1':>8}{'Normal':>9}   {'Normal por carga':<17}{'Exact. entre semillas':>22}\")\nmide(\"Bosque, sin pesos (paso 6)\", lambda tr, te, s: RandomForestClassifier(300, random_state=s, n_jobs=-1).fit(F[tr], y[tr]).predict(F[te]))\nmide(\"Bosque, con más peso a la clase rara\", lambda tr, te, s: RandomForestClassifier(300, random_state=s, n_jobs=-1, class_weight=\"balanced_subsample\").fit(F[tr], y[tr]).predict(F[te]))\nmide(\"Logística, escalando (paso 6)\", lambda tr, te, s: make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)).fit(F[tr], y[tr]).predict(F[te]), (0,))\nmide(\"Logística, sin escalar\", lambda tr, te, s: LogisticRegression(max_iter=5000).fit(F[tr], y[tr]).predict(F[te]), (0,))\nprint()\nprint(\"Media de las 4 cargas de prueba. «Normal»: parte de las ventanas normales que se reconoce; a su derecha, la peor y la mejor carga. La logística no tiene azar.\")"
+      },
+      {
+       "t": "salida",
+       "x": "Con el entrenamiento sin copias           Exact.      F1   Normal   Normal por carga  Exact. entre semillas\nBosque, sin pesos (paso 6)                 92.8%   0.917      81%   22% a 100%         92.7% a 93.0%\nBosque, con más peso a la clase rara       93.9%   0.936      86%   43% a 100%         93.9% a 94.0%\nLogística, escalando (paso 6)              91.5%   0.887      75%   0% a 100%            una pasada\nLogística, sin escalar                     91.8%   0.929     100%   100% a 100%            una pasada\n\nMedia de las 4 cargas de prueba. «Normal»: parte de las ventanas normales que se reconoce; a su derecha, la peor y la mejor carga. La logística no tiene azar."
+      },
+      {
+       "t": "leer",
+       "ver": "Cuatro modelos con las 12 medidas y el entrenamiento sin copias: exactitud, F1 y acierto en la clase normal por carga.",
+       "leer": "No te quedes con la exactitud: mira la columna «Normal por carga» y el rango entre semillas del bosque.",
+       "dice": "Más peso a la clase rara sube el bosque de 92,8 % a 93,9 % de exactitud y de 81 % a 86 % en normales (peor carga: de 22 % a 43 %), con rangos entre semillas que no se solapan. La logística escalando falla las normales de una carga (0 %); sin escalar las reconoce todas (100 % en las cuatro) con 91,8 % frente a 91,5 % de exactitud.",
+       "ojo": "Cuatro cargas y un archivo normal por carga: la diferencia entre escalar y no escalar no se explica con estos datos y no hay que darla por general."
+      },
+      {
+       "t": "colab",
+       "url": "https://colab.research.google.com/github/pj1967/vida_util/blob/main/cnn-espectrogramas-rodamientos.ipynb",
+       "pasos": [
+        "Abre el cuaderno y ejecuta las celdas hasta el paso 3 (hacen falta X, y, F, arch, est, carga, reparto y las importaciones).",
+        "Baja hasta «Extra · Limpieza de datos» (al final) y ejecuta sus tres celdas. Tardan menos de 1 minuto cada una.",
+        "Compara con la tabla de «Resultado»: los recuentos deben coincidir exactamente; los porcentajes pueden variar unas décimas según la versión de las librerías."
+       ]
+      },
+      {
+       "t": "esperado",
+       "items": [
+        [
+         "Ventanas repetidas",
+         "118 en 59 grupos, archivos 98 y 99"
+        ],
+        [
+         "Prueba con copia exacta (1 y 2 hp)",
+         "59 de 590 en cada una; 0 en 0 y 3 hp"
+        ],
+        [
+         "Normal acertado por carga (bosque)",
+         "22 % / 100 % / 100 % / 100 %, igual sin copias"
+        ],
+        [
+         "Exactitud del bosque: sin pesos / con pesos",
+         "92,8 % / 93,9 %"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "test": {

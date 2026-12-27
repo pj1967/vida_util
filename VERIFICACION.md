@@ -274,4 +274,13 @@ Proyectos con tabla limpia: bateria-nasa, demanda-electrica, enfriador-hidraulic
 - El cuaderno ya audita en el paso 2 (1 pareja idéntica, 11 casi copias, 123 imágenes con caja de otra clase) y agrupa en el paso 3. La celda nueva mide cuánto pesa esa decisión.
 - Casi copias según el umbral de distancia: 0,005 → 2; 0,01 → 2; 0,02 → 11 (0,6 %); 0,05 → 77 (4,3 %); 0,1 → 223 (12,4 %). 1.793 grupos, el mayor de 4 imágenes, ninguno con clases mezcladas.
 - Bosque con HOG, 5 repartos × 3 semillas: por grupos 88,8 / 89,2 / 89,9 % (media 89,3 %); al azar 89,4 / 89,8 / 89,2 % (media 89,5 %). Al azar caen en prueba 7, 9 y 11 imágenes con casi copia en el entrenamiento; por grupos 0. No se distingue.
-- Límites declarados: umbral 0,02 no probado con otros; la CNN no se repitió con reparto al azar; solo mi entorno, pendiente de Colab (≈3 min).
+- Límites declarados: umbral 0,02 no probado con otros; la CNN no se repitió con reparto al azar.
+- Confirmado en Colab por Pedro (27-12; scikit-image 0.25.2, keras 3.15.1): recuentos y exactitudes idénticos cifra a cifra.
+
+## Limpieza de datos · cnn-espectrogramas-rodamientos (versión avanzada) · 27-12
+- Medido con las mismas 2.421 ventanas del cuaderno (fichero cwru-ventanas.npz de Pedro; los datos de CWRU no se redistribuyen).
+- Hallazgo: 118 ventanas repetidas en 59 grupos; son las 59 ventanas del archivo 98 (normal, 1 hp) y las 59 del 99 (normal, 2 hp), idénticas una a una. En las cargas de prueba de 1 y 2 hp, las 59 ventanas normales tienen copia exacta en el entrenamiento. No se ha comprobado si la repetición viene de los archivos originales o de la lectura.
+- Efecto con bosque y 12 medidas (3 semillas): ninguno. Normal acertado 22 / 100 / 100 / 100 % (cargas 0 a 3 hp) con y sin copias; exactitud 75,7 / 99,8 / 99,5 / 96,3 %.
+- Lo importante: la exactitud media (92,8 %) esconde la clase normal, de 22 % a 100 % según la carga; normal = 296 ventanas, 4 archivos.
+- Decisiones (entrenamiento sin copias): bosque sin pesos 92,8 % / F1 0,917 / normal 81 %; con más peso a la rara 93,9 % / 0,936 / 86 % (rangos entre semillas 92,7–93,0 y 93,9–94,0). Logística escalando 91,5 % / 0,887 / normal 75 % (0 % a 100 %); sin escalar 91,8 % / 0,929 / 100 % en las cuatro cargas. La diferencia de escalar no se explica con estos datos.
+- No medido: la CNN con y sin copias (su validación en 1 hp es la carga de 2 hp, con las copias). Pendiente de Colab (menos de 1 minuto por celda).

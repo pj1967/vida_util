@@ -223,3 +223,4 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 - 27-12 · Limpieza (versión corta) añadida a mlp-circuito-hidraulico y autoencoder-hidraulico. Siguiente: cnn-defectos-acero (duplicados entre entrenamiento y prueba) y cnn-espectrogramas-rodamientos.
 
 - 27-12 · Limpieza (versión media) añadida a cnn-defectos-acero: agrupar las casi copias no cambia la exactitud (89,3 % por grupos frente a 89,5 % al azar). Siguiente: cnn-espectrogramas-rodamientos.
+- 27-12 · Limpieza (versión avanzada) en cnn-espectrogramas-rodamientos: hallazgo de 59 ventanas idénticas entre los archivos 98 y 99 (sin efecto en el bosque) y de la clase normal escondida tras la exactitud media. Siguiente: cnn-plantas-incendios (aparcado) y repaso de pendientes de Colab.
