@@ -204,17 +204,17 @@ Colab de Pedro: scikit-learn 1.6.1, numpy 2.4.6, pandas 2.2.3 (comprobado por é
 - Corrección durante el piloto: mi hipótesis inicial («preparar con el futuro infla el resultado») NO se cumplió para medianas y escala sin etiquetas (−0,040, dentro del ruido); la fuga que sí infla es la de elegir sensores con las etiquetas del futuro. El texto está escrito con lo medido.
 - Colab (23-12-2026): Pedro ejecutó los tres cuadernos y confirma que las salidas de la sección coinciden con la guía (confirmación de palabra, sin pegar las salidas). Pendiente: opinión de Pedro sobre el formato. Los gráficos no se han añadido.
 
-## Limpieza de datos: calidad-vino (24-12-2026) — pendiente de Colab
+## Limpieza de datos: calidad-vino (24-12-2026) — confirmado en Colab el 28-12 (1.177 de 6.497 repetidas, 5.320 vinos, F1 del bosque 0,68 con y 0,47 sin repetidas, logística 0,37 y 0,38, 396 de 1.300 con copia: idéntico cifra a cifra)
 - Sección «Extra · Limpieza» añadida (cuaderno y guía, paso 10). Medido en mi entorno, 40 repartos estratificados, F1 de la clase «bueno»: Random Forest 0,68 con repetidas y 0,47 sin ellas (+0,21, ruido ±0,03); regresión logística 0,37 y 0,38. Repetidas: 1.177 de 6.497 (18,1 %), quedan 5.320; 396 de 1.300 vinos de la prueba (30,5 %) tienen copia exacta en el entrenamiento (reparto 42, con repetidas).
 - Coincide con la medición del 12-12 (bosque 0,47 → 0,68). El proyecto ya quitaba las repetidas en el paso 2; la sección enseña por qué.
 
-## Limpieza de datos: hormigon-cemento y consumo-coche-peso (24-12-2026) — pendiente de Colab
+## Limpieza de datos: hormigon-cemento y consumo-coche-peso (24-12-2026) — ambos confirmados en Colab el 28-12 (idéntico cifra a cifra; hormigón: 25 repetidas de 1.030, R² 0,2450 con y 0,2356 sin copias, 6 de 206 con copia completa)
 - Sección «Extra · Limpieza» en cuaderno y guía (paso 10). Medido en mi entorno con 200 repartos.
 - Hormigón: 25 filas copiadas de 1.030 (2,43 %, mirando las 9 columnas); R² 0,2450 (±0,0449) con ellas y 0,2356 (±0,0473) sin ellas (−0,0093, dentro del ruido); 6 de 206 ensayos de la prueba con copia completa en el entrenamiento. En 2 columnas (cemento y resistencia) habría más coincidencias; por eso se miran las 9.
 - Coche: 0 copias en la tabla completa (6 coincidencias en las dos columnas del modelo); 6 vacíos en la potencia (columna no usada); R² 0,7737 (±0,0414) con todos y 0,7737 (±0,0406) sin atípicos del entrenamiento; MAE 1,371 / 1,365 L/100 km.
 - Estas dos celdas usan las variables `entradas` y `salida` de los pasos anteriores del propio cuaderno; en Colab hay que ejecutar todo de arriba abajo.
 
-## Limpieza de datos: iris-clasificacion y emisiones-turbina-gas (26-12-2026) — pendiente de Colab
+## Limpieza de datos: iris-clasificacion y emisiones-turbina-gas (26-12-2026) — iris confirmado en Colab (27-12); emisiones-turbina-gas confirmado en Colab el 28-12 (36.733 filas, 7 repetidas de 2014, 478 humedades fuera de [0, 100], RMSE A 10,50 / 10,08, B 8,30 / 9,56: idéntico cifra a cifra)
 - Iris (básico): 1 fila repetida de 150 (flores 101 y 142), 4 atípicos en el ancho del sépalo; acierto de k vecinos (k = 3) 95,0 % (±3,7 %) con la fila y 95,0 % (±3,5 %) sin ella (200 repartos); en el reparto de siempre las dos copias están en el entrenamiento.
 - Emisiones (avanzado): 7 filas repetidas (todas de 2014), 478 humedades entre 100 y 100,2 %. RMSE en 2014 / 2015: Ridge (alfa = 100) escalado 10,50 / 10,08; sin escalar 8,30 / 9,56; escala con todos los años 10,53 / 10,09; sin repetidas 10,50 / 10,08; humedad recortada 10,50 / 10,08; Gradient Boosting 10,31 / 11,08 y sin repetidas 10,31 / 11,07. El Ridge sin escalar queda casi igual que la regresión lineal del paso 7 (9,56 frente a 9,58). Solo dos años de examen: sin intervalo.
 - Las celdas de emisiones usan PROF, SUB y NARB del paso 6 del propio cuaderno (en Colab: ejecutar todo de arriba abajo); tarda varios minutos por los Gradient Boosting.
@@ -283,4 +283,14 @@ Proyectos con tabla limpia: bateria-nasa, demanda-electrica, enfriador-hidraulic
 - Efecto con bosque y 12 medidas (3 semillas): ninguno. Normal acertado 22 / 100 / 100 / 100 % (cargas 0 a 3 hp) con y sin copias; exactitud 75,7 / 99,8 / 99,5 / 96,3 %.
 - Lo importante: la exactitud media (92,8 %) esconde la clase normal, de 22 % a 100 % según la carga; normal = 296 ventanas, 4 archivos.
 - Decisiones (entrenamiento sin copias): bosque sin pesos 92,8 % / F1 0,917 / normal 81 %; con más peso a la rara 93,9 % / 0,936 / 86 % (rangos entre semillas 92,7–93,0 y 93,9–94,0). Logística escalando 91,5 % / 0,887 / normal 75 % (0 % a 100 %); sin escalar 91,8 % / 0,929 / 100 % en las cuatro cargas. La diferencia de escalar no se explica con estos datos.
-- No medido: la CNN con y sin copias (su validación en 1 hp es la carga de 2 hp, con las copias). Pendiente de Colab (menos de 1 minuto por celda).
+- No medido: la CNN con y sin copias (su validación en 1 hp es la carga de 2 hp, con las copias). Confirmado en Colab por Pedro (27-12; keras 3.15.1): recuentos y porcentajes idénticos cifra a cifra.
+
+## Grietas en hormigón (Özgenel) · 27-12
+- Mendeley Data bloqueado desde mi entorno: no he podido auditar el conjunto. Preparado `auditoria-grietas.ipynb` (probado solo con datos falsos): nombres de archivo, copias exactas, casi copias en miniatura y acierto del vecino más cercano con reparto al azar frente a por bloques de archivos.
+- Criterio para aceptar el proyecto: licencia declarada abierta, origen único, fuga auditable y que el problema no sea trivial sin red. Sin resultado todavía.
+
+## Proyecto de visión pendiente (plantas / incendios / grietas) · 27-28/12
+- Wildfire Dataset (Zenodo): descartado (clase = origen, casi copias, derechos).
+- PlantVillage: sin licencia declarada en el repositorio de GitHub ni en el catálogo de TensorFlow; la fuente original ya no está disponible. No se construye mientras no aparezca una licencia clara.
+- Grietas en hormigón de Özgenel (Mendeley, CC BY 4.0): 40.000 recortes de 227x227; 3.117 archivos son copias exactas (1.519 grupos, ninguno entre clases); el 31,3 % tiene una casi copia (grupos de hasta 5-7, sin mezcla de clases); nombres solo numéricos (9.379 con forma N_N, sin explicar). Con muestra de 5.000 recortes de 64x64 en grupos: bosque con HOG 98,6 % por grupos y 98,8 % al azar; CNN pequeña 99,2 % y 99,1 % (1 reparto, 2 semillas). Conclusión: copias reales pero sin efecto, y problema casi resuelto sin red; poco valor como proyecto de CNN.
+- SDNET2018 (Utah State, CC BY 4.0; 56.092 recortes de 256x256 de 230 fotos; 15 % con grieta): aparcado. La descarga automática da 403 con redirección; la subida manual a Colab llegó cortada (30 y 88 MB de unos 504 MB). `auditoria-sdnet.ipynb` preparado, probado solo con datos falsos; la estructura de nombres y la agrupación por foto no se han podido comprobar.
