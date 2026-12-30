@@ -4485,7 +4485,7 @@ class Sitio:
                         if r["_existe"]:
                             tx = f'<a class="ver-pdf" href="recursos/{quote(r["archivo"])}#page={ini + int(sp) - 1}" target="_blank" rel="noopener noreferrer">{tx}</a>'
                         li.append(f'<li>{tx} <span class="pg">pág. {sp}</span></li>')
-                    t += f'<details class="idx-sm"><summary>Índice de este submódulo</summary><ol class="idx-lista">{"".join(li)}</ol></details>'
+                    t += f'<details class="idx-sm"><summary>Índice del libro</summary><ol class="idx-lista">{"".join(li)}</ol></details>'
                 filas.append(f'<tr><td>{esc(sm["n"])}</td><td>{t}</td><td>{esc(sm.get("nivel", ""))}</td>'
                              f'<td>{n} págs.</td></tr>')
             u = "recursos/" + quote(r["archivo"]) if r["_existe"] else ""
@@ -4494,7 +4494,7 @@ class Sitio:
                  '<p class="vacio">El PDF aún no está publicado.</p>'
             bloques.append(f'<h3>{esc(r["titulo"])}</h3><p class="desc">{esc(r.get("autor", ""))}. '
                            f'{esc(r.get("descripcion", ""))}</p>{dl}'
-                           '<table class="tabla-libro"><tr><th>Nº</th><th>Submódulo</th><th>Nivel</th><th>Extensión</th></tr>'
+                           '<table class="tabla-libro"><tr><th>Nº</th><th>Libro</th><th>Nivel</th><th>Extensión</th></tr>'
                            + "".join(filas) + "</table>")
         cuerpo = ('<h2 style="--c:#38bdf8">Biblioteca<small>apuntes de apoyo a los proyectos</small></h2>'
                   + "".join(bloques))

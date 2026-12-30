@@ -224,3 +224,4 @@ Pendiente: la causa de las 356 épocas en Colab (versión de Keras/TF o hardware
 
 - 27-12 · Limpieza (versión media) añadida a cnn-defectos-acero: agrupar las casi copias no cambia la exactitud (89,3 % por grupos frente a 89,5 % al azar). Siguiente: cnn-espectrogramas-rodamientos.
 - 27-12 · Limpieza (versión avanzada) en cnn-espectrogramas-rodamientos: hallazgo de 59 ventanas idénticas entre los archivos 98 y 99 (sin efecto en el bosque) y de la clase normal escondida tras la exactitud media. Siguiente: cnn-plantas-incendios (aparcado) y repaso de pendientes de Colab.
+- 30-12 · Libros de ayuda de regresión lineal (básico, medio, avanzado) publicados como tres PDF independientes; submódulos 1.1–1.9 retirados. Pendiente: libro de nivel 0, PDF de redes neuronales, proyecto de redes avanzado (señales del móvil con CNN 1D) y casos nuevos de «Tú contra la IA».

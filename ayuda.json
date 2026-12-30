@@ -2,13 +2,12 @@
  "potencia-central-regresion-simple": {
   "1": {
    "titulo": "Entender qué es una regresión lineal simple",
-   "fuente": "Libro de consulta · Submódulo 1.1 · págs. 9–12 (secciones 5, 6 y 7)",
+   "fuente": "Libro de consulta · Libro 1 (nivel básico) · capítulos 6, 7 y 8 (págs. 22–29) y capítulo 16 del Libro 3 (pág. 74)",
    "intro": "Lee esta página despacio, de arriba abajo, siguiendo el orden del libro. Después haz el test, sube lo que quieras enseñar y marca el paso como completado.",
    "bloques": [
     {
      "t": "sec",
-     "x": "1. La recta: y = m·x + b",
-     "pag": "pág. 9"
+     "x": "1. La recta: y = m·x + b"
     },
     {
      "t": "p",
@@ -60,8 +59,7 @@
     },
     {
      "t": "sec",
-     "x": "2. Cómo se encuentra la mejor recta",
-     "pag": "pág. 10"
+     "x": "2. Cómo se encuentra la mejor recta"
     },
     {
      "t": "p",
@@ -78,8 +76,7 @@
     },
     {
      "t": "sec",
-     "x": "2.1 Calcularla a mano con 5 datos",
-     "pag": "págs. 10–11"
+     "x": "2.1 Calcularla a mano con 5 datos"
     },
     {
      "t": "p",
@@ -189,8 +186,7 @@
     },
     {
      "t": "sec",
-     "x": "3. R²: ¿cuánto explica la recta?",
-     "pag": "págs. 12"
+     "x": "3. R²: ¿cuánto explica la recta?"
     },
     {
      "t": "p",
@@ -4420,13 +4416,12 @@
  "consumo-coche-peso": {
   "1": {
    "titulo": "Repaso, métricas y datos reales: qué vamos a calcular",
-   "fuente": "Libro de consulta · Nivel medio · Submódulo 1.1 · págs. 5–9 y 15–16 (secciones 2, 5, 9 y 10)",
+   "fuente": "Libro de consulta · Libro 2 (nivel medio) · capítulos 0, 1 y 5 (págs. 3–12 y 22–24)",
    "intro": "Esta página es el punto de partida del proyecto, tomada del nivel medio del libro: repasa lo esencial, fija cómo se mide el error y avisa de lo que complica los datos reales. Léela despacio y haz el test.",
    "bloques": [
     {
      "t": "sec",
-     "x": "2.1 Repaso esencial: lo que se da por sabido",
-     "pag": "pág. 5"
+     "x": "2.1 Repaso esencial: lo que se da por sabido"
     },
     {
      "t": "p",
@@ -4471,8 +4466,7 @@
     },
     {
      "t": "sec",
-     "x": "2.2 Las métricas de error, en unidades que se entienden",
-     "pag": "pág. 5"
+     "x": "2.2 Las métricas de error, en unidades que se entienden"
     },
     {
      "t": "tabla",
@@ -4519,8 +4513,7 @@
     },
     {
      "t": "sec",
-     "x": "5. Ejercicio 2 · Peso del coche y consumo (estilo UCI)",
-     "pag": "págs. 8–9"
+     "x": "5. Ejercicio 2 · Peso del coche y consumo (estilo UCI)"
     },
     {
      "t": "p",
@@ -4555,8 +4548,7 @@
     },
     {
      "t": "sec",
-     "x": "9. Limpieza de datos: valores que faltan, eliminar o rellenar",
-     "pag": "pág. 15"
+     "x": "9. Limpieza de datos: valores que faltan, eliminar o rellenar"
     },
     {
      "t": "p",
@@ -4611,8 +4603,7 @@
     },
     {
      "t": "sec",
-     "x": "10. Unidades y diccionarios de datos: leer el README",
-     "pag": "pág. 16"
+     "x": "10. Unidades y diccionarios de datos: leer el README"
     },
     {
      "t": "p",
@@ -9370,13 +9361,12 @@
  "hormigon-cemento": {
   "1": {
    "titulo": "Datos, correlación y un aviso: qué vamos a mirar",
-   "fuente": "Libro de consulta · Nivel básico · Submódulo 1.1 · págs. 6–8 y 18 (secciones 3, 4 y 11)",
+   "fuente": "Libro de consulta · Libro 1 (nivel básico) · capítulos 4, 5 y 12 (págs. 17–23 y 40–41)",
    "intro": "Esta página es el punto de partida del proyecto, tomada del nivel básico del libro: qué es una tabla de datos, cómo se lee una nube de puntos y por qué hay que dibujar siempre antes de fiarse de un número. Léela despacio y haz el test.",
    "bloques": [
     {
      "t": "sec",
-     "x": "3. Qué es un dataset: la tabla de datos",
-     "pag": "pág. 6"
+     "x": "3. Qué es un dataset: la tabla de datos"
     },
     {
      "t": "p",
@@ -9421,8 +9411,7 @@
     },
     {
      "t": "sec",
-     "x": "3.1 Los cinco comandos que usarás siempre",
-     "pag": "pág. 6"
+     "x": "3.1 Los cinco comandos que usarás siempre"
     },
     {
      "t": "tabla",
@@ -9457,8 +9446,7 @@
     },
     {
      "t": "sec",
-     "x": "4. Mirar antes de calcular: el gráfico de dispersión",
-     "pag": "pág. 8"
+     "x": "4. Mirar antes de calcular: el gráfico de dispersión"
     },
     {
      "t": "p",
@@ -9501,8 +9489,7 @@
     },
     {
      "t": "sec",
-     "x": "11. Un aviso importante: el cuarteto de Anscombe",
-     "pag": "pág. 18"
+     "x": "11. Un aviso importante: el cuarteto de Anscombe"
     },
     {
      "t": "p",

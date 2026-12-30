@@ -477,21 +477,21 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 9,
-       "t": "La recta: y = m·x + b"
+       "s": "Libro 1",
+       "p": 22,
+       "t": "La recta: tu primer modelo"
       },
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 10,
-       "t": "Cómo se encuentra la mejor recta"
+       "s": "Libro 1",
+       "p": 24,
+       "t": "La mejor recta, calculada a mano"
       },
       {
-       "r": "modulo-1",
-       "s": "1.2",
-       "p": 9,
-       "t": "¿Por qué «mínimos cuadrados»?"
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 74,
+       "t": "Por dentro: cómo se calcula realmente la recta"
       }
      ]
     },
@@ -504,27 +504,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 6,
-       "t": "Qué es un dataset: la tabla de datos"
+       "s": "Libro 1",
+       "p": 17,
+       "t": "La tabla de datos y pandas"
       },
       {
        "r": "modulo-1",
-       "s": "1.3",
-       "p": 5,
-       "t": "El archivo CSV y sus separadores"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.3",
-       "p": 7,
-       "t": "Los «supermercados» de datos y la ficha de un dataset"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.3",
-       "p": 8,
-       "t": "Primera carga y pandas en diez minutos"
+       "s": "Libro 1",
+       "p": 55,
+       "t": "Dónde conseguir datos y cómo comprobar la licencia"
       }
      ]
     },
@@ -537,27 +525,21 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 6,
-       "t": "Los cinco comandos que usarás siempre"
+       "s": "Libro 1",
+       "p": 17,
+       "t": "La tabla de datos y pandas"
       },
       {
        "r": "modulo-1",
-       "s": "1.3",
-       "p": 9,
-       "t": "EDA en cinco preguntas"
+       "s": "Libro 1",
+       "p": 44,
+       "t": "pandas útil: seleccionar, filtrar, ordenar, agrupar"
       },
       {
-       "r": "modulo-1",
-       "s": "1.3",
-       "p": 11,
-       "t": "Valores que faltan"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.3",
-       "p": 13,
-       "t": "Nulos disfrazados"
+       "r": "modulo-1-medio",
+       "s": "Libro 2",
+       "p": 8,
+       "t": "Limpieza de datos con decisiones"
       }
      ]
     },
@@ -570,15 +552,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 8,
-       "t": "Mirar antes de calcular: el gráfico de dispersión"
+       "s": "Libro 1",
+       "p": 20,
+       "t": "Mirar antes de calcular: el diagrama de dispersión"
       },
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 19,
-       "t": "Tus propios gráficos con matplotlib"
+       "s": "Libro 1",
+       "p": 47,
+       "t": "Gráficos con matplotlib que se entienden"
       }
      ]
     },
@@ -591,15 +573,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.8",
-       "p": 8,
-       "t": "Train/test: no te examines con las preguntas que ya viste"
+       "s": "Libro 1",
+       "p": 30,
+       "t": "Primer proyecto: salario y experiencia"
       },
       {
-       "r": "modulo-1",
-       "s": "1.4",
-       "p": 6,
-       "t": "La división train/test no es neutra (nivel medio)"
+       "r": "modulo-1-medio",
+       "s": "Libro 2",
+       "p": 25,
+       "t": "Validación cruzada: no fiarse de un solo reparto"
       }
      ]
     },
@@ -612,33 +594,27 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 13,
-       "t": "Tu primer proyecto completo"
+       "s": "Libro 1",
+       "p": 30,
+       "t": "Primer proyecto: salario y experiencia"
       },
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 14,
-       "t": "El código, línea a línea"
+       "s": "Libro 1",
+       "p": 24,
+       "t": "La mejor recta, calculada a mano"
+      },
+      {
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 74,
+       "t": "Por dentro: cómo se calcula realmente la recta"
       },
       {
        "r": "modulo-1",
-       "s": "1.2",
-       "p": 11,
-       "t": "La fórmula de la pendiente y el intercepto, a mano"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.2",
-       "p": 17,
-       "t": "Qué significan m y b"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.3",
-       "p": 14,
-       "t": "Tu primer modelo: una recta"
+       "s": "Libro 1",
+       "p": 22,
+       "t": "La recta: tu primer modelo"
       }
      ]
     },
@@ -651,21 +627,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 12,
-       "t": "R²: ¿cuánto explica la recta?"
+       "s": "Libro 1",
+       "p": 27,
+       "t": "Cuánto se equivoca: MAE, RMSE y R²"
       },
       {
-       "r": "modulo-1",
-       "s": "1.8",
-       "p": 9,
-       "t": "El modelo de referencia («el tonto»)"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.4",
-       "p": 4,
-       "t": "Las métricas, a fondo (nivel medio)"
+       "r": "modulo-1-medio",
+       "s": "Libro 2",
+       "p": 22,
+       "t": "Medir bien: referencia, residuos y error por tramos"
       }
      ]
     },
@@ -678,27 +648,27 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.5",
-       "p": 4,
-       "t": "¿Por qué diagnosticar? El cuarteto de Anscombe"
+       "s": "Libro 1",
+       "p": 40,
+       "t": "El cuarteto de Anscombe"
       },
       {
        "r": "modulo-1",
-       "s": "1.5",
-       "p": 5,
-       "t": "Los 4 gráficos de diagnóstico"
+       "s": "Libro 1",
+       "p": 42,
+       "t": "Cómo se ve una recta buena y una mala"
       },
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 15,
-       "t": "Interpolar sí, extrapolar con cuidado"
+       "s": "Libro 1",
+       "p": 35,
+       "t": "Interpolar y extrapolar"
       },
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 22,
-       "t": "Los 8 errores típicos del principiante"
+       "s": "Libro 1",
+       "p": 57,
+       "t": "Ocho errores del principiante"
       }
      ]
     },
@@ -710,28 +680,16 @@
      "para": "Poder decir «a esta temperatura la central dará entre tantos y tantos MW».",
      "ayuda": [
       {
-       "r": "modulo-1",
-       "s": "1.8",
-       "p": 5,
-       "t": "Los dos intervalos en un ejemplo"
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 20,
+       "t": "Dos intervalos que se confunden: el de la recta y el de cada predicción"
       },
       {
-       "r": "modulo-1",
-       "s": "1.8",
-       "p": 6,
-       "t": "De dónde sale el «+1»"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.9",
-       "p": 5,
-       "t": "Error estándar, t y p-valor"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.9",
-       "p": 7,
-       "t": "El intervalo de confianza"
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 12,
+       "t": "Incertidumbre del coeficiente: error estándar e intervalo de confianza"
       }
      ]
     },
@@ -744,15 +702,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 23,
-       "t": "Cómo contar tus resultados: informe en 5 frases"
+       "s": "Libro 1",
+       "p": 59,
+       "t": "Cómo contar tus resultados"
       },
       {
-       "r": "modulo-1",
-       "s": "1.7",
-       "p": 11,
-       "t": "Qué decir al cliente"
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 62,
+       "t": "Un caso completo de principio a fin, y cómo escribir el informe"
       }
      ]
     }
@@ -931,21 +889,21 @@
      "ayuda": [
       {
        "r": "modulo-1-medio",
-       "s": "1.1",
-       "p": 5,
-       "t": "Objetivos, requisitos y repaso esencial"
+       "s": "Libro 2",
+       "p": 3,
+       "t": "Cómo usar este libro y repaso desde cero"
       },
       {
        "r": "modulo-1-medio",
-       "s": "1.1",
+       "s": "Libro 2",
+       "p": 22,
+       "t": "Medir bien: referencia, residuos y error por tramos"
+      },
+      {
+       "r": "modulo-1-medio",
+       "s": "Libro 2",
        "p": 8,
-       "t": "Ejercicio 2 · Peso del coche y consumo (estilo UCI)"
-      },
-      {
-       "r": "modulo-1-medio",
-       "s": "1.1",
-       "p": 15,
-       "t": "Limpieza de datos: valores que faltan, eliminar o rellenar"
+       "t": "Limpieza de datos con decisiones"
       }
      ]
     },
@@ -958,21 +916,15 @@
      "ayuda": [
       {
        "r": "modulo-1-medio",
-       "s": "1.1",
+       "s": "Libro 2",
        "p": 8,
-       "t": "Ejercicio 2 · Peso del coche y consumo (estilo UCI)"
+       "t": "Limpieza de datos con decisiones"
       },
       {
-       "r": "modulo-1-medio",
-       "s": "1.1",
-       "p": 16,
-       "t": "Unidades y diccionarios de datos: leer el README"
-      },
-      {
-       "r": "modulo-1-medio",
-       "s": "1.3",
-       "p": 13,
-       "t": "Auto MPG: estrategias de limpieza y sus riesgos"
+       "r": "modulo-1",
+       "s": "Libro 1",
+       "p": 17,
+       "t": "La tabla de datos y pandas"
       }
      ]
     },
@@ -985,15 +937,15 @@
      "ayuda": [
       {
        "r": "modulo-1-medio",
-       "s": "1.1",
-       "p": 15,
-       "t": "Limpieza de datos: valores que faltan, eliminar o rellenar"
+       "s": "Libro 2",
+       "p": 8,
+       "t": "Limpieza de datos con decisiones"
       },
       {
-       "r": "modulo-1-medio",
-       "s": "1.3",
-       "p": 13,
-       "t": "Auto MPG: estrategias de limpieza y sus riesgos"
+       "r": "modulo-1",
+       "s": "Libro 1",
+       "p": 44,
+       "t": "pandas útil: seleccionar, filtrar, ordenar, agrupar"
       }
      ]
     },
@@ -1005,10 +957,16 @@
      "para": "Comprobar que más peso significa más consumo y que una recta tiene sentido.",
      "ayuda": [
       {
+       "r": "modulo-1",
+       "s": "Libro 1",
+       "p": 20,
+       "t": "Mirar antes de calcular: el diagrama de dispersión"
+      },
+      {
        "r": "modulo-1-medio",
-       "s": "1.1",
-       "p": 8,
-       "t": "Ejercicio 2 · Peso del coche y consumo (estilo UCI)"
+       "s": "Libro 2",
+       "p": 32,
+       "t": "Curvas y transformaciones: comparar modelos sobre los mismos datos"
       }
      ]
     },
@@ -1021,9 +979,15 @@
      "ayuda": [
       {
        "r": "modulo-1-medio",
-       "s": "1.4",
-       "p": 6,
-       "t": "La división train/test no es neutra"
+       "s": "Libro 2",
+       "p": 25,
+       "t": "Validación cruzada: no fiarse de un solo reparto"
+      },
+      {
+       "r": "modulo-1-medio",
+       "s": "Libro 2",
+       "p": 22,
+       "t": "Medir bien: referencia, residuos y error por tramos"
       }
      ]
     },
@@ -1035,10 +999,16 @@
      "para": "Obtener la pendiente y el intercepto del modelo.",
      "ayuda": [
       {
-       "r": "modulo-1-medio",
-       "s": "1.2",
-       "p": 12,
-       "t": "La derivación completa de m y b"
+       "r": "modulo-1",
+       "s": "Libro 1",
+       "p": 24,
+       "t": "La mejor recta, calculada a mano"
+      },
+      {
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 74,
+       "t": "Por dentro: cómo se calcula realmente la recta"
       }
      ]
     },
@@ -1051,15 +1021,15 @@
      "ayuda": [
       {
        "r": "modulo-1-medio",
-       "s": "1.4",
-       "p": 4,
-       "t": "Las métricas, a fondo"
+       "s": "Libro 2",
+       "p": 22,
+       "t": "Medir bien: referencia, residuos y error por tramos"
       },
       {
-       "r": "modulo-1-medio",
-       "s": "1.4",
-       "p": 10,
-       "t": "Qué métrica elegir"
+       "r": "modulo-1",
+       "s": "Libro 1",
+       "p": 27,
+       "t": "Cuánto se equivoca: MAE, RMSE y R²"
       }
      ]
     },
@@ -1072,21 +1042,21 @@
      "ayuda": [
       {
        "r": "modulo-1-medio",
-       "s": "1.1",
-       "p": 9,
-       "t": "Ejercicio 2 · Peso del coche y consumo (estilo UCI)"
+       "s": "Libro 2",
+       "p": 22,
+       "t": "Medir bien: referencia, residuos y error por tramos"
+      },
+      {
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 23,
+       "t": "Diagnóstico: mirar los residuos para saber si el modelo se sostiene"
       },
       {
        "r": "modulo-1-medio",
-       "s": "1.4",
-       "p": 7,
-       "t": "Residuos: seis patrones con números"
-      },
-      {
-       "r": "modulo-1-medio",
-       "s": "1.6",
-       "p": 6,
-       "t": "Gráfico 1: residuos vs ajustados"
+       "s": "Libro 2",
+       "p": 32,
+       "t": "Curvas y transformaciones: comparar modelos sobre los mismos datos"
       }
      ]
     },
@@ -1098,10 +1068,16 @@
      "para": "Responder «entre tanto y tanto», dentro del rango de pesos con datos.",
      "ayuda": [
       {
-       "r": "modulo-1-medio",
-       "s": "1.8",
-       "p": 8,
-       "t": "Extrapolar: la banda no se abre, la cobertura se hunde"
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 20,
+       "t": "Dos intervalos que se confunden: el de la recta y el de cada predicción"
+      },
+      {
+       "r": "modulo-1",
+       "s": "Libro 1",
+       "p": 35,
+       "t": "Interpolar y extrapolar"
       }
      ]
     },
@@ -1114,9 +1090,15 @@
      "ayuda": [
       {
        "r": "modulo-1-medio",
-       "s": "1.4",
-       "p": 21,
-       "t": "Checklist imprimible"
+       "s": "Libro 2",
+       "p": 47,
+       "t": "Elegir un modelo y contar el resultado"
+      },
+      {
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 62,
+       "t": "Un caso completo de principio a fin, y cómo escribir el informe"
       }
      ]
     }
@@ -1275,21 +1257,21 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 6,
-       "t": "Qué es un dataset: la tabla de datos"
+       "s": "Libro 1",
+       "p": 17,
+       "t": "La tabla de datos y pandas"
       },
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 8,
-       "t": "Mirar antes de calcular: el gráfico de dispersión"
+       "s": "Libro 1",
+       "p": 20,
+       "t": "Mirar antes de calcular: el diagrama de dispersión"
       },
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 18,
-       "t": "Un aviso importante: el cuarteto de Anscombe"
+       "s": "Libro 1",
+       "p": 40,
+       "t": "El cuarteto de Anscombe"
       }
      ]
     },
@@ -1302,21 +1284,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.3",
-       "p": 5,
-       "t": "El archivo CSV y sus separadores"
+       "s": "Libro 1",
+       "p": 17,
+       "t": "La tabla de datos y pandas"
       },
       {
        "r": "modulo-1",
-       "s": "1.3",
-       "p": 7,
-       "t": "Los «supermercados» de datos"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.3",
-       "p": 8,
-       "t": "Pandas en diez minutos"
+       "s": "Libro 1",
+       "p": 55,
+       "t": "Dónde conseguir datos y cómo comprobar la licencia"
       }
      ]
     },
@@ -1329,15 +1305,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.3",
-       "p": 9,
-       "t": "EDA en cinco preguntas"
+       "s": "Libro 1",
+       "p": 44,
+       "t": "pandas útil: seleccionar, filtrar, ordenar, agrupar"
       },
       {
-       "r": "modulo-1",
-       "s": "1.3",
-       "p": 11,
-       "t": "Valores que faltan"
+       "r": "modulo-1-medio",
+       "s": "Libro 2",
+       "p": 8,
+       "t": "Limpieza de datos con decisiones"
       }
      ]
     },
@@ -1350,15 +1326,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 8,
-       "t": "Mirar antes de calcular: el gráfico de dispersión"
+       "s": "Libro 1",
+       "p": 20,
+       "t": "Mirar antes de calcular: el diagrama de dispersión"
       },
       {
        "r": "modulo-1",
-       "s": "1.5",
-       "p": 4,
-       "t": "¿Por qué diagnosticar? El cuarteto de Anscombe"
+       "s": "Libro 1",
+       "p": 40,
+       "t": "El cuarteto de Anscombe"
       }
      ]
     },
@@ -1371,15 +1347,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.8",
-       "p": 8,
-       "t": "El modelo de referencia («el tonto»)"
+       "s": "Libro 1",
+       "p": 30,
+       "t": "Primer proyecto: salario y experiencia"
       },
       {
-       "r": "modulo-1",
-       "s": "1.8",
-       "p": 7,
-       "t": "Train/test: no te examines con las preguntas que ya viste"
+       "r": "modulo-1-medio",
+       "s": "Libro 2",
+       "p": 22,
+       "t": "Medir bien: referencia, residuos y error por tramos"
       }
      ]
     },
@@ -1392,15 +1368,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.2",
-       "p": 13,
-       "t": "La fórmula de la pendiente y el intercepto"
+       "s": "Libro 1",
+       "p": 24,
+       "t": "La mejor recta, calculada a mano"
       },
       {
        "r": "modulo-1",
-       "s": "1.2",
-       "p": 19,
-       "t": "Qué significan m y b"
+       "s": "Libro 1",
+       "p": 22,
+       "t": "La recta: tu primer modelo"
       }
      ]
     },
@@ -1413,21 +1389,15 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 12,
-       "t": "R²: ¿cuánto explica la recta?"
+       "s": "Libro 1",
+       "p": 27,
+       "t": "Cuánto se equivoca: MAE, RMSE y R²"
       },
       {
-       "r": "modulo-1",
-       "s": "1.4",
-       "p": 4,
-       "t": "Las métricas, a fondo"
-      },
-      {
-       "r": "modulo-1",
-       "s": "1.8",
-       "p": 9,
-       "t": "El modelo de referencia («el tonto»)"
+       "r": "modulo-1-medio",
+       "s": "Libro 2",
+       "p": 22,
+       "t": "Medir bien: referencia, residuos y error por tramos"
       }
      ]
     },
@@ -1440,15 +1410,21 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.5",
-       "p": 5,
-       "t": "Los 4 gráficos de diagnóstico"
+       "s": "Libro 1",
+       "p": 42,
+       "t": "Cómo se ve una recta buena y una mala"
       },
       {
-       "r": "modulo-1",
-       "s": "1.4",
-       "p": 7,
-       "t": "Residuos: seis patrones con números"
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 23,
+       "t": "Diagnóstico: mirar los residuos para saber si el modelo se sostiene"
+      },
+      {
+       "r": "modulo-1-medio",
+       "s": "Libro 2",
+       "p": 13,
+       "t": "Regresión múltiple: usar varias variables a la vez"
       }
      ]
     },
@@ -1460,16 +1436,16 @@
      "para": "Saber cuánto fiarse de una predicción concreta.",
      "ayuda": [
       {
-       "r": "modulo-1",
-       "s": "1.8",
-       "p": 5,
-       "t": "Los dos intervalos en un ejemplo"
+       "r": "modulo-1-avanzado",
+       "s": "Libro 3",
+       "p": 20,
+       "t": "Dos intervalos que se confunden: el de la recta y el de cada predicción"
       },
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 15,
-       "t": "Interpolar sí, extrapolar con cuidado"
+       "s": "Libro 1",
+       "p": 35,
+       "t": "Interpolar y extrapolar"
       }
      ]
     },
@@ -1482,9 +1458,9 @@
      "ayuda": [
       {
        "r": "modulo-1",
-       "s": "1.1",
-       "p": 25,
-       "t": "Cómo contar tus resultados: plantilla de informe en 5 frases"
+       "s": "Libro 1",
+       "p": 59,
+       "t": "Cómo contar tus resultados"
       }
      ]
     }
@@ -6843,74 +6819,141 @@
  "recursos": [
   {
    "id": "modulo-1",
-   "titulo": "Módulo 1 · Nivel básico · Regresión lineal simple",
-   "autor": "Book Profesional IA · Edición 2025-2026",
-   "archivo": "Modulo_1_nivel_basico_all.pdf",
-   "descripcion": "Apuntes de regresión lineal simple, desde cero, con ejercicios resueltos y test. Cada paso de los proyectos enlaza con la página que lo explica.",
+   "titulo": "Regresión lineal · Libro 1 · Nivel básico",
+   "autor": "Pedro José de la Rosa Martín · Mente Máquina · Edición de diciembre de 2026",
+   "archivo": "Regresion_Lineal_Libro1_Basico_v2.pdf",
+   "descripcion": "Libro desde cero: Python y matemáticas justas, la recta, cómo medir el error, dos proyectos resueltos, ejercicios con solución y test. Cada paso de los proyectos enlaza con la página que lo explica.",
    "submodulos": [
     {
-     "n": "1.1",
-     "titulo": "Práctica con datasets reales",
+     "n": "Libro 1",
+     "titulo": "Regresión lineal · Libro 1 · nivel básico",
      "nivel": "básico",
-     "paginas": 29
-    },
-    {
-     "n": "1.2",
-     "titulo": "Mínimos cuadrados: la matemática de la recta",
-     "nivel": "básico",
-     "paginas": 25
-    },
-    {
-     "n": "1.3",
-     "titulo": "El ecosistema del dato (Kaggle, UCI, OpenML)",
-     "nivel": "básico",
-     "paginas": 23
-    },
-    {
-     "n": "1.4",
-     "titulo": "Evaluación del modelo",
-     "nivel": "medio",
-     "paginas": 22
-    },
-    {
-     "n": "1.5",
-     "titulo": "Diagnóstico de la regresión",
-     "nivel": "básico",
-     "paginas": 15
-    },
-    {
-     "n": "1.6",
-     "titulo": "Guía de los 4 gráficos de diagnóstico",
-     "nivel": "básico",
-     "paginas": 17
-    },
-    {
-     "n": "1.7",
-     "titulo": "Aplicando el diagnóstico al proyecto energético",
-     "nivel": "básico",
-     "paginas": 15
-    },
-    {
-     "n": "1.8",
-     "titulo": "Predecir con honestidad: intervalos y train/test",
-     "nivel": "básico",
-     "paginas": 16
-    },
-    {
-     "n": "1.9",
-     "titulo": "Inferencia en la regresión simple",
-     "nivel": "básico",
-     "paginas": 16
+     "paginas": 76,
+     "sub": "Libro completo (un solo PDF)",
+     "secciones": [
+      [
+       "0",
+       "Cómo usar este libro",
+       3
+      ],
+      [
+       "1",
+       "Python en diez minutos",
+       6
+      ],
+      [
+       "2",
+       "Las matemáticas justas",
+       11
+      ],
+      [
+       "3",
+       "¿Qué es predecir con datos?",
+       14
+      ],
+      [
+       "4",
+       "La tabla de datos y pandas",
+       17
+      ],
+      [
+       "5",
+       "Mirar antes de calcular: el diagrama de dispersión",
+       20
+      ],
+      [
+       "6",
+       "La recta: tu primer modelo",
+       22
+      ],
+      [
+       "7",
+       "La mejor recta, calculada a mano",
+       24
+      ],
+      [
+       "8",
+       "Cuánto se equivoca: MAE, RMSE y R²",
+       27
+      ],
+      [
+       "9",
+       "Primer proyecto: salario y experiencia",
+       30
+      ],
+      [
+       "10",
+       "Interpolar y extrapolar",
+       35
+      ],
+      [
+       "11",
+       "Segundo proyecto: las propinas",
+       37
+      ],
+      [
+       "12",
+       "El cuarteto de Anscombe",
+       40
+      ],
+      [
+       "13",
+       "Cómo se ve una recta buena y una mala",
+       42
+      ],
+      [
+       "14",
+       "pandas útil: seleccionar, filtrar, ordenar, agrupar",
+       44
+      ],
+      [
+       "15",
+       "Gráficos con matplotlib que se entienden",
+       47
+      ],
+      [
+       "16",
+       "Errores de código frecuentes y cómo leerlos",
+       52
+      ],
+      [
+       "17",
+       "Dónde conseguir datos y cómo comprobar la licencia",
+       55
+      ],
+      [
+       "18",
+       "Ocho errores del principiante",
+       57
+      ],
+      [
+       "19",
+       "Cómo contar tus resultados",
+       59
+      ],
+      [
+       "20",
+       "Ejercicios con solución",
+       60
+      ],
+      [
+       "21",
+       "Test de comprobación",
+       70
+      ],
+      [
+       "22",
+       "Checklist, glosario y siguiente paso",
+       75
+      ]
+     ]
     }
    ],
    "alternativos": [
-    "Modulo 1 nivel basico all.pdf",
-    "Regresion_Lineal__nivel_b_sico.pdf",
-    "Regresion_Lineal_nivel_basico.pdf",
-    "Regresion_Lineal__nivel_básico.pdf"
+    "Regresion_Lineal_Libro1_Basico.pdf"
    ],
    "ayuda_nivel": "regresion-basico",
-   "palabra": "basico|b sico",
+   "palabra": "libro1",
    "ayuda_tambien": [
     "regresion-medio",
     "regresion-avanzado"
@@ -6918,782 +6961,104 @@
   },
   {
    "id": "modulo-1-medio",
-   "titulo": "Módulo 1 · Nivel medio · Regresión lineal simple",
-   "autor": "Book Profesional IA · Edición 2025-2026",
-   "archivo": "Regresion_Lineal_nivel_medio.pdf",
-   "descripcion": "Apuntes de nivel medio: práctica con datasets reales, mínimos cuadrados con derivación, EDA y limpieza, métricas y validación cruzada, diagnóstico formal, intervalos honestos e inferencia. Ayuda para los proyectos de regresión de nivel medio.",
+   "titulo": "Regresión lineal · Libro 2 · Nivel medio",
+   "autor": "Pedro José de la Rosa Martín · Mente Máquina · Edición de diciembre de 2026",
+   "archivo": "Regresion_Lineal_Libro2_Medio.pdf",
+   "descripcion": "Segundo libro: limpieza de datos, regresión múltiple, categorías, validación cruzada, sobreajuste, fugas de datos, series temporales y pipelines, con ejercicios y test. Cada paso de los proyectos enlaza con la página que lo explica.",
    "submodulos": [
     {
-     "n": "1.1",
-     "titulo": "Práctica con datasets reales",
+     "n": "Libro 2",
+     "titulo": "Regresión lineal · Libro 2 · nivel medio",
      "nivel": "medio",
-     "paginas": 26,
-     "sub": "Kaggle, UCI, OpenML y DrivenData: métricas, train/test, baseline, limpieza y ejercicios resueltos",
+     "paginas": 64,
+     "sub": "Libro completo (un solo PDF)",
      "secciones": [
       [
-       "1",
-       "Cómo usar este documento",
+       "0",
+       "Cómo usar este libro y repaso desde cero",
        3
       ],
       [
-       "2",
-       "Objetivos, requisitos y repaso esencial",
-       5
-      ],
-      [
-       "3",
-       "Plataformas y flujo de una competición",
-       6
-      ],
-      [
-       "4",
-       "Ejercicio 1 · Salario y experiencia (estilo Kaggle)",
-       7
-      ],
-      [
-       "5",
-       "Ejercicio 2 · Peso del coche y consumo (estilo UCI)",
+       "1",
+       "Limpieza de datos con decisiones",
        8
       ],
       [
-       "6",
-       "Ejercicio 3 · Publicidad y ventas (Advertising)",
-       10
+       "2",
+       "Regresión múltiple: usar varias variables a la vez",
+       13
       ],
       [
-       "7",
-       "Ejercicio 4 · Alquiler de bicicletas y temperatura (Bike Sharing)",
-       12
-      ],
-      [
-       "8",
-       "Ejercicio 5 · Patrón de baseline para una competición",
-       14
-      ],
-      [
-       "9",
-       "Limpieza de datos: valores que faltan, eliminar o rellenar",
-       15
-      ],
-      [
-       "10",
-       "Unidades y diccionarios de datos: leer el README",
+       "3",
+       "Variables categóricas: usar categorías en una regresión",
        16
       ],
       [
-       "11",
-       "Ejercicios de ampliación resueltos: California y vinos",
-       17
-      ],
-      [
-       "12",
-       "Cuatro datasets adicionales para seguir practicando",
+       "4",
+       "Escalar variables y comparar coeficientes",
        19
       ],
       [
-       "13",
-       "Ejercicios propuestos con solución",
-       20
-      ],
-      [
-       "14",
-       "Mini-test de 14 preguntas con explicación",
+       "5",
+       "Medir bien: referencia, residuos y error por tramos",
        22
       ],
       [
-       "15",
-       "Chuleta del nivel medio",
-       24
-      ],
-      [
-       "16",
-       "Glosario del nivel",
+       "6",
+       "Validación cruzada: no fiarse de un solo reparto",
        25
       ],
       [
-       "17",
-       "Siguiente paso",
-       26
-      ]
-     ]
-    },
-    {
-     "n": "1.2",
-     "titulo": "Matemáticas de la recta: mínimos cuadrados",
-     "nivel": "medio",
-     "paginas": 26,
-     "sub": "Del SSE a las fórmulas: derivación completa, propiedades y estimadores",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos, requisitos y repaso esencial",
-       5
-      ],
-      [
-       "3",
-       "Varianza y covarianza: n frente a n − 1",
-       6
-      ],
-      [
-       "4",
-       "Residuos, SSE y métricas de error",
-       7
-      ],
-      [
-       "5",
-       "El cuenco SSE en dos dimensiones",
-       8
-      ],
-      [
-       "6",
-       "¿Cuadrado o valor absoluto?",
-       10
-      ],
-      [
        "7",
-       "La derivación completa de m y b",
-       12
+       "Sobreajuste: cuando el modelo memoriza en vez de aprender",
+       27
       ],
       [
        "8",
-       "Implementación desde cero y propiedades de la solución",
-       14
+       "Curvas y transformaciones: comparar modelos sobre los mismos datos",
+       32
       ],
       [
        "9",
-       "Cambios de escala y de unidades",
-       15
+       "Fugas de datos y copias",
+       38
       ],
       [
        "10",
-       "Miniproyecto integrador: agricultura de precisión",
-       16
+       "Datos con tiempo: el futuro no se baraja",
+       41
       ],
       [
        "11",
-       "Ejercicio de universidad: el estimador es insesgado",
-       18
+       "Pipelines: el flujo completo, reproducible",
+       44
       ],
       [
        "12",
-       "Ejercicios propuestos con solución",
-       19
+       "Elegir un modelo y contar el resultado",
+       47
       ],
       [
        "13",
-       "Examen final: 20 preguntas con soluciones razonadas",
-       21
+       "Ejercicios con solución",
+       49
       ],
       [
        "14",
-       "Compendio de fórmulas del submódulo 1.2",
-       24
+       "Test de comprobación",
+       58
       ],
       [
        "15",
-       "Glosario del nivel",
-       25
-      ],
-      [
-       "16",
-       "Siguiente paso",
-       26
-      ]
-     ]
-    },
-    {
-     "n": "1.3",
-     "titulo": "El ecosistema del dato (Kaggle, UCI, OpenML)",
-     "nivel": "medio",
-     "paginas": 24,
-     "sub": "Plataformas, formatos, EDA y limpieza con datasets reales",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos, requisitos y repaso esencial",
-       4
-      ],
-      [
-       "3",
-       "Plataformas y el formato CSV",
-       5
-      ],
-      [
-       "4",
-       "California Housing: EDA completo",
-       7
-      ],
-      [
-       "5",
-       "UCI Wine Quality: el separador oculto",
-       10
-      ],
-      [
-       "6",
-       "Pima Indians Diabetes y OpenML",
-       12
-      ],
-      [
-       "7",
-       "Auto MPG: estrategias de limpieza y sus riesgos",
-       13
-      ],
-      [
-       "8",
-       "Cuatro miniproyectos multisectoriales",
-       14
-      ],
-      [
-       "9",
-       "Bonus: la telemetría HUMS del EF2000 como dataset",
-       17
-      ],
-      [
-       "10",
-       "Ejercicio de universidad: comparativa de R² entre sectores",
-       18
-      ],
-      [
-       "11",
-       "Ejercicios propuestos con solución",
-       19
-      ],
-      [
-       "12",
-       "Examen final: 20 preguntas con soluciones razonadas",
-       20
-      ],
-      [
-       "13",
-       "Compendio: chuleta de plataformas y funciones",
-       23
-      ],
-      [
-       "14",
-       "Glosario del nivel",
-       24
-      ],
-      [
-       "15",
-       "Siguiente paso",
-       24
-      ]
-     ]
-    },
-    {
-     "n": "1.4",
-     "titulo": "Evaluación del modelo",
-     "nivel": "medio",
-     "paginas": 22,
-     "sub": "¿Cuánto de bueno es realmente? Métricas, residuos, sobreajuste y validación cruzada",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y repaso esencial",
-       4
-      ],
-      [
-       "3",
-       "Las métricas, a fondo",
-       4
-      ],
-      [
-       "4",
-       "La división train/test no es neutra",
-       6
-      ],
-      [
-       "5",
-       "Residuos: seis patrones con números",
-       7
-      ],
-      [
-       "6",
-       "MAE frente a RMSE como diagnóstico",
-       9
-      ],
-      [
-       "7",
-       "Qué métrica elegir",
-       10
-      ],
-      [
-       "8",
-       "Complejidad del modelo: la curva",
-       11
-      ],
-      [
-       "9",
-       "Validación cruzada bien hecha",
-       12
-      ],
-      [
-       "10",
-       "Miniproyecto: planta solar",
-       13
-      ],
-      [
-       "11",
-       "Integrador: cuatro sectores",
-       15
-      ],
-      [
-       "12",
-       "Ejercicio de universidad: diabetes",
-       16
-      ],
-      [
-       "13",
-       "Ejercicios resueltos",
-       17
-      ],
-      [
-       "14",
-       "Examen (20 preguntas)",
-       18
-      ],
-      [
-       "15",
-       "Compendio de fórmulas y reglas",
-       21
-      ],
-      [
-       "16",
-       "Checklist imprimible",
-       21
-      ],
-      [
-       "17",
-       "Siguiente paso",
-       22
-      ]
-     ]
-    },
-    {
-     "n": "1.5",
-     "titulo": "Diagnóstico de la regresión",
-     "nivel": "medio",
-     "paginas": 16,
-     "sub": "¿Puedo fiarme de mi modelo? Tests formales, influencia, remedios y datos reales",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y repaso esencial",
-       4
-      ],
-      [
-       "3",
-       "Qué hace falta que se cumpla, y para qué",
-       4
-      ],
-      [
-       "4",
-       "Los 4 gráficos con números",
-       5
-      ],
-      [
-       "5",
-       "Qué test detecta qué problema",
-       6
-      ],
-      [
-       "6",
-       "Influencia con números: leverage, Cook, DFBETAS, DFFITS",
-       7
-      ],
-      [
-       "7",
-       "Remedios con intervalos de confianza",
-       9
-      ],
-      [
-       "8",
-       "El Teorema Central del Límite, bien entendido",
-       10
-      ],
-      [
-       "9",
-       "Datos reales I: California",
-       11
-      ],
-      [
-       "10",
-       "Datos reales II: Auto MPG",
-       12
-      ],
-      [
-       "11",
-       "Ejercicios resueltos",
-       12
-      ],
-      [
-       "12",
-       "Examen (20 preguntas)",
-       13
-      ],
-      [
-       "13",
-       "Compendio",
-       16
-      ],
-      [
-       "14",
-       "Checklist imprimible",
-       16
-      ],
-      [
-       "15",
-       "Siguiente paso",
-       16
-      ]
-     ]
-    },
-    {
-     "n": "1.6",
-     "titulo": "Guía definitiva de los 4 gráficos de diagnóstico",
-     "nivel": "medio",
-     "paginas": 18,
-     "sub": "Cómo leer las entrañas del modelo: firma numérica, remedios comprobados y casos reales",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y repaso esencial",
-       4
-      ],
-      [
-       "3",
-       "La firma numérica de los 12 casos",
-       4
-      ],
-      [
-       "4",
-       "Gráfico 1: residuos vs ajustados",
-       6
-      ],
-      [
-       "5",
-       "Gráfico 2: Q-Q plot",
-       8
-      ],
-      [
-       "6",
-       "Gráfico 3: Scale-Location",
-       10
-      ],
-      [
-       "7",
-       "Gráfico 4: residuos vs leverage",
-       11
-      ],
-      [
-       "8",
-       "Laboratorio corregido",
-       12
-      ],
-      [
-       "9",
-       "Mini-proyecto: cuatro sensores del motor",
-       13
-      ],
-      [
-       "10",
-       "Ejercicios resueltos",
-       14
-      ],
-      [
-       "11",
-       "Examen (20 preguntas)",
-       15
-      ],
-      [
-       "12",
-       "Compendio",
-       18
-      ],
-      [
-       "13",
-       "Checklist imprimible",
-       18
-      ],
-      [
-       "14",
-       "Siguiente paso",
-       18
-      ]
-     ]
-    },
-    {
-     "n": "1.7",
-     "titulo": "Aplicando el diagnóstico al proyecto energético",
-     "nivel": "medio",
-     "paginas": 15,
-     "sub": "Firmas numéricas, cuándo funciona el logaritmo, comparación de remedios e informe",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y entorno",
-       3
-      ],
-      [
-       "3",
-       "Las firmas numéricas",
-       4
-      ],
-      [
-       "4",
-       "Cuándo el log sí funciona",
-       6
-      ],
-      [
-       "5",
-       "Comparación de remedios",
-       8
-      ],
-      [
-       "6",
-       "Predecir deshaciendo el log",
-       9
-      ],
-      [
-       "7",
-       "Informe al cliente corregido",
-       10
-      ],
-      [
-       "8",
-       "Mini-proyecto: un segundo caso con error proporcional",
-       10
-      ],
-      [
-       "9",
-       "Ejercicios resueltos",
-       11
-      ],
-      [
-       "10",
-       "Examen de 20 preguntas",
-       11
-      ],
-      [
-       "11",
-       "Checklist imprimible",
-       14
-      ],
-      [
-       "12",
-       "Glosario del nivel",
-       15
-      ],
-      [
-       "13",
-       "Siguiente paso",
-       15
-      ]
-     ]
-    },
-    {
-     "n": "1.8",
-     "titulo": "Predecir con honestidad: intervalos y validación train/test",
-     "nivel": "medio",
-     "paginas": 16,
-     "sub": "Cobertura medida, variabilidad de la partición, validación cruzada y extrapolación",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y entorno",
-       3
-      ],
-      [
-       "3",
-       "Fórmulas y comprobación",
-       4
-      ],
-      [
-       "4",
-       "Cuánto puede cambiar una sola partición",
-       5
-      ],
-      [
-       "5",
-       "Adelanto del sobreajuste: polinomios",
-       7
-      ],
-      [
-       "6",
-       "Extrapolar: la banda no se abre, la cobertura se hunde",
-       8
-      ],
-      [
-       "7",
-       "Datos con tiempo",
-       9
-      ],
-      [
-       "8",
-       "Proyecto energético con cobertura por tramos",
-       10
-      ],
-      [
-       "9",
-       "Informe al cliente",
-       12
-      ],
-      [
-       "10",
-       "Ejercicios resueltos",
-       12
-      ],
-      [
-       "11",
-       "Mini-proyecto",
-       12
-      ],
-      [
-       "12",
-       "Examen de 20 preguntas",
-       13
-      ],
-      [
-       "13",
-       "Checklist imprimible",
-       16
-      ],
-      [
-       "14",
-       "Glosario del nivel",
-       16
-      ],
-      [
-       "15",
-       "Siguiente paso",
-       16
-      ]
-     ]
-    },
-    {
-     "n": "1.9",
-     "titulo": "Inferencia en la regresión simple",
-     "nivel": "medio",
-     "paginas": 13,
-     "sub": "Contrastes, potencia, permutación, bootstrap, comparación de pendientes y múltiples tests",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Repaso rápido",
-       3
-      ],
-      [
-       "3",
-       "Errores estándar verificados",
-       3
-      ],
-      [
-       "4",
-       "Contrastes de hipótesis distintos de cero",
-       4
-      ],
-      [
-       "5",
-       "Potencia y tamaño de muestra",
-       4
-      ],
-      [
-       "6",
-       "Permutación y bootstrap",
-       6
-      ],
-      [
-       "7",
-       "Comparar pendientes entre grupos",
-       7
-      ],
-      [
-       "8",
-       "Múltiples tests",
-       7
-      ],
-      [
-       "9",
-       "Errores frecuentes",
-       8
-      ],
-      [
-       "10",
-       "Ejercicios resueltos",
-       8
-      ],
-      [
-       "11",
-       "Mini-proyecto",
-       9
-      ],
-      [
-       "12",
-       "Test de autoevaluación (25 preguntas)",
-       9
-      ],
-      [
-       "13",
-       "Checklist",
-       12
-      ],
-      [
-       "14",
-       "Siguiente paso",
-       13
+       "Chuleta, glosario y siguiente paso",
+       63
       ]
      ]
     }
    ],
-   "alternativos": [
-    "Regresion_Lineal_nivel_medio.pdf",
-    "Regresion Lineal nivel medio.pdf",
-    "Regresion_Lineal__nivel_medio.pdf",
-    "Modulo 1 nivel medio all.pdf",
-    "Modulo_1_nivel_medio_all.pdf"
-   ],
-   "palabra": "medio",
+   "alternativos": [],
    "ayuda_nivel": "regresion-medio",
+   "palabra": "libro2",
    "ayuda_tambien": [
     "regresion-basico",
     "regresion-avanzado"
@@ -7701,766 +7066,124 @@
   },
   {
    "id": "modulo-1-avanzado",
-   "titulo": "Módulo 1 · Nivel avanzado · Regresión lineal simple",
-   "autor": "Book Profesional IA · Edición 2025-2026",
-   "archivo": "Regresion Lineal nivel avanzado.pdf",
-   "descripcion": "Apuntes de nivel avanzado: inferencia, bootstrap, validación, diagnóstico formal (Cook, leverage, errores robustos), atípicos, fuga de datos y casos de estudio completos. Ayuda para los proyectos de regresión de nivel avanzado y para ir más allá en los demás.",
+   "titulo": "Regresión lineal · Libro 3 · Nivel avanzado",
+   "autor": "Pedro José de la Rosa Martín · Mente Máquina · Edición de diciembre de 2026",
+   "archivo": "Regresion_Lineal_Libro3_Avanzado.pdf",
+   "descripcion": "Tercer libro: incertidumbre, p-valores, diagnóstico, atípicos, regularización, validación seria, intervalos conformales, comparación de modelos y cómo calcula la recta por dentro, con ejercicios y test. Cada paso de los proyectos enlaza con la página que lo explica.",
    "submodulos": [
     {
-     "n": "1.1",
-     "titulo": "Práctica con datasets reales",
+     "n": "Libro 3",
+     "titulo": "Regresión lineal · Libro 3 · nivel avanzado",
      "nivel": "avanzado",
-     "paginas": 28,
-     "sub": "Inferencia, validación y diagnóstico con datos reales",
+     "paginas": 103,
+     "sub": "Libro completo (un solo PDF)",
      "secciones": [
       [
-       "1",
-       "Cómo usar este documento",
+       "0",
+       "Cómo usar este libro y repaso desde cero",
        3
       ],
       [
-       "2",
-       "Objetivos, requisitos y modelo estadístico",
-       5
-      ],
-      [
-       "3",
-       "Seis formas de ajustar la misma recta",
-       6
-      ],
-      [
-       "4",
-       "Inferencia: cuánta confianza merece cada número",
-       8
-      ],
-      [
-       "5",
-       "Diagnóstico y transformaciones (Auto MPG)",
-       11
-      ],
-      [
-       "6",
-       "Comparar modelos: R² ajustado, AIC y BIC",
-       13
-      ],
-      [
-       "7",
-       "Validación y sobreajuste",
-       14
-      ],
-      [
-       "8",
-       "Valores atípicos, leverage e influencia",
-       16
-      ],
-      [
-       "9",
-       "Fuga de datos y otras trampas",
-       18
-      ],
-      [
-       "10",
-       "Heterocedasticidad en la práctica: errores robustos y WLS (Advertising)",
-       20
-      ],
-      [
-       "11",
-       "Cuánto pesa el tamaño de la muestra",
-       22
-      ],
-      [
-       "12",
-       "Caso de estudio: longitud y peso de peces (Fish Market)",
-       23
-      ],
-      [
-       "13",
-       "Caso de estudio: coste del seguro, edad y fumadores (Insurance)",
-       25
-      ],
-      [
-       "14",
-       "Pipeline reutilizable y tabla maestra",
-       27
-      ],
-      [
-       "15",
-       "Problemas resueltos de nivel universitario",
-       29
-      ],
-      [
-       "16",
-       "Mini-test de 14 preguntas con explicación",
-       32
-      ],
-      [
-       "17",
-       "Checklist del analista antes de publicar un resultado",
-       34
-      ],
-      [
-       "18",
-       "Glosario del nivel",
-       35
-      ],
-      [
-       "19",
-       "Siguiente paso",
-       36
-      ]
-     ]
-    },
-    {
-     "n": "1.2",
-     "titulo": "Mínimos cuadrados: la matemática de la recta",
-     "nivel": "avanzado",
-     "paginas": 29,
-     "sub": "Geometría, varianzas, Gauss-Markov y la cara numérica de MCO",
-     "secciones": [
-      [
        "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos, requisitos y marco de supuestos",
-       5
-      ],
-      [
-       "3",
-       "Forma matricial: las ecuaciones normales",
-       6
-      ],
-      [
-       "4",
-       "Geometría: mínimos cuadrados como proyección",
-       7
-      ],
-      [
-       "5",
-       "La precisión de los estimadores: Var(m), Var(b) y Cov(b, m)",
+       "El modelo estadístico: por qué una recta nunca es «la verdad»",
        8
       ],
       [
-       "6",
-       "Predicción: varianza de ŷ e intervalos ₀",
-       10
-      ],
-      [
-       "7",
-       "Insesgadez y teorema de Gauss-Markov",
+       "2",
+       "Incertidumbre del coeficiente: error estándar e intervalo de confianza",
        12
       ],
       [
-       "8",
-       "Cuando G3 falla: mínimos cuadrados ponderados",
-       14
-      ],
-      [
-       "9",
-       "Máxima verosimilitud y el estimador de σ²",
+       "3",
+       "Contrastes y p-valores: qué dicen y qué no dicen",
        16
       ],
       [
-       "10",
-       "Descenso de gradiente: llegar al fondo del cuenco paso a paso",
-       18
-      ],
-      [
-       "11",
-       "Ruido en x: el sesgo de atenuación",
+       "4",
+       "Dos intervalos que se confunden: el de la recta y el de cada predicción",
        20
       ],
       [
-       "12",
-       "L1 frente a L2: regresión por la mediana y robustez",
-       22
-      ],
-      [
-       "13",
-       "Regresión por el origen: cuando b = 0 se impone",
+       "5",
+       "Diagnóstico: mirar los residuos para saber si el modelo se sostiene",
        23
       ],
       [
-       "14",
-       "Aritmética en el ordenador: condicionamiento y centrado",
-       25
-      ],
-      [
-       "15",
-       "Problemas resueltos de nivel universitario",
-       27
-      ],
-      [
-       "16",
-       "Mini-test de 14 preguntas con explicación",
+       "6",
+       "Cuando el ruido crece: heterocedasticidad y errores robustos",
        29
       ],
       [
-       "17",
-       "Checklist del analista matemático",
-       31
-      ],
-      [
-       "18",
-       "Glosario del nivel",
-       32
-      ],
-      [
-       "19",
-       "Siguiente paso",
+       "7",
+       "Atípicos e influencia: el dato que arrastra la recta",
        33
-      ]
-     ]
-    },
-    {
-     "n": "1.3",
-     "titulo": "El ecosistema del dato (Kaggle, UCI, OpenML)",
-     "nivel": "avanzado",
-     "paginas": 24,
-     "sub": "Validación por reglas, datos faltantes MCAR/MAR/MNAR, censura, fugas y reproducibilidad",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos, requisitos y repaso formal",
-       4
-      ],
-      [
-       "3",
-       "Lectura robusta y eficiente de CSV",
-       4
-      ],
-      [
-       "4",
-       "Validación por reglas",
-       6
-      ],
-      [
-       "5",
-       "Mecanismos de datos faltantes: MCAR, MAR y MNAR",
-       8
-      ],
-      [
-       "6",
-       "Evaluar imputadores con valores ocultos",
-       10
-      ],
-      [
-       "7",
-       "Atípicos: IQR, z y MAD",
-       11
       ],
       [
        "8",
-       "Datos censurados: el modelo Tobit",
-       13
+       "Variables que se repiten entre sí: multicolinealidad",
+       37
       ],
       [
        "9",
-       "Fugas de datos y pipelines",
-       14
+       "Regularización: Ridge y Lasso cuando hay demasiadas variables",
+       41
       ],
       [
        "10",
-       "Reproducibilidad: versiones, semillas y huella de los datos",
-       16
+       "Validación seria: grupos, fechas y fugas de información",
+       46
       ],
       [
        "11",
-       "Telemetría de sensores: picos, congelados y huecos",
-       17
+       "Intervalos conformales: márgenes de error casi sin supuestos",
+       51
       ],
       [
        "12",
-       "Problemas de universidad",
-       18
+       "Comparar modelos: R² ajustado, AIC, BIC y validación cruzada",
+       55
       ],
       [
        "13",
-       "Ejercicios propuestos con solución",
-       19
+       "¿Cuántos datos necesito? Tamaño de muestra y potencia",
+       58
       ],
       [
        "14",
-       "Examen: test de 14 preguntas",
-       21
+       "Un caso completo de principio a fin, y cómo escribir el informe",
+       62
       ],
       [
        "15",
-       "Checklist profesional y compendio",
-       23
+       "Cuando hay grupos: variables categóricas, interacciones y la paradoja de Simpson",
+       68
       ],
       [
        "16",
-       "Glosario del nivel",
-       24
+       "Por dentro: cómo se calcula realmente la recta",
+       74
       ],
       [
        "17",
-       "Siguiente paso",
-       24
-      ]
-     ]
-    },
-    {
-     "n": "1.4",
-     "titulo": "Evaluación del modelo",
-     "nivel": "avanzado",
-     "paginas": 16,
-     "sub": "Sesgo-varianza, optimismo, bootstrap, validación por grupos/tiempo e intervalos conformales",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y requisitos",
-       3
-      ],
-      [
-       "3",
-       "Descomposición sesgo-varianza",
-       4
-      ],
-      [
-       "4",
-       "Optimismo del error de entrenamiento",
-       5
-      ],
-      [
-       "5",
-       "Leave-one-out sin reajustar",
-       6
-      ],
-      [
-       "6",
-       "Elegir K en la validación cruzada",
-       6
-      ],
-      [
-       "7",
-       "Incertidumbre de la métrica: bootstrap",
-       8
-      ],
-      [
-       "8",
-       "Validación por grupos",
-       9
-      ],
-      [
-       "9",
-       "Validación en series temporales",
-       10
-      ],
-      [
-       "10",
-       "Costes asimétricos",
-       10
-      ],
-      [
-       "11",
-       "Intervalos de predicción conformales",
-       11
-      ],
-      [
-       "12",
-       "Ejercicios resueltos",
-       13
-      ],
-      [
-       "13",
-       "Examen (16 preguntas)",
-       13
-      ],
-      [
-       "14",
-       "Checklist profesional",
-       16
-      ],
-      [
-       "15",
-       "Siguiente paso",
-       16
-      ]
-     ]
-    },
-    {
-     "n": "1.5",
-     "titulo": "Diagnóstico de la regresión",
-     "nivel": "avanzado",
-     "paginas": 13,
-     "sub": "Errores robustos, ponderación, Box-Cox, enmascaramiento y regresión robusta",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y requisitos",
-       3
-      ],
-      [
-       "3",
-       "Heterocedasticidad: cuánto miente el intervalo clásico",
-       4
-      ],
-      [
-       "4",
-       "Mínimos cuadrados ponderados (WLS)",
-       5
-      ],
-      [
-       "5",
-       "Autocorrelación: el IC que se cae a pedazos",
-       5
-      ],
-      [
-       "6",
-       "Box-Cox: elegir la transformación con datos",
-       6
-      ],
-      [
-       "7",
-       "Influencia: Cook verificado y enmascaramiento",
-       7
-      ],
-      [
-       "8",
-       "Regresión robusta: Huber, Theil-Sen y RANSAC",
-       8
-      ],
-      [
-       "9",
-       "Cuando los tests protestan demasiado",
-       9
-      ],
-      [
-       "10",
-       "Ejercicios resueltos",
-       10
-      ],
-      [
-       "11",
-       "Examen (16 preguntas)",
-       11
-      ],
-      [
-       "12",
-       "Checklist profesional",
-       13
-      ],
-      [
-       "13",
-       "Siguiente paso",
-       13
-      ]
-     ]
-    },
-    {
-     "n": "1.6",
-     "titulo": "Guía de los 4 gráficos de diagnóstico",
-     "nivel": "avanzado",
-     "paginas": 11,
-     "sub": "Residuos estudentizados, contornos de Cook, bandas del Q-Q y orden de las correcciones",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y requisitos",
-       3
-      ],
-      [
-       "3",
-       "La matemática del gráfico 4",
-       4
-      ],
-      [
-       "4",
-       "Leer el Q-Q a ojo: cuánto nos podemos fiar",
-       4
-      ],
-      [
-       "5",
-       "Potencia y falsas alarmas de las alarmas",
-       6
-      ],
-      [
-       "6",
-       "Varios problemas a la vez: ¿qué se corrige primero?",
-       7
-      ],
-      [
-       "7",
-       "Ejercicios resueltos",
-       8
-      ],
-      [
-       "8",
-       "Examen (16 preguntas)",
-       9
-      ],
-      [
-       "9",
-       "Checklist profesional",
-       11
-      ],
-      [
-       "10",
-       "Siguiente paso",
-       11
-      ]
-     ]
-    },
-    {
-     "n": "1.7",
-     "titulo": "Aplicando el diagnóstico al proyecto energético",
-     "nivel": "avanzado",
-     "paginas": 11,
-     "sub": "Modelar la varianza, ponderar con pesos estimados y medir qué remedio funciona",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y entorno",
-       3
-      ],
-      [
-       "3",
-       "La varianza como función",
-       3
-      ],
-      [
-       "4",
-       "FGLS: ponderar con pesos estimados",
-       4
-      ],
-      [
-       "5",
-       "Simulación Monte Carlo de los remedios",
-       5
-      ],
-      [
-       "6",
-       "Intervalos de predicción con varianza variable",
-       6
-      ],
-      [
-       "7",
-       "Reglas de decisión para producción",
-       8
-      ],
-      [
-       "8",
-       "Ejercicios resueltos",
-       8
-      ],
-      [
-       "9",
-       "Test de 16 preguntas",
-       8
-      ],
-      [
-       "10",
-       "Checklist imprimible",
-       11
-      ],
-      [
-       "11",
-       "Glosario del nivel",
-       11
-      ],
-      [
-       "12",
-       "Siguiente paso",
-       11
-      ]
-     ]
-    },
-    {
-     "n": "1.8",
-     "titulo": "Predecir con honestidad: intervalos y train/test",
-     "nivel": "avanzado",
-     "paginas": 12,
-     "sub": "El «+1» como leverage, intervalos conformal y validación que respeta el tiempo",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Objetivos y entorno",
-       3
-      ],
-      [
-       "3",
-       "Derivación: el «+1» es el ruido; h₀ es el leverage",
-       4
-      ],
-      [
-       "4",
-       "Supuestos y cobertura condicional",
-       5
-      ],
-      [
-       "5",
-       "Intervalos conformal (split)",
-       5
-      ],
-      [
-       "6",
-       "Intervalos tras transformar",
-       7
-      ],
-      [
-       "7",
-       "Validación según la estructura de los datos",
-       7
-      ],
-      [
-       "8",
-       "Reglas de decisión",
-       8
-      ],
-      [
-       "9",
-       "Ejercicios resueltos",
-       8
-      ],
-      [
-       "10",
-       "Test de 16 preguntas",
-       9
-      ],
-      [
-       "11",
-       "Checklist imprimible",
-       11
-      ],
-      [
-       "12",
-       "Glosario del nivel",
-       11
-      ],
-      [
-       "13",
-       "Siguiente paso",
-       12
-      ]
-     ]
-    },
-    {
-     "n": "1.9",
-     "titulo": "Inferencia en la regresión simple",
-     "nivel": "avanzado",
-     "paginas": 15,
-     "sub": "Distribuciones exactas, robustez, potencia, F/Wald/LR, p-hacking, bandas simultáneas y visión bayesiana",
-     "secciones": [
-      [
-       "1",
-       "Cómo usar este documento",
-       3
-      ],
-      [
-       "2",
-       "Fundamento teórico",
-       3
-      ],
-      [
-       "3",
-       "Robustez a la normalidad",
-       4
-      ],
-      [
-       "4",
-       "Heterocedasticidad y apalancamiento: cuándo falla",
-       4
-      ],
-      [
-       "5",
-       "Potencia exacta y efecto mínimo detectable",
-       5
-      ],
-      [
-       "6",
-       "Tres contrastes: F, Wald y razón de verosimilitudes",
-       6
-      ],
-      [
-       "7",
-       "p-hacking y maldición del ganador",
-       6
-      ],
-      [
-       "8",
-       "Bandas simultáneas de Working-Hotelling",
-       7
-      ],
-      [
-       "9",
-       "Equivalencia (TOST): demostrar que no hay efecto relevante",
-       8
-      ],
-      [
-       "10",
-       "Visión bayesiana",
-       9
-      ],
-      [
-       "11",
-       "Ejercicios resueltos",
-       9
-      ],
-      [
-       "12",
-       "Mini-proyecto",
-       10
-      ],
-      [
-       "13",
-       "Test de autoevaluación (30 preguntas)",
-       10
+       "Ejercicios",
+       83
       ],
       [
-       "14",
-       "Checklist",
-       14
+       "18",
+       "Test de autoevaluación",
+       95
       ],
       [
-       "15",
-       "Cierre del Módulo 1",
-       15
+       "19",
+       "Chuleta, glosario y siguientes pasos",
+       101
       ]
      ]
     }
    ],
-   "alternativos": [
-    "Regresion_Lineal_nivel_avanzado.pdf",
-    "Regresion Lineal nivel avanzado.pdf",
-    "Regresion_Lineal__nivel_avanzado.pdf",
-    "Modulo 1 nivel avanzado all.pdf"
-   ],
-   "palabra": "avanzado",
+   "alternativos": [],
    "ayuda_nivel": "regresion-avanzado",
+   "palabra": "libro3",
    "ayuda_tambien": [
     "regresion-basico",
     "regresion-medio"
